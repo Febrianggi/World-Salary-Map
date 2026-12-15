@@ -48,8 +48,8 @@ def main():
         return "<script>/* " + src + " */\n" + safe_js(read(src)) + "\n</script>"
 
     html, n_js = re.subn(r'<script src="([^"]+)"></script>', inline, html)
-    if n_js != 6:
-        sys.exit("Diharapkan 6 tag <script src>, ditemukan %d" % n_js)
+    if n_js != 7:
+        sys.exit("Diharapkan 7 tag <script src>, ditemukan %d" % n_js)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")

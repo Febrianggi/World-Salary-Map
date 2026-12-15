@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-15: Keep numbers and labels inside their boxes](#2026-12-15-keep-numbers-and-labels-inside-their-boxes)
+- [2026-12-15: Add a 3D globe and collapsible method sections](#2026-12-15-add-a-3d-globe-and-collapsible-method-sections)
+- [`599c39a` (2026-12-15): Keep numbers and labels inside their boxes](#599c39a-2026-12-15-keep-numbers-and-labels-inside-their-boxes)
 - [`ec09534` (2026-12-15): Add contributing guides and keep English terms in Indonesian text](#ec09534-2026-12-15-add-contributing-guides-and-keep-english-terms-in-indonesian-text)
 - [`1194208` (2026-12-15): Forecast displacement to 2029, add a home page and a Your Country tab](#1194208-2026-12-15-forecast-displacement-to-2029-add-a-home-page-and-a-your-country-tab)
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
@@ -17,7 +18,38 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-15: Keep numbers and labels inside their boxes
+## 2026-12-15: Add a 3D globe and collapsible method sections
+
+The flat world map is now a 3D globe that readers can turn, on both the dashboard and the home page. On the home page the globe sits in its own column, so every country on it can be clicked. The Method tab is easier to scan: each section opens and closes, and its text fills the width of the card.
+
+### What changed
+
+- **3D globe:** a new shared module draws an orthographic globe with shading, a graticule and a soft shadow. Drag to rotate, use **+** and **−** to zoom, or focus it and use the arrow keys. It turns to the selected country or continent by itself, and hover and click on countries work as before.
+- **Home page:** the globe moved out from behind the sentence into its own column (below the text on phones). Countries on the left half were covered by the text and could not be clicked; now every country can be picked from the globe.
+- **Method tab:** Method, Model performance, Limitations, Data sources, References, Glossary and Downloads open and close on their headings, with **Expand all** / **Collapse all**; the links at the top open the section they point to. Text is justified across the full width of the card.
+- **Overview spacing:** the summary tiles no longer touch the numbered guide below them; block spacing can no longer be cancelled by a component's own margin.
+- **Wording:** the bar chart key reads "solid fill" in Indonesian too, matching "dotted fill".
+
+### Changed files (14)
+
+- `A` `assets/js/globe.js`: 3D globe with drag, zoom, keyboard rotation, animated focus and a pin for the selected country.
+- `M` `assets/js/app.js`: The overview map uses the globe and remembers its rotation and zoom; Method sections open and close.
+- `M` `assets/js/landing.js`: The home page uses the globe and turns it to the chosen country.
+- `M` `assets/css/style.css`: Globe colours for both themes, collapsible Method sections, justified Method text and fixed block spacing.
+- `M` `assets/css/landing.css`: Two-column hero with the globe in its own column.
+- `M` `index.html`: The globe container follows the text and loads `globe.js`.
+- `M` `dashboard/index.html`: Loads `globe.js`.
+- `M` `scripts/make_standalone.py`: Expects seven scripts, including `globe.js`.
+- `M` `README.md`: Describes the globe and the collapsible Method sections.
+- `M` `README.id.md`: Same changes in Indonesian.
+- `M` `docs/screenshot.png`: Retaken with the globe.
+- `M` `docs/screenshot-en.png`: Retaken with the globe.
+- `M` `CHANGELOG.md`: Added the previous commit hash and this entry.
+- `M` `CHANGELOG.id.md`: Same changes in Indonesian.
+
+---
+
+## `599c39a` (2026-12-15): Keep numbers and labels inside their boxes
 
 Long figures no longer spill out of their boxes. The clearest case was the average pay tile on the Your Country tab, where a full rupiah amount such as Rp 2,861,900 ran past the edge of the tile on wide or zoomed screens.
 

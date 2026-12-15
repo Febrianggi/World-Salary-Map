@@ -45,7 +45,7 @@
     return e;
   }
   var PATHS = {
-    check: 'M5 12l5 5L20 7', cross: 'M6 6l12 12M18 6L6 18', half: 'M5 12h14', clock: 'M12 7v5l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z',
+    chev: 'M6 9l6 6 6-6', check: 'M5 12l5 5L20 7', cross: 'M6 6l12 12M18 6L6 18', half: 'M5 12h14', clock: 'M12 7v5l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z',
     up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M5 12l7 7 7-7', close: 'M6 6l12 12M18 6L6 18', download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
     table: 'M4 5h16v14H4zM4 10h16M10 5v14', arrow: 'M5 12h14M13 6l6 6-6 6', pin: 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'
   };
@@ -296,7 +296,7 @@
   function keyLegend() {
     return h('p', { class: 'key' },
       h('span', null, L('Pada grafik batang dan tabel:', 'In bar charts and tables:')),
-      h('span', null, swatch(false), L('isian penuh = data resmi', 'solid fill = official data')),
+      h('span', null, swatch(false), L('solid fill = data resmi', 'solid fill = official data')),
       h('span', null, swatch(true), L('dotted fill = estimasi model', 'dotted fill = model estimate')),
       h('button', { class: 'linkish', type: 'button', onclick: function () { go('metodologi'); } }, L('Cara estimasi dihitung', 'How estimates are made')));
   }
@@ -513,47 +513,52 @@
     if (state.metric === 'job') { var o = byId.get(state.mapJob); return short ? jobName(o) : L('Estimasi gaji: ', 'Estimated pay: ') + jobName(o); }
     return short ? L('rata-rata gaji', 'average pay') : L('Rata-rata gaji karyawan', 'Average pay of employees');
   }
+  // rotasi dan zoom globe diingat antar-render; berubah otomatis saat negara/benua yang difokuskan berubah
+  var GLOBE = { rot: [-100, -8, 0], zoom: 1, key: null };
+  var CONT_ZOOM = { AF: 1.55, AS: 1.35, EU: 2.6, NA: 1.45, SA: 1.75, OC: 1.8 };
   function renderMap(host) {
-    var W = Math.max(320, host.clientWidth || 900), H = Math.round(W * (state.cont === 'ALL' && !state.iso ? 0.48 : 0.56));
+    var Wd = Math.max(320, host.clientWidth || 900);
+    var W = Wd, H = Wd < 560 ? Wd : Math.round(Math.min(Wd * 0.6, 620));
     var cur = state.cur === 'PPP' ? 'PPP' : 'USD';
-    var proj = d3.geoEqualEarth();
     var focusCont = state.iso ? byIso.get(state.iso).cont : state.cont;
-    if (focusCont && focusCont !== 'ALL' && CONT_BOX[focusCont]) proj.fitExtent([[10, 10], [W - 10, H - 10]], boxFeature(CONT_BOX[focusCont]));
-    else proj.fitExtent([[6, 6], [W - 6, H - 6]], { type: 'Sphere' });
-    var path = d3.geoPath(proj);
     var inView = function (c) { return focusCont === 'ALL' || !focusCont || c.cont === focusCont; };
     var vals = [];
     countries.forEach(function (c) { if (!inView(c)) return; var v = mapValue(c, cur); if (v != null) vals.push(v); });
     var idx = [0, 1, 2, 3, 4, 5, 6];
     var scale = vals.length >= 7 ? d3.scaleQuantile().domain(vals).range(idx) : d3.scaleQuantize().domain([d3.min(vals) || 0, d3.max(vals) || 1]).range(idx);
-    var svg = s('svg', { class: 'map', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': L('Peta ', 'Map of ') + mapTitle() + L('. Tabel lengkap ada di tab Negara.', '. The full table is in the Countries tab.') });
     var RAMP = rampColors();
-    var defs = s('defs', null, s('clipPath', { id: 'map-clip' }, s('rect', { x: 0, y: 0, width: W, height: H, rx: 12 })));
-    svg.appendChild(defs);
-    var g = s('g', { 'clip-path': 'url(#map-clip)' });
-    g.appendChild(s('path', { class: 'sphere', d: path({ type: 'Sphere' }) }));
-    world.features.forEach(function (f) {
-      var iso = numToIso.get(String(f.id));
-      var c = iso && byIso.get(iso);
-      var v = c ? mapValue(c, cur) : null;
-      var d = path(f); if (!d) return;
-      var p = s('path', { class: 'land' + (v == null ? ' nodata' : '') + (c && !inView(c) ? ' outside' : '') + (iso && iso === state.iso ? ' sel' : ''), d: d });
-      if (v != null) p.setAttribute('fill', RAMP[scale(v)]);
-      if (c) attachMapHover(p, c, v, cur);
-      g.appendChild(p);
-    });
+    var cOf = function (f) { var iso = numToIso.get(String(f.id)); return iso && byIso.get(iso); };
+    var pts = [];
     countries.forEach(function (c) {
       if (c.in110 || !c.pt || !inView(c)) return;
       var v = mapValue(c, cur); if (v == null) return;
-      var xy = proj(c.pt); if (!xy || xy[0] < 0 || xy[0] > W || xy[1] < 0 || xy[1] > H) return;
-      var dot = s('circle', { class: 'dot' + (c.iso3 === state.iso ? ' sel' : ''), cx: xy[0], cy: xy[1], r: 5 });
-      dot.setAttribute('fill', RAMP[scale(v)]);
-      attachMapHover(dot, c, v, cur);
-      g.appendChild(dot);
+      pts.push({ lonlat: c.pt, fill: RAMP[scale(v)], cls: c.iso3 === state.iso ? 'sel' : '', c: c, v: v });
     });
-    svg.appendChild(g);
     host.textContent = '';
-    host.appendChild(svg);
+    var g = WSMGlobe.create(host, {
+      width: W, height: H, features: world.features.filter(function (f) { return String(f.id) !== '010'; }), points: pts,
+      rotate: GLOBE.rot, zoom: GLOBE.zoom, cls: 'map',
+      label: L('Globe ', 'Globe of ') + mapTitle() + L('. Seret atau pakai tombol panah untuk memutar. Tabel lengkap ada di tab Negara.', '. Drag or use the arrow keys to rotate. The full table is in the Countries tab.'),
+      fill: function (f) { var c = cOf(f); var v = c ? mapValue(c, cur) : null; return v == null ? null : RAMP[scale(v)]; },
+      landCls: function (f) { var c = cOf(f); var v = c ? mapValue(c, cur) : null; return (v == null ? 'nodata' : '') + (c && !inView(c) ? ' outside' : '') + (c && c.iso3 === state.iso ? ' sel' : ''); },
+      onLand: function (node, f) { var c = cOf(f); if (c) attachMapHover(node, c, mapValue(c, cur), cur); },
+      onPoint: function (node, p) { attachMapHover(node, p.c, p.v, cur); },
+      onRotate: function (r) { GLOBE.rot = r; GLOBE.zoom = g.scale(); }
+    });
+    var key = (state.iso || '') + '|' + (focusCont || 'ALL');
+    if (GLOBE.key !== key) {
+      var target = null, z = 1;
+      if (state.iso && byIso.get(state.iso).pt) { target = byIso.get(state.iso).pt; z = 1.7; }
+      else if (focusCont && focusCont !== 'ALL' && CONT_BOX[focusCont]) { var b = CONT_BOX[focusCont]; target = [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2]; z = CONT_ZOOM[focusCont] || 1.5; }
+      else if (GLOBE.key !== null) { target = [100, 8]; z = 1; }
+      if (target) g.focus(target, z, GLOBE.key !== null);
+      GLOBE.key = key;
+    }
+    if (state.iso && byIso.get(state.iso).pt) g.setPin(byIso.get(state.iso).pt);
+    var ctl = h('div', { class: 'globe-ctl' },
+      h('button', { type: 'button', class: 'btn small', 'aria-label': L('Perbesar globe', 'Zoom in'), title: L('Perbesar', 'Zoom in'), onclick: function () { g.zoomBy(1.3); GLOBE.zoom = g.scale(); } }, '+'),
+      h('button', { type: 'button', class: 'btn small', 'aria-label': L('Perkecil globe', 'Zoom out'), title: L('Perkecil', 'Zoom out'), onclick: function () { g.zoomBy(1 / 1.3); GLOBE.zoom = g.scale(); } }, '−'));
+    host.appendChild(ctl);
     var leg = h('div', { class: 'legend' });
     var th = scale.quantiles ? scale.quantiles() : scale.thresholds();
     var lo = d3.min(vals), hi = d3.max(vals);
@@ -564,7 +569,7 @@
     });
     leg.appendChild(h('div', { class: 'ramp-wrap' }, ramp, h('div', { class: 'ramp-labels' }, h('span', { text: money(lo, { code: cur, compact: true }) }), h('span', { text: money(hi, { code: cur, compact: true }) }))));
     leg.appendChild(h('span', null, h('i', { class: 'sw nodata', 'aria-hidden': 'true' }), L('Tidak ada data', 'No data')));
-    leg.appendChild(h('span', { class: 'legend-note', text: L('Makin pekat warnanya, makin tinggi nilainya (7 kelompok berjumlah sama di area yang ditampilkan). ', 'Stronger colour means a higher value (7 equal-sized groups within the area shown). ') + (cur === 'PPP' ? 'PPP$' : 'US$') + ' ' + perLabel() + (state.cur === 'LCU' ? L('; peta memakai US$ agar antarnegara sebanding.', '; the map uses US$ so countries are comparable.') : '.') }));
+    leg.appendChild(h('span', { class: 'legend-note', text: L('Makin pekat warnanya, makin tinggi nilainya (7 kelompok berjumlah sama di area yang ditampilkan). Seret globe untuk memutarnya, atau fokuskan lalu pakai tombol panah. ', 'Stronger colour means a higher value (7 equal-sized groups within the area shown). Drag the globe to rotate it, or focus it and use the arrow keys. ') + (cur === 'PPP' ? 'PPP$' : 'US$') + ' ' + perLabel() + (state.cur === 'LCU' ? L('; peta memakai US$ agar antarnegara sebanding.', '; the map uses US$ so countries are comparable.') : '.') }));
     return leg;
   }
   function attachMapHover(node, c, v, cur) {
@@ -1352,13 +1357,27 @@
   }
 
   // ------------------------------------------------------------------ VIEW: Metodologi & Sumber
+  var METHOD_OPEN = { metode: true };
   function viewMetodologi() {
     var root = h('article', { class: 'card prose method' });
-    var sec = function (id, title) { var el = h('section', { id: 'm-' + id, 'aria-labelledby': 'mh-' + id }, h('h2', { id: 'mh-' + id, text: title })); root.appendChild(el); return el; };
+    // tiap bagian bisa dibuka-tutup; status buka diingat selama sesi (juga saat ganti bahasa)
+    var sec = function (id, title) {
+      var body = h('div', { class: 'msec-body' });
+      var el = h('details', { class: 'msec', id: 'm-' + id, open: !!METHOD_OPEN[id] },
+        h('summary', null, h('h2', { id: 'mh-' + id, text: title }), h('span', { class: 'msec-chev', 'aria-hidden': 'true' }, icon('chev'))), body);
+      el.addEventListener('toggle', function () { METHOD_OPEN[id] = el.open; });
+      root.appendChild(el); return body;
+    };
     var toc = h('nav', { class: 'toc', 'aria-label': L('Isi halaman', 'On this page') });
     var TOC = [['metode', L('Metode', 'Method')], ['model', L('Kinerja model', 'Model performance')], ['batasan', L('Batasan', 'Limitations')], ['sumber', L('Sumber data', 'Data sources')], ['rujukan', L('Daftar rujukan', 'References')], ['glosarium', L('Glosarium', 'Glossary')], ['unduh', L('Unduh data & lisensi', 'Downloads & licence')]];
-    toc.appendChild(h('ul', null, TOC.map(function (t) { return h('li', null, h('a', { href: '#m-' + t[0], onclick: function (e) { e.preventDefault(); var el = document.getElementById('m-' + t[0]); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, t[1])); })));
+    toc.appendChild(h('ul', null, TOC.map(function (t) { return h('li', null, h('a', { href: '#m-' + t[0], onclick: function (e) { e.preventDefault(); var el = document.getElementById('m-' + t[0]); if (el) { el.open = true; METHOD_OPEN[t[0]] = true; } if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, t[1])); })));
+    var allBtn = h('button', { type: 'button', class: 'btn small msec-all' });
+    var setAllLabel = function () { var anyClosed = $$('.msec', root).some(function (d) { return !d.open; }); allBtn.textContent = anyClosed ? L('Buka semua', 'Expand all') : L('Tutup semua', 'Collapse all'); };
+    allBtn.addEventListener('click', function () { var open = $$('.msec', root).some(function (d) { return !d.open; }); $$('.msec', root).forEach(function (d) { d.open = open; METHOD_OPEN[d.id.slice(2)] = open; }); setAllLabel(); });
+    toc.appendChild(allBtn);
     root.appendChild(toc);
+    root.addEventListener('toggle', setAllLabel, true);
+    setTimeout(setAllLabel, 0);
 
     var m = sec('metode', L('Metode', 'Method'));
     m.appendChild(h('p', { text: L('Semua langkah dijalankan dengan Python (standard library) di scripts/build_data.py dan scripts/ai_analysis.py, lalu disimpan ke data/data.js.', 'Every step runs in Python (standard library) in scripts/build_data.py and scripts/ai_analysis.py and is saved to data/data.js.') }));

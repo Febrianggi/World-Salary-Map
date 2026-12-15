@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-15: Menjaga angka dan label tetap di dalam kotaknya](#2026-12-15-menjaga-angka-dan-label-tetap-di-dalam-kotaknya)
+- [2026-12-15: Menambah globe 3D dan bagian metode yang bisa dibuka-tutup](#2026-12-15-menambah-globe-3d-dan-bagian-metode-yang-bisa-dibuka-tutup)
+- [`599c39a` (2026-12-15): Menjaga angka dan label tetap di dalam kotaknya](#599c39a-2026-12-15-menjaga-angka-dan-label-tetap-di-dalam-kotaknya)
 - [`ec09534` (2026-12-15): Menambah panduan kontribusi dan mempertahankan istilah Inggris di teks Indonesia](#ec09534-2026-12-15-menambah-panduan-kontribusi-dan-mempertahankan-istilah-inggris-di-teks-indonesia)
 - [`1194208` (2026-12-15): Meramal peluang tergeser 2029, menambah halaman depan dan tab Negara Anda](#1194208-2026-12-15-meramal-peluang-tergeser-2029-menambah-halaman-depan-dan-tab-negara-anda)
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
@@ -17,7 +18,38 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-15: Menjaga angka dan label tetap di dalam kotaknya
+## 2026-12-15: Menambah globe 3D dan bagian metode yang bisa dibuka-tutup
+
+Peta dunia yang datar kini menjadi globe 3D yang bisa diputar, baik di dashboard maupun di halaman depan. Di halaman depan, globe punya kolomnya sendiri sehingga semua negara di atasnya bisa diklik. Tab Metode juga lebih mudah dipindai: tiap bagian bisa dibuka-tutup, dan teksnya memenuhi lebar kartu.
+
+### Ringkasan perubahan
+
+- **Globe 3D:** modul baru yang dipakai bersama menggambar globe ortografis dengan bayangan, garis lintang-bujur, dan bayangan lembut di bawahnya. Seret untuk memutar, pakai **+** dan **−** untuk zoom, atau fokuskan lalu pakai tombol panah. Globe berputar sendiri ke negara atau benua yang dipilih, dan hover serta klik pada negara tetap berfungsi seperti sebelumnya.
+- **Halaman depan:** globe dipindah dari belakang kalimat ke kolomnya sendiri (di bawah teks pada ponsel). Sebelumnya negara di bagian kiri tertutup teks dan tidak bisa diklik; sekarang semua negara bisa dipilih dari globe.
+- **Tab Metode:** Metode, Kinerja model, Batasan, Sumber data, Daftar rujukan, Glosarium, dan Unduhan bisa dibuka-tutup lewat judulnya, dengan tombol **Buka semua** / **Tutup semua**; tautan di bagian atas membuka bagian yang dituju. Teks dibuat rata kiri-kanan memenuhi lebar kartu.
+- **Jarak di Ringkasan:** kotak ringkasan tidak lagi menempel pada panduan bernomor di bawahnya; jarak antarblok tidak bisa lagi dibatalkan oleh margin milik komponen.
+- **Istilah:** keterangan grafik batang kini memakai "solid fill" juga dalam bahasa Indonesia, sejalan dengan "dotted fill".
+
+### Berkas berubah (14)
+
+- `A` `assets/js/globe.js`: Globe 3D dengan seret, zoom, putar lewat keyboard, fokus beranimasi, dan penanda negara terpilih.
+- `M` `assets/js/app.js`: Peta di Ringkasan memakai globe dan mengingat rotasi serta zoom-nya; bagian Metode bisa dibuka-tutup.
+- `M` `assets/js/landing.js`: Halaman depan memakai globe dan memutarnya ke negara yang dipilih.
+- `M` `assets/css/style.css`: Warna globe untuk kedua tema, bagian Metode yang bisa dibuka-tutup, teks Metode rata kiri-kanan, dan perbaikan jarak antarblok.
+- `M` `assets/css/landing.css`: Hero dua kolom dengan globe di kolomnya sendiri.
+- `M` `index.html`: Wadah globe diletakkan setelah teks dan memuat `globe.js`.
+- `M` `dashboard/index.html`: Memuat `globe.js`.
+- `M` `scripts/make_standalone.py`: Mengharapkan tujuh skrip, termasuk `globe.js`.
+- `M` `README.md`: Menjelaskan globe dan bagian Metode yang bisa dibuka-tutup.
+- `M` `README.id.md`: Perubahan yang sama dalam bahasa Indonesia.
+- `M` `docs/screenshot.png`: Diambil ulang dengan globe.
+- `M` `docs/screenshot-en.png`: Diambil ulang dengan globe.
+- `M` `CHANGELOG.md`: Menambahkan hash commit sebelumnya dan entri ini.
+- `M` `CHANGELOG.id.md`: Perubahan yang sama dalam bahasa Indonesia.
+
+---
+
+## `599c39a` (2026-12-15): Menjaga angka dan label tetap di dalam kotaknya
 
 Angka yang panjang tidak lagi keluar dari kotaknya. Contoh yang paling terlihat ada di kotak rata-rata gaji pada tab Negara Anda: nominal rupiah lengkap seperti Rp 2.861.900 melewati tepi kotak di layar lebar atau saat browser di-zoom.
 

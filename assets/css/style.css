@@ -56,6 +56,8 @@
   --deemph: #94A3B8;
   --ramp-lo: #A5E3EF; --ramp-hi: #0B4A5E;
   --nodata: rgba(11, 16, 38, 0.07); --map-stroke: rgba(255, 255, 255, 0.9); --sphere: rgba(14, 116, 144, 0.05);
+  --ocean-hi: #F7FAFF; --ocean-lo: #C6D3EC; --grat: rgba(11, 16, 38, 0.08); --rim: rgba(14, 116, 144, 0.35); --g-nodata: #D7DCE8;
+  --shade-hi: rgba(255, 255, 255, 0.38); --shade-lo: rgba(11, 16, 38, 0.26); --g-shadow: rgba(11, 16, 38, 0.22);
   --focus: #0E7490;
   --shadow: 0 18px 48px rgba(11, 16, 38, 0.22);
   --backdrop: rgba(11, 16, 38, 0.38);
@@ -82,6 +84,8 @@
     --deemph: #5B6490;
     --ramp-lo: #17506E; --ramp-hi: #7DEAFB;
     --nodata: rgba(255, 255, 255, 0.07); --map-stroke: rgba(11, 16, 38, 0.9); --sphere: rgba(34, 211, 238, 0.04);
+    --ocean-hi: #28327A; --ocean-lo: #0D1233; --grat: rgba(255, 255, 255, 0.07); --rim: rgba(34, 211, 238, 0.45); --g-nodata: #2E355E;
+    --shade-hi: rgba(255, 255, 255, 0.14); --shade-lo: rgba(0, 0, 0, 0.42); --g-shadow: rgba(0, 0, 0, 0.5);
     --focus: #67E8F9;
     --shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
     --backdrop: rgba(3, 6, 20, 0.6);
@@ -106,6 +110,8 @@
   --deemph: #5B6490;
   --ramp-lo: #17506E; --ramp-hi: #7DEAFB;
   --nodata: rgba(255, 255, 255, 0.07); --map-stroke: rgba(11, 16, 38, 0.9); --sphere: rgba(34, 211, 238, 0.04);
+    --ocean-hi: #28327A; --ocean-lo: #0D1233; --grat: rgba(255, 255, 255, 0.07); --rim: rgba(34, 211, 238, 0.45); --g-nodata: #2E355E;
+    --shade-hi: rgba(255, 255, 255, 0.14); --shade-lo: rgba(0, 0, 0, 0.42); --g-shadow: rgba(0, 0, 0, 0.5);
   --focus: #67E8F9;
   --shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
   --backdrop: rgba(3, 6, 20, 0.6);
@@ -239,8 +245,9 @@ select:hover, input[type="search"]:hover { border-color: var(--ink-3); }
 
 /* ---------- tata letak isi ---------- */
 #main { outline: none; }
-.stack > * + * { margin-top: var(--s5); }
-.stack-s > * + * { margin-top: var(--s3); }
+/* kelas digandakan agar spasi antarblok tidak kalah oleh `margin: 0` milik komponen seperti .guide */
+.stack.stack > * + * { margin-top: var(--s5); }
+.stack-s.stack-s > * + * { margin-top: var(--s3); }
 .grid { display: grid; gap: var(--s5); }
 .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card {
@@ -342,6 +349,23 @@ select:hover, input[type="search"]:hover { border-color: var(--ink-3); }
 .map .land:hover { stroke: var(--ink); stroke-width: 1.2; }
 .map .land.sel, .map .dot.sel { stroke: var(--ink); stroke-width: 2; }
 .map .dot { stroke: var(--ink-2); stroke-width: 0.8; cursor: pointer; }
+/* ---------- globe 3D ---------- */
+.globe { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.globe.dragging { cursor: grabbing; }
+.globe:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: var(--r-card); }
+.globe.by-pointer:focus, .globe.by-pointer:focus-visible { outline: none; }
+.map-wrap .globe { border-radius: var(--r-card); }
+.g-ocean-hi { stop-color: var(--ocean-hi); } .g-ocean-lo { stop-color: var(--ocean-lo); }
+.g-shade-hi { stop-color: var(--shade-hi); } .g-shade-mid { stop-color: rgba(255, 255, 255, 0); } .g-shade-lo { stop-color: var(--shade-lo); }
+.g-glow-in { stop-color: var(--g-shadow); } .g-glow-out { stop-color: rgba(0, 0, 0, 0); }
+.g-grat { fill: none; stroke: var(--grat); stroke-width: 0.6; pointer-events: none; }
+.g-rim { fill: none; stroke: var(--rim); stroke-width: 1.2; pointer-events: none; }
+.g-shadeov, .g-shadow { pointer-events: none; }
+.globe .land.nodata { fill: var(--g-nodata); }
+.g-pin { fill: none; stroke: var(--ink); stroke-width: 2.5; pointer-events: none; }
+.globe-ctl { position: absolute; right: var(--s2); top: var(--s2); display: flex; flex-direction: column; gap: var(--s1); z-index: 2; }
+.globe-ctl .btn { min-width: 40px; padding: 0 var(--s2); justify-content: center; background: var(--glass-strong); }
+@media (pointer: coarse) { .globe-ctl .btn { min-width: 44px; } }
 .legend { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s3) var(--s5); margin-top: var(--s3); font-size: var(--fs-14); color: var(--ink-2); }
 .legend .ramp-wrap { display: inline-flex; flex-direction: column; gap: var(--s1); }
 .legend .ramp { display: grid; grid-template-columns: repeat(7, 32px); gap: 2px; }
@@ -552,6 +576,7 @@ details.how .note { margin-top: var(--s2); }
 /* ---------- metodologi ---------- */
 .prose { max-width: none; }
 .prose > * { max-width: 75ch; }
+.prose.method > * { max-width: none; }
 .prose h2 { font-size: var(--fs-24); margin: 40px 0 var(--s3); }
 .prose h2:first-child { margin-top: 0; }
 .prose p, .prose li { line-height: 1.7; }
@@ -563,15 +588,28 @@ details.how .note { margin-top: var(--s2); }
 .toc ul { list-style: none; margin: 0; padding: 0 0 var(--s4); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); border-bottom: 1px solid var(--hair); max-width: none; }
 .toc li + li { margin-top: 0; }
 .toc a { font-weight: 600; font-size: var(--fs-14); }
-.method section { scroll-margin-top: 16px; }
-.method > section { max-width: none; }
-.method section > :not(.table-wrap):not(.grid) { max-width: 75ch; }
+.method .msec { scroll-margin-top: 16px; border-bottom: 1px solid var(--hair); }
+.method .msec > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 56px; padding: var(--s3) 0; cursor: pointer; border-radius: var(--r-ctl); }
+.method .msec > summary::-webkit-details-marker { display: none; }
+.method .msec > summary h2 { margin: 0; }
+.method .msec > summary:hover h2 { color: var(--link); }
+.method .msec > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.msec-chev { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--inset); color: var(--ink-2); transition: transform 0.2s; }
+.msec-chev svg { width: 18px; height: 18px; }
+.msec[open] > summary .msec-chev { transform: rotate(180deg); }
+.msec-body { padding-bottom: var(--s5); }
+.msec-body > :first-child { margin-top: 0; }
+/* teks metode rata kiri-kanan memenuhi lebar kartu */
+.method .msec-body p, .method .msec-body li, .method .glossary dd { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+.method .toc { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--s3); border-bottom: 1px solid var(--hair); padding-bottom: var(--s3); }
+.method .toc ul { border-bottom: 0; padding-bottom: 0; }
+.msec-all { flex: none; }
 .method .table-wrap { max-height: none; margin-top: var(--s3); }
 .method table.data td { vertical-align: top; }
 .steps li strong { color: var(--ink); }
 .refs .ref-why { color: var(--ink-2); font-size: var(--fs-14); margin-top: 2px; }
 .refs a { overflow-wrap: anywhere; }
-.glossary { margin: var(--s3) 0 0; display: grid; gap: 0; max-width: 90ch; }
+.glossary { margin: var(--s3) 0 0; display: grid; gap: 0; }
 .glossary > div { display: grid; grid-template-columns: minmax(140px, 220px) minmax(0, 1fr); gap: var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--hair); }
 .glossary dt { font-weight: 600; }
 .glossary dd { margin: 0; color: var(--ink-2); }

@@ -87,19 +87,19 @@ The claim that agriculture will not be replaced by AI holds for generative AI, b
 
 ## How to use the website
 
-**Home page.** The page opens with one sentence: **As a [job] in [country]**. Pick a job and a country from the two underlined words and the card below shows the estimated average pay in local currency and the **Chance of displacement** by 2029, with its rank among all 322 jobs in that country. The country is guessed from your device time zone, and **Use my location** asks the browser for your position and matches it to a country inside the page; nothing is sent anywhere. **[Country] summary** and **This job's profile** open the dashboard on that country or job, and **Open dashboard** in the top bar opens it without filters. Below the sentence, three findings and a short **From data to forecast** section explain where the numbers come from.
+**Home page.** The page opens with one sentence: **As a [job] in [country]**. Pick a job and a country from the two underlined words and the card below shows the estimated average pay in local currency and the **Chance of displacement** by 2029, with its rank among all 322 jobs in that country. The country is guessed from your device time zone, and **Use my location** asks the browser for your position and matches it to a country inside the page; nothing is sent anywhere. Beside the sentence, a 3D globe turns to the chosen country; drag it to look around and click a country to pick it. **[Country] summary** and **This job's profile** open the dashboard on that country or job, and **Open dashboard** in the top bar opens it without filters. Below the sentence, three findings and a short **From data to forecast** section explain where the numbers come from.
 
 **Dashboard.** The tabs sit in a rail on the right with an icon each (a bar at the bottom of the screen on phones). **ID / EN** switches the whole interface, including occupation and country names, and the choice is shared with the home page. The moon button switches between light and dark themes, and **Copy link** copies a link that reopens the same view. The filter bar applies to every tab: **Continent**, **Country**, **Period** (**Monthly**, **Yearly**) and **Currency** (**USD**, **PPP $**, or **Local** once a country is selected).
 
 | Tab (rail label) | What it shows | How to use it |
 |---|---|---|
-| **Overview** | Headline pay for the selected area, the number of jobs **Likely displaced by 2029**, a world map, the highest- and lowest-paid occupations, pay by ISCO-08 occupation group, and medians by continent, country or sector | Switch the map between **Average**, **Per occupation** and **Minimum wage**. Click a country to open its profile, or **See AI 2029** to jump to the forecast. |
+| **Overview** | Headline pay for the selected area, the number of jobs **Likely displaced by 2029**, a 3D globe of pay by country, the highest- and lowest-paid occupations, pay by ISCO-08 occupation group, and medians by continent, country or sector | Switch the map between **Average**, **Per occupation** and **Minimum wage**. Click a country to open its profile, or **See AI 2029** to jump to the forecast. |
 | **Occupations** (Jobs) | All 322 occupations with pay, the P25-P75 range, the US outlook and a **Displaced 2029** column with an **At risk** tag at 70% or more | Search in either language, filter by **Sector**, **ISCO group**, **Education (US)** and **AI & trends** (including **Displacement 2029 at 70% or more** and **AI-resilient (4 tests)**), sort by any column, and download the table as **CSV**. Click a row for the detail panel. |
 | **AI & the Future 2029** (AI 2029) | The 2029 forecast for the selected country (or the US base model), **How the model forecasts 2029**, the technical risk list, a scatter plot of automation against generative AI, the 20 AI-resilient occupations, the sector claim check and public sentiment | Use **Top 20**, **70% or more** or **All** above the forecast list. Pick a country in the top bar to see its own forecast. Click any bar, dot or card to open the occupation or the sector's occupation list. |
 | **Countries** | Every country with average pay, minimum wage, minimum wage as a share of the average, gender gap and method | Sort by any column and click a row for the country profile. |
 | **Sectors** | 19 sector cards with the median pay of their occupations and average pay by ISIC Rev.4 economic activity | Click a card to list its occupations against the area's average pay. |
 | **Your Country** | One page per country that gathers every tab: average pay, purchasing-power rank, gender gap, minimum wage, **2029 in [country]** with the jobs **Most likely displaced** and **Least likely displaced**, highest and lowest pay, pay by group and sector, and what workers there say. For Indonesia it adds the 2027 provincial minimum wages | The country is picked from your time zone the first time; change it with **Pick your country** or **Use my location**. |
-| **Method & Sources** (Method) | Method, model performance, limitations, data sources, references, glossary, downloads and licence | Use the links at the top to jump to a section. |
+| **Method & Sources** (Method) | Method, model performance, limitations, data sources, references, glossary, downloads and licence | Each section opens and closes on its heading; the links at the top open a section and jump to it, and **Expand all** opens every section. |
 
 The detail panel of an occupation shows pay with **How this number is computed**, the **2029** chance of displacement for the selected country with its rank, both AI measures, **Signs of decline** and **Signs of resilience**, a country comparison, the official US and UK distributions, the US outlook and requirements, and skills. Close it with the × button or `Esc`.
 
@@ -107,7 +107,7 @@ Reading tips:
 
 - **Lime green marks everything about 2029**: the **2029** badges, the highlighted cards and the 70% reference line. **Red bars and dots** are jobs at 70% or more.
 - **Solid fills are official data; dotted fills are model estimates.** Badges such as **Official BLS**, **Official ONS**, **Estimate** and **Median estimate** label each figure.
-- **On the map, stronger colour means a higher value.** The seven levels are equal-sized groups within the area shown. Hover over a country for its exact value; light grey means no data.
+- **On the globe, stronger colour means a higher value.** The seven levels are equal-sized groups within the area shown. Drag the globe to rotate it, use **+** and **−** to zoom, or focus it and use the arrow keys; it turns to the selected country or continent by itself. Hover over a country for its exact value; grey means no data.
 - **Chances of displacement are shown with one decimal** (69.7% stays below the 70% threshold).
 - **In the AI scatter plot,** right means easier to automate with machines or routine software and up means more tasks that a language model can speed up. Red dots have a 2029 chance of 70% or more, cyan rings are AI-resilient and grey dots are the rest.
 - Region figures are medians across countries with data from 2015 onward, not population-weighted averages.
@@ -242,6 +242,7 @@ AUC is the chance that a job which did lose share is ranked above one that did n
 │   ├── js/app.js                   dashboard logic and both languages (plain JavaScript)
 │   ├── js/landing.js               home page logic
 │   ├── js/model.js                 shared pay estimate, 2029 forecast and country detection
+│   ├── js/globe.js                 3D globe used by both pages (drag, zoom, keyboard)
 │   ├── fonts/                      Open Sans, Space Grotesk, IBM Plex Mono (self-hosted, OFL)
 │   └── vendor/                     d3 7.9.2, topojson-client 3.1.0, world-atlas 2.0.2 (1:110m)
 ├── data/
