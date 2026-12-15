@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Peta Gaji Dunia / World Salary Map: landing.js
+   World Salary Map: landing.js
    Halaman depan: kalimat interaktif "Sebagai [pekerjaan] di [negara]" yang
    langsung menjawab gaji dan peluang tergeser 2029, peta latar, tiga temuan.
    Memakai data/data.js dan assets/js/model.js yang sama dengan dashboard.
@@ -213,9 +213,9 @@
     var A = D.aiStudy, ag = A.sectors.filter(function (s) { return s.key === 'pertanian'; })[0];
     $('#f3-h').textContent = L('Pertanian aman dari AI? Sebagian benar', 'Is farming safe from AI? Partly');
     var duo = $('#f3-duo'); duo.textContent = '';
-    duo.appendChild(el('div', null, [el('span', { class: 'duo-v', text: pp(ag.medLlm) }), el('span', { class: 'duo-k', text: L('median paparan AI generatif (Eloundou dkk. 2024)', 'median generative AI exposure (Eloundou et al. 2024)') })]));
-    duo.appendChild(el('div', null, [el('span', { class: 'duo-v risk-ink', text: pp(ag.medFo) }), el('span', { class: 'duo-k', text: L('median peluang komputerisasi (Frey & Osborne 2017)', 'median probability of computerisation (Frey & Osborne 2017)') })]));
-    $('#f3-text').textContent = L('Chatbot nyaris tidak menyentuh kerja ladang, tetapi mesin dan sensor bisa: ' + ag.nHigh + ' dari ' + ag.n + ' pekerjaan pertanian di katalog berpeluang komputerisasi di atas 70%. Proyeksi resmi AS untuk sektor ini ' + NF1.format(ag.growth) + '% hingga 2035.',
+    duo.appendChild(el('div', null, [el('span', { class: 'duo-v', text: pp(ag.medLlm) }), el('span', { class: 'duo-k', text: L('median generative AI exposure (Eloundou dkk. 2024)', 'median generative AI exposure (Eloundou et al. 2024)') })]));
+    duo.appendChild(el('div', null, [el('span', { class: 'duo-v risk-ink', text: pp(ag.medFo) }), el('span', { class: 'duo-k', text: L('median probability of computerisation (Frey & Osborne 2017)', 'median probability of computerisation (Frey & Osborne 2017)') })]));
+    $('#f3-text').textContent = L('Chatbot nyaris tidak menyentuh kerja ladang, tetapi mesin dan sensor bisa: ' + ag.nHigh + ' dari ' + ag.n + ' pekerjaan pertanian di katalog berprobability of computerisation di atas 70%. Proyeksi resmi AS untuk sektor ini ' + NF1.format(ag.growth) + '% hingga 2035.',
       'Chatbots barely touch field work, but machines and sensors can: ' + ag.nHigh + ' of ' + ag.n + ' farm jobs in the catalogue have a probability of computerisation above 70%. The official US projection for the sector is ' + NF1.format(ag.growth) + '% to 2035.');
     $('#f3-link').textContent = L('Cek klaim sektor lain', 'Check claims about other sectors');
   }
@@ -245,7 +245,7 @@
         L('Rata-rata gaji kelompok jabatan di tiap negara dikalikan faktor pekerjaan dari data AS dan Inggris. Hasilnya estimasi, dan dashboard menandainya dengan pola titik.',
           'Each country\'s average pay by occupation group is multiplied by a job factor from US and UK data. The result is an estimate, and the dashboard marks it with a dotted fill.')],
       [L('Ramal peluang tergeser 2029', 'Forecast displacement by 2029'),
-        L('Regresi logistik ridge belajar dari pekerjaan AS yang porsinya menyusut pada 2021 sampai 2025, lalu disesuaikan per negara dengan data ILO. Uji silang memberi AUC ' + NF2.format(FA.cv.logit.auc) + ': lebih baik dari tebakan acak (0,5), jauh dari pasti.',
+        L('Ridge logistic regression belajar dari pekerjaan AS yang porsinya menyusut pada 2021 sampai 2025, lalu disesuaikan per negara dengan data ILO. Cross-validation memberi AUC ' + NF2.format(FA.cv.logit.auc) + ': lebih baik dari tebakan acak (0,5), jauh dari pasti.',
           'A ridge logistic regression learns from US jobs whose share shrank between 2021 and 2025, then is adjusted per country with ILO data. Cross-validation gives an AUC of ' + NF2.format(FA.cv.logit.auc) + ': better than a coin flip (0.5), far from certain.')]
     ];
     var ol = $('#steps'); ol.textContent = '';
@@ -259,10 +259,10 @@
   // ------------------------------------------------------------------ teks statis
   function renderStatic() {
     document.documentElement.lang = LANG;
-    document.title = L('Peta Gaji Dunia | Gaji dan peluang tergeser AI 2029', 'World Salary Map | Pay and the chance of AI displacement by 2029');
+    document.title = L('World Salary Map | Gaji dan peluang tergeser AI 2029', 'World Salary Map | Pay and the chance of AI displacement by 2029');
     var T = {
       skip: L('Lewati ke konten', 'Skip to content'),
-      brand: L('Peta Gaji Dunia', 'World Salary Map'),
+      brand: L('World Salary Map', 'World Salary Map'),
       open: L('Buka dashboard', 'Open dashboard'),
       in: L('di', 'in'),
       findsH: L('Yang terlihat dari datanya', 'What the data shows'),

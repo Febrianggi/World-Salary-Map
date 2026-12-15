@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Peta Gaji Dunia: membangun dataset dashboard dari data mentah.
+World Salary Map: membangun dataset dashboard dari data mentah.
 
 Input  : data/raw/*            (data resmi ILOSTAT, BLS, ONS, BPS/Pemprov + metadata negara)
          scripts/catalog_*.py  (katalog 322 pekerjaan: nama, sektor, kode ISCO/SOC, deskripsi)
@@ -605,10 +605,10 @@ for s_ in SOURCES:
 SOURCES += [
     {"id": "fo", "group": "ai", "name": "Frey & Osborne (2017), The future of employment, Technological Forecasting and Social Change 114",
      "org": "University of Oxford", "url": "https://doi.org/10.1016/j.techfore.2016.08.019", "license": "Dikutip (data lampiran makalah)",
-     "use": "Peluang komputerisasi 702 pekerjaan; ambang risiko tinggi > 0,70", "useEn": "Probability of computerisation for 702 occupations; high-risk threshold > 0.70"},
+     "use": "Probability of computerisation 702 pekerjaan; ambang risiko tinggi > 0,70", "useEn": "Probability of computerisation for 702 occupations; high-risk threshold > 0.70"},
     {"id": "eloundou", "group": "ai", "name": "Eloundou dkk. (2024), GPTs are GPTs, Science 384(6702)",
      "org": "OpenAI, University of Pennsylvania", "url": "https://github.com/openai/GPTs-are-GPTs", "license": "MIT (data)",
-     "use": "Paparan LLM per pekerjaan (beta, penilai manusia)", "useEn": "LLM exposure per occupation (beta, human raters)"},
+     "use": "LLM exposure per pekerjaan (beta, penilai manusia)", "useEn": "LLM exposure per occupation (beta, human raters)"},
     {"id": "pew", "group": "public", "name": "Pew Research Center (2025), How the U.S. Public and AI Experts View Artificial Intelligence",
      "org": "Pew Research Center", "url": "https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/",
      "license": "Dikutip", "use": "Persepsi publik AS dan pakar AI tentang pekerjaan yang akan berkurang", "useEn": "US public and AI expert views on which jobs will shrink"},
@@ -628,7 +628,7 @@ SOURCES += [
      "useEn": "Degree of automation, exactness, repetition and structured work as model features"},
     {"id": "ilo-emp", "group": "ai", "name": "ILOSTAT: Employment by sex and occupation (EMP_TEMP_SEX_OC2_NB_A, EMP_TEMP_SEX_OCU_NB_A)",
      "org": "ILO", "url": "https://ilostat.ilo.org/data/", "license": "CC BY 4.0",
-     "use": "Jumlah pekerja per kelompok jabatan ISCO-08 per negara: model panel negara dan porsi pekerja berisiko",
+     "use": "Jumlah pekerja per kelompok jabatan ISCO-08 per negara: country panel model dan porsi pekerja berisiko",
      "useEn": "Employment by ISCO-08 occupation group per country: the country panel model and the share of workers at risk"},
     {"id": "tz", "group": "map", "name": "IANA tz database (zone.tab)",
      "org": "IANA", "url": "https://www.iana.org/time-zones", "license": "Domain publik",
@@ -671,7 +671,7 @@ TZ = {r["zone"]: r["iso2"] for r in read_csv("tz_zone_country.csv")}
 ukfx = countries.get("GBR", {}).get("fx")
 data = {
     "meta": {
-        "title": "Peta Gaji Dunia", "built": BUILD_DATE, "nCountries": sum(1 for c in clist if c.get("avg")),
+        "title": "World Salary Map", "built": BUILD_DATE, "nCountries": sum(1 for c in clist if c.get("avg")),
         "nOccupations": len(occupations), "ukFx": ukfx, "usYear": 2025, "ukYear": 2026,
         "model": "estimasi = rata-rata gaji kelompok jabatan ILO di negara tsb × faktor relatif pekerjaan (rata-rata geometrik faktor AS & Inggris) × penyesuaian premi sektor",
         "sectorClamp": list(SECTOR_CLAMP), "sectorElasticity": SECTOR_ELASTICITY,
@@ -758,7 +758,7 @@ write_csv("estimasi_gaji_bulanan_usd.csv",
           ["iso3", "negara", "id_pekerjaan", "pekerjaan", "estimasi_rata2_bulanan_usd", "rentang_bawah_p25", "rentang_atas_p75",
            "tahun_referensi", "metode"], est_rows)
 
-CLASS_ID = {"high": "risiko tinggi (> 0,70)", "resilient": "tahan AI", "low": "risiko rendah", "mid": "risiko sedang", "na": "tanpa padanan"}
+CLASS_ID = {"high": "risiko tinggi (> 0,70)", "resilient": "AI-resilient", "low": "risiko rendah", "mid": "risiko sedang", "na": "tanpa padanan"}
 write_csv("risiko_ai_pekerjaan.csv",
           ["id", "pekerjaan", "pekerjaan_en", "sektor", "soc2018", "kode_frey_osborne", "peluang_komputerisasi_fo2017",
            "paparan_llm_beta_eloundou2024", "kategori_ai_bls", "proyeksi_as_2025_35_pct", "tag_wef", "kelas",

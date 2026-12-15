@@ -1,6 +1,6 @@
 {
  "meta": {
-  "title": "Peta Gaji Dunia",
+  "title": "World Salary Map",
   "built": "2026-12-15",
   "nCountries": 163,
   "nOccupations": 322,
@@ -49286,7 +49286,7 @@
    "org": "University of Oxford",
    "url": "https://doi.org/10.1016/j.techfore.2016.08.019",
    "license": "Dikutip (data lampiran makalah)",
-   "use": "Peluang komputerisasi 702 pekerjaan; ambang risiko tinggi > 0,70",
+   "use": "Probability of computerisation 702 pekerjaan; ambang risiko tinggi > 0,70",
    "useEn": "Probability of computerisation for 702 occupations; high-risk threshold > 0.70",
    "nameEn": "Frey & Osborne (2017), The future of employment, Technological Forecasting and Social Change 114",
    "orgEn": "University of Oxford",
@@ -49299,7 +49299,7 @@
    "org": "OpenAI, University of Pennsylvania",
    "url": "https://github.com/openai/GPTs-are-GPTs",
    "license": "MIT (data)",
-   "use": "Paparan LLM per pekerjaan (beta, penilai manusia)",
+   "use": "LLM exposure per pekerjaan (beta, penilai manusia)",
    "useEn": "LLM exposure per occupation (beta, human raters)",
    "nameEn": "Eloundou et al. (2024), GPTs are GPTs, Science 384(6702)",
    "orgEn": "OpenAI, University of Pennsylvania",
@@ -49377,7 +49377,7 @@
    "org": "ILO",
    "url": "https://ilostat.ilo.org/data/",
    "license": "CC BY 4.0",
-   "use": "Jumlah pekerja per kelompok jabatan ISCO-08 per negara: model panel negara dan porsi pekerja berisiko",
+   "use": "Jumlah pekerja per kelompok jabatan ISCO-08 per negara: country panel model dan porsi pekerja berisiko",
    "useEn": "Employment by ISCO-08 occupation group per country: the country panel model and the share of workers at risk",
    "nameEn": "ILOSTAT: Employment by sex and occupation (EMP_TEMP_SEX_OC2_NB_A, EMP_TEMP_SEX_OCU_NB_A)",
    "orgEn": "ILO",
@@ -50437,21 +50437,21 @@
    "coef": [
     {
      "key": "fo",
-     "id": "Peluang komputerisasi (Frey & Osborne)",
+     "id": "Probability of computerisation (Frey & Osborne)",
      "en": "Probability of computerisation (Frey & Osborne)",
      "beta": 0.321,
      "or": 1.38
     },
     {
      "key": "llm",
-     "id": "Paparan LLM (Eloundou dkk.)",
+     "id": "LLM exposure (Eloundou dkk.)",
      "en": "LLM exposure (Eloundou et al.)",
      "beta": 0.04,
      "or": 1.04
     },
     {
      "key": "ai",
-     "id": "Paparan AI BLS (1-4)",
+     "id": "AI exposure BLS (1-4)",
      "en": "BLS AI exposure (1-4)",
      "beta": 0.032,
      "or": 1.03
@@ -50528,7 +50528,7 @@
    "coef": [
     {
      "key": "x",
-     "id": "Paparan otomatisasi kelompok",
+     "id": "Automation exposure kelompok",
      "en": "Group automation exposure",
      "beta": 0.204,
      "lo": 0.125,
@@ -50536,7 +50536,7 @@
     },
     {
      "key": "l",
-     "id": "Paparan LLM kelompok",
+     "id": "LLM exposure kelompok",
      "en": "Group LLM exposure",
      "beta": -0.074,
      "lo": -0.132,
@@ -51375,13 +51375,13 @@
   {
    "cite": "Frey, C. B., & Osborne, M. A. (2017). The future of employment: How susceptible are jobs to computerisation? Technological Forecasting and Social Change, 114, 254-280.",
    "doi": "10.1016/j.techfore.2016.08.019",
-   "why": "Peluang komputerisasi untuk 702 pekerjaan dan ambang risiko tinggi > 0,70 yang dipakai di tab AI & Masa Depan.",
+   "why": "Probability of computerisation untuk 702 pekerjaan dan ambang risiko tinggi > 0,70 yang dipakai di tab AI & Masa Depan.",
    "whyEn": "Probability of computerisation for 702 occupations and the > 0.70 high-risk threshold used in the AI & Future tab."
   },
   {
    "cite": "Eloundou, T., Manning, S., Mishkin, P., & Rock, D. (2024). GPTs are GPTs: Labor market impact potential of LLMs. Science, 384(6702), 1306-1308.",
    "doi": "10.1126/science.adj0998",
-   "why": "Paparan pekerjaan terhadap model bahasa besar (beta), pelengkap Frey & Osborne untuk era AI generatif.",
+   "why": "Paparan pekerjaan terhadap model bahasa besar (beta), pelengkap Frey & Osborne untuk era generative AI.",
    "whyEn": "Occupational exposure to large language models (beta), which complements Frey & Osborne for the generative-AI era."
   },
   {
@@ -51411,7 +51411,7 @@
   {
    "cite": "Marinoudi, V., Sørensen, C. G., Pearson, S., & Bochtis, D. (2019). Robotics and labour in agriculture. A context consideration. Biosystems Engineering, 184, 111-121.",
    "doi": "10.1016/j.biosystemseng.2019.06.013",
-   "why": "Konteks pertanian: robot dan mesin menggeser kerja fisik di ladang, bukan AI generatif; dipakai di uji klaim sektor pertanian.",
+   "why": "Konteks pertanian: robot dan mesin menggeser kerja fisik di ladang, bukan generative AI; dipakai di uji klaim sektor pertanian.",
    "whyEn": "Agriculture context: robots and machinery shift physical field work, not generative AI; used in the agriculture claim check."
   },
   {
@@ -51423,25 +51423,25 @@
   {
    "cite": "Hoerl, A. E., & Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. Technometrics, 12(1), 55-67.",
    "doi": "10.1080/00401706.1970.10488634",
-   "why": "Penalti ridge yang menstabilkan koefisien regresi logistik saat fitur saling berkorelasi (misalnya peluang komputerisasi dan tingkat otomatisasi).",
+   "why": "Penalti ridge yang menstabilkan koefisien logistic regression saat fitur saling berkorelasi (misalnya probability of computerisation dan tingkat otomatisasi).",
    "whyEn": "The ridge penalty that keeps logistic regression coefficients stable when features are correlated (for example probability of computerisation and degree of automation)."
   },
   {
    "cite": "Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. The Annals of Statistics, 29(5), 1189-1232.",
    "doi": "10.1214/aos/1013203451",
-   "why": "Gradient boosting, model pembanding yang lebih fleksibel; dipakai hanya bila validasi silang menunjukkan hasilnya lebih baik.",
+   "why": "Gradient boosting, model pembanding yang lebih fleksibel; dipakai hanya bila cross-validation menunjukkan hasilnya lebih baik.",
    "whyEn": "Gradient boosting, the more flexible comparison model; used only if cross-validation shows it does better."
   },
   {
    "cite": "King, G., & Zeng, L. (2001). Logistic regression in rare events data. Political Analysis, 9(2), 137-163.",
    "doi": "10.1093/oxfordjournals.pan.a004868",
-   "why": "Koreksi prior pada intersep agar ramalan 2025-2029 mengikuti laju dasar dari proyeksi BLS, bukan laju periode latih 2021-2025.",
+   "why": "Prior correction pada intersep agar ramalan 2025-2029 mengikuti base rate dari proyeksi BLS, bukan laju periode latih 2021-2025.",
    "whyEn": "Prior correction of the intercept so the 2025-2029 forecast follows the base rate implied by BLS projections, not the 2021-2025 training rate."
   },
   {
    "cite": "Acemoglu, D., & Restrepo, P. (2022). Demographics and automation. The Review of Economic Studies, 89(1), 1-44.",
    "doi": "10.1093/restud/rdab031",
-   "why": "Dasar dugaan bahwa otomatisasi diadopsi lebih cepat saat tenaga kerja mahal atau langka; diuji lewat interaksi paparan x upah negara pada model panel ILO.",
+   "why": "Dasar dugaan bahwa otomatisasi diadopsi lebih cepat saat tenaga kerja mahal atau langka; diuji lewat interaksi paparan x upah negara pada ILO panel model.",
    "whyEn": "Basis for the idea that automation spreads faster where labour is costly or scarce; tested through the exposure x country wage interaction in the ILO panel model."
   }
  ],
@@ -51497,7 +51497,7 @@
   {
    "id": "Estimasi model",
    "en": "Model estimate",
-   "defId": "Angka yang dihitung dari data resmi kelompok jabatan, bukan hasil survei langsung untuk pekerjaan itu. Ditampilkan dengan isian titik.",
+   "defId": "Angka yang dihitung dari data resmi kelompok jabatan, bukan hasil survei langsung untuk pekerjaan itu. Ditampilkan dengan dotted fill.",
    "defEn": "A figure computed from official occupation-group data rather than surveyed for that job directly. Shown with a dotted fill."
   },
   {
@@ -51513,19 +51513,19 @@
    "defEn": "A small adjustment when the job's sector pays above or below the country average."
   },
   {
-   "id": "Kuantil",
+   "id": "Quantile",
    "en": "Quantile",
    "defId": "Pembagian data menjadi kelompok berukuran sama; peta memakai 7 kelompok.",
    "defEn": "Splitting data into equally sized groups; the map uses 7 groups."
   },
   {
-   "id": "Isian titik",
+   "id": "Dotted fill",
    "en": "Dotted fill",
    "defId": "Pola titik pada batang grafik yang menandai angka estimasi model; batang penuh berarti data resmi.",
    "defEn": "A dot pattern on chart bars that marks a model estimate; a solid bar means official data."
   },
   {
-   "id": "Peluang komputerisasi",
+   "id": "Probability of computerisation",
    "en": "Probability of computerisation",
    "defId": "Peluang (0 sampai 1) bahwa tugas sebuah pekerjaan secara teknis dapat dikerjakan komputer atau mesin, menurut Frey & Osborne (2017).",
    "defEn": "The probability (0 to 1) that a job's tasks could technically be done by computers or machines, from Frey & Osborne (2017)."
@@ -51533,25 +51533,25 @@
   {
    "id": "Risiko tinggi (> 70%)",
    "en": "High risk (> 70%)",
-   "defId": "Pekerjaan dengan peluang komputerisasi di atas 0,70, ambang yang dipakai Frey & Osborne untuk kategori high risk.",
+   "defId": "Pekerjaan dengan probability of computerisation di atas 0,70, ambang yang dipakai Frey & Osborne untuk kategori high risk.",
    "defEn": "Jobs with a probability of computerisation above 0.70, the threshold Frey & Osborne use for high risk."
   },
   {
-   "id": "Paparan LLM (beta)",
+   "id": "LLM exposure (beta)",
    "en": "LLM exposure (beta)",
    "defId": "Porsi tugas pekerjaan yang bisa dipercepat setidaknya 50% dengan model bahasa besar (Eloundou dkk. 2024). Paparan tidak sama dengan tergantikan.",
    "defEn": "Share of a job's tasks that a large language model could speed up by at least 50% (Eloundou et al. 2024). Exposure is not replacement."
   },
   {
-   "id": "Paparan AI (BLS)",
+   "id": "AI exposure (BLS)",
    "en": "AI exposure (BLS)",
    "defId": "Kategori resmi BLS (Rendah sampai Sangat tinggi) tentang seberapa besar AI dapat memengaruhi tugas pekerjaan.",
    "defEn": "The official BLS category (Low to Very high) of how much AI could affect a job's tasks."
   },
   {
-   "id": "Tahan AI",
+   "id": "AI-resilient",
    "en": "AI-resilient",
-   "defId": "Pekerjaan yang lolos empat syarat bukti sekaligus: peluang komputerisasi < 0,30, paparan LLM < 0,30, kategori AI BLS Rendah/Sedang, dan proyeksi lapangan kerja tidak turun.",
+   "defId": "Pekerjaan yang lolos empat syarat bukti sekaligus: probability of computerisation < 0,30, LLM exposure < 0,30, kategori AI BLS Rendah/Sedang, dan proyeksi lapangan kerja tidak turun.",
    "defEn": "A job that passes four evidence tests at once: probability of computerisation < 0.30, LLM exposure < 0.30, BLS AI category Low/Moderate, and no projected decline."
   },
   {
@@ -51579,7 +51579,7 @@
    "defEn": "The model's forecast that a job's share of total employment falls between 2025 and 2029: its headcount grows more slowly than the total or shrinks."
   },
   {
-   "id": "Regresi logistik",
+   "id": "Logistic regression",
    "en": "Logistic regression",
    "defId": "Model statistik yang mengubah gabungan berbobot beberapa fitur menjadi peluang antara 0 dan 1.",
    "defEn": "A statistical model that turns a weighted combination of features into a probability between 0 and 1."
@@ -51593,11 +51593,11 @@
   {
    "id": "Gradient boosting",
    "en": "Gradient boosting",
-   "defId": "Model pembanding yang menjumlahkan banyak pohon keputusan kecil; lebih fleksibel tetapi lebih mudah terlalu menyesuaikan diri.",
+   "defId": "Model pembanding yang menjumlahkan banyak decision tree kecil; lebih fleksibel tetapi lebih mudah terlalu menyesuaikan diri.",
    "defEn": "A comparison model that adds up many small decision trees; more flexible but easier to overfit."
   },
   {
-   "id": "Validasi silang",
+   "id": "Cross-validation",
    "en": "Cross-validation",
    "defId": "Menguji model pada data yang tidak dipakai untuk melatihnya: data dibagi 5 lipat, tiap lipat bergantian menjadi data uji, diulang 10 kali.",
    "defEn": "Testing a model on data it was not trained on: the data is split into 5 folds, each fold takes a turn as test data, repeated 10 times."
@@ -51609,21 +51609,21 @@
    "defEn": "The chance that the model scores a job that was actually displaced higher than one that was not. 0.5 = guessing, 1 = perfect."
   },
   {
-   "id": "Skor Brier",
+   "id": "Brier score",
    "en": "Brier score",
    "defId": "Rata-rata kuadrat selisih antara peluang ramalan dan kejadian sebenarnya (0 atau 1); makin kecil makin baik.",
    "defEn": "The mean squared difference between forecast probabilities and what happened (0 or 1); lower is better."
   },
   {
-   "id": "Koreksi prior",
+   "id": "Prior correction",
    "en": "Prior correction",
-   "defId": "Menggeser intersep model agar rata-rata ramalan mengikuti laju dasar periode ramalan (King & Zeng 2001).",
+   "defId": "Menggeser intersep model agar rata-rata ramalan mengikuti base rate periode ramalan (King & Zeng 2001).",
    "defEn": "Shifting the model intercept so the average forecast follows the base rate of the forecast period (King & Zeng 2001)."
   },
   {
-   "id": "Model panel negara",
+   "id": "Country panel model",
    "en": "Country panel model",
-   "defId": "Regresi logistik pada data ILO negara x kelompok jabatan untuk melihat apakah pekerjaan yang mudah diotomatisasi tergeser lebih cepat di negara berupah tinggi.",
+   "defId": "Logistic regression pada data ILO negara x kelompok jabatan untuk melihat apakah pekerjaan yang mudah diotomatisasi tergeser lebih cepat di negara berupah tinggi.",
    "defEn": "A logistic regression on ILO country x occupation-group data that checks whether easily automated jobs lose ground faster in high-wage countries."
   }
  ],
@@ -51641,19 +51641,19 @@
    "en": "Pay definitions (net or gross) and survey years differ between countries; data before 2018 is flagged as old."
   },
   {
-   "id": "Peluang Frey & Osborne mengukur kelayakan teknis, bukan jumlah pekerjaan yang benar-benar hilang. Angkanya disusun pada 2013, sebelum AI generatif, dengan cakrawala satu sampai dua dekade.",
+   "id": "Peluang Frey & Osborne mengukur kelayakan teknis, bukan jumlah pekerjaan yang benar-benar hilang. Angkanya disusun pada 2013, sebelum generative AI, dengan cakrawala satu sampai dua dekade.",
    "en": "Frey & Osborne probabilities measure technical feasibility, not how many jobs are actually lost. They date from 2013, before generative AI, with a horizon of one to two decades."
   },
   {
-   "id": "Tidak ada studi berindeks yang memberi peluang per pekerjaan khusus tahun 2029. Ramalan 2029 di dashboard ini berasal dari model sendiri yang dilatih pada perubahan lapangan kerja AS Mei 2021 sampai Mei 2025, lalu laju dasarnya disesuaikan dengan proyeksi BLS 2025-35. Model menganggap hubungan antara fitur pekerjaan dan pergeseran tetap sama sampai 2029.",
+   "id": "Tidak ada studi berindeks yang memberi peluang per pekerjaan khusus tahun 2029. Ramalan 2029 di dashboard ini berasal dari model sendiri yang dilatih pada perubahan lapangan kerja AS Mei 2021 sampai Mei 2025, lalu base ratenya disesuaikan dengan proyeksi BLS 2025-35. Model menganggap hubungan antara fitur pekerjaan dan pergeseran tetap sama sampai 2029.",
    "en": "No indexed study gives a job-level probability for 2029 specifically. The 2029 forecast in this dashboard comes from our own model trained on US employment changes from May 2021 to May 2025, with its base rate set by the BLS 2025-35 projections. The model assumes the link between job features and displacement stays the same until 2029."
   },
   {
-   "id": "Kemampuan model sedang: AUC validasi silang sekitar 0,69 (0,5 = menebak). Peluangnya lebih tepat dibaca sebagai urutan dan arah daripada angka pasti. Periode latih 2021-2025 juga memuat pemulihan pandemi; sektor pariwisata diberi kontrol khusus, tetapi efek lain bisa tersisa.",
+   "id": "Kemampuan model sedang: AUC cross-validation sekitar 0,69 (0,5 = menebak). Peluangnya lebih tepat dibaca sebagai urutan dan arah daripada angka pasti. Periode latih 2021-2025 juga memuat pemulihan pandemi; sektor pariwisata diberi kontrol khusus, tetapi efek lain bisa tersisa.",
    "en": "The model's skill is moderate: cross-validated AUC is about 0.69 (0.5 = guessing). Its probabilities are best read as ranking and direction rather than exact numbers. The 2021-2025 training period also includes the pandemic recovery; hospitality gets its own control, but other effects may remain."
   },
   {
-   "id": "Penyesuaian per negara hanya memakai upah rata-rata negara dan interaksinya dengan paparan kelompok jabatan (model panel ILO, AUC sekitar 0,58). Di negara berupah rendah penyesuaian dibatasi agar paling jauh menghapus pengaruh peluang komputerisasi; tanpa batas itu model akan membalik arah pengaruhnya, hal yang tidak didukung data per kelompok. Faktor lain seperti kebijakan, harga mesin, atau struktur usaha tidak dimodelkan, dan jendela data tiap negara berbeda tahun.",
+   "id": "Penyesuaian per negara hanya memakai upah rata-rata negara dan interaksinya dengan paparan kelompok jabatan (ILO panel model, AUC sekitar 0,58). Di negara berupah rendah penyesuaian dibatasi agar paling jauh menghapus pengaruh probability of computerisation; tanpa batas itu model akan membalik arah pengaruhnya, hal yang tidak didukung data per kelompok. Faktor lain seperti kebijakan, harga mesin, atau struktur usaha tidak dimodelkan, dan jendela data tiap negara berbeda tahun.",
    "en": "The country adjustment only uses the country's average wage and its interaction with occupation-group exposure (ILO panel model, AUC about 0.58). In low-wage countries the adjustment is capped so that at most it removes the effect of computerisation probability; without the cap the model would reverse that effect, which the group-level data do not support. Other factors such as policy, machine prices or firm structure are not modelled, and each country's data window covers different years."
   },
   {
@@ -51661,7 +51661,7 @@
    "en": "Occupation-level measures tend to overstate risk because tasks vary within an occupation (Arntz et al. 2017)."
   },
   {
-   "id": "Paparan LLM bisa berarti membantu, bukan menggantikan. Angka tinggi menandai tugas yang berubah paling banyak.",
+   "id": "LLM exposure bisa berarti membantu, bukan menggantikan. Angka tinggi menandai tugas yang berubah paling banyak.",
    "en": "LLM exposure can mean help rather than replacement. A high value marks the tasks that change most."
   },
   {

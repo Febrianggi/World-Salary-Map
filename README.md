@@ -6,8 +6,6 @@ An open, bilingual (Indonesian and English) website for anyone who wants to know
 
 - **Website (ID/EN):** https://gregopradana-ship-it.github.io/World-Salary-Map/
 - **Dashboard:** https://gregopradana-ship-it.github.io/World-Salary-Map/dashboard/
-- **Repository:** https://github.com/gregopradana-ship-it/World-Salary-Map
-- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 ![World Salary Map dashboard in English: glass panels, a tab rail on the right and a world map of average monthly pay](docs/screenshot-en.png)
 
@@ -263,8 +261,8 @@ AUC is the chance that a job which did lose share is ranked above one that did n
 ├── docs/
 │   ├── screenshot-en.png           English screenshot used in this README
 │   └── screenshot.png              Indonesian screenshot used in README.id.md
-├── CHANGELOG.md                    what changed in each commit (English)
-├── CHANGELOG.id.md                 what changed in each commit (Indonesian)
+├── CONTRIBUTING.md                 how to contribute (English)
+├── CONTRIBUTING.id.md              how to contribute (Indonesian)
 └── LICENSE                         MIT License for the code
 ```
 
@@ -296,4 +294,4 @@ In the repository settings, open **Pages**, choose **Deploy from a branch**, the
 
 ## License
 
-The code in this repository is released under the [MIT License](LICENSE). Data keeps the licence of its source: ILOSTAT CC BY 4.0, BLS public domain, ONS Open Government Licence v3.0, O*NET CC BY 4.0, and the Eloundou et al. data MIT; Frey & Osborne, WEF, Pew, Ipsos, BPS and the minimum-wage figures are cited with their source. Fonts are under the SIL Open Font License and the libraries in `assets/vendor/` keep their own licences. When citing an estimate or forecast, write "World Salary Map (Peta Gaji Dunia), model estimate based on ILOSTAT, BLS OEWS, ONS ASHE, O*NET, Frey & Osborne (2017) and Eloundou et al. (2024)".
+The code in this repository is released under the [MIT License](LICENSE). Data keeps the licence of its source: ILOSTAT CC BY 4.0, BLS public domain, ONS Open Government Licence v3.0, O*NET CC BY 4.0, and the Eloundou et al. data MIT; Frey & Osborne, WEF, Pew, Ipsos, BPS and the minimum-wage figures are cited with their source. Fonts are under the SIL Open Font License and the libraries in `assets/vendor/` keep their own licences. When citing an estimate or forecast, write "World Salary Map, model estimate based on ILOSTAT, BLS OEWS, ONS ASHE, O*NET, Frey & Osborne (2017) and Eloundou et al. (2024)".

@@ -1,31 +1,31 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Ramalan "peluang tergeser" sampai 2029 (dipanggil dari build_data.py; hanya pustaka standar Python).
+"""Ramalan "peluang tergeser" sampai 2029 (dipanggil dari build_data.py; hanya standard library Python).
 
 Tergeser = porsi pekerjaan dalam total lapangan kerja turun: jumlah pekerjanya tumbuh lebih lambat
 daripada total lapangan kerja, atau berkurang.
 
 Model A (pekerjaan, data AS)
   target     porsi pekerjaan turun antara OEWS Mei 2021 dan Mei 2025 (total semua pekerjaan +10,4%).
-  fitur      peluang komputerisasi (Frey & Osborne 2017), paparan LLM (Eloundou dkk. 2024), kategori paparan AI BLS,
+  fitur      probability of computerisation (Frey & Osborne 2017), LLM exposure (Eloundou dkk. 2024), kategori AI exposure BLS,
              konteks kerja O*NET (tingkat otomatisasi, ketelitian, tugas berulang, keterstrukturan),
              log upah median relatif, jenjang pendidikan tipikal, dan kontrol pemulihan pandemi (sektor pariwisata).
-  model      regresi logistik ridge (IRLS), dibandingkan dengan logistik satu fitur (FO saja) dan gradient boosting
-             pohon kedalaman 2 (histogram), lewat validasi silang 5 lipat yang diulang 10 kali. Model dengan log loss
-             validasi silang terendah dipakai.
-  ramalan    fitur tahun 2025 (upah 2025, kontrol pandemi = 0); intersep dikoreksi ke laju dasar 2025-2029
-             (koreksi prior King & Zeng 2001) = porsi pekerjaan yang menurut proyeksi BLS 2025-35 tumbuh lebih
+  model      ridge logistic regression (IRLS), dibandingkan dengan logistik satu fitur (FO saja) dan gradient boosting
+             pohon kedalaman 2 (histogram), lewat cross-validation 5 lipat yang diulang 10 kali. Model dengan log loss
+             cross-validation terendah dipakai.
+  ramalan    fitur tahun 2025 (upah 2025, kontrol pandemi = 0); intersep dikoreksi ke base rate 2025-2029
+             (prior correction King & Zeng 2001) = porsi pekerjaan yang menurut proyeksi BLS 2025-35 tumbuh lebih
              lambat daripada total. Proyeksi dianggap linear sehingga tanda 2025-2029 sama dengan 2025-2035.
-  validasi   AUC, skor Brier, log loss (validasi silang) dan AUC eksternal terhadap proyeksi BLS 2025-35.
+  validasi   AUC, Brier score, log loss (cross-validation) dan AUC eksternal terhadap proyeksi BLS 2025-35.
 
 Model B (negara x kelompok jabatan ISCO-08 2 digit, data ILOSTAT)
   target     porsi kelompok dalam total lapangan kerja negara turun selama jendela 3-5 tahun terakhir
              (sumber survei sama di kedua tahun).
-  fitur      paparan otomatisasi kelompok (rata-rata FO tertimbang jumlah pekerja AS), paparan LLM kelompok,
-             log upah rata-rata negara (PPP) dan interaksinya. Regresi logistik ridge, validasi silang per negara,
+  fitur      automation exposure kelompok (rata-rata FO tertimbang jumlah pekerja AS), LLM exposure kelompok,
+             log upah rata-rata negara (PPP) dan interaksinya. Ridge logistic regression, cross-validation per negara,
              selang kepercayaan dengan bootstrap per negara.
   penyesuaian logit p(pekerjaan, negara) = logit p(pekerjaan, AS) + b_w*dw + max(b_xw*dw, -k)*x + b_lw*dw*l,
-             dw = w_negara - w_AS (terstandar), x dan l = peluang komputerisasi dan paparan LLM pekerjaan itu sendiri
+             dw = w_negara - w_AS (terstandar), x dan l = probability of computerisation dan LLM exposure pekerjaan itu sendiri
              (skala fitur kelompok). Batas -k (k = koefisien FO model A dalam satuan yang sama) membuat penyesuaian
              paling jauh menghapus pengaruh FO di negara berupah rendah, tidak membaliknya. Untuk AS penyesuaiannya nol.
 """
@@ -98,7 +98,7 @@ def standardize(X, mu=None, sd=None):
     return [[(r[j] - mu[j]) / sd[j] for j in range(p)] for r in X], mu, sd
 
 
-# ----------------------------------------------------------------------------------------------- regresi logistik ridge
+# ----------------------------------------------------------------------------------------------- ridge logistic regression
 def fit_logit(X, y, lam, beta0=None, iters=60):
     """Newton-Raphson (IRLS) dengan penalti L2 pada koefisien (intersep tidak dipenalti). X sudah distandarkan."""
     n, p = len(X), len(X[0])
@@ -140,7 +140,7 @@ def pred_logit(beta, X):
 
 # ----------------------------------------------------------------------------------------------- gradient boosting (histogram)
 class GBM:
-    """Gradient boosting untuk log loss, pohon kedalaman tetap, fitur dibagi ke kuantil (histogram)."""
+    """Gradient boosting untuk log loss, pohon kedalaman tetap, fitur dibagi ke quantile (histogram)."""
 
     def __init__(self, n_trees=100, lr=0.05, depth=2, min_leaf=15, nbins=16, reg=1.0):
         self.n_trees, self.lr, self.depth, self.min_leaf, self.nbins, self.reg = n_trees, lr, depth, min_leaf, nbins, reg
@@ -219,7 +219,7 @@ class GBM:
         return [sigmoid(z) for z in self.decision(X)]
 
 
-# ----------------------------------------------------------------------------------------------- metrik & validasi silang
+# ----------------------------------------------------------------------------------------------- metrik & cross-validation
 def auc(y, p):
     pairs = sorted(zip(p, y))
     ranks = [0.0] * len(pairs)
@@ -302,9 +302,9 @@ def gbm_fp(n_trees):
 EDU = {"N": 0, "H": 1, "S": 2, "P": 2, "A": 3, "B": 4, "M": 5, "D": 6}
 AI = {"L": 1, "M": 2, "H": 3, "V": 4}
 FEATURES = [
-    ("fo", "Peluang komputerisasi (Frey & Osborne)", "Probability of computerisation (Frey & Osborne)"),
-    ("llm", "Paparan LLM (Eloundou dkk.)", "LLM exposure (Eloundou et al.)"),
-    ("ai", "Paparan AI BLS (1-4)", "BLS AI exposure (1-4)"),
+    ("fo", "Probability of computerisation (Frey & Osborne)", "Probability of computerisation (Frey & Osborne)"),
+    ("llm", "LLM exposure (Eloundou dkk.)", "LLM exposure (Eloundou et al.)"),
+    ("ai", "AI exposure BLS (1-4)", "BLS AI exposure (1-4)"),
     ("auto", "Tingkat otomatisasi (O*NET)", "Degree of automation (O*NET)"),
     ("exact", "Tuntutan ketelitian (O*NET)", "Need for exactness (O*NET)"),
     ("repeat", "Tugas berulang (O*NET)", "Repeating the same tasks (O*NET)"),
@@ -381,7 +381,7 @@ def model_a(occupations, ep_total_pct):
     y = [r["y"] for r in train]
     ybar = sum(y) / len(y)
 
-    # pilih lambda logistik & jumlah pohon lewat validasi silang
+    # pilih lambda logistik & jumlah pohon lewat cross-validation
     grid = {}
     for lam in (0.3, 1, 3, 10, 30, 100):
         grid[lam] = cross_val(X, y, logit_fp(lam), reps=5)
@@ -400,7 +400,7 @@ def model_a(occupations, ep_total_pct):
     beta = fit_logit(Z, y, lam)
     gbm = GBM(n_trees=nt).fit(X, y) if chosen == "gbm" else None
 
-    # laju dasar 2025-2029 dari proyeksi BLS (porsi pekerjaan tumbuh lebih lambat dari total)
+    # base rate 2025-2029 dari proyeksi BLS (porsi pekerjaan tumbuh lebih lambat dari total)
     eps = [r["o"]["ep"]["pct"] for r in rows if r["o"].get("ep") and r["o"]["ep"].get("pct") is not None]
     tau = sum(1 for v in eps if v < ep_total_pct) / len(eps)
     shift = math.log(((1 - tau) / tau) * (ybar / (1 - ybar)))
@@ -423,7 +423,7 @@ def model_a(occupations, ep_total_pct):
     ext_auc = auc([a for a, _ in ext], [b for _, b in ext])
     ext_fo = auc([a for a, _ in ext], [r["base"]["fo"] for r in rows
                                        if r["o"].get("ep") and r["o"]["ep"].get("pct") is not None])
-    # kalibrasi kasar: rata-rata ramalan vs laju dasar
+    # kalibrasi kasar: rata-rata ramalan vs base rate
     coef = [{"key": k, "id": a, "en": b, "beta": round(beta[i + 1], 3), "or": round(math.exp(beta[i + 1]), 2)}
             for i, (k, a, b) in enumerate(FEATURES)]
     dist = {
@@ -559,8 +559,8 @@ def model_b(occupations, countries, fo_per_unit=0.0):
         pick = [rng.choice(isos) for _ in isos]
         idx = [i for g in pick for i in by_iso[g]]
         boots.append(fit_logit([X[i] for i in idx], [y[i] for i in idx], lam, beta0=beta, iters=8))
-    names = [("x", "Paparan otomatisasi kelompok", "Group automation exposure"),
-             ("l", "Paparan LLM kelompok", "Group LLM exposure"),
+    names = [("x", "Automation exposure kelompok", "Group automation exposure"),
+             ("l", "LLM exposure kelompok", "Group LLM exposure"),
              ("w", "Log upah negara (PPP)", "Country log wage (PPP)"),
              ("xw", "Otomatisasi x upah", "Automation x wage"),
              ("lw", "LLM x upah", "LLM x wage")]

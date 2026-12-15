@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Peta Gaji Dunia / World Salary Map: model.js
+   World Salary Map: model.js
    Fungsi bersama untuk dashboard dan landing page: estimasi gaji, peluang
    tergeser 2029 per negara, dan deteksi negara pengunjung.
    ========================================================================== */

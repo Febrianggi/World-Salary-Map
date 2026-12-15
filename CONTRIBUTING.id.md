@@ -1,0 +1,82 @@
+# Panduan Kontribusi
+
+[English](CONTRIBUTING.md) · **Bahasa Indonesia**
+
+Kontribusi untuk World Salary Map selalu terbuka, baik itu mengoreksi satu angka, memperbaiki kode, maupun merapikan terjemahan. Panduan ini menjelaskan cara melaporkan masalah, menyiapkan perubahan, dan mengirimkannya untuk ditinjau.
+
+## Daftar Isi
+
+- [Cara berkontribusi](#cara-berkontribusi)
+- [Menjalankan situs di komputer Anda](#menjalankan-situs-di-komputer-anda)
+- [Bekerja dengan data](#bekerja-dengan-data)
+- [Mengubah tampilan](#mengubah-tampilan)
+- [Mengirim pull request](#mengirim-pull-request)
+- [Daftar periksa kesiapan penulis](#daftar-periksa-kesiapan-penulis)
+- [Lisensi](#lisensi)
+
+## Cara berkontribusi
+
+- Menemukan bug? Buka issue dan ceritakan di halaman atau tab mana masalahnya muncul, bahasa dan tema yang Anda pakai, perangkat atau lebar layar, langkah-langkahnya, dan apa yang seharusnya terjadi. Tangkapan layar akan sangat membantu.
+- Melihat angka yang janggal? Buka issue berisi nama pekerjaan, negara, angka yang tampil, dan sumber resmi yang Anda pakai sebagai pembanding, lengkap dengan tautannya.
+- Punya ide fitur atau sumber data baru? Buka issue dulu sebelum mulai mengerjakan, supaya cakupannya bisa dibahas bersama.
+- Ingin langsung memperbaikinya? Fork repositori ini, kerjakan perubahan di branch tersendiri, lalu buka pull request ke `main`.
+- Perbaikan kalimat, baik dalam bahasa Indonesia maupun Inggris, juga sangat kami hargai.
+
+## Menjalankan situs di komputer Anda
+
+Cukup siapkan Python 3. Dari folder repositori, jalankan:
+
+```bash
+python -m http.server 8000
+```
+
+Setelah itu, buka http://localhost:8000 untuk halaman depan atau http://localhost:8000/dashboard/ untuk dashboard.
+
+## Bekerja dengan data
+
+- Gunakan statistik resmi (misalnya ILOSTAT, badan statistik nasional, BLS, ONS, atau BPS) atau studi yang sudah melalui peer review. Angka dari iklan lowongan atau situs gaji yang diisi sendiri oleh pengguna tidak bisa dipakai.
+- Simpan berkas sumber mentah di `data/raw/`, dan catat nama sumber, lisensi, serta tanggal unduhnya.
+- `data/data.js` dan isi folder `data/export/` dibuat otomatis oleh skrip build, jadi jangan diubah secara manual. Setiap kali Anda mengubah isi `data/raw/` atau `scripts/`, bangun ulang datanya lalu cek hasilnya:
+
+```bash
+python scripts/build_data.py
+python scripts/verify_checksums.py   # baris terakhir harus berbunyi: SEMUA COCOK
+```
+
+- Kalau perubahan Anda menyentuh model ramalan, jelaskan di pull request bagaimana hasilnya ikut berubah, misalnya nilai AUC atau jumlah pekerjaan dengan peluang 70% ke atas.
+
+## Mengubah tampilan
+
+- Situs ini dibangun dengan HTML, CSS, dan JavaScript biasa, tanpa proses build dan tanpa framework. Mohon pertahankan cara ini, dan tambahkan pustaka baru hanya kalau memang tidak ada pilihan yang lebih sederhana.
+- Situs ini tersedia dalam dua bahasa, jadi setiap teks yang Anda tambah atau ubah perlu versi Indonesia dan Inggris. Kalau Anda hanya bisa menyiapkan salah satunya, sebutkan saja di pull request, nanti kami bantu melengkapinya.
+- Cek perubahan Anda di tema terang dan gelap, juga di layar seukuran ponsel. Device toolbar di browser sudah cukup untuk ini.
+- Jaga agar tampilan tetap mudah diakses: tombol mudah disentuh, teks nyaman dibaca, dan semua fungsi bisa dipakai lewat keyboard.
+
+## Mengirim pull request
+
+1. Jelaskan apa yang diubah dan alasannya, lalu tautkan issue terkait kalau ada.
+2. Kalau Anda mengubah data atau model, jalankan dua perintah di bagian [Bekerja dengan data](#bekerja-dengan-data).
+3. Buka halaman depan dan dashboard untuk memastikan semuanya masih berjalan normal.
+4. Kalau perubahan Anda memengaruhi apa yang dilihat pembaca atau cara menjalankan proyek, perbarui juga `README.md` dan `README.id.md`.
+
+Pull request yang kecil dan fokus pada satu hal lebih cepat ditinjau. Kalau ada langkah yang membingungkan, jangan ragu bertanya di issue atau pull request.
+
+## Daftar periksa kesiapan penulis
+
+Sebelum meminta tinjauan, pastikan hal-hal berikut sudah terpenuhi:
+
+- [ ] Saya sudah membaca panduan ini dan mengecek apakah sudah ada issue atau pull request dengan topik yang sama.
+- [ ] Branch saya sudah mengikuti perubahan terbaru di `main`.
+- [ ] Pull request ini hanya membahas satu topik, dan deskripsinya menjelaskan apa yang berubah serta alasannya.
+- [ ] Setiap angka baru berasal dari sumber resmi atau studi yang sudah melalui peer review, dan sumber serta lisensinya sudah dicatat.
+- [ ] Saya tidak mengubah berkas hasil build (`data/data.js`, `data/export/`) secara manual.
+- [ ] Kalau saya mengubah data atau model, `build_data.py` berjalan tanpa error dan `verify_checksums.py` diakhiri dengan `SEMUA COCOK`.
+- [ ] Teks baru atau yang diubah sudah ada dalam bahasa Indonesia dan Inggris, atau saya sudah menyebutkan bahasa mana yang masih perlu dibantu.
+- [ ] Saya sudah mengecek halaman depan dan dashboard di tema terang dan gelap, di desktop dan ponsel, dan tidak ada error di console browser.
+- [ ] Setiap kontrol baru bisa dipakai lewat keyboard.
+- [ ] README sudah diperbarui kalau perubahan ini akan terasa oleh pembaca atau pengguna.
+- [ ] Saya berhak mengirimkan karya ini di bawah lisensi proyek.
+
+## Lisensi
+
+Dengan berkontribusi, Anda setuju bahwa kode Anda dirilis di bawah [Lisensi MIT](LICENSE). Data yang Anda tambahkan tetap mengikuti lisensi sumbernya, dan lisensi itu harus mengizinkan penyebaran ulang.

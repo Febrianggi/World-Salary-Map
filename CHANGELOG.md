@@ -8,14 +8,52 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-15: Forecast displacement to 2029, add a home page and a Your Country tab](#2026-12-15-forecast-displacement-to-2029-add-a-home-page-and-a-your-country-tab)
+- [2026-12-15: Add contributing guides and keep English terms in Indonesian text](#2026-12-15-add-contributing-guides-and-keep-english-terms-in-indonesian-text)
+- [`1194208` (2026-12-15): Forecast displacement to 2029, add a home page and a Your Country tab](#1194208-2026-12-15-forecast-displacement-to-2029-add-a-home-page-and-a-your-country-tab)
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
 
 ---
 
-## 2026-12-15: Forecast displacement to 2029, add a home page and a Your Country tab
+## 2026-12-15: Add contributing guides and keep English terms in Indonesian text
+
+The repository now has contributing guides for outside contributors, and the Indonesian text keeps the project name and technical terms in English instead of translating them. The READMEs no longer link to the repository and changelog at the top.
+
+### What changed
+
+- **Contributing guides:** `CONTRIBUTING.md` and `CONTRIBUTING.id.md` explain how to report a problem, run the site, work with data, change the interface and submit a pull request, and end with an author readiness checklist.
+- **Terminology:** the Indonesian interface, Method tab, README and changelog use "World Salary Map" instead of "Peta Gaji Dunia" and keep terms such as cross-validation, logistic regression, Brier score, LLM exposure, probability of computerisation and AI-resilient in English.
+- **READMEs:** removed the Repository and Changelog links at the top and the changelog lines in the repository structure, and listed the contributing guides there.
+
+### Changed files (22)
+
+- `M` `CHANGELOG.md`: Added the commit hash to the previous entry and added this entry.
+- `M` `CHANGELOG.id.md`: Same changes in Indonesian, with English technical terms.
+- `A` `CONTRIBUTING.md`: Contributing guide with an author readiness checklist.
+- `A` `CONTRIBUTING.id.md`: The same guide in Indonesian.
+- `M` `README.md`: Removed the Repository and Changelog links and the project's Indonesian name; listed the contributing guides.
+- `M` `README.id.md`: Same changes, with the English project name and technical terms.
+- `M` `index.html`: Page title uses the English project name only.
+- `M` `dashboard/index.html`: Page title uses the English project name only.
+- `M` `assets/js/app.js`: Indonesian labels keep English technical terms and the English project name.
+- `M` `assets/js/landing.js`: Same change on the home page.
+- `M` `assets/js/model.js`: Header comment uses the English project name.
+- `M` `assets/css/style.css`: Header comment uses the English project name.
+- `M` `assets/css/landing.css`: Header comment uses the English project name.
+- `M` `scripts/method_content.py`: Glossary, limitations and step labels keep English technical terms.
+- `M` `scripts/forecast_model.py`: Coefficient labels keep English technical terms.
+- `M` `scripts/ai_analysis.py`: Indonesian labels keep English technical terms (for example AI-resilient).
+- `M` `scripts/build_data.py`: Source descriptions keep English technical terms.
+- `M` `data/data.js`: Rebuilt with the new labels.
+- `M` `data/export/dataset.json`: Rebuilt with the new labels.
+- `M` `data/export/sumber_data.json`: Source descriptions keep English technical terms.
+- `M` `data/export/risiko_ai_pekerjaan.csv`: The resilience label now reads AI-resilient.
+- `M` `docs/screenshot.png`: Retaken with the English project name.
+
+---
+
+## `1194208` (2026-12-15): Forecast displacement to 2029, add a home page and a Your Country tab
 
 The 2029 view is now a forecast instead of a threshold on an older study. A ridge logistic regression learns which US jobs lost their share of employment between 2021 and 2025 and forecasts the chance that each job's share falls between 2025 and 2029; a second model on ILO data adjusts that chance for each country's wage level. The site gets a home page that answers "As a [job] in [country]" in one sentence, the dashboard moves to `/dashboard/`, the tabs move to a rail on the right with icons, and the whole interface is redrawn as frosted glass in a new Midnight Cyan palette, with lime reserved for everything about 2029.
 
@@ -119,7 +157,7 @@ Added Gregorius Adiyatma Pradana as a copyright holder of the code, next to Febr
 
 ## `84c0832` (2026-12-15): Initial commit: upload World-Salary-Map
 
-First upload of the dashboard *Peta Gaji Dunia*: pay for 322 occupations in 19 sectors and 163 countries with official earnings data, plus 19 countries with only a minimum wage, shown per month or per year in US dollars, PPP dollars or local currency. The interface was in Indonesian, in a "dithered" design where solid fills are official data and dotted fills are model estimates.
+First upload of the dashboard *World Salary Map*: pay for 322 occupations in 19 sectors and 163 countries with official earnings data, plus 19 countries with only a minimum wage, shown per month or per year in US dollars, PPP dollars or local currency. The interface was in Indonesian, in a "dithered" design where solid fills are official data and dotted fills are model estimates.
 
 ### What changed
 

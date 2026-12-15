@@ -1,29 +1,29 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Peta Gaji Dunia: analisis risiko AI per pekerjaan dan uji klaim "future proof".
+World Salary Map: analisis risiko AI per pekerjaan dan uji klaim "future proof".
 
 Dipanggil oleh build_data.py (fungsi enrich). Bisa juga dijalankan sendiri untuk ringkasan:
     python scripts/ai_analysis.py
 
 Sumber (data/raw):
-  frey_osborne_2017.csv          peluang komputerisasi 702 pekerjaan (Frey & Osborne 2017, TFSC)
-  eloundou_2024_llm_exposure.csv paparan LLM per pekerjaan (Eloundou dkk. 2024, Science)
+  frey_osborne_2017.csv          probability of computerisation 702 pekerjaan (Frey & Osborne 2017, TFSC)
+  eloundou_2024_llm_exposure.csv LLM exposure per pekerjaan (Eloundou dkk. 2024, Science)
   pew_2025_ai_jobs.csv           persepsi publik & pakar AS (Pew Research Center 2025)
   ipsos_2026_ai_monitor.csv      persepsi pekerja 32 negara (Ipsos AI Monitor 2026)
   public_claims_media_id.csv     korpus kecil klaim "tidak tergantikan AI" di media daring Indonesia
-Ditambah data per pekerjaan yang sudah ada: proyeksi BLS 2025-35, kategori paparan AI BLS, tag WEF 2025.
+Ditambah data per pekerjaan yang sudah ada: proyeksi BLS 2025-35, kategori AI exposure BLS, tag WEF 2025.
 
 Aturan (ambang ditulis di sini agar bisa diperiksa):
   uji klaim sektor : tiga sinyal per sektor (median pekerjaan di sektor itu)
-                     AI generatif  rendah < 0,30 <= sedang < 0,45 <= tinggi (paparan LLM)
+                     generative AI  rendah < 0,30 <= sedang < 0,45 <= tinggi (LLM exposure)
                      otomatisasi   rendah < 0,30 <= sedang; tinggi bila median >= 0,70 atau >= 50% pekerjaan > 0,70
                      permintaan    naik bila proyeksi AS >= +2%; melemah bila < -2% dan WEF tidak tumbuh;
                                    campuran bila < -2% tetapi WEF tumbuh; di antara -2% dan +2% ditentukan oleh
                                    tag WEF (tumbuh > menurun = naik, menurun > tumbuh = melemah, sama = stabil)
                      didukung = >= 2 sinyal baik dan 0 sinyal buruk; tidak didukung = >= 2 sinyal buruk; selain itu sebagian
   risiko tinggi : peluang Frey & Osborne > 0,70 (ambang "high risk" di makalah aslinya)
-  tahan AI      : peluang FO < 0,30 DAN paparan LLM (beta manusia) < 0,30 DAN kategori AI BLS Rendah/Sedang
+  AI-resilient      : peluang FO < 0,30 DAN LLM exposure (beta manusia) < 0,30 DAN kategori AI BLS Rendah/Sedang
                   DAN proyeksi lapangan kerja AS 2025-35 tidak turun
 Cakrawala: Frey & Osborne menyebut "satu atau dua dekade" sejak 2013 (2023-2033); tahun 2029 ada di dalamnya.
 Bukti terkini yang dipakai untuk memeriksa: proyeksi BLS 2025-35 dan WEF Future of Jobs 2025 (2025-2030).
@@ -174,7 +174,7 @@ def enrich(occupations, sector_keys):
         mfo, mllm = med(fos), med(llms)
         wg = sum(1 for o in jobs if any(w in ("fast_grow", "big_grow") for w in o["wef"]))
         wd = sum(1 for o in jobs if any(w in ("fast_decline", "big_decline") for w in o["wef"]))
-        # tiga sinyal terpisah: AI generatif, otomatisasi (mesin & perangkat lunak), dan permintaan tenaga kerja
+        # tiga sinyal terpisah: generative AI, otomatisasi (mesin & perangkat lunak), dan permintaan tenaga kerja
         gen = "low" if mllm is not None and mllm < LLM_LOW else ("high" if mllm is not None and mllm >= 0.45 else "mid")
         auto = "low" if mfo is not None and mfo < FO_LOW else ("high" if (mfo is not None and mfo >= FO_HIGH) or (share_high or 0) >= 0.5 else "mid")
         if growth is not None and growth >= 2:
