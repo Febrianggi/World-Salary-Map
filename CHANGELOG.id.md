@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-15: Menambah panduan kontribusi dan mempertahankan istilah Inggris di teks Indonesia](#2026-12-15-menambah-panduan-kontribusi-dan-mempertahankan-istilah-inggris-di-teks-indonesia)
+- [2026-12-15: Menjaga angka dan label tetap di dalam kotaknya](#2026-12-15-menjaga-angka-dan-label-tetap-di-dalam-kotaknya)
+- [`ec09534` (2026-12-15): Menambah panduan kontribusi dan mempertahankan istilah Inggris di teks Indonesia](#ec09534-2026-12-15-menambah-panduan-kontribusi-dan-mempertahankan-istilah-inggris-di-teks-indonesia)
 - [`1194208` (2026-12-15): Meramal peluang tergeser 2029, menambah halaman depan dan tab Negara Anda](#1194208-2026-12-15-meramal-peluang-tergeser-2029-menambah-halaman-depan-dan-tab-negara-anda)
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
 - [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
@@ -16,7 +17,27 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-15: Menambah panduan kontribusi dan mempertahankan istilah Inggris di teks Indonesia
+## 2026-12-15: Menjaga angka dan label tetap di dalam kotaknya
+
+Angka yang panjang tidak lagi keluar dari kotaknya. Contoh yang paling terlihat ada di kotak rata-rata gaji pada tab Negara Anda: nominal rupiah lengkap seperti Rp 2.861.900 melewati tepi kotak di layar lebar atau saat browser di-zoom.
+
+### Ringkasan perubahan
+
+- **Kotak ringkasan:** angka besar di tiap kotak kini mengecil mengikuti lebar kotaknya dan baru pindah baris bila tetap tidak muat, sehingga nominal mata uang lokal muat di lebar layar dan zoom berapa pun.
+- **Skala grafik model:** label "menurunkan peluang" dan "menaikkan peluang" di atas grafik koefisien kini pindah baris di ponsel sempit, tidak lagi meluber.
+- **Halaman depan:** baris pekerjaan paling rawan tidak lagi melewati tepi kartunya.
+- Semua tab dashboard dan halaman depan sudah dicek dalam dua bahasa, dengan dan tanpa mata uang lokal, pada lebar 390 sampai 1680 px: tidak ada elemen yang keluar dari kotaknya.
+
+### Berkas berubah (4)
+
+- `M` `assets/css/style.css`: Angka di kotak ringkasan menyesuaikan lebar kotak; label skala grafik bisa pindah baris.
+- `M` `assets/css/landing.css`: Menghapus margin negatif pada baris pekerjaan paling rawan.
+- `M` `CHANGELOG.md`: Menambahkan hash commit sebelumnya dan entri ini.
+- `M` `CHANGELOG.id.md`: Perubahan yang sama dalam bahasa Indonesia.
+
+---
+
+## `ec09534` (2026-12-15): Menambah panduan kontribusi dan mempertahankan istilah Inggris di teks Indonesia
 
 Repositori kini punya panduan kontribusi untuk kontributor dari luar, dan teks bahasa Indonesia memakai nama proyek serta istilah teknis dalam bahasa Inggris, tanpa diterjemahkan. Bagian atas README tidak lagi menautkan repositori dan catatan perubahan.
 

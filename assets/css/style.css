@@ -293,11 +293,12 @@ select:hover, input[type="search"]:hover { border-color: var(--ink-3); }
 
 /* ---------- angka ringkas ---------- */
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--s3); }
-.tile { background: var(--inset); border-radius: var(--r-ctl); padding: var(--s3) var(--s4); min-width: 0; }
+.tile { background: var(--inset); border-radius: var(--r-ctl); padding: var(--s3) var(--s4); min-width: 0; container-type: inline-size; }
 .tile.hero { background: var(--data-soft); }
 .t-label { font-size: var(--fs-14); color: var(--ink-2); }
-.t-value { font-family: var(--font-display); font-size: var(--fs-24); font-weight: 600; line-height: 1.2; margin-top: 2px; }
-.tile.hero .t-value { font-size: var(--fs-32); }
+/* angka menyusut mengikuti lebar kotak (mis. rupiah penuh), lalu boleh pindah baris bila tetap tidak muat */
+.t-value { font-family: var(--font-display); font-size: min(var(--fs-24), 11cqi); font-weight: 600; line-height: 1.2; margin-top: 2px; overflow-wrap: anywhere; }
+.tile.hero .t-value { font-size: min(var(--fs-32), 12cqi); }
 .t-sub { font-size: var(--fs-14); color: var(--ink-2); margin-top: 2px; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); align-items: center; }
 
 /* ---------- lencana, chip, tren ---------- */
@@ -495,7 +496,8 @@ table.data tr.grp-row td { background: var(--inset-2); font-weight: 600; color: 
 .div-bars { display: grid; gap: var(--s1); }
 .db-head, .db-row { display: grid; grid-template-columns: minmax(120px, 42%) minmax(0, 1fr) 48px; column-gap: var(--s3); align-items: center; }
 .db-head { font-size: var(--fs-12); color: var(--ink-3); }
-.db-scale { display: flex; justify-content: space-between; }
+.db-scale { display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }
+.db-scale span:last-child { margin-left: auto; text-align: right; }
 .db-label { font-size: var(--fs-14); text-align: right; line-height: 1.3; }
 .db-track { position: relative; height: 26px; }
 .db-axis { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--hair-strong); }

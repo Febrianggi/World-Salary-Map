@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-15: Add contributing guides and keep English terms in Indonesian text](#2026-12-15-add-contributing-guides-and-keep-english-terms-in-indonesian-text)
+- [2026-12-15: Keep numbers and labels inside their boxes](#2026-12-15-keep-numbers-and-labels-inside-their-boxes)
+- [`ec09534` (2026-12-15): Add contributing guides and keep English terms in Indonesian text](#ec09534-2026-12-15-add-contributing-guides-and-keep-english-terms-in-indonesian-text)
 - [`1194208` (2026-12-15): Forecast displacement to 2029, add a home page and a Your Country tab](#1194208-2026-12-15-forecast-displacement-to-2029-add-a-home-page-and-a-your-country-tab)
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
@@ -16,7 +17,27 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-15: Add contributing guides and keep English terms in Indonesian text
+## 2026-12-15: Keep numbers and labels inside their boxes
+
+Long figures no longer spill out of their boxes. The clearest case was the average pay tile on the Your Country tab, where a full rupiah amount such as Rp 2,861,900 ran past the edge of the tile on wide or zoomed screens.
+
+### What changed
+
+- **Summary tiles:** the large number in each tile now shrinks with the width of its tile and wraps as a last resort, so local-currency amounts fit at any screen width or browser zoom.
+- **Model chart scale:** the "lowers the chance" and "raises the chance" labels above the coefficient chart wrap on narrow phones instead of overflowing.
+- **Home page:** the at-risk job rows no longer extend past the edge of their card.
+- Checked every dashboard tab and the home page in both languages, with and without local currency, at widths from 390 to 1680 px: no element overflows its box.
+
+### Changed files (4)
+
+- `M` `assets/css/style.css`: Tile numbers scale with the tile width; the chart scale labels wrap.
+- `M` `assets/css/landing.css`: Removed the negative margin on the at-risk job rows.
+- `M` `CHANGELOG.md`: Added the previous commit hash and this entry.
+- `M` `CHANGELOG.id.md`: Same changes in Indonesian.
+
+---
+
+## `ec09534` (2026-12-15): Add contributing guides and keep English terms in Indonesian text
 
 The repository now has contributing guides for outside contributors, and the Indonesian text keeps the project name and technical terms in English instead of translating them. The READMEs no longer link to the repository and changelog at the top.
 
