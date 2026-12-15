@@ -1,120 +1,245 @@
-# World Salary Map: Pay for 322 Occupations in 163 Countries
+# World Salary Map: Pay for 322 Occupations in 163 Countries and AI Risk Towards 2029
 
 **English** · [Bahasa Indonesia](README.id.md)
 
-An interactive dashboard (interface in Indonesian, *Peta Gaji Dunia*) for anyone who wants to know what a job pays in another country, or how pay in one country compares with the rest of the world. It covers 322 occupations in 19 sectors and 163 countries with official earnings data, plus 19 more countries that only report a minimum wage. Every figure can be shown per month or per year, in US dollars, in PPP dollars (purchasing power), or in the country's own currency.
+An open, bilingual (Indonesian and English) dashboard for anyone who wants to know what a job pays in another country, how pay in one country compares with the rest of the world, and which jobs are most and least likely to be taken over by machines and AI by 2029. It covers 322 occupations in 19 sectors and 163 countries with official earnings data, plus 19 more countries that only report a minimum wage. Every pay figure can be shown per month or per year, in US dollars, in PPP dollars (purchasing power) or in the country's own currency.
 
-**[Open the dashboard](https://febrianggi.github.io/world-salary-map/)**
+- **Interactive dashboard (ID/EN):** https://gregopradana-ship-it.github.io/World-Salary-Map/
+- **Repository:** https://github.com/gregopradana-ship-it/World-Salary-Map
 
-![Dashboard overview: dithered world map of average monthly pay](docs/screenshot.png)
+![World Salary Map overview in English: dithered world map of average monthly pay](docs/screenshot-en.png)
 
-## Key findings
+## Why this analysis exists
+
+Salary comparisons online usually come from job adverts or self-reported surveys in a handful of rich countries. Official statistics cover far more countries, but only for broad occupation groups. At the same time, public debate about AI is full of confident claims such as "agriculture and health will never be replaced by AI" that are rarely checked against data.
+
+This repository combines official pay statistics with peer-reviewed measures of automation risk to answer five questions:
+
+1. What does each of 322 occupations pay in each of 163 countries, and how does that compare across continents?
+2. Which occupations have a high (> 70%) probability of being computerised, and does recent evidence from 2025 to 2035 back that up?
+3. Which occupations are unlikely to be replaced by AI by 2029, and what evidence supports that?
+4. Are public claims that whole sectors (agriculture, health, education, creative work) are safe from AI supported by data?
+5. How worried are workers in Indonesia and elsewhere, and do the public and AI experts agree?
+
+### Peer-reviewed literature foundation
+
+The AI part of the dashboard rests on eight articles in internationally indexed journals:
+
+- **Why a > 70% threshold and a probability per occupation:** Frey & Osborne (2017) estimate the probability of computerisation for 702 US occupations and label jobs above 0.70 as high risk, with a horizon of one to two decades from 2013, which covers 2029 ([Technological Forecasting and Social Change, 114, 254-280](https://doi.org/10.1016/j.techfore.2016.08.019)).
+- **Why generative AI is measured separately:** Eloundou et al. (2024) rate how much of each occupation's work large language models can speed up ([Science, 384(6702), 1306-1308](https://doi.org/10.1126/science.adj0998)). Their exposure measure complements Frey & Osborne, whose estimates predate generative AI.
+- **Why "high risk" is not read as "will disappear":** Arntz, Gregory & Zierahn (2017) show that occupation-level measures overstate risk compared with task-level ones ([Economics Letters, 159, 157-160](https://doi.org/10.1016/j.econlet.2017.07.001)). Autor (2015) explains why automation also complements human work ([Journal of Economic Perspectives, 29(3), 3-30](https://doi.org/10.1257/jep.29.3.3)), Acemoglu & Restrepo (2019) show that technology creates new tasks as it displaces old ones ([Journal of Economic Perspectives, 33(2), 3-30](https://doi.org/10.1257/jep.33.2.3)), and Brynjolfsson, Mitchell & Rock (2018) find that almost every occupation has some machine-learnable tasks but rarely all of them ([AEA Papers and Proceedings, 108, 43-47](https://doi.org/10.1257/pandp.20181019)).
+- **Why agriculture and health get their own context:** Marinoudi et al. (2019) show that robots and machinery, not generative AI, are what reshape field work in agriculture ([Biosystems Engineering, 184, 111-121](https://doi.org/10.1016/j.biosystemseng.2019.06.013)). Topol (2019) describes AI in medicine as support for reading images and clinical data while decisions and care stay with health workers ([Nature Medicine, 25(1), 44-56](https://doi.org/10.1038/s41591-018-0300-7)).
+
+## Main findings
+
+### Pay
 
 - Across the 153 countries with data from 2015 onward, the median of each country's **average monthly pay of employees is US$ 638**.
-- Continental medians run from **US$ 206 in Africa** (38 countries) to **US$ 2,629 in Europe** (40 countries), almost 13 times apart. North and Central America sit at US$ 896, Oceania US$ 731, South America US$ 563 and Asia US$ 501.
+- Continental medians run from **US$ 206 in Africa** to **US$ 2,629 in Europe**, almost 13 times apart. North and Central America sit at US$ 896, Oceania at US$ 731, South America at US$ 563 and Asia at US$ 501.
 - Medical specialists top the cross-country median estimates: cardiologists (US$ 3,294 a month), radiologists (US$ 3,016) and surgeons (US$ 2,986). Bakers (US$ 338), laundry workers (US$ 339) and housekeeping cleaners (US$ 354) are at the bottom.
 - The median **unadjusted gender pay gap** across countries is **16.7%**.
-- **Indonesia:** employees earned Rp 2.86 million a month on average in 2024 (ILO, from the national labour force survey); men Rp 3.09 million, women Rp 2.42 million, a 21.7% gap. Statistics Indonesia (BPS) reports Rp 3.42 million for August 2026.
-- Indonesia's **2027 provincial minimum wages** range from Rp 2,602,441 (Nusa Tenggara Timur) to Rp 6,136,941 (DKI Jakarta). In 26 of the 38 provinces the 2027 minimum is higher than the August 2026 national average wage.
+- **Indonesia:** employees earned Rp 2.86 million a month on average in 2024 (ILO, from the national labour force survey); men Rp 3.09 million, women Rp 2.42 million, a 21.7% gap. Statistics Indonesia (BPS) reports Rp 3.42 million for August 2026. The **2027 provincial minimum wages** range from Rp 2,602,441 (Nusa Tenggara Timur) to Rp 6,136,941 (DKI Jakarta), and in 26 of the 38 provinces the 2027 minimum is higher than the August 2026 national average wage.
 
-## What the dashboard contains
+### AI risk towards 2029
 
-| Tab | What it shows |
-|---|---|
-| **Ringkasan** (overview) | The headline figure for the selected area, a short summary sentence, a world map (**Rata-rata**, **Per pekerjaan** or **Upah minimum**), the highest- and lowest-paid occupations, pay by ISCO-08 occupation group, and medians by continent, country or sector |
-| **Pekerjaan** (occupations) | A table of all 322 occupations with search (Indonesian or English names), filters (**Sektor**, **Kelompok ISCO**, **Pendidikan (AS)**, **Tren & AI**), sorting and a **CSV** download. Click a row for the detail panel |
-| Detail panel | Description, ISCO-08 and SOC codes, the pay figure with its typical range, **Cara angka ini dihitung** (how the number was computed), **Perbandingan antarnegara** (cross-country comparison), **Data resmi acuan** (official US and UK distributions), US projections 2025–35, typical education and training, AI exposure, WEF trend tags and skills |
-| **Negara** (countries) | A sortable table of every country (average pay, minimum wage, minimum wage as a share of the average, gender gap, method), and a profile page per country |
-| **Sektor** (sectors) | 19 sector cards with the median pay of their occupations, the occupation list of the selected sector, and average pay by ISIC Rev.4 economic activity |
-| **Indonesia** | 2027 provincial minimum wages for 38 provinces against the BPS average wage, pay by occupation group and by sector in rupiah, and the 20 highest estimates |
-| **Metodologi & Sumber** | The estimation formula, limitations, sources and licences, and links to the data files |
+- **97 of the 319 matched occupations (30%) have a probability of computerisation above 70%.** They hold 40.8% of the 122 million US jobs in this catalogue. The highest are insurance underwriters, tax preparers, data entry keyers, telemarketers and cargo and freight agents (all 99%).
+- **25 of those 97 are backed by at least two recent signals** (a falling BLS 2025-35 projection, a WEF 2025 "declining" tag, or high AI exposure). Most are office, clerical and sales roles: data entry keyers, underwriters, telemarketers, legal secretaries, credit analysts, claims adjusters, bank tellers, bookkeeping clerks, cashiers, payroll clerks, secretaries, receptionists, accountants, paralegals and retail salespeople, among others. The full list is in [`data/export/risiko_ai_pekerjaan.csv`](data/export/risiko_ai_pekerjaan.csv).
+- **20 occupations pass all four AI-resilience tests** (probability < 30%, LLM exposure < 30%, BLS AI exposure low or moderate, and no projected US decline): surgeons, anesthesiologists, dentists, physician assistants, licensed practical nurses, optometrists, radiologic technologists, paramedics, construction supervisors, electricians, power-line installers, airline pilots, ship captains, chefs, firefighters, coaches, fitness instructors, hairdressers, skincare specialists and medical equipment repairers. What they share is physical work in unstructured places, quick decisions with safety stakes, or hands-on contact with people.
 
-The filter bar applies to every tab: **Benua** (continent), **Negara** (country), **Periode** (**Bulanan** monthly, **Tahunan** yearly) and **Mata uang** (**USD**, **PPP $**, or **Lokal** once a country is selected). **Salin tautan** copies a link that reopens the same view.
+### Are "AI-proof" sectors really AI-proof?
 
-## How to read the charts and indicators
+Each sector is scored on three separate signals from the median of its occupations: generative AI exposure, automation probability and labour demand to 2035. A claim is **supported** when at least two signals are good and none is bad, and **not supported** when at least two are bad. The table lists the sectors that Indonesian media headlines call safe from AI.
 
-- **Solid bars are official data; dotted (dithered) bars are model estimates.** The key above the bar charts repeats this, and badges such as **Resmi BLS**, **Resmi ONS**, **Estimasi** and **Median estimasi** label each figure in the detail panel.
-- **On the map, denser dots mean a higher value.** The seven levels are quantile groups of equal size within the area shown; hover over a country for its exact value, and click it to open its profile. Light grey means no data.
-- **Region figures are medians across countries** that have data from 2015 onward, not population-weighted averages.
-- The **P25 to P75** range is where the middle half of workers fall, taken from the US and UK distribution of the same occupation.
-- The **Data 20xx** badge gives the reference year of a country's survey; years before 2018 are flagged as old data.
-- **USD** uses the market exchange rate of the data year; **PPP $** (2021 purchasing power parity) is the better unit for comparing living standards.
-- On the Indonesia tab, the dashed line marks the BPS national average wage.
-- Every chart has a **Tabel** button that switches it to a plain table.
+| Sector | Headlines calling it safe (of 25) | Generative AI | Automation | Demand to 2035 | Verdict |
+|---|---:|---|---|---|---|
+| Health & Medicine | 11 | moderate (30%) | low (median 0.9%) | rising (US +11.4%) | **Supported** |
+| Media, Arts & Creative Industries | 11 | moderate (43%) | low (4%) | weakening (US +1.4%, WEF declining) | Partly true |
+| Education | 8 | moderate (37%) | low (1%) | rising (WEF growing) | **Supported** |
+| Engineering | 3 | high (46%) | low (3%) | rising (US +6.6%) | Partly true |
+| Law, Government & Security | 3 | moderate (36%) | low (26%) | weakening (US +1.7%, WEF declining) | Partly true |
+| Social & Religious Services | 3 | moderate (36%) | low (2%) | rising (US +9.1%) | **Supported** |
+| Agriculture, Forestry & Fishing | 2 | low (7%) | high (87%) | mixed (US -2.3%, WEF growing) | Partly true |
+| Information Technology & Digital | 1 | high (56%) | low (21%) | rising (US +7.9%) | Partly true |
+| Business, Management & Administration | 1 | high (50%) | moderate (39%) | weakening (US +0.8%, WEF declining) | **Not supported** |
+| Science & Research | 1 | high (52%) | low (7%) | rising (US +8.7%) | Partly true |
+| Personal Services & Cleaning | 1 | low (9%) | moderate (68%) | rising (US +3.5%) | **Supported** |
 
-## Data sources and updates
+The claim that agriculture will not be replaced by AI holds for generative AI, but field jobs are exposed to machinery: 6 of its 8 occupations are above 70%. Health is the clearest case of a sector the data back, with AI as an aid. The other eight sectors, including finance (not supported: 13 of 19 occupations above 70%), are shown in the dashboard.
 
-| Source | Used for | Licence |
+### Public sentiment
+
+- **Pew Research Center (2025):** the US public and AI experts largely agree about cashiers (73% and 73% expect fewer jobs within 20 years), but the public underrates the risk for truck drivers (33% against 62% of experts) and lawyers (23% against 38%) and worries more about teachers (43% against 31%).
+- **Ipsos AI Monitor 2026:** 56% of Indonesian workers expect AI to replace their current job within five years, against a 32-country average of 35%, yet 87% expect AI to change how they do their job.
+- **Indonesian media:** 18 of 25 headlines collected on 15 December 2026 call a job or sector safe from AI, 4 say it will change rather than disappear and 3 are mixed. A keyword classifier written in Python agrees with the manual coding on 84% of headlines.
+
+**What "towards 2029" means.** No study in an indexed journal gives a job-level probability for 2029 specifically. The dashboard uses Frey & Osborne probabilities, whose horizon covers 2029, and checks them against the most recent official evidence (BLS projections 2025-2035 and the WEF Future of Jobs Report 2025). A high probability is technical feasibility, not a layoff forecast.
+
+## How to read the dashboard
+
+The dashboard opens in the language of the browser. **ID / EN** in the top right switches the whole interface, including occupation names, descriptions and country names, and the choice is remembered. The moon button switches between light and dark themes, and **Copy link** copies a link that reopens the same view, language included.
+
+The filter bar applies to every tab: **Continent**, **Country**, **Period** (**Monthly**, **Yearly**) and **Currency** (**USD**, **PPP $**, or **Local** once a country is selected). Below the headline figure on **Overview**, three numbered steps explain how to use the page.
+
+| Tab | What it shows | How to use it |
 |---|---|---|
-| [ILOSTAT](https://ilostat.ilo.org/data/) (`EAR_EMTA_SEX_OCU_CUR_NB_A`, `EAR_EMTM_SEX_OCU_CUR_NB_A`, `EAR_EMTA_SEX_CUR_NB_A`, `EAR_EMTA_SEX_ECO_CUR_NB_A`, `EAR_INEE_CUR_NB_A`) | Mean and median monthly earnings by ISCO-08 group, by sex and by ISIC sector; latest national averages; minimum wages | CC BY 4.0 |
-| [BLS OEWS, May 2025](https://www.bls.gov/oes/) | Mean, median, percentiles and employment per occupation in the US | Public domain |
-| [BLS Employment Projections 2025–35](https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm) | Growth, annual openings, typical education and training | Public domain |
-| [BLS AI exposure categories](https://www.bls.gov/emp/publications/ai-exposure-categories.htm) | Relative exposure to AI (low to very high) | Public domain |
-| [ONS ASHE 2026 provisional, Table 14.7a](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14) | Annual pay of full-time employees per occupation (SOC 2020) in the UK | Open Government Licence v3.0 |
-| [WEF Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/) | Fastest growing and declining roles, 2025–2030 | Cited |
-| [BPS, Sakernas](https://www.bps.go.id/) | Indonesia's average wage (Aug 2025, May 2026, Aug 2026) | Cited |
-| [2027 provincial minimum wages](https://katadata.co.id/berita/industri/6b18ec5e7995c/dki-jakarta-pimpin-ump-2027-ini-daftar-upah-minimum-di-38-provinsi) | Governor decrees for 38 provinces, compiled by Katadata (9 Dec 2026) | Cited |
+| **Overview** | Headline pay for the selected area with a short summary, a world map, the highest- and lowest-paid occupations, pay by ISCO-08 occupation group, and medians by continent, country or sector | Switch the map between **Average**, **Per occupation** and **Minimum wage**. Click a country to open its profile, or **See the AI tab** to jump to the AI results. |
+| **Occupations** | All 322 occupations with pay, the P25-P75 range, the US outlook and an **AI risk** column (probability plus a **High risk** or **AI-resilient** tag) | Search in either language, filter by **Sector**, **ISCO group**, **Education (US)** and **AI & trends** (including **Automation risk > 70%** and **AI-resilient (4 tests)**), sort by any column, and download the table as **CSV**. Click a row for the detail panel. |
+| **AI & Future** | High-risk occupations with their recent signals, a scatter plot of automation against generative AI, the 20 AI-resilient occupations with their evidence, the sector claim check and public sentiment | Use **All > 70%** or **Backed by ≥ 2 signals** above the risk list. Click any bar, dot or card to open the occupation or the sector's occupation list. **Show the 8 other sectors not mentioned by the media** reveals the rest of the cards, and **See the 25 media headlines** lists the corpus with links. |
+| **Countries** | Every country with average pay, minimum wage, minimum wage as a share of the average, gender gap and method | Sort by any column and click a row for the country profile. |
+| **Sectors** | 19 sector cards with the median pay of their occupations and average pay by ISIC Rev.4 economic activity | Click a card to list its occupations against the area's average pay. |
+| **Indonesia** | 2027 provincial minimum wages for 38 provinces against the BPS average wage, pay by occupation group and sector in rupiah, and the 20 highest estimates | **See every occupation in rupiah** opens the Occupations tab for Indonesia in rupiah. |
+| **Method & Sources** | Method, limitations, data sources, references, glossary, downloads and licence | Use the links at the top to jump to a section. |
 
-To update: replace the files in `data/raw/` with newer releases using the same columns (documented at the top of `scripts/build_data.py`), then run `python scripts/build_data.py`. It rewrites `data/data.js` and every file in `data/export/`. `python scripts/verify_checksums.py` checks the per-row checksums of the raw files.
+The detail panel of an occupation shows pay with **How this number is computed**, an **AI & the future (towards 2029)** section with both measures, **Signs of decline** and **Signs of resilience**, a country comparison, the official US and UK distributions, the US outlook and requirements, and skills. Close it with the × button or `Esc`.
 
-## How to run it locally
+Reading tips:
 
-From the repository root:
+- **Solid fills are official data; dotted (dithered) fills are model estimates.** The key above the bar charts repeats this, and badges such as **Official BLS**, **Official ONS**, **Estimate** and **Median estimate** label each figure.
+- **On the map, denser dots mean a higher value.** The seven levels are equal-sized groups within the area shown. Hover over a country for its exact value; light grey means no data.
+- **In the AI scatter plot,** right means easier to automate with machines or routine software and up means more tasks that a language model can speed up. Filled blue dots are high risk, green rings are AI-resilient, grey dots are the rest, and the dashed lines mark 70% and 50%.
+- **In the public opinion chart,** the ring is the US public and the blue square the AI experts; the line between them shows how far apart they are.
+- Region figures are medians across countries with data from 2015 onward, not population-weighted averages.
+- Every chart has a **Table** button that switches it to a plain table.
+
+## Data and method
+
+### Data sources
+
+| Group | Source | Used for | Licence |
+|---|---|---|---|
+| Pay | [ILOSTAT](https://ilostat.ilo.org/data/) (`EAR_EMTA_SEX_OCU_CUR_NB_A`, `EAR_EMTM_SEX_OCU_CUR_NB_A`, `EAR_EMTA_SEX_CUR_NB_A`, `EAR_EMTA_SEX_ECO_CUR_NB_A`, `EAR_INEE_CUR_NB_A`) | Mean and median monthly earnings by ISCO-08 group, by sex and by ISIC sector; latest national averages; minimum wages | CC BY 4.0 |
+| Pay | [BLS OEWS, May 2025](https://www.bls.gov/oes/) | Mean, median, percentiles and employment per occupation in the US | Public domain |
+| Pay | [ONS ASHE 2026 provisional, Table 14.7a](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14) | Annual pay of full-time employees per occupation (SOC 2020) in the UK | Open Government Licence v3.0 |
+| Pay | [BPS, Sakernas](https://www.bps.go.id/) and [2027 provincial minimum wages](https://katadata.co.id/berita/industri/6b18ec5e7995c/dki-jakarta-pimpin-ump-2027-ini-daftar-upah-minimum-di-38-provinsi) | Indonesia's average wage (Aug 2025, May 2026, Aug 2026); governor decrees for 38 provinces, compiled by Katadata (9 Dec 2026) | Cited |
+| AI | [Frey & Osborne (2017)](https://doi.org/10.1016/j.techfore.2016.08.019) | Probability of computerisation for 702 occupations | Cited (paper appendix) |
+| AI | [Eloundou et al. (2024), GPTs-are-GPTs data](https://github.com/openai/GPTs-are-GPTs) | LLM exposure per occupation (beta, human raters) | MIT |
+| AI | [BLS Employment Projections 2025-35](https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm) and [BLS AI exposure categories](https://www.bls.gov/emp/publications/ai-exposure-categories.htm) | US growth, openings, typical education; relative AI exposure | Public domain |
+| AI | [WEF Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/) | Fastest growing and declining roles, 2025-2030 | Cited |
+| Public | [Pew Research Center (2025)](https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/) | US public (n = 5,410) and AI experts (n = 1,013) on which jobs AI will reduce | Cited |
+| Public | [Ipsos AI Monitor 2026](https://www.ipsos.com/en/ipsos-ai-monitor) | Workers in 32 countries (n = 23,532) on AI replacing or changing their job | Cited |
+| Public | [`data/raw/public_claims_media_id.csv`](data/raw/public_claims_media_id.csv) | 25 Indonesian online headlines about jobs and AI, with stance codes | Headlines and links only |
+| Map | [Natural Earth via world-atlas](https://github.com/topojson/world-atlas) | Country shapes (1:110m) | Public domain |
+
+The raw extracts sit in `data/raw/`. The ILO, BLS and ONS files carry a per-row checksum; 16 Frey & Osborne values were checked against the appendix of the published paper.
+
+### Pipeline summary
+
+Every step runs in Python with the standard library only, in [`scripts/build_data.py`](scripts/build_data.py) and [`scripts/ai_analysis.py`](scripts/ai_analysis.py):
+
+1. **Official pay data:** read ILOSTAT averages for the nine ISCO-08 groups, by sector and by sex, plus minimum wages, in local currency, US$ and PPP$.
+2. **Occupation estimates:** pay = the country's ISCO group average × the occupation's relative pay within its group (geometric mean of the US ratio from BLS and the UK ratio from ONS) × a damped sector premium (power 0.5, capped between 0.75 and 1.35). The US and UK views show BLS and ONS figures directly.
+3. **Year update:** when a country's occupation breakdown is older than its latest national average, values are scaled to the latest year only when annual growth is between -20% and +30%. The 14 countries without an occupation breakdown use the median group structure of comparable countries.
+4. **Area aggregation:** continent and world figures are medians across countries with data from 2015 onward.
+5. **Automation risk:** each occupation is matched to the 702 Frey & Osborne occupations through a hand-checked SOC 2018 crosswalk (several codes are averaged when one occupation maps to more than one). A probability above 0.70 is high risk. Recent signals: a falling BLS 2025-35 projection, a WEF 2025 declining tag, and high AI exposure (LLM beta ≥ 0.50 or a BLS category of high or very high).
+6. **AI resilience:** an occupation is AI-resilient when its probability is below 0.30, its LLM exposure (human raters) is below 0.30, its BLS AI category is low or moderate, and its projected US employment does not fall.
+7. **Sector claim check:** generative AI is low below 0.30, moderate up to 0.45 and high above that (median LLM exposure); automation is low below 0.30 and high when the median is at least 0.70 or at least half of the occupations are above 0.70; demand is rising at +2% or more, weakening below -2% when WEF has no growing roles, mixed below -2% when WEF has growing roles, and otherwise decided by whether WEF lists more growing or declining roles.
+8. **Public sentiment:** Pew and Ipsos figures are copied from the published reports into `data/raw/`. The 25 headlines were coded by hand (safe, changing, mixed, at risk), and a keyword classifier in `scripts/ai_analysis.py` re-codes them as a consistency check.
+
+## Limitations
+
+- Occupation pay estimates describe national averages for all employees, including small firms and rural areas, so they are usually lower than big-city job adverts.
+- Globally priced professions (pilots, medical specialists) tend to be underestimated in low- and middle-income countries.
+- Pay definitions (net or gross) and survey years differ between countries; data before 2018 is flagged as old.
+- Frey & Osborne probabilities measure technical feasibility, not how many jobs are actually lost. They date from 2013, before generative AI, with a horizon of one to two decades.
+- No indexed study gives a job-level probability for 2029 specifically. "Towards 2029" means Frey & Osborne probabilities (whose horizon covers 2029) checked against 2025-2035 evidence from BLS and WEF.
+- Occupation-level measures tend to overstate risk because tasks vary within an occupation (Arntz et al. 2017).
+- LLM exposure can mean help rather than replacement. A high value marks the tasks that change most.
+- All AI measures are built from US job tasks (O*NET). In Indonesia many jobs (agriculture, for example) use less machinery, so real automation may be slower.
+- The SOC 2018 to Frey & Osborne crosswalk sometimes uses combined codes; for example all medical specialists share one "Physicians and Surgeons" value. Three jobs (nursing assistant, solar PV installer, wind turbine technician) have no match.
+- Public views come from a US survey (Pew) and a 32-country online panel (Ipsos; the Indonesian sample is more urban and educated). The media corpus has only 25 headlines collected through a search engine and does not represent all public opinion.
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| ISCO-08 | The ILO's international standard classification of occupations (Indonesia: KBJI 2014). The dashboard uses its 9 major groups. |
+| SOC | Standard Occupational Classification, the occupation codes of the US (SOC 2018) and the UK (SOC 2020). |
+| Mean | Total pay divided by the number of workers; easily pulled up by very high salaries. |
+| Median | The middle value: half are above and half below. Region figures use the median across countries. |
+| P25 to P75 | The range that holds the middle half of workers (25th to 75th percentile). |
+| PPP $ (purchasing power parity) | International dollars that adjust for price differences between countries, so purchasing power can be compared. |
+| Minimum wage / UMP | The legal wage floor; in Indonesia it is set per province (UMP). |
+| Gender pay gap | The difference between men's and women's average pay divided by men's average, not adjusted for job or hours. |
+| Model estimate | A figure computed from official occupation-group data rather than surveyed for that job directly. Shown with a dotted fill. |
+| Relative factor | How a job's pay compares with the average of its ISCO group in the US and the UK. |
+| Sector premium | A small adjustment when the job's sector pays above or below the country average. |
+| Quantile | Splitting data into equally sized groups; the map uses 7 groups. |
+| Dithering | A dot-pattern technique that imitates shades with few colours. On the map, denser means higher; on bar charts, dots mean an estimate. |
+| Probability of computerisation | The probability (0 to 1) that a job's tasks could technically be done by computers or machines, from Frey & Osborne (2017). |
+| High risk (> 70%) | Jobs with a probability of computerisation above 0.70, the threshold Frey & Osborne use for high risk. |
+| LLM exposure (beta) | Share of a job's tasks that a large language model could speed up by at least 50% (Eloundou et al. 2024). Exposure is not replacement. |
+| AI exposure (BLS) | The official BLS category (Low to Very high) of how much AI could affect a job's tasks. |
+| AI-resilient | A job that passes four evidence tests at once: probability of computerisation < 0.30, LLM exposure < 0.30, BLS AI category Low/Moderate, and no projected decline. |
+| BLS projections 2025-35 | The official forecast of US job counts from 2025 to 2035. |
+| Future proof | A label for a sector or job expected to stay in demand; here it is tested with data, not assumed. |
+| Stance analysis | Grouping public statements as safe, changing, mixed or at risk; coded by hand and checked with keyword rules in Python. |
+
+## References
+
+1. Frey, C. B., & Osborne, M. A. (2017). The future of employment: How susceptible are jobs to computerisation? *Technological Forecasting and Social Change, 114*, 254-280. https://doi.org/10.1016/j.techfore.2016.08.019
+2. Eloundou, T., Manning, S., Mishkin, P., & Rock, D. (2024). GPTs are GPTs: Labor market impact potential of LLMs. *Science, 384*(6702), 1306-1308. https://doi.org/10.1126/science.adj0998
+3. Arntz, M., Gregory, T., & Zierahn, U. (2017). Revisiting the risk of automation. *Economics Letters, 159*, 157-160. https://doi.org/10.1016/j.econlet.2017.07.001
+4. Autor, D. H. (2015). Why are there still so many jobs? The history and future of workplace automation. *Journal of Economic Perspectives, 29*(3), 3-30. https://doi.org/10.1257/jep.29.3.3
+5. Acemoglu, D., & Restrepo, P. (2019). Automation and new tasks: How technology displaces and reinstates labor. *Journal of Economic Perspectives, 33*(2), 3-30. https://doi.org/10.1257/jep.33.2.3
+6. Brynjolfsson, E., Mitchell, T., & Rock, D. (2018). What can machines learn, and what does it mean for occupations and the economy? *AEA Papers and Proceedings, 108*, 43-47. https://doi.org/10.1257/pandp.20181019
+7. Marinoudi, V., Sørensen, C. G., Pearson, S., & Bochtis, D. (2019). Robotics and labour in agriculture. A context consideration. *Biosystems Engineering, 184*, 111-121. https://doi.org/10.1016/j.biosystemseng.2019.06.013
+8. Topol, E. J. (2019). High-performance medicine: The convergence of human and artificial intelligence. *Nature Medicine, 25*(1), 44-56. https://doi.org/10.1038/s41591-018-0300-7
+
+## Repository structure
+
+```text
+.
+├── index.html                      the dashboard page
+├── assets/
+│   ├── css/style.css               design tokens and layout (light and dark themes)
+│   ├── js/app.js                   dashboard logic and both languages (plain JavaScript)
+│   ├── fonts/                      Open Sans, Space Grotesk, IBM Plex Mono (self-hosted, OFL)
+│   └── vendor/                     d3 7.9.2, topojson-client 3.1.0, world-atlas 2.0.2 (1:110m)
+├── data/
+│   ├── data.js                     dataset used by the page (generated)
+│   ├── export/                     CSV and JSON downloads, including the AI risk and claim-check tables
+│   └── raw/                        extracts from the official sources, studies and surveys
+├── scripts/
+│   ├── build_data.py               builds data.js and the exports from data/raw
+│   ├── ai_analysis.py              automation risk, AI resilience, sector claim check, sentiment
+│   ├── catalog_rows.py             occupation catalogue: sector, ISCO-08 and SOC codes, names
+│   ├── catalog_text.py             Indonesian descriptions, skills, UK SOC 2020 mapping, WEF tags
+│   ├── catalog_text_en.py          English descriptions and labels
+│   ├── method_content.py           references, glossary and limitations (both languages)
+│   ├── make_standalone.py          single-file HTML build
+│   └── verify_checksums.py         checksum check for data/raw
+├── docs/
+│   ├── screenshot-en.png           English screenshot used in this README
+│   └── screenshot.png              Indonesian screenshot used in README.id.md
+└── LICENSE                         MIT License for the code
+```
+
+## How to reproduce and run locally
+
+Run all commands from the repository root. Python 3 is enough; no packages are needed.
+
+### 1. Open the dashboard
 
 ```bash
 python -m http.server 8000
-# then open http://localhost:8000
 ```
 
-To rebuild the data or make a single-file copy of the dashboard:
+Then open http://localhost:8000.
+
+### 2. Rebuild the data and the analysis
 
 ```bash
 python scripts/build_data.py          # data/raw -> data/data.js + data/export/
 python scripts/verify_checksums.py    # last line: SEMUA COCOK (all rows match)
-python scripts/make_standalone.py     # -> dist/peta-gaji-dunia.html
+python scripts/make_standalone.py     # optional: dist/peta-gaji-dunia.html, one file that works offline
 ```
 
-Python 3 is enough; no packages are needed.
+To update a source, replace its file in `data/raw/` with a newer release using the same columns (documented at the top of `scripts/build_data.py` and `scripts/ai_analysis.py`) and run the build again.
 
-## Repo structure
+### 3. Publish with GitHub Pages
 
-```
-index.html                   dashboard page
-assets/css/style.css         design tokens and layout (light and dark themes)
-assets/js/app.js             dashboard logic (plain JavaScript)
-assets/fonts/                Open Sans, Space Grotesk, IBM Plex Mono (self-hosted, OFL)
-assets/vendor/               d3 7.9.2, topojson-client 3.1.0, world-atlas 2.0.2 (1:110m)
-data/data.js                 dataset used by the page (generated)
-data/export/                 CSV and JSON downloads, including every country x occupation estimate
-data/raw/                    raw extracts from the official sources
-scripts/build_data.py        builds data.js and the exports from data/raw
-scripts/catalog_rows.py      occupation catalogue: sector, ISCO-08 and SOC codes, names
-scripts/catalog_text.py      descriptions, skills, UK SOC 2020 mapping, WEF tags, ISIC sectors
-scripts/make_standalone.py   single-file HTML build
-scripts/verify_checksums.py  checksum check for data/raw
-docs/screenshot.png          image used in this README
-```
+In the repository settings, open **Pages**, choose **Deploy from a branch**, then the `main` branch and the `/ (root)` folder. The page needs no build step on GitHub.
 
-## Technical notes
+## License
 
-**Estimation.** Official occupation-level pay exists in detail only for a few countries. For the others, ILOSTAT gives average monthly pay for the nine ISCO-08 major groups, and each occupation is estimated as:
-
-```
-pay(occupation, country) = country's average for the occupation's ISCO group (ILO)
-                           x the occupation's relative pay within its group
-                           x a damped sector premium
-
-relative pay   = geometric mean of (occupation pay / group mean) in the US (BLS) and the UK (ONS)
-sector premium = [(sector pay / national average in the country) / (same ratio in the US and UK)] ^ 0.5,
-                 capped between 0.75 and 1.35
-```
-
-The US and UK views show BLS and ONS figures directly. When a country's occupation breakdown is older than its latest national average, values are scaled to the latest year (only when annual growth is between -20% and +30%). The 14 countries without an occupation breakdown (for example Japan, China and New Zealand) use the median group structure of comparable countries, labelled "struktur estimasi".
-
-**Limitations.** Estimates describe national averages for all employees, including small firms and rural areas, so they are usually lower than job adverts in big cities. Globally priced professions (pilots, medical specialists) tend to be underestimated in low- and middle-income countries. Pay definitions (net or gross) and survey years differ between countries. Projections, education and AI exposure come from US data and describe the occupation in general.
-
-**Design.** The look follows the "dithered" design system from typeui.sh: one data colour on white, ordered (Bayer 4x4) dithering for the map levels and for estimated values, Space Grotesk for headings and headline numbers, Open Sans for text and IBM Plex Mono for figures. Text meets WCAG AA contrast in both themes, every control is keyboard reachable with a visible focus ring, buttons and form controls are at least 44 px tall on touch screens, and the page has no horizontal scrolling at 390 px.
-
-## Licence
-
-Code is MIT licensed (see `LICENSE`). Data keeps the licence of its source: ILOSTAT CC BY 4.0, BLS public domain, ONS Open Government Licence v3.0; WEF, BPS and minimum-wage figures are cited with their source. Fonts are under the SIL Open Font License and the libraries in `assets/vendor/` keep their own licences. When citing an estimate, write "World Salary Map (Peta Gaji Dunia), model estimate based on ILOSTAT, BLS OEWS and ONS ASHE".
+The code in this repository is released under the [MIT License](LICENSE). Data keeps the licence of its source: ILOSTAT CC BY 4.0, BLS public domain, ONS Open Government Licence v3.0, and the Eloundou et al. data MIT; Frey & Osborne, WEF, Pew, Ipsos, BPS and the minimum-wage figures are cited with their source. Fonts are under the SIL Open Font License and the libraries in `assets/vendor/` keep their own licences. When citing an estimate, write "World Salary Map (Peta Gaji Dunia), model estimate based on ILOSTAT, BLS OEWS, ONS ASHE, Frey & Osborne (2017) and Eloundou et al. (2024)".

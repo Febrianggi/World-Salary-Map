@@ -1,0 +1,9 @@
+# Ipsos AI Monitor 2026 (32 negara, n=23.532, 20 Mar-3 Apr 2026, hanya responden yang bekerja). Persen yang menilai "mungkin".
+iso3,country,replace_job_5y_pct,change_job_5y_pct
+ALL,Rata-rata 32 negara,35,62
+IDN,Indonesia,56,87
+THA,Thailand,64,77
+MYS,Malaysia,60,84
+SGP,Singapura,45,72
+JPN,Jepang,36,46
+USA,Amerika Serikat,25,55

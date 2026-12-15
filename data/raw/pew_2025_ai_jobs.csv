@@ -1,0 +1,10 @@
+# Pew Research Center (3 Apr 2025), How the U.S. Public and AI Experts View Artificial Intelligence, bab 3.
+# Persen yang menjawab AI akan membuat jumlah pekerjaan ini BERKURANG dalam 20 tahun. Publik AS n=5.410 (12-18 Agu 2024); pakar AI n=1.013 (14 Agu-31 Okt 2024).
+occupation_en,occupation_id,public_pct,experts_pct,catalog_ids
+Cashiers,Kasir,73,73,kasir
+Factory workers,Pekerja pabrik,67,60,perakit;buruh-pabrik
+Journalists,Jurnalis,59,60,jurnalis
+Software engineers,Insinyur perangkat lunak,48,50,software-developer
+Teachers,Guru,43,31,guru-sd;guru-smp;guru-sma
+Truck drivers,Sopir truk,33,62,sopir-truk
+Lawyers,Pengacara,23,38,pengacara

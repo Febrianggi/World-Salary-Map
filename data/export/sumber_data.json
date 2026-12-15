@@ -5,7 +5,12 @@
     "org": "International Labour Organization (ILO)",
     "url": "https://ilostat.ilo.org/data/",
     "license": "CC BY 4.0",
-    "use": "Rata-rata gaji bulanan per kelompok jabatan ISCO-08, per jenis kelamin, kurs USD/PPP/lokal (data tahun terbaru per negara)"
+    "use": "Rata-rata gaji bulanan per kelompok jabatan ISCO-08, per jenis kelamin, kurs USD/PPP/lokal (data tahun terbaru per negara)",
+    "useEn": "Average monthly pay by ISCO-08 occupation group and sex, in USD, PPP$ and local currency (latest year per country)",
+    "group": "pay",
+    "nameEn": "ILOSTAT: Average monthly earnings of employees by sex, occupation and currency (EAR_EMTA_SEX_OCU_CUR_NB_A)",
+    "orgEn": "International Labour Organization (ILO)",
+    "licenseEn": "CC BY 4.0"
   },
   {
     "id": "ilo-med",
@@ -13,7 +18,12 @@
     "org": "ILO",
     "url": "https://ilostat.ilo.org/data/",
     "license": "CC BY 4.0",
-    "use": "Median gaji per kelompok jabatan"
+    "use": "Median gaji per kelompok jabatan",
+    "useEn": "Median pay by occupation group",
+    "group": "pay",
+    "nameEn": "ILOSTAT: Median monthly earnings by sex, occupation and currency (EAR_EMTM_SEX_OCU_CUR_NB_A)",
+    "orgEn": "ILO",
+    "licenseEn": "CC BY 4.0"
   },
   {
     "id": "ilo-tot",
@@ -21,7 +31,12 @@
     "org": "ILO",
     "url": "https://ilostat.ilo.org/data/",
     "license": "CC BY 4.0",
-    "use": "Rata-rata total terbaru (pembaruan ke tahun terkini & negara tanpa rincian jabatan)"
+    "use": "Rata-rata total terbaru (pembaruan ke tahun terkini & negara tanpa rincian jabatan)",
+    "useEn": "Latest national averages (update to the latest year, countries without an occupation breakdown)",
+    "group": "pay",
+    "nameEn": "ILOSTAT: Average monthly earnings by sex and currency (EAR_EMTA_SEX_CUR_NB_A)",
+    "orgEn": "ILO",
+    "licenseEn": "CC BY 4.0"
   },
   {
     "id": "ilo-eco",
@@ -29,7 +44,12 @@
     "org": "ILO",
     "url": "https://ilostat.ilo.org/data/",
     "license": "CC BY 4.0",
-    "use": "Rata-rata gaji per sektor ISIC Rev.4"
+    "use": "Rata-rata gaji per sektor ISIC Rev.4",
+    "useEn": "Average pay by ISIC Rev.4 economic activity",
+    "group": "pay",
+    "nameEn": "ILOSTAT: Average monthly earnings by sex, economic activity and currency (EAR_EMTA_SEX_ECO_CUR_NB_A)",
+    "orgEn": "ILO",
+    "licenseEn": "CC BY 4.0"
   },
   {
     "id": "ilo-mw",
@@ -37,7 +57,12 @@
     "org": "ILO",
     "url": "https://ilostat.ilo.org/data/",
     "license": "CC BY 4.0",
-    "use": "Upah minimum bulanan"
+    "use": "Upah minimum bulanan",
+    "useEn": "Monthly minimum wage",
+    "group": "pay",
+    "nameEn": "ILOSTAT: Monthly minimum wage by currency (EAR_INEE_CUR_NB_A)",
+    "orgEn": "ILO",
+    "licenseEn": "CC BY 4.0"
   },
   {
     "id": "bls-oews",
@@ -45,7 +70,12 @@
     "org": "U.S. Bureau of Labor Statistics",
     "url": "https://www.bls.gov/oes/",
     "license": "Domain publik (Pemerintah AS)",
-    "use": "Gaji rata-rata, median, persentil & jumlah pekerja per pekerjaan di AS; dasar faktor relatif"
+    "use": "Gaji rata-rata, median, persentil & jumlah pekerja per pekerjaan di AS; dasar faktor relatif",
+    "useEn": "US mean, median, percentiles and employment per occupation; basis of the relative factor",
+    "group": "pay",
+    "nameEn": "BLS Occupational Employment and Wage Statistics (OEWS), May 2025 (released 15 May 2026)",
+    "orgEn": "U.S. Bureau of Labor Statistics",
+    "licenseEn": "Public domain (US Government)"
   },
   {
     "id": "bls-ep",
@@ -53,7 +83,12 @@
     "org": "U.S. Bureau of Labor Statistics",
     "url": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm",
     "license": "Domain publik",
-    "use": "Proyeksi pertumbuhan, lowongan per tahun, pendidikan & pelatihan tipikal (AS)"
+    "use": "Proyeksi pertumbuhan, lowongan per tahun, pendidikan & pelatihan tipikal (AS)",
+    "useEn": "US projected growth, annual openings, typical education and training",
+    "group": "ai",
+    "nameEn": "BLS Employment Projections 2025–35, Table 1.2 (released 27 Aug 2026)",
+    "orgEn": "U.S. Bureau of Labor Statistics",
+    "licenseEn": "Public domain"
   },
   {
     "id": "bls-ai",
@@ -61,7 +96,12 @@
     "org": "U.S. Bureau of Labor Statistics",
     "url": "https://www.bls.gov/emp/publications/ai-exposure-categories.htm",
     "license": "Domain publik",
-    "use": "Kategori paparan relatif terhadap AI (Rendah–Sangat tinggi)"
+    "use": "Kategori paparan relatif terhadap AI (Rendah–Sangat tinggi)",
+    "useEn": "Relative AI exposure category (Low to Very high)",
+    "group": "ai",
+    "nameEn": "BLS: AI ('SI') exposure categories, 2025–35 projections supplement",
+    "orgEn": "U.S. Bureau of Labor Statistics",
+    "licenseEn": "Public domain"
   },
   {
     "id": "ons-ashe",
@@ -69,7 +109,12 @@
     "org": "Office for National Statistics (Inggris)",
     "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
     "license": "Open Government Licence v3.0",
-    "use": "Gaji tahunan per pekerjaan (SOC 2020) di Inggris; faktor relatif kedua"
+    "use": "Gaji tahunan per pekerjaan (SOC 2020) di Inggris; faktor relatif kedua",
+    "useEn": "UK annual pay per occupation (SOC 2020); second relative factor",
+    "group": "pay",
+    "nameEn": "ONS Annual Survey of Hours and Earnings (ASHE) 2026 provisional, Table 14.7a (full-time employees)",
+    "orgEn": "Office for National Statistics (UK)",
+    "licenseEn": "Open Government Licence v3.0"
   },
   {
     "id": "wef",
@@ -77,7 +122,12 @@
     "org": "World Economic Forum",
     "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
     "license": "Dikutip sebagai referensi",
-    "use": "Tag tren pekerjaan global 2025–2030"
+    "use": "Tag tren pekerjaan global 2025–2030",
+    "useEn": "Global job trend tags 2025-2030",
+    "group": "ai",
+    "nameEn": "World Economic Forum: Future of Jobs Report 2025",
+    "orgEn": "World Economic Forum",
+    "licenseEn": "Cited as reference"
   },
   {
     "id": "bps",
@@ -85,7 +135,12 @@
     "org": "Badan Pusat Statistik",
     "url": "https://www.bps.go.id/",
     "license": "Dikutip sebagai referensi",
-    "use": "Sorotan Indonesia"
+    "use": "Sorotan Indonesia",
+    "useEn": "Indonesia spotlight",
+    "group": "pay",
+    "nameEn": "BPS (Statistics Indonesia), Sakernas: average wage of employees",
+    "orgEn": "Statistics Indonesia (BPS)",
+    "licenseEn": "Cited as reference"
   },
   {
     "id": "ump",
@@ -93,7 +148,12 @@
     "org": "Pemerintah provinsi",
     "url": "https://katadata.co.id/berita/industri/6b18ec5e7995c/dki-jakarta-pimpin-ump-2027-ini-daftar-upah-minimum-di-38-provinsi",
     "license": "Dikutip sebagai referensi",
-    "use": "Upah minimum provinsi Indonesia"
+    "use": "Upah minimum provinsi Indonesia",
+    "useEn": "Indonesian provincial minimum wages",
+    "group": "pay",
+    "nameEn": "UMP 2027: governor decrees of 38 provinces (compiled by Katadata, 9 Dec 2026)",
+    "orgEn": "Provincial governments",
+    "licenseEn": "Cited as reference"
   },
   {
     "id": "geo",
@@ -101,6 +161,76 @@
     "org": "Natural Earth / open-source",
     "url": "https://github.com/topojson/world-atlas",
     "license": "Domain publik / ISC / MIT / GPL-3 (alat build)",
-    "use": "Peta, nama negara (Bahasa Indonesia), pengelompokan benua (UN M49)"
+    "use": "Peta, nama negara (Bahasa Indonesia), pengelompokan benua (UN M49)",
+    "useEn": "Map, country names, continent grouping (UN M49)",
+    "group": "map",
+    "nameEn": "Natural Earth via world-atlas (TopoJSON 1:110m), d3.js, i18n-iso-countries, country_converter",
+    "orgEn": "Natural Earth / open-source",
+    "licenseEn": "Public domain / ISC / MIT / GPL-3 (build tools)"
+  },
+  {
+    "id": "fo",
+    "group": "ai",
+    "name": "Frey & Osborne (2017), The future of employment, Technological Forecasting and Social Change 114",
+    "org": "University of Oxford",
+    "url": "https://doi.org/10.1016/j.techfore.2016.08.019",
+    "license": "Dikutip (data lampiran makalah)",
+    "use": "Peluang komputerisasi 702 pekerjaan; ambang risiko tinggi > 0,70",
+    "useEn": "Probability of computerisation for 702 occupations; high-risk threshold > 0.70",
+    "nameEn": "Frey & Osborne (2017), The future of employment, Technological Forecasting and Social Change 114",
+    "orgEn": "University of Oxford",
+    "licenseEn": "Cited (paper appendix data)"
+  },
+  {
+    "id": "eloundou",
+    "group": "ai",
+    "name": "Eloundou dkk. (2024), GPTs are GPTs, Science 384(6702)",
+    "org": "OpenAI, University of Pennsylvania",
+    "url": "https://github.com/openai/GPTs-are-GPTs",
+    "license": "MIT (data)",
+    "use": "Paparan LLM per pekerjaan (beta, penilai manusia)",
+    "useEn": "LLM exposure per occupation (beta, human raters)",
+    "nameEn": "Eloundou et al. (2024), GPTs are GPTs, Science 384(6702)",
+    "orgEn": "OpenAI, University of Pennsylvania",
+    "licenseEn": "MIT (data)"
+  },
+  {
+    "id": "pew",
+    "group": "public",
+    "name": "Pew Research Center (2025), How the U.S. Public and AI Experts View Artificial Intelligence",
+    "org": "Pew Research Center",
+    "url": "https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/",
+    "license": "Dikutip",
+    "use": "Persepsi publik AS dan pakar AI tentang pekerjaan yang akan berkurang",
+    "useEn": "US public and AI expert views on which jobs will shrink",
+    "nameEn": "Pew Research Center (2025), How the U.S. Public and AI Experts View Artificial Intelligence",
+    "orgEn": "Pew Research Center",
+    "licenseEn": "Cited"
+  },
+  {
+    "id": "ipsos",
+    "group": "public",
+    "name": "Ipsos AI Monitor 2026 (32 negara)",
+    "org": "Ipsos",
+    "url": "https://www.ipsos.com/en/ipsos-ai-monitor",
+    "license": "Dikutip",
+    "use": "Persepsi pekerja: AI akan mengganti atau mengubah pekerjaan dalam 5 tahun",
+    "useEn": "Workers' views: AI will replace or change their job within 5 years",
+    "nameEn": "Ipsos AI Monitor 2026 (32 countries)",
+    "orgEn": "Ipsos",
+    "licenseEn": "Cited"
+  },
+  {
+    "id": "media",
+    "group": "public",
+    "name": "Korpus klaim media daring Indonesia (25 judul, dikumpulkan 15 Des 2026)",
+    "org": "Media daring Indonesia",
+    "url": "data/raw/public_claims_media_id.csv",
+    "license": "Judul dan tautan saja",
+    "use": "Klaim publik bahwa sektor tertentu tidak tergantikan AI",
+    "useEn": "Public claims that certain sectors cannot be replaced by AI",
+    "nameEn": "Corpus of Indonesian online media claims (25 headlines, collected 15 Dec 2026)",
+    "orgEn": "Indonesian online media",
+    "licenseEn": "Headlines and links only"
   }
 ]

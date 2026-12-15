@@ -43,6 +43,9 @@ EXP = os.path.join(OUT, "export")
 sys.path.insert(0, HERE)
 import catalog_rows  # noqa: E402
 import catalog_text  # noqa: E402
+import catalog_text_en  # noqa: E402
+import ai_analysis  # noqa: E402
+import method_content  # noqa: E402
 
 BUILD_DATE = datetime.date.today().isoformat()
 
@@ -186,7 +189,7 @@ def country_base(iso3):
         "iso3": iso3, "iso2": m.get("a2"), "num": m.get("num"),
         "name": NAME_FIX.get(iso3) or m.get("idShort") or m.get("id") or reg.get("name_en") or iso3,
         "nameEn": m.get("en") or reg.get("name_en") or iso3,
-        "cont": ck, "reg": REGION_ID.get(unreg, unreg), "cur": m.get("cur"),
+        "cont": ck, "reg": REGION_ID.get(unreg, unreg), "regEn": unreg, "cur": m.get("cur"),
         "pt": m.get("c"), "in110": bool(m.get("in110")),
     }
 
@@ -521,6 +524,11 @@ for g in range(1, 10):
         if o["g"] == g and not o["lo"]:
             o["lo"], o["hi"], o["rangeDefault"] = round(dlo, 4), round(dhi, 4), True
 
+# risiko AI, ketahanan, dan uji klaim publik (lihat scripts/ai_analysis.py)
+AI_STUDY = ai_analysis.enrich(occupations, [k for k, _, _ in SECTORS])
+for o in occupations:
+    o["descEn"] = catalog_text_en.DESC_EN[o["id"]]
+
 # --------------------------------------------------------------------------------------
 # 4) Indonesia
 # --------------------------------------------------------------------------------------
@@ -577,6 +585,62 @@ SOURCES = [
      "use": "Peta, nama negara (Bahasa Indonesia), pengelompokan benua (UN M49)"},
 ]
 
+USE_EN = {
+    "ilo-occ": "Average monthly pay by ISCO-08 occupation group and sex, in USD, PPP$ and local currency (latest year per country)",
+    "ilo-med": "Median pay by occupation group", "ilo-tot": "Latest national averages (update to the latest year, countries without an occupation breakdown)",
+    "ilo-eco": "Average pay by ISIC Rev.4 economic activity", "ilo-mw": "Monthly minimum wage",
+    "bls-oews": "US mean, median, percentiles and employment per occupation; basis of the relative factor",
+    "bls-ep": "US projected growth, annual openings, typical education and training",
+    "bls-ai": "Relative AI exposure category (Low to Very high)",
+    "ons-ashe": "UK annual pay per occupation (SOC 2020); second relative factor",
+    "wef": "Global job trend tags 2025-2030", "bps": "Indonesia spotlight", "ump": "Indonesian provincial minimum wages",
+    "geo": "Map, country names, continent grouping (UN M49)",
+}
+GROUP = {"ilo-occ": "pay", "ilo-med": "pay", "ilo-tot": "pay", "ilo-eco": "pay", "ilo-mw": "pay", "bls-oews": "pay", "ons-ashe": "pay",
+         "bps": "pay", "ump": "pay", "bls-ep": "ai", "bls-ai": "ai", "wef": "ai", "geo": "map"}
+for s_ in SOURCES:
+    s_["useEn"] = USE_EN[s_["id"]]
+    s_["group"] = GROUP[s_["id"]]
+SOURCES += [
+    {"id": "fo", "group": "ai", "name": "Frey & Osborne (2017), The future of employment, Technological Forecasting and Social Change 114",
+     "org": "University of Oxford", "url": "https://doi.org/10.1016/j.techfore.2016.08.019", "license": "Dikutip (data lampiran makalah)",
+     "use": "Peluang komputerisasi 702 pekerjaan; ambang risiko tinggi > 0,70", "useEn": "Probability of computerisation for 702 occupations; high-risk threshold > 0.70"},
+    {"id": "eloundou", "group": "ai", "name": "Eloundou dkk. (2024), GPTs are GPTs, Science 384(6702)",
+     "org": "OpenAI, University of Pennsylvania", "url": "https://github.com/openai/GPTs-are-GPTs", "license": "MIT (data)",
+     "use": "Paparan LLM per pekerjaan (beta, penilai manusia)", "useEn": "LLM exposure per occupation (beta, human raters)"},
+    {"id": "pew", "group": "public", "name": "Pew Research Center (2025), How the U.S. Public and AI Experts View Artificial Intelligence",
+     "org": "Pew Research Center", "url": "https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/",
+     "license": "Dikutip", "use": "Persepsi publik AS dan pakar AI tentang pekerjaan yang akan berkurang", "useEn": "US public and AI expert views on which jobs will shrink"},
+    {"id": "ipsos", "group": "public", "name": "Ipsos AI Monitor 2026 (32 negara)",
+     "org": "Ipsos", "url": "https://www.ipsos.com/en/ipsos-ai-monitor", "license": "Dikutip",
+     "use": "Persepsi pekerja: AI akan mengganti atau mengubah pekerjaan dalam 5 tahun", "useEn": "Workers' views: AI will replace or change their job within 5 years"},
+    {"id": "media", "group": "public", "name": "Korpus klaim media daring Indonesia (25 judul, dikumpulkan 15 Des 2026)",
+     "org": "Media daring Indonesia", "url": "data/raw/public_claims_media_id.csv", "license": "Judul dan tautan saja",
+     "use": "Klaim publik bahwa sektor tertentu tidak tergantikan AI", "useEn": "Public claims that certain sectors cannot be replaced by AI"},
+]
+# Label bahasa Inggris untuk teks sumber yang berbahasa Indonesia.
+NAME_EN = {
+    "bls-oews": "BLS Occupational Employment and Wage Statistics (OEWS), May 2025 (released 15 May 2026)",
+    "bls-ep": "BLS Employment Projections 2025–35, Table 1.2 (released 27 Aug 2026)",
+    "bls-ai": "BLS: AI ('SI') exposure categories, 2025–35 projections supplement",
+    "ons-ashe": "ONS Annual Survey of Hours and Earnings (ASHE) 2026 provisional, Table 14.7a (full-time employees)",
+    "bps": "BPS (Statistics Indonesia), Sakernas: average wage of employees",
+    "ump": "UMP 2027: governor decrees of 38 provinces (compiled by Katadata, 9 Dec 2026)",
+    "eloundou": "Eloundou et al. (2024), GPTs are GPTs, Science 384(6702)",
+    "ipsos": "Ipsos AI Monitor 2026 (32 countries)",
+    "media": "Corpus of Indonesian online media claims (25 headlines, collected 15 Dec 2026)",
+}
+ORG_EN = {"ons-ashe": "Office for National Statistics (UK)", "bps": "Statistics Indonesia (BPS)", "ump": "Provincial governments",
+          "media": "Indonesian online media"}
+LIC_EN = {"Domain publik (Pemerintah AS)": "Public domain (US Government)", "Domain publik": "Public domain",
+          "Dikutip sebagai referensi": "Cited as reference", "Dikutip (data lampiran makalah)": "Cited (paper appendix data)",
+          "Dikutip": "Cited", "Judul dan tautan saja": "Headlines and links only",
+          "Domain publik / ISC / MIT / GPL-3 (alat build)": "Public domain / ISC / MIT / GPL-3 (build tools)"}
+for s_ in SOURCES:
+    s_["nameEn"] = NAME_EN.get(s_["id"], s_["name"])
+    s_["orgEn"] = ORG_EN.get(s_["id"], s_["org"])
+    s_["licenseEn"] = LIC_EN.get(s_["license"], s_["license"])
+
 # --------------------------------------------------------------------------------------
 # 6) Tulis keluaran
 # --------------------------------------------------------------------------------------
@@ -593,6 +657,14 @@ data = {
     "sectors": [{"key": k, "name": n, "isic": s} for k, n, s in SECTORS],
     "skills": catalog_text.SKILLS, "edu": EDU, "exper": EXPER, "train": TRAIN, "ai": AI, "wef": WEF_LABEL,
     "continents": CONT, "countries": clist, "occupations": occupations, "indonesia": indonesia, "sources": SOURCES,
+    "en": {"groups": catalog_text_en.GROUPS_EN, "isic": catalog_text_en.ISIC_EN, "sectors": catalog_text_en.SECTORS_EN,
+           "skills": catalog_text_en.SKILLS_EN, "edu": catalog_text_en.EDU_EN, "exper": catalog_text_en.EXPER_EN,
+           "train": catalog_text_en.TRAIN_EN, "ai": catalog_text_en.AI_EN, "wef": catalog_text_en.WEF_EN,
+           "continents": catalog_text_en.CONT_EN, "regions": catalog_text_en.REGION_EN},
+    "aiStudy": AI_STUDY,
+    "references": method_content.REFERENCES,
+    "glossary": [{"id": a, "en": b, "defId": c, "defEn": d} for a, b, c, d in method_content.GLOSSARY],
+    "limitations": [{"id": a, "en": b} for a, b in method_content.LIMITATIONS],
 }
 os.makedirs(EXP, exist_ok=True)
 with open(os.path.join(OUT, "data.js"), "w", encoding="utf-8") as f:
@@ -652,6 +724,23 @@ for c in clist:
 write_csv("estimasi_gaji_bulanan_usd.csv",
           ["iso3", "negara", "id_pekerjaan", "pekerjaan", "estimasi_rata2_bulanan_usd", "rentang_bawah_p25", "rentang_atas_p75",
            "tahun_referensi", "metode"], est_rows)
+
+CLASS_ID = {"high": "risiko tinggi (> 0,70)", "resilient": "tahan AI", "low": "risiko rendah", "mid": "risiko sedang", "na": "tanpa padanan"}
+write_csv("risiko_ai_pekerjaan.csv",
+          ["id", "pekerjaan", "pekerjaan_en", "sektor", "soc2018", "kode_frey_osborne", "peluang_komputerisasi_fo2017",
+           "paparan_llm_beta_eloundou2024", "kategori_ai_bls", "proyeksi_as_2025_35_pct", "tag_wef", "kelas",
+           "bukti_turun_proyeksi_wef_paparan", "bukti_tahan_fo_llm_bls_proyeksi"],
+          [[o["id"], o["name"], o["en"], o["sector"], o["soc"], ";".join(o["foSoc"]), o["fo"] if o["fo"] is not None else "",
+            o["llm"] if o["llm"] is not None else "", AI.get(o.get("ai") or "", ""), (o.get("ep") or {}).get("pct", ""),
+            ";".join(o["wef"]), CLASS_ID[o["aiClass"]], "".join(map(str, o["aiEvDown"])), "".join(map(str, o["aiEvUp"]))]
+           for o in occupations])
+write_csv("uji_klaim_sektor.csv",
+          ["sektor", "jumlah_pekerjaan", "median_peluang_fo", "porsi_fo_di_atas_0_70", "median_paparan_llm", "pertumbuhan_as_2025_35_pct",
+           "pekerjaan_tumbuh_wef", "pekerjaan_turun_wef", "jumlah_tahan_ai", "jumlah_risiko_tinggi", "klaim_aman_di_media", "kesimpulan"],
+          [[x["key"], x["n"], x["medFo"], x["shareHigh"], x["medLlm"], x["growth"], x["wefGrow"], x["wefDecline"], x["nResilient"],
+            x["nHigh"], x["claims"], x["verdict"]] for x in AI_STUDY["sectors"]])
+write_csv("klaim_media.csv", ["tanggal", "media", "judul", "url", "sektor", "sikap_manual", "sikap_aturan_kata"],
+          [[m["date"], m["outlet"], m["title"], m["url"], ";".join(m["sectors"]), m["stance"], m["auto"]] for m in AI_STUDY["media"]["items"]])
 
 with open(os.path.join(EXP, "sumber_data.json"), "w", encoding="utf-8") as f:
     json.dump(SOURCES, f, ensure_ascii=False, indent=2)
