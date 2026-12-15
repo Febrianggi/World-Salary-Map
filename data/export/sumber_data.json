@@ -232,5 +232,57 @@
     "nameEn": "Corpus of Indonesian online media claims (25 headlines, collected 15 Dec 2026)",
     "orgEn": "Indonesian online media",
     "licenseEn": "Headlines and links only"
+  },
+  {
+    "id": "oews21",
+    "group": "ai",
+    "name": "BLS OEWS Mei 2021 (nasional), via data repositori GPTs-are-GPTs",
+    "org": "U.S. Bureau of Labor Statistics",
+    "url": "https://github.com/openai/GPTs-are-GPTs",
+    "license": "Domain publik (BLS); salinan MIT",
+    "use": "Jumlah pekerja dan upah median 2021 per pekerjaan: titik awal target model ramalan (2021 ke 2025)",
+    "useEn": "2021 employment and median wage per occupation: the starting point of the forecast model's target (2021 to 2025)",
+    "nameEn": "BLS OEWS May 2021 (national), via the GPTs-are-GPTs repository data",
+    "orgEn": "U.S. Bureau of Labor Statistics",
+    "licenseEn": "Public domain (BLS); MIT copy"
+  },
+  {
+    "id": "onet",
+    "group": "ai",
+    "name": "O*NET Work Context (via data repositori GPTs-are-GPTs)",
+    "org": "USDOL/ETA (O*NET)",
+    "url": "https://www.onetcenter.org/database.html",
+    "license": "CC BY 4.0",
+    "use": "Tingkat otomatisasi, ketelitian, tugas berulang, dan keterstrukturan kerja sebagai fitur model",
+    "useEn": "Degree of automation, exactness, repetition and structured work as model features",
+    "nameEn": "O*NET Work Context (via the GPTs-are-GPTs repository data)",
+    "orgEn": "USDOL/ETA (O*NET)",
+    "licenseEn": "CC BY 4.0"
+  },
+  {
+    "id": "ilo-emp",
+    "group": "ai",
+    "name": "ILOSTAT: Employment by sex and occupation (EMP_TEMP_SEX_OC2_NB_A, EMP_TEMP_SEX_OCU_NB_A)",
+    "org": "ILO",
+    "url": "https://ilostat.ilo.org/data/",
+    "license": "CC BY 4.0",
+    "use": "Jumlah pekerja per kelompok jabatan ISCO-08 per negara: model panel negara dan porsi pekerja berisiko",
+    "useEn": "Employment by ISCO-08 occupation group per country: the country panel model and the share of workers at risk",
+    "nameEn": "ILOSTAT: Employment by sex and occupation (EMP_TEMP_SEX_OC2_NB_A, EMP_TEMP_SEX_OCU_NB_A)",
+    "orgEn": "ILO",
+    "licenseEn": "CC BY 4.0"
+  },
+  {
+    "id": "tz",
+    "group": "map",
+    "name": "IANA tz database (zone.tab)",
+    "org": "IANA",
+    "url": "https://www.iana.org/time-zones",
+    "license": "Domain publik",
+    "use": "Menebak negara pengunjung dari zona waktu browser (tanpa mengirim data ke mana pun)",
+    "useEn": "Guessing the visitor's country from the browser time zone (no data is sent anywhere)",
+    "nameEn": "IANA tz database (zone.tab)",
+    "orgEn": "IANA",
+    "licenseEn": "Public domain"
   }
 ]

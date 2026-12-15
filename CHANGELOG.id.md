@@ -1,0 +1,179 @@
+# Catatan Perubahan
+
+[English](CHANGELOG.md) · **Bahasa Indonesia**
+
+Riwayat perubahan per commit beserta daftar berkas yang berubah di repositori ini (terbaru di atas).
+
+Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti nama
+
+## Daftar Isi
+
+- [2026-12-15: Meramal peluang tergeser 2029, menambah halaman depan dan tab Negara Anda](#2026-12-15-meramal-peluang-tergeser-2029-menambah-halaman-depan-dan-tab-negara-anda)
+- [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
+- [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
+- [`84c0832` (2026-12-15): Unggahan awal World-Salary-Map](#84c0832-2026-12-15-unggahan-awal-world-salary-map)
+
+---
+
+## 2026-12-15: Meramal peluang tergeser 2029, menambah halaman depan dan tab Negara Anda
+
+Tampilan 2029 kini berupa ramalan, bukan lagi ambang dari studi lama. Regresi logistik ridge mempelajari pekerjaan AS mana yang porsinya dalam lapangan kerja turun antara 2021 dan 2025, lalu meramal peluang porsi tiap pekerjaan turun antara 2025 dan 2029; model kedua pada data ILO menyesuaikan peluang itu dengan tingkat upah tiap negara. Situs ini mendapat halaman depan yang menjawab "Sebagai [pekerjaan] di [negara]" dalam satu kalimat, dashboard pindah ke `/dashboard/`, tab pindah ke rel di kanan dengan ikon, dan seluruh tampilan digambar ulang sebagai kaca buram dengan palet baru Midnight Cyan, dengan warna lime khusus untuk semua hal tentang 2029.
+
+### Ringkasan perubahan
+
+- **Ramalan 2029 (`scripts/forecast_model.py`):** regresi logistik ridge (hanya pustaka standar, dihitung dengan iteratively reweighted least squares) pada 321 pekerjaan AS dengan sepuluh fitur: peluang komputerisasi, paparan LLM, paparan AI BLS, empat skala konteks kerja O*NET, upah relatif, pendidikan tipikal, dan kontrol pemulihan pandemi. Model ini dibandingkan dengan peluang komputerisasi saja dan gradient boosting lewat validasi silang berulang (AUC 0,688 berbanding 0,639 dan 0,621), diuji terhadap proyeksi BLS 2025-35 (AUC 0,668), dan laju dasarnya digeser ke prospek 2025-35 dengan koreksi prior King & Zeng. 16 dari 322 pekerjaan mencapai 70% atau lebih pada model dasar AS.
+- **Penyesuaian per negara:** regresi logistik ridge kedua pada 2.192 pasangan negara × subkelompok ISCO dari 83 negara (data jumlah pekerja ILO) menemukan bahwa pekerjaan yang mudah diotomatisasi lebih cepat tergeser di negara berupah tinggi (interaksi 0,14, selang bootstrap 90% 0,08 sampai 0,22). Hanya suku upahnya yang menggeser peluang sebuah pekerjaan dari model AS, memakai paparan pekerjaan itu sendiri, dan di negara berupah rendah geserannya dibatasi agar bisa menghapus pengaruh otomatisasi tetapi tidak membaliknya. Tiap negara juga mendapat rata-rata peluang tertimbang jumlah pekerja dan porsi pekerja di pekerjaan berisiko tinggi.
+- **Tab AI mengikuti negara terpilih:** tab **AI & Masa Depan 2029** dibuka dengan jumlah pekerjaan berpeluang 70% atau lebih di negara terpilih (atau model dasar AS), daftar berperingkat dengan **20 teratas**, **70% atau lebih**, dan **Semua**, serta kartu baru **Cara model meramalkan 2029** berisi skor dan koefisien model. Daftar 70% yang lama tetap ada sebagai **Risiko teknis**.
+- **Tab Negara Anda:** tab **Indonesia** kini menjadi **Negara Anda** (**Your Country** dalam bahasa Inggris). Isinya merangkum satu negara dari semua tab: gaji, peringkat daya beli, selisih gaji pria dan wanita, upah minimum, **2029 di [negara]** dengan pekerjaan yang paling dan paling kecil kemungkinannya tergeser, gaji tertinggi dan terendah, gaji per kelompok dan sektor, serta pendapat pekerja di negara itu. Indonesia tetap mendapat UMP 2027 per provinsi. Tautan lama `#t=indonesia` membuka tab baru ini.
+- **Deteksi negara:** negara ditebak dari zona waktu perangkat (`zone.tab` IANA, dibaca tanpa internet), dan **Pakai lokasi saya** meminta posisi dari browser lalu mencocokkannya dengan bentuk negara di dalam halaman. Tidak ada data yang dikirim ke server mana pun.
+- **Sorotan 2029:** lencana lime **2029**, kartu bernuansa lime, dan garis acuan 70% berwarna lime menandai semua angka 2029; merah menandai pekerjaan berpeluang 70% atau lebih. Peluang ditampilkan dengan satu desimal, sehingga 69,7% tidak lagi terbaca 70%.
+- **Halaman depan (`index.html`, `assets/css/landing.css`, `assets/js/landing.js`):** kalimat besar dengan dua pilihan, **Sebagai [pekerjaan] di [negara]**, dijawab dengan perkiraan gaji dalam mata uang lokal dan peluang tergeser hingga 2029, peringkatnya di negara itu, dan meteran dengan garis 70%, di atas peta dunia yang menandai negara terpilih. Setelahnya ada tiga temuan (pekerjaan paling rawan di negara terpilih, gaji per benua, dan apakah pertanian aman dari AI) serta tiga langkah **Dari data ke ramalan**. Bahasa dan tema dipakai bersama dashboard, dan tautan lama yang membawa tampilan dashboard di alamatnya (misalnya `#t=ai`) diteruskan ke `dashboard/`.
+- **Rel tab dan favicon:** tab pindah ke rel menempel di kanan dengan satu ikon per tab, dan menjadi bilah bawah di ponsel. Favicon baru berupa bola dunia cyan dengan titik lime.
+- **Glassmorphism, Midnight Cyan:** panel kaca buram dengan cadangan warna solid, tema terang dan gelap di atas gradasi biru malam ke kabut, cyan untuk data, lime untuk 2029, merah untuk risiko. Peta memakai tujuh tingkat warna, bukan pola titik; isian titik kini hanya menandai estimasi pada batang grafik.
+- **Perbaikan keterbacaan:** warna paling muda di peta tidak lagi mirip "tidak ada data", kotak upah minimum Indonesia menyebut bahwa angkanya UMP DKI Jakarta, dan semua tombol serta tautan memenuhi target sentuh 44 px.
+- **Data dan unduhan:** berkas mentah baru untuk BLS OEWS 2021, konteks kerja O*NET, jumlah pekerja ILO per jabatan, dan zona waktu; dua unduhan baru, `ramalan_2029_pekerjaan.csv` dan `paparan_negara_2029.csv`; empat rujukan, sembilan istilah glosarium, dan dua batasan baru di tab Metodologi.
+- **Dokumentasi:** kedua README menjelaskan ramalan, kinerja dan batasannya, halaman depan, dan tab baru; catatan perubahan ini dimulai di sini dan mencakup semua commit sebelumnya.
+
+### Berkas berubah (26)
+
+- `A` `CHANGELOG.md`: Catatan perubahan bahasa Inggris, berisi semua commit sejak unggahan pertama.
+- `A` `CHANGELOG.id.md`: Catatan perubahan ini dalam bahasa Indonesia.
+- `M` `README.md`: Ditulis ulang seputar ramalan 2029: temuan baru, kinerja model, panduan halaman depan dan tab, sumber, batasan, glosarium, rujukan, dan struktur repositori.
+- `M` `README.id.md`: Perubahan yang sama dalam bahasa Indonesia.
+- `M` `index.html`: Kini halaman depan dengan kalimat "Sebagai [pekerjaan] di [negara]"; dashboard pindah ke `dashboard/index.html`. Meneruskan tautan dashboard lama.
+- `A` `dashboard/index.html`: Dashboard yang dipindah dari root, dengan bilah atas kaca, rel tab berikon di kanan, dan favicon baru.
+- `A` `assets/css/landing.css`: Tata letak halaman depan, animasi saat dibuka, dan tampilan ponsel.
+- `M` `assets/css/style.css`: Ditulis ulang sebagai tema kaca Midnight Cyan, dengan rel tab, sorotan 2029, skala warna peta, dan target sentuh yang lebih besar.
+- `A` `assets/js/landing.js`: Logika halaman depan: pilihan, kartu jawaban, peta latar, temuan, bahasa, tema, dan lokasi.
+- `A` `assets/js/model.js`: Estimasi gaji, peluang 2029 per negara, dan deteksi negara yang dipakai kedua halaman.
+- `M` `assets/js/app.js`: Ramalan di tampilan Ringkasan, Pekerjaan, AI, dan panel detail; tab AI mengikuti negara terpilih; tab baru Negara Anda; peluang satu desimal; bagian model di tab Metodologi.
+- `A` `scripts/forecast_model.py`: Kedua model ramalan, validasi silang, uji eksternal, bootstrap, dan ringkasan per negara.
+- `M` `scripts/build_data.py`: Menjalankan ramalan, menambah zona waktu dan subkelompok ISCO ke dataset, menulis dua unduhan baru, dan menjaga akhir baris tiap berkas.
+- `M` `scripts/method_content.py`: Empat rujukan, 43 label subkelompok ISCO, sembilan istilah glosarium, dan batasan yang diperbarui.
+- `M` `scripts/make_standalone.py`: Membuat versi satu file dari `dashboard/index.html`.
+- `A` `data/raw/bls_oews_2021_catalog.csv`: Jumlah pekerja AS per pekerjaan pada Mei 2021, awal jendela latih.
+- `A` `data/raw/onet_work_context.csv`: Empat skala konteks kerja O*NET per pekerjaan.
+- `A` `data/raw/ilo_employment_isco08.txt`: Jumlah pekerja ILOSTAT per kelompok ISCO-08 untuk 173 negara, tahun terbaru dan tahun pembanding.
+- `A` `data/raw/tz_zone_country.csv`: Tabel zona waktu ke negara untuk menebak negara pengunjung.
+- `M` `data/data.js`: Dataset dibangun ulang dengan ramalan, hasil model panel negara, dan tabel zona waktu.
+- `M` `data/export/dataset.json`: Dibangun ulang dengan tambahan yang sama.
+- `M` `data/export/sumber_data.json`: Empat sumber baru.
+- `A` `data/export/ramalan_2029_pekerjaan.csv`: Peluang 2029 dan masukannya untuk tiap pekerjaan.
+- `A` `data/export/paparan_negara_2029.csv`: Rata-rata peluang tertimbang jumlah pekerja dan porsi pekerja di pekerjaan berisiko tinggi untuk tiap negara.
+- `M` `docs/screenshot.png`: Tangkapan layar dashboard bahasa Indonesia yang baru.
+- `M` `docs/screenshot-en.png`: Tangkapan layar dashboard bahasa Inggris yang baru.
+
+---
+
+## `ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README
+
+Dashboard menjadi sepenuhnya dua bahasa dan mendapat bagian AI. Setiap label, nama pekerjaan, dan nama negara berganti antara bahasa Indonesia dan Inggris, dan tab baru **AI & Masa Depan** menunjukkan pekerjaan yang paling dan paling kecil kemungkinannya diotomatisasi hingga 2029, menguji klaim publik bahwa sektor tertentu aman dari AI, dan membandingkan pendapat publik dengan pakar. Kedua README ditulis ulang mengikuti struktur repositori lainnya.
+
+### Ringkasan perubahan
+
+- **Tampilan dua bahasa:** tombol **ID / EN** di bilah atas mengganti seluruh dashboard, termasuk 322 deskripsi pekerjaan yang ditulis dalam bahasa Inggris, dan pilihannya diingat serta ikut dalam tautan yang dibagikan.
+- **Risiko otomatisasi di atas 70%:** setiap pekerjaan dipadankan ke peluang Frey & Osborne (2017) lewat tabel padanan SOC yang dicek manual; 97 dari 319 pekerjaan di atas 70%, dan 25 di antaranya didukung minimal dua bukti terkini (proyeksi BLS 2025-35, WEF 2025, paparan AI). Grafik batang dan filter pekerjaan menampilkannya.
+- **Pekerjaan tahan AI:** 20 pekerjaan lolos empat uji bukti sekaligus (peluang dan paparan LLM di bawah 30%, paparan AI BLS rendah atau sedang, proyeksi tidak turun), masing-masing dengan buktinya.
+- **Uji klaim future proof dan sentimen publik:** 11 sektor yang disebut aman dari AI oleh media Indonesia dinilai dari paparan AI generatif, otomatisasi, dan permintaan sampai 2035; Pew 2025, Ipsos 2026, dan 25 judul media Indonesia yang dikodekan menunjukkan pendapat orang.
+- **Tab Metodologi:** batasan, sumber data, daftar rujukan, dan glosarium dengan struktur repositori biomass-paradox, beserta unduhan untuk tabel baru.
+- **Analisis Python:** `scripts/ai_analysis.py` menghitung semua angka AI hanya dengan pustaka standar.
+- **Keterbacaan:** panduan bernomor di Ringkasan serta label dan keterangan yang lebih jelas.
+- **README:** ditulis ulang dalam bahasa Inggris dan Indonesia dengan tangkapan layar sesuai bahasanya dan tautan ke repositori.
+
+### Berkas berubah (22)
+
+- `M` `README.md`: Ditulis ulang dengan temuan utama, hasil AI, panduan dashboard, sumber, batasan, glosarium, dan rujukan.
+- `M` `README.id.md`: Perubahan yang sama dalam bahasa Indonesia.
+- `M` `index.html`: Tombol bahasa, tab AI, dan teks halaman dua bahasa.
+- `M` `assets/css/style.css`: Gaya untuk grafik AI, kartu klaim, lencana bukti, dan tombol bahasa.
+- `M` `assets/js/app.js`: Kedua bahasa, tab AI & Masa Depan, tag risiko di tabel dan panel detail, serta bagian baru di Metodologi.
+- `A` `scripts/ai_analysis.py`: Risiko otomatisasi, ketahanan AI, uji klaim sektor, dan analisis sentimen di Python.
+- `A` `scripts/catalog_text_en.py`: Deskripsi dan label bahasa Inggris untuk katalog pekerjaan.
+- `A` `scripts/method_content.py`: Daftar rujukan, glosarium, dan batasan dalam dua bahasa.
+- `M` `scripts/build_data.py`: Menjalankan analisis AI serta menambah hasilnya dan teks bahasa Inggris ke dataset.
+- `A` `data/raw/frey_osborne_2017.csv`: Peluang komputerisasi 702 pekerjaan.
+- `A` `data/raw/eloundou_2024_llm_exposure.csv`: Paparan LLM per pekerjaan.
+- `A` `data/raw/pew_2025_ai_jobs.csv`: Pandangan publik dan pakar per pekerjaan dari Pew Research Center 2025.
+- `A` `data/raw/ipsos_2026_ai_monitor.csv`: Hasil Ipsos AI Monitor 2026 per negara.
+- `A` `data/raw/public_claims_media_id.csv`: 25 judul media Indonesia tentang AI dan pekerjaan, beserta kode sikap.
+- `M` `data/data.js`: Dataset dibangun ulang dengan hasil AI dan teks bahasa Inggris.
+- `M` `data/export/dataset.json`: Dibangun ulang dengan tambahan yang sama.
+- `M` `data/export/sumber_data.json`: Sumber AI dan opini publik yang baru.
+- `A` `data/export/risiko_ai_pekerjaan.csv`: Risiko otomatisasi dan bukti per pekerjaan.
+- `A` `data/export/uji_klaim_sektor.csv`: Uji klaim sektor.
+- `A` `data/export/klaim_media.csv`: Judul media yang sudah dikodekan.
+- `A` `docs/screenshot-en.png`: Tangkapan layar bahasa Inggris untuk README.md.
+- `M` `docs/screenshot.png`: Tangkapan layar bahasa Indonesia baru untuk README.id.md.
+
+---
+
+## `93e4e50` (2026-12-15): Memperbarui LICENSE
+
+Menambahkan Gregorius Adiyatma Pradana sebagai pemegang hak cipta kode, di samping Febrianggi Caesar Immanuel.
+
+### Berkas berubah (1)
+
+- `M` `LICENSE`: Menambah pemegang hak cipta kedua pada Lisensi MIT.
+
+---
+
+## `84c0832` (2026-12-15): Unggahan awal World-Salary-Map
+
+Unggahan pertama dashboard *Peta Gaji Dunia*: gaji 322 pekerjaan dalam 19 sektor dan 163 negara yang memiliki data gaji resmi, ditambah 19 negara yang hanya punya upah minimum, ditampilkan per bulan atau per tahun dalam dolar AS, dolar PPP, atau mata uang lokal. Tampilannya berbahasa Indonesia, dengan desain "dithered": isian penuh berarti data resmi dan isian titik berarti estimasi model.
+
+### Ringkasan perubahan
+
+- **Dashboard:** tab Ringkasan, Pekerjaan, Negara, Sektor, Indonesia, dan Metodologi, peta dunia bertitik, filter benua, negara, periode, dan mata uang, tampilan tabel untuk setiap grafik, serta panel detail untuk setiap pekerjaan.
+- **Alur data:** `scripts/build_data.py` membangun dataset dari ILOSTAT, BLS OEWS 2025, ONS ASHE 2026, proyeksi BLS, dan UMP 2027 Indonesia, dengan cek checksum per baris.
+- **Bisa dipakai tanpa internet:** huruf dan pustaka disimpan lokal, plus skrip untuk membuat satu file HTML.
+- **Dokumentasi:** README bahasa Inggris dan Indonesia, tangkapan layar, dan Lisensi MIT.
+
+### Berkas berubah (47)
+
+- `A` `.gitignore`: Mengabaikan cache Python, hasil build satu file, dan berkas sistem.
+- `A` `.nojekyll`: Membuat GitHub Pages menyajikan berkas apa adanya.
+- `A` `LICENSE`: Lisensi MIT untuk kode.
+- `A` `README.md`: README bahasa Inggris berisi temuan, metode, dan cara menjalankan.
+- `A` `README.id.md`: README bahasa Indonesia.
+- `A` `index.html`: Halaman dashboard.
+- `A` `assets/css/style.css`: Sistem desain dithered.
+- `A` `assets/js/app.js`: Logika dashboard.
+- `A` `assets/fonts/LICENSE-ibm-plex-mono.txt`: Lisensi huruf.
+- `A` `assets/fonts/LICENSE-open-sans.txt`: Lisensi huruf.
+- `A` `assets/fonts/LICENSE-space-grotesk.txt`: Lisensi huruf.
+- `A` `assets/fonts/ibm-plex-mono-latin-400.woff2`: Huruf monospace untuk angka.
+- `A` `assets/fonts/ibm-plex-mono-latin-500.woff2`: Huruf monospace, ketebalan sedang.
+- `A` `assets/fonts/open-sans-latin-wght.woff2`: Huruf isi.
+- `A` `assets/fonts/space-grotesk-latin-wght.woff2`: Huruf judul.
+- `A` `assets/vendor/LICENSE-d3.txt`: Lisensi d3.
+- `A` `assets/vendor/LICENSE-topojson-client.txt`: Lisensi topojson-client.
+- `A` `assets/vendor/LICENSE-world-atlas.txt`: Lisensi world-atlas.
+- `A` `assets/vendor/d3.v7.min.js`: d3 7.9.2 untuk grafik dan peta.
+- `A` `assets/vendor/topojson-client.min.js`: Pembaca berkas peta.
+- `A` `assets/vendor/world-110m.js`: Bentuk negara skala 1:110m.
+- `A` `data/data.js`: Dataset yang dipakai halaman.
+- `A` `data/export/dataset.json`: Dataset dalam format JSON.
+- `A` `data/export/estimasi_gaji_bulanan_usd.csv`: Estimasi gaji bulanan per pekerjaan dan negara.
+- `A` `data/export/negara.csv`: Tabel negara.
+- `A` `data/export/pekerjaan.csv`: Tabel pekerjaan.
+- `A` `data/export/sektor_negara.csv`: Gaji per sektor dan negara.
+- `A` `data/export/sumber_data.json`: Daftar sumber.
+- `A` `data/raw/bls_ai_exposure_2025_35.txt`: Kategori paparan AI BLS.
+- `A` `data/raw/bls_ep_2025_35.csv`: Proyeksi lapangan kerja BLS 2025-35.
+- `A` `data/raw/bls_oews_2025.csv`: Gaji per pekerjaan BLS OEWS Mei 2025.
+- `A` `data/raw/countries_meta.json`: Nama, kode, dan mata uang negara.
+- `A` `data/raw/country_regions.csv`: Benua dan wilayah tiap negara.
+- `A` `data/raw/ilo_minwage.csv`: Upah minimum ILOSTAT.
+- `A` `data/raw/ilo_occ_mean.csv`: Rata-rata gaji ILOSTAT per kelompok jabatan.
+- `A` `data/raw/ilo_occ_median.csv`: Median gaji ILOSTAT per kelompok jabatan.
+- `A` `data/raw/ilo_sector.csv`: Rata-rata gaji ILOSTAT per sektor.
+- `A` `data/raw/ilo_sources.csv`: Label kode sumber survei ILOSTAT.
+- `A` `data/raw/ilo_total.csv`: Rata-rata gaji nasional ILOSTAT.
+- `A` `data/raw/indonesia_ump_2027.csv`: UMP 2027 Indonesia per provinsi.
+- `A` `data/raw/ons_ashe_2026p_ft.csv`: Gaji per pekerjaan ONS ASHE 2026.
+- `A` `docs/screenshot.png`: Tangkapan layar untuk README.
+- `A` `scripts/build_data.py`: Membangun dataset dan semua ekspor.
+- `A` `scripts/catalog_rows.py`: Katalog pekerjaan dengan sektor, kode ISCO-08, dan SOC.
+- `A` `scripts/catalog_text.py`: Deskripsi bahasa Indonesia, keterampilan, dan padanan SOC Inggris.
+- `A` `scripts/make_standalone.py`: Membuat versi satu file HTML.
+- `A` `scripts/verify_checksums.py`: Mengecek berkas mentah terhadap checksum-nya.

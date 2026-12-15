@@ -2,108 +2,130 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Peta Gaji Dunia | World Salary Map</title>
-  <meta name="description" content="Gaji 322 pekerjaan di 163 negara, risiko otomatisasi AI, dan uji klaim pekerjaan yang tahan AI, dari data resmi ILOSTAT, BLS, ONS, dan BPS. Pay for 322 occupations in 163 countries, AI automation risk, and evidence on AI-resilient jobs.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Berapa gaji pekerjaanmu di negaramu, dan seberapa besar peluangnya tergeser hingga 2029? Data resmi ILOSTAT, BLS, ONS, dan BPS untuk 322 pekerjaan di 163 negara. How much does your job pay in your country, and how likely is it to be displaced by 2029?">
+  <meta name="theme-color" content="#0B1026">
   <meta property="og:title" content="Peta Gaji Dunia | World Salary Map">
-  <meta property="og:description" content="Gaji 322 pekerjaan di 163 negara dan risiko AI menuju 2029, dari data resmi. Pay for 322 occupations in 163 countries and AI risk towards 2029, from official data.">
+  <meta property="og:description" content="Gaji 322 pekerjaan di 163 negara dan peluang tergeser hingga 2029. Pay for 322 occupations in 163 countries and the chance of being displaced by 2029.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cpattern id='d' width='4' height='4' patternUnits='userSpaceOnUse'%3E%3Crect width='2' height='2' fill='%232563eb'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%232563eb'/%3E%3C/pattern%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23d)'/%3E%3Cpath d='M16 2a14 14 0 0 1 0 28z' fill='%232563eb'/%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23111827' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230B1026'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%2322D3EE' stroke-width='2'/%3E%3Cpath d='M5.5 16h21M16 5.5c3 3 4.4 6.5 4.4 10.5S19 23.5 16 26.5M16 5.5c-3 3-4.4 6.5-4.4 10.5S13 23.5 16 26.5' fill='none' stroke='%2322D3EE' stroke-width='1.6'/%3E%3Ccircle cx='24.5' cy='8' r='4' fill='%23A3E635' stroke='%230B1026' stroke-width='1.5'/%3E%3C/svg%3E">
   <script>
-    /* tema awal sebelum render; preferensi disimpan di localStorage bila tersedia */
+    /* Tautan lama (sebelum ada halaman depan) membawa filter dashboard di hash: teruskan ke dashboard. */
+    (function () {
+      var h = location.hash.replace(/^#/, '');
+      if (h && /(^|&)(t|b|n|p|m|l|peta|pj|q|s|g|e|tag|urut|arah|sektor|kerja|ai)=/.test(h)) location.replace('dashboard/#' + h);
+    })();
+    /* tema awal sebelum render; dibagi dengan dashboard lewat localStorage */
     (function () { try { var t = localStorage.getItem('pgd-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
   </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
 </head>
-<body>
-  <a class="skip" href="#main" data-i="skip">Lewati ke konten</a>
+<body class="landing">
+  <a class="skip" href="#hero" data-i="skip">Lewati ke konten</a>
 
-  <header class="site-header">
-    <div class="wrap header-top">
-      <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><pattern id="bm-d" width="4" height="4" patternUnits="userSpaceOnUse"><rect class="bm-px" width="2" height="2"></rect><rect class="bm-px" x="2" y="2" width="2" height="2"></rect></pattern></defs><circle cx="16" cy="16" r="14" fill="url(#bm-d)"></circle><path class="bm-solid" d="M16 2a14 14 0 0 1 0 28z"></path><circle class="bm-ring" cx="16" cy="16" r="14"></circle></svg>
-        <div>
-          <h1 id="brand-title">Peta Gaji Dunia</h1>
-          <p class="tagline" id="tagline"></p>
-        </div>
+  <header class="l-top glass">
+    <a class="brand" href="./" aria-label="Peta Gaji Dunia">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="bm-bg" cx="16" cy="16" r="15"></circle><circle class="bm-line" cx="16" cy="16" r="10.5"></circle><path class="bm-line" d="M5.5 16h21M16 5.5c3 3 4.4 6.5 4.4 10.5S19 23.5 16 26.5M16 5.5c-3 3-4.4 6.5-4.4 10.5S13 23.5 16 26.5"></path><circle class="bm-dot" cx="24.5" cy="8" r="4"></circle></svg>
+      <span class="brand-title" data-i="brand">Peta Gaji Dunia</span>
+    </a>
+    <div class="header-actions">
+      <div class="seg seg-lang" role="radiogroup" aria-label="Bahasa / Language" id="l-lang">
+        <button type="button" role="radio" data-v="id" lang="id" title="Bahasa Indonesia">ID</button>
+        <button type="button" role="radio" data-v="en" lang="en" title="English">EN</button>
       </div>
-      <div class="header-actions">
-        <div class="seg seg-lang" role="radiogroup" aria-label="Bahasa / Language" id="f-lang">
-          <button type="button" role="radio" data-v="id" lang="id" title="Bahasa Indonesia">ID</button>
-          <button type="button" role="radio" data-v="en" lang="en" title="English">EN</button>
-        </div>
-        <button class="btn ghost" id="btn-share" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 5.43"/><path d="M14 10a5 5 0 0 0-7.07 0L4.1 12.83a5 5 0 0 0 7.07 7.07l1.33-1.33"/></svg>
-          <span id="lbl-share">Salin tautan</span>
-        </button>
-        <button class="btn ghost icon-only" id="btn-theme" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <nav class="wrap tabs" id="tabs" aria-label="Bagian dashboard">
-      <button type="button" data-tab="ringkasan"></button>
-      <button type="button" data-tab="pekerjaan"></button>
-      <button type="button" data-tab="ai"></button>
-      <button type="button" data-tab="negara"></button>
-      <button type="button" data-tab="sektor"></button>
-      <button type="button" data-tab="indonesia"></button>
-      <button type="button" data-tab="metodologi"></button>
-    </nav>
-
-    <div class="filterbar">
-      <div class="wrap filters" role="group" id="filters">
-        <label class="field">
-          <span id="lbl-cont">Benua</span>
-          <select id="f-cont"></select>
-        </label>
-        <label class="field">
-          <span id="lbl-country">Negara</span>
-          <select id="f-country"></select>
-        </label>
-        <div class="field">
-          <span id="lbl-per">Periode</span>
-          <div class="seg" role="radiogroup" aria-labelledby="lbl-per" id="f-per">
-            <button type="button" role="radio" data-v="m"></button>
-            <button type="button" role="radio" data-v="y"></button>
-          </div>
-        </div>
-        <div class="field">
-          <span id="lbl-cur">Mata uang</span>
-          <div class="seg" role="radiogroup" aria-labelledby="lbl-cur" id="f-cur">
-            <button type="button" role="radio" data-v="USD">USD</button>
-            <button type="button" role="radio" data-v="PPP">PPP $</button>
-            <button type="button" role="radio" data-v="LCU"></button>
-          </div>
-        </div>
-        <p class="filter-note" id="filter-note" aria-live="polite"></p>
-      </div>
+      <button class="btn ghost icon-only" id="l-theme" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn primary l-open" href="dashboard/" data-i="open">Buka dashboard</a>
     </div>
   </header>
 
-  <main id="main" class="wrap" tabindex="-1">
-    <div id="view"><p class="loading" aria-busy="true"><span class="sw dither dz8"></span>Memuat data / Loading data…</p></div>
+  <main>
+    <section class="hero" id="hero" tabindex="-1" aria-labelledby="hero-sentence">
+      <div class="hero-map" id="hero-map" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <p class="hero-sentence" id="hero-sentence">
+          <span class="ln" data-i="as">Sebagai</span>
+          <label class="pick" id="pick-job"><span class="pick-v" id="job-v">kasir</span><svg class="pick-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><select id="sel-job" aria-label="Pekerjaan"></select></label>
+          <span class="ln" data-i="in">di</span>
+          <label class="pick" id="pick-country"><span class="pick-v" id="country-v">Indonesia</span><svg class="pick-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><select id="sel-country" aria-label="Negara"></select></label>
+        </p>
+
+        <div class="answer glass" id="answer" aria-live="polite">
+          <div class="ans-row">
+            <div class="ans-pay">
+              <span class="ans-k" id="pay-k">Perkiraan gaji rata-rata</span>
+              <span class="ans-v" id="pay-v">–</span>
+              <span class="ans-s" id="pay-s"></span>
+            </div>
+            <div class="ans-29">
+              <span class="ans-k"><span class="y29">2029</span> <span id="p29-k">Peluang tergeser</span></span>
+              <span class="ans-v lime-ink" id="p29-v">–</span>
+              <span class="ans-s" id="p29-s"></span>
+            </div>
+          </div>
+          <div class="meter" id="meter" aria-hidden="true"><i id="meter-fill"></i><b class="meter-70"></b></div>
+          <p class="meter-legend" id="meter-legend"></p>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn primary big" id="cta-country" href="dashboard/#t=negaraku">Lihat negara ini</a>
+          <a class="btn big" id="cta-job" href="dashboard/">Buka profil pekerjaan</a>
+          <button class="btn ghost big" id="btn-locate" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <span id="lbl-locate">Pakai lokasi saya</span>
+          </button>
+        </div>
+        <p class="detect-note" id="detect-note" role="status"></p>
+      </div>
+    </section>
+
+    <section class="finds" aria-labelledby="finds-h">
+      <h2 id="finds-h" data-i="findsH">Yang terlihat dari datanya</h2>
+      <div class="finds-grid">
+        <article class="find glass find-pay">
+          <h3 id="f1-h">Gaji karyawan di Eropa sekitar 13 kali Afrika</h3>
+          <p class="find-sub" id="f1-sub"></p>
+          <div class="cbars" id="f1-bars"></div>
+          <a class="linkish" id="f1-link" href="dashboard/">Bandingkan negara</a>
+        </article>
+        <article class="find glass find-29">
+          <h3 id="f2-h">Pekerjaan paling rawan hingga 2029</h3>
+          <p class="find-sub" id="f2-sub"></p>
+          <ol class="jlist" id="f2-list"></ol>
+          <a class="linkish" id="f2-link" href="dashboard/#t=ai&amp;ai=p70">Lihat semua di tab AI 2029</a>
+        </article>
+        <article class="find glass find-agri">
+          <h3 id="f3-h">Pertanian aman dari AI? Sebagian benar</h3>
+          <div class="duo" id="f3-duo"></div>
+          <p class="find-sub" id="f3-text"></p>
+          <a class="linkish" id="f3-link" href="dashboard/#t=ai&amp;ai=all">Cek klaim lainnya</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-h">
+      <h2 id="how-h" data-i="howH">Dari data ke ramalan</h2>
+      <ol class="steps" id="steps"></ol>
+      <p class="how-note" id="how-note"></p>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p id="foot-sources"></p>
-      <p class="muted" id="foot-build"></p>
-    </div>
+  <footer class="l-foot">
+    <p id="foot-sources"></p>
+    <p><a href="https://github.com/gregopradana-ship-it/World-Salary-Map" id="foot-repo">Kode dan data di GitHub</a> <span id="foot-sep">|</span> <a href="https://github.com/gregopradana-ship-it/World-Salary-Map/blob/main/CHANGELOG.md" id="foot-log">Catatan perubahan</a></p>
   </footer>
 
-  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
-  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden></aside>
-  <div class="toast" id="toast" role="status" hidden></div>
-  <noscript><p class="wrap">Dashboard ini membutuhkan JavaScript. This dashboard needs JavaScript.</p></noscript>
+  <noscript><p class="noscript">Halaman ini butuh JavaScript. <a href="dashboard/">Buka dashboard</a>. This page needs JavaScript.</p></noscript>
 
   <script src="assets/vendor/d3.v7.min.js"></script>
   <script src="assets/vendor/topojson-client.min.js"></script>
   <script src="assets/vendor/world-110m.js"></script>
   <script src="data/data.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/model.js"></script>
+  <script src="assets/js/landing.js"></script>
 </body>
 </html>

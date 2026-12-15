@@ -1,0 +1,179 @@
+# Changelog
+
+**English** · [Bahasa Indonesia](CHANGELOG.id.md)
+
+Commit-by-commit change history and modified files in this repository (newest first).
+
+Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
+
+## Contents
+
+- [2026-12-15: Forecast displacement to 2029, add a home page and a Your Country tab](#2026-12-15-forecast-displacement-to-2029-add-a-home-page-and-a-your-country-tab)
+- [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
+- [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
+- [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-15: Forecast displacement to 2029, add a home page and a Your Country tab
+
+The 2029 view is now a forecast instead of a threshold on an older study. A ridge logistic regression learns which US jobs lost their share of employment between 2021 and 2025 and forecasts the chance that each job's share falls between 2025 and 2029; a second model on ILO data adjusts that chance for each country's wage level. The site gets a home page that answers "As a [job] in [country]" in one sentence, the dashboard moves to `/dashboard/`, the tabs move to a rail on the right with icons, and the whole interface is redrawn as frosted glass in a new Midnight Cyan palette, with lime reserved for everything about 2029.
+
+### What changed
+
+- **2029 forecast (`scripts/forecast_model.py`):** a ridge logistic regression (standard library only, fitted by iteratively reweighted least squares) on 321 US occupations, with ten features: probability of computerisation, LLM exposure, BLS AI exposure, four O*NET work-context scales, relative wage, typical education and a pandemic-recovery control. It is compared with the probability of computerisation alone and with gradient boosting in repeated cross-validation (AUC 0.688 against 0.639 and 0.621), checked against the BLS 2025-35 projections (AUC 0.668), and its base rate is moved to the 2025-35 outlook with the King & Zeng prior correction. 16 of 322 jobs reach 70% or more in the US base model.
+- **Country adjustment:** a second ridge logistic regression on 2,192 country × ISCO sub-major group pairs from 83 countries (ILO employment data) finds that easily automated jobs lose ground faster where wages are high (interaction 0.14, 90% bootstrap interval 0.08 to 0.22). Only its wage terms shift a job's chance away from the US model, using the job's own exposure, and in low-wage countries the shift is capped so it can remove the automation effect but never reverse it. Each country also gets its employment-weighted chance and its share of workers in high-risk jobs.
+- **AI tab follows the selected country:** the **AI & the Future 2029** tab opens with the number of jobs at 70% or more in the selected country (or the US base model), a ranked list with **Top 20**, **70% or more** and **All**, and a new card, **How the model forecasts 2029**, with model scores and coefficients. The older 70% list is kept as **Technical risk**.
+- **Your Country tab:** the **Indonesia** tab is now **Your Country** (**Negara Anda** in Indonesian). It sums up one country from every tab: pay, purchasing-power rank, gender gap, minimum wage, **2029 in [country]** with the jobs most and least likely to be displaced, highest and lowest pay, pay by group and sector, and what workers there say. Indonesia keeps its 2027 provincial minimum wages. Old links to `#t=indonesia` open the new tab.
+- **Country detection:** the country is guessed from the device time zone (IANA `zone.tab`, read offline), and **Use my location** asks the browser for a position and matches it against the country shapes inside the page. Nothing is sent to any server.
+- **2029 highlights:** a lime **2029** badge, lime-tinted cards and a lime 70% reference line mark every 2029 figure; red marks jobs at 70% or more. Chances are shown with one decimal, so 69.7% no longer reads as 70%.
+- **Home page (`index.html`, `assets/css/landing.css`, `assets/js/landing.js`):** a large sentence with two pickers, **As a [job] in [country]**, answers with the estimated pay in local currency and the chance of displacement by 2029, its rank in that country and a meter with the 70% line, over a world map that marks the chosen country. Three findings follow (most at-risk jobs in the chosen country, continental pay, and whether farming is safe from AI) and a three-step **From data to forecast**. Language and theme are shared with the dashboard, and old links that carried a dashboard view in the address (for example `#t=ai`) are forwarded to `dashboard/`.
+- **Tab rail and favicon:** the tabs moved to a sticky rail on the right with one icon each, and become a bottom bar on phones. A new favicon shows a cyan globe with a lime dot.
+- **Glassmorphism, Midnight Cyan:** frosted glass panels with a solid fallback, light and dark themes on a navy-to-mist gradient, cyan for data, lime for 2029, red for risk. The map uses a seven-step colour ramp instead of a dot pattern; dotted fills now only mark estimates on bars.
+- **Readability fixes:** the map's lightest colour no longer looks like "no data", Indonesia's minimum-wage tile says it is the DKI Jakarta figure, and every button and link meets the 44 px touch target.
+- **Data and exports:** new raw files for BLS OEWS 2021, O*NET work context, ILO employment by occupation and time zones; two new downloads, `ramalan_2029_pekerjaan.csv` and `paparan_negara_2029.csv`; four new references, nine glossary terms and two limitations in the Method tab.
+- **Docs:** both READMEs describe the forecast, its performance and limits, the home page and the new tab; this changelog starts here and covers every earlier commit.
+
+### Changed files (26)
+
+- `A` `CHANGELOG.md`: This changelog, with every commit since the first upload.
+- `A` `CHANGELOG.id.md`: The same changelog in Indonesian.
+- `M` `README.md`: Rewrote around the 2029 forecast: new findings, model performance, home page and tab guide, sources, limitations, glossary, references and repository structure.
+- `M` `README.id.md`: Same changes in Indonesian.
+- `M` `index.html`: Now the home page with the "As a [job] in [country]" sentence; the dashboard moved to `dashboard/index.html`. Forwards old dashboard links.
+- `A` `dashboard/index.html`: The dashboard, moved from the root, with the glass top bar, the right-hand tab rail with icons and the new favicon.
+- `A` `assets/css/landing.css`: Layout of the home page, its load animation and its mobile layout.
+- `M` `assets/css/style.css`: Rewritten as the Midnight Cyan glass theme, with the tab rail, 2029 highlights, map colour ramp and larger touch targets.
+- `A` `assets/js/landing.js`: Home page logic: pickers, answer card, background map, findings, language, theme and location.
+- `A` `assets/js/model.js`: Pay estimate, country-adjusted 2029 chance and country detection shared by both pages.
+- `M` `assets/js/app.js`: Forecast in the Overview, Occupations, AI and detail views; the AI tab follows the selected country; new Your Country tab; one-decimal chances; Method tab model section.
+- `A` `scripts/forecast_model.py`: Both forecast models, cross-validation, external check, bootstrap and per-country summaries.
+- `M` `scripts/build_data.py`: Runs the forecast, adds time zones and ISCO sub-major groups to the dataset, writes the two new exports and keeps each file's line endings.
+- `M` `scripts/method_content.py`: Four references, 43 ISCO sub-major group labels, nine glossary terms and updated limitations.
+- `M` `scripts/make_standalone.py`: Builds the single-file version from `dashboard/index.html`.
+- `A` `data/raw/bls_oews_2021_catalog.csv`: US employment per occupation in May 2021, the start of the training window.
+- `A` `data/raw/onet_work_context.csv`: Four O*NET work-context scales per occupation.
+- `A` `data/raw/ilo_employment_isco08.txt`: ILOSTAT employment by ISCO-08 group for 173 countries, latest year and a comparison year.
+- `A` `data/raw/tz_zone_country.csv`: Time zone to country table used to guess the visitor's country.
+- `M` `data/data.js`: Rebuilt dataset with the forecast, the country panel results and the time zone table.
+- `M` `data/export/dataset.json`: Rebuilt with the same additions.
+- `M` `data/export/sumber_data.json`: Four new sources.
+- `A` `data/export/ramalan_2029_pekerjaan.csv`: The 2029 chance and its inputs for each occupation.
+- `A` `data/export/paparan_negara_2029.csv`: Each country's employment-weighted chance and share of workers in high-risk jobs.
+- `M` `docs/screenshot.png`: New Indonesian screenshot of the dashboard.
+- `M` `docs/screenshot-en.png`: New English screenshot of the dashboard.
+
+---
+
+## `ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs
+
+The dashboard became fully bilingual and gained an AI section. Every label, occupation and country name switches between Indonesian and English, and a new **AI & the Future** tab shows which jobs are most and least likely to be automated by 2029, tests public claims that some sectors are safe from AI, and compares public and expert opinion. Both READMEs were rewritten in the structure of the other repositories.
+
+### What changed
+
+- **Bilingual interface:** an **ID / EN** switch in the top bar changes the whole dashboard, including 322 occupation descriptions written in English, and the choice is remembered and kept in shared links.
+- **Automation risk above 70%:** each occupation was matched to the Frey & Osborne (2017) probabilities through a hand-checked SOC crosswalk; 97 of 319 occupations are above 70%, and 25 of them are backed by at least two recent signals (BLS 2025-35 projections, WEF 2025, AI exposure). A bar chart and an occupation filter show them.
+- **AI-resilient jobs:** 20 occupations pass four evidence tests at once (probability and LLM exposure below 30%, low or moderate BLS AI exposure, no projected decline), each shown with its evidence.
+- **Future-proof claim check and public sentiment:** 11 sectors named safe from AI by Indonesian media are scored on generative AI exposure, automation and demand to 2035; Pew 2025, Ipsos 2026 and 25 coded Indonesian headlines show what people think.
+- **Method tab:** limitations, data sources, references and a glossary in the structure of the biomass-paradox repository, with downloads for the new tables.
+- **Python analysis:** `scripts/ai_analysis.py` computes every AI figure with the standard library only.
+- **Readability:** a numbered guide on the Overview and clearer labels and keys.
+- **READMEs:** rewritten in English and Indonesian with a screenshot in each language and links to the repository.
+
+### Changed files (22)
+
+- `M` `README.md`: Rewritten with key findings, the AI results, a dashboard guide, sources, limitations, glossary and references.
+- `M` `README.id.md`: Same changes in Indonesian.
+- `M` `index.html`: Language switch, AI tab and bilingual page text.
+- `M` `assets/css/style.css`: Styles for the AI charts, claim cards, evidence badges and the language switch.
+- `M` `assets/js/app.js`: Both languages, the AI & the Future tab, risk tags in tables and the detail panel, and the new Method sections.
+- `A` `scripts/ai_analysis.py`: Automation risk, AI resilience, sector claim check and sentiment analysis in Python.
+- `A` `scripts/catalog_text_en.py`: English descriptions and labels for the occupation catalogue.
+- `A` `scripts/method_content.py`: References, glossary and limitations in both languages.
+- `M` `scripts/build_data.py`: Runs the AI analysis and adds its results and the English text to the dataset.
+- `A` `data/raw/frey_osborne_2017.csv`: Probability of computerisation for 702 occupations.
+- `A` `data/raw/eloundou_2024_llm_exposure.csv`: LLM exposure per occupation.
+- `A` `data/raw/pew_2025_ai_jobs.csv`: Pew Research Center 2025 public and expert views by job.
+- `A` `data/raw/ipsos_2026_ai_monitor.csv`: Ipsos AI Monitor 2026 results by country.
+- `A` `data/raw/public_claims_media_id.csv`: 25 Indonesian headlines about AI and jobs, with stance codes.
+- `M` `data/data.js`: Rebuilt dataset with the AI results and English text.
+- `M` `data/export/dataset.json`: Rebuilt with the same additions.
+- `M` `data/export/sumber_data.json`: New AI and public-opinion sources.
+- `A` `data/export/risiko_ai_pekerjaan.csv`: Automation risk and evidence per occupation.
+- `A` `data/export/uji_klaim_sektor.csv`: Sector claim check.
+- `A` `data/export/klaim_media.csv`: The coded media headlines.
+- `A` `docs/screenshot-en.png`: English screenshot for README.md.
+- `M` `docs/screenshot.png`: New Indonesian screenshot for README.id.md.
+
+---
+
+## `93e4e50` (2026-12-15): Update LICENSE
+
+Added Gregorius Adiyatma Pradana as a copyright holder of the code, next to Febrianggi Caesar Immanuel.
+
+### Changed files (1)
+
+- `M` `LICENSE`: Added the second copyright holder to the MIT License.
+
+---
+
+## `84c0832` (2026-12-15): Initial commit: upload World-Salary-Map
+
+First upload of the dashboard *Peta Gaji Dunia*: pay for 322 occupations in 19 sectors and 163 countries with official earnings data, plus 19 countries with only a minimum wage, shown per month or per year in US dollars, PPP dollars or local currency. The interface was in Indonesian, in a "dithered" design where solid fills are official data and dotted fills are model estimates.
+
+### What changed
+
+- **Dashboard:** Overview, Occupations, Countries, Sectors, Indonesia and Method tabs, a dithered world map, filters for continent, country, period and currency, a table view for every chart and a detail panel for every occupation.
+- **Data pipeline:** `scripts/build_data.py` builds the dataset from ILOSTAT, BLS OEWS 2025, ONS ASHE 2026, BLS projections and Indonesia's 2027 provincial minimum wages, with a per-row checksum check.
+- **Offline use:** self-hosted fonts and libraries, and a script that builds a single HTML file.
+- **Docs:** READMEs in English and Indonesian, a screenshot and the MIT License.
+
+### Changed files (47)
+
+- `A` `.gitignore`: Ignores Python caches, the single-file build and system files.
+- `A` `.nojekyll`: Lets GitHub Pages serve the files as they are.
+- `A` `LICENSE`: MIT License for the code.
+- `A` `README.md`: English README with findings, method and how to run it.
+- `A` `README.id.md`: Indonesian README.
+- `A` `index.html`: The dashboard page.
+- `A` `assets/css/style.css`: The dithered design system.
+- `A` `assets/js/app.js`: Dashboard logic.
+- `A` `assets/fonts/LICENSE-ibm-plex-mono.txt`: Font licence.
+- `A` `assets/fonts/LICENSE-open-sans.txt`: Font licence.
+- `A` `assets/fonts/LICENSE-space-grotesk.txt`: Font licence.
+- `A` `assets/fonts/ibm-plex-mono-latin-400.woff2`: Monospace font for figures.
+- `A` `assets/fonts/ibm-plex-mono-latin-500.woff2`: Monospace font, medium weight.
+- `A` `assets/fonts/open-sans-latin-wght.woff2`: Body font.
+- `A` `assets/fonts/space-grotesk-latin-wght.woff2`: Heading font.
+- `A` `assets/vendor/LICENSE-d3.txt`: d3 licence.
+- `A` `assets/vendor/LICENSE-topojson-client.txt`: topojson-client licence.
+- `A` `assets/vendor/LICENSE-world-atlas.txt`: world-atlas licence.
+- `A` `assets/vendor/d3.v7.min.js`: d3 7.9.2 for charts and the map.
+- `A` `assets/vendor/topojson-client.min.js`: Reads the map file.
+- `A` `assets/vendor/world-110m.js`: Country shapes at 1:110m.
+- `A` `data/data.js`: Dataset used by the page.
+- `A` `data/export/dataset.json`: The dataset as JSON.
+- `A` `data/export/estimasi_gaji_bulanan_usd.csv`: Monthly pay estimate per occupation and country.
+- `A` `data/export/negara.csv`: Country table.
+- `A` `data/export/pekerjaan.csv`: Occupation table.
+- `A` `data/export/sektor_negara.csv`: Pay by sector and country.
+- `A` `data/export/sumber_data.json`: List of sources.
+- `A` `data/raw/bls_ai_exposure_2025_35.txt`: BLS AI exposure categories.
+- `A` `data/raw/bls_ep_2025_35.csv`: BLS employment projections 2025-35.
+- `A` `data/raw/bls_oews_2025.csv`: BLS OEWS May 2025 pay per occupation.
+- `A` `data/raw/countries_meta.json`: Country names, codes and currencies.
+- `A` `data/raw/country_regions.csv`: Continent and region per country.
+- `A` `data/raw/ilo_minwage.csv`: ILOSTAT minimum wages.
+- `A` `data/raw/ilo_occ_mean.csv`: ILOSTAT mean earnings by occupation group.
+- `A` `data/raw/ilo_occ_median.csv`: ILOSTAT median earnings by occupation group.
+- `A` `data/raw/ilo_sector.csv`: ILOSTAT mean earnings by sector.
+- `A` `data/raw/ilo_sources.csv`: Labels of the ILOSTAT survey source codes.
+- `A` `data/raw/ilo_total.csv`: ILOSTAT national average earnings.
+- `A` `data/raw/indonesia_ump_2027.csv`: Indonesia's 2027 provincial minimum wages.
+- `A` `data/raw/ons_ashe_2026p_ft.csv`: ONS ASHE 2026 pay per occupation.
+- `A` `docs/screenshot.png`: Screenshot for the READMEs.
+- `A` `scripts/build_data.py`: Builds the dataset and exports.
+- `A` `scripts/catalog_rows.py`: Occupation catalogue with sector, ISCO-08 and SOC codes.
+- `A` `scripts/catalog_text.py`: Indonesian descriptions, skills and UK SOC mapping.
+- `A` `scripts/make_standalone.py`: Single-file HTML build.
+- `A` `scripts/verify_checksums.py`: Checks the raw files against their checksums.

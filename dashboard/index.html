@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Peta Gaji Dunia | World Salary Map</title>
+  <meta name="description" content="Gaji 322 pekerjaan di 163 negara dan ramalan peluang tergeser AI hingga 2029, dari data resmi ILOSTAT, BLS, ONS, dan BPS. Pay for 322 occupations in 163 countries and a forecast of AI displacement to 2029.">
+  <meta name="theme-color" content="#0B1026">
+  <meta property="og:title" content="Peta Gaji Dunia | World Salary Map">
+  <meta property="og:description" content="Gaji 322 pekerjaan di 163 negara dan peluang tergeser hingga 2029. Pay for 322 occupations in 163 countries and the chance of being displaced by 2029.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230B1026'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%2322D3EE' stroke-width='2'/%3E%3Cpath d='M5.5 16h21M16 5.5c3 3 4.4 6.5 4.4 10.5S19 23.5 16 26.5M16 5.5c-3 3-4.4 6.5-4.4 10.5S13 23.5 16 26.5' fill='none' stroke='%2322D3EE' stroke-width='1.6'/%3E%3Ccircle cx='24.5' cy='8' r='4' fill='%23A3E635' stroke='%230B1026' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    /* tema awal sebelum render; preferensi disimpan di localStorage bila tersedia */
+    (function () { try { var t = localStorage.getItem('pgd-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i="skip">Lewati ke konten</a>
+
+  <div class="shell">
+    <div class="main-col">
+      <header class="topbar glass">
+        <a class="brand" href="../" id="brand-link">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="bm-bg" cx="16" cy="16" r="15"></circle><circle class="bm-line" cx="16" cy="16" r="10.5"></circle><path class="bm-line" d="M5.5 16h21M16 5.5c3 3 4.4 6.5 4.4 10.5S19 23.5 16 26.5M16 5.5c-3 3-4.4 6.5-4.4 10.5S13 23.5 16 26.5"></path><circle class="bm-dot" cx="24.5" cy="8" r="4"></circle></svg>
+          <span>
+            <span class="brand-title" id="brand-title">Peta Gaji Dunia</span>
+            <span class="tagline" id="tagline"></span>
+          </span>
+        </a>
+        <div class="header-actions">
+          <div class="seg seg-lang" role="radiogroup" aria-label="Bahasa / Language" id="f-lang">
+            <button type="button" role="radio" data-v="id" lang="id" title="Bahasa Indonesia">ID</button>
+            <button type="button" role="radio" data-v="en" lang="en" title="English">EN</button>
+          </div>
+          <button class="btn ghost" id="btn-share" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 5.43"/><path d="M14 10a5 5 0 0 0-7.07 0L4.1 12.83a5 5 0 0 0 7.07 7.07l1.33-1.33"/></svg>
+            <span id="lbl-share">Salin tautan</span>
+          </button>
+          <button class="btn ghost icon-only" id="btn-theme" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="filterbar glass" role="group" id="filters">
+        <label class="field">
+          <span id="lbl-cont">Benua</span>
+          <select id="f-cont"></select>
+        </label>
+        <label class="field">
+          <span id="lbl-country">Negara</span>
+          <select id="f-country"></select>
+        </label>
+        <div class="field">
+          <span id="lbl-per">Periode</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-per" id="f-per">
+            <button type="button" role="radio" data-v="m"></button>
+            <button type="button" role="radio" data-v="y"></button>
+          </div>
+        </div>
+        <div class="field">
+          <span id="lbl-cur">Mata uang</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-cur" id="f-cur">
+            <button type="button" role="radio" data-v="USD">USD</button>
+            <button type="button" role="radio" data-v="PPP">PPP $</button>
+            <button type="button" role="radio" data-v="LCU"></button>
+          </div>
+        </div>
+        <p class="filter-note" id="filter-note" aria-live="polite"></p>
+      </div>
+
+      <main id="main" tabindex="-1">
+        <div id="view"><p class="loading" aria-busy="true"><span class="spinner" aria-hidden="true"></span>Memuat data / Loading data…</p></div>
+      </main>
+
+      <footer class="site-footer">
+        <p id="foot-sources"></p>
+        <p class="muted" id="foot-build"></p>
+      </footer>
+    </div>
+
+    <nav class="rail glass" id="tabs" aria-label="Bagian dashboard">
+      <button type="button" data-tab="ringkasan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg><span class="lbl"></span></button>
+      <button type="button" data-tab="pekerjaan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3.5 13h17"/></svg><span class="lbl"></span></button>
+      <button type="button" data-tab="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/><path d="M10.5 12.5l1-2.5 1 2.5h-2z"/></svg><span class="lbl"></span></button>
+      <button type="button" data-tab="negara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21V3.5M5.5 4h11l-2 4.25 2 4.25h-11"/></svg><span class="lbl"></span></button>
+      <button type="button" data-tab="sektor"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lbl"></span></button>
+      <button type="button" data-tab="negaraku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="lbl"></span></button>
+      <button type="button" data-tab="metodologi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6M9 10.5h4"/></svg><span class="lbl"></span></button>
+    </nav>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden></aside>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript><p class="noscript">Dashboard ini membutuhkan JavaScript. This dashboard needs JavaScript.</p></noscript>
+
+  <script src="../assets/vendor/d3.v7.min.js"></script>
+  <script src="../assets/vendor/topojson-client.min.js"></script>
+  <script src="../assets/vendor/world-110m.js"></script>
+  <script src="../data/data.js"></script>
+  <script src="../assets/js/model.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

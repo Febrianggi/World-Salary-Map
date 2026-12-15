@@ -46,6 +46,7 @@ import catalog_text  # noqa: E402
 import catalog_text_en  # noqa: E402
 import ai_analysis  # noqa: E402
 import method_content  # noqa: E402
+import forecast_model  # noqa: E402
 
 BUILD_DATE = datetime.date.today().isoformat()
 
@@ -147,9 +148,9 @@ def num(v):
 def read_csv(name, delim=","):
     path = os.path.join(RAW, name)
     with open(path, newline="", encoding="utf-8") as f:
-        rd = csv.DictReader(f, delimiter=delim)
-        first = rd.fieldnames[0]
-        return [r for r in rd if not (r.get(first) or "").startswith("#")]
+        # baris komentar (#...) dan baris checksum (#TOTAL) dilewati
+        rd = csv.DictReader((line for line in f if not line.startswith("#")), delimiter=delim)
+        return list(rd)
 
 
 def r1(x, nd=1):
@@ -361,7 +362,7 @@ for iso in sorted(set(occ_mean) | set(totals)):
             rec["mwLcu"] = num(mw["lcu"])
             rec["mwPpp"] = num(mw["ppp"])
             if iso == "IDN":
-                rec["mwNote"] = "Nilai acuan ILO = UMP DKI Jakarta 2024. Lihat tab Indonesia untuk UMP 2027 semua provinsi."
+                rec["mwNote"] = "Nilai acuan ILO = UMP DKI Jakarta 2024. Lihat tab Negara Anda (Indonesia) untuk UMP 2027 semua provinsi."
     countries[iso] = rec
 
 # negara yang hanya punya upah minimum (tanpa data gaji) → tetap dicatat agar peta upah minimum lengkap
@@ -617,6 +618,22 @@ SOURCES += [
     {"id": "media", "group": "public", "name": "Korpus klaim media daring Indonesia (25 judul, dikumpulkan 15 Des 2026)",
      "org": "Media daring Indonesia", "url": "data/raw/public_claims_media_id.csv", "license": "Judul dan tautan saja",
      "use": "Klaim publik bahwa sektor tertentu tidak tergantikan AI", "useEn": "Public claims that certain sectors cannot be replaced by AI"},
+    {"id": "oews21", "group": "ai", "name": "BLS OEWS Mei 2021 (nasional), via data repositori GPTs-are-GPTs",
+     "org": "U.S. Bureau of Labor Statistics", "url": "https://github.com/openai/GPTs-are-GPTs", "license": "Domain publik (BLS); salinan MIT",
+     "use": "Jumlah pekerja dan upah median 2021 per pekerjaan: titik awal target model ramalan (2021 ke 2025)",
+     "useEn": "2021 employment and median wage per occupation: the starting point of the forecast model's target (2021 to 2025)"},
+    {"id": "onet", "group": "ai", "name": "O*NET Work Context (via data repositori GPTs-are-GPTs)",
+     "org": "USDOL/ETA (O*NET)", "url": "https://www.onetcenter.org/database.html", "license": "CC BY 4.0",
+     "use": "Tingkat otomatisasi, ketelitian, tugas berulang, dan keterstrukturan kerja sebagai fitur model",
+     "useEn": "Degree of automation, exactness, repetition and structured work as model features"},
+    {"id": "ilo-emp", "group": "ai", "name": "ILOSTAT: Employment by sex and occupation (EMP_TEMP_SEX_OC2_NB_A, EMP_TEMP_SEX_OCU_NB_A)",
+     "org": "ILO", "url": "https://ilostat.ilo.org/data/", "license": "CC BY 4.0",
+     "use": "Jumlah pekerja per kelompok jabatan ISCO-08 per negara: model panel negara dan porsi pekerja berisiko",
+     "useEn": "Employment by ISCO-08 occupation group per country: the country panel model and the share of workers at risk"},
+    {"id": "tz", "group": "map", "name": "IANA tz database (zone.tab)",
+     "org": "IANA", "url": "https://www.iana.org/time-zones", "license": "Domain publik",
+     "use": "Menebak negara pengunjung dari zona waktu browser (tanpa mengirim data ke mana pun)",
+     "useEn": "Guessing the visitor's country from the browser time zone (no data is sent anywhere)"},
 ]
 # Label bahasa Inggris untuk teks sumber yang berbahasa Indonesia.
 NAME_EN = {
@@ -629,10 +646,13 @@ NAME_EN = {
     "eloundou": "Eloundou et al. (2024), GPTs are GPTs, Science 384(6702)",
     "ipsos": "Ipsos AI Monitor 2026 (32 countries)",
     "media": "Corpus of Indonesian online media claims (25 headlines, collected 15 Dec 2026)",
+    "oews21": "BLS OEWS May 2021 (national), via the GPTs-are-GPTs repository data",
+    "onet": "O*NET Work Context (via the GPTs-are-GPTs repository data)",
 }
 ORG_EN = {"ons-ashe": "Office for National Statistics (UK)", "bps": "Statistics Indonesia (BPS)", "ump": "Provincial governments",
           "media": "Indonesian online media"}
 LIC_EN = {"Domain publik (Pemerintah AS)": "Public domain (US Government)", "Domain publik": "Public domain",
+          "Domain publik (BLS); salinan MIT": "Public domain (BLS); MIT copy",
           "Dikutip sebagai referensi": "Cited as reference", "Dikutip (data lampiran makalah)": "Cited (paper appendix data)",
           "Dikutip": "Cited", "Judul dan tautan saja": "Headlines and links only",
           "Domain publik / ISC / MIT / GPL-3 (alat build)": "Public domain / ISC / MIT / GPL-3 (build tools)"}
@@ -645,6 +665,9 @@ for s_ in SOURCES:
 # 6) Tulis keluaran
 # --------------------------------------------------------------------------------------
 clist = sorted(countries.values(), key=lambda c: c["name"])
+# ramalan peluang tergeser 2029 (model A: pekerjaan, data AS; model B: panel negara ILO), lihat scripts/forecast_model.py
+FORECAST = forecast_model.run(occupations, clist)
+TZ = {r["zone"]: r["iso2"] for r in read_csv("tz_zone_country.csv")}
 ukfx = countries.get("GBR", {}).get("fx")
 data = {
     "meta": {
@@ -662,6 +685,9 @@ data = {
            "train": catalog_text_en.TRAIN_EN, "ai": catalog_text_en.AI_EN, "wef": catalog_text_en.WEF_EN,
            "continents": catalog_text_en.CONT_EN, "regions": catalog_text_en.REGION_EN},
     "aiStudy": AI_STUDY,
+    "forecast": FORECAST,
+    "isco2": {k: [a, b] for k, a, b in method_content.ISCO2},
+    "tz": TZ,
     "references": method_content.REFERENCES,
     "glossary": [{"id": a, "en": b, "defId": c, "defEn": d} for a, b, c, d in method_content.GLOSSARY],
     "limitations": [{"id": a, "en": b} for a, b in method_content.LIMITATIONS],
@@ -676,9 +702,16 @@ with open(os.path.join(EXP, "dataset.json"), "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False, indent=1)
 
 
+
 def write_csv(name, header, rows_):
-    with open(os.path.join(EXP, name), "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f)
+    path = os.path.join(EXP, name)
+    # akhir baris mengikuti file yang sudah ada di repo (CRLF lama tetap CRLF, file baru LF) agar diff tetap kecil
+    eol = "\n"
+    if os.path.exists(path):
+        with open(path, "rb") as f:
+            eol = "\r\n" if b"\r\n" in f.read(4096) else "\n"
+    with open(path, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f, lineterminator=eol)
         w.writerow(header)
         w.writerows(rows_)
 
@@ -739,6 +772,16 @@ write_csv("uji_klaim_sektor.csv",
            "pekerjaan_tumbuh_wef", "pekerjaan_turun_wef", "jumlah_tahan_ai", "jumlah_risiko_tinggi", "klaim_aman_di_media", "kesimpulan"],
           [[x["key"], x["n"], x["medFo"], x["shareHigh"], x["medLlm"], x["growth"], x["wefGrow"], x["wefDecline"], x["nResilient"],
             x["nHigh"], x["claims"], x["verdict"]] for x in AI_STUDY["sectors"]])
+write_csv("ramalan_2029_pekerjaan.csv",
+          ["id", "pekerjaan", "pekerjaan_en", "sektor", "isco08", "soc2018", "peluang_tergeser_2029_as",
+           "peluang_komputerisasi_fo2017", "paparan_llm_beta", "fo_diimputasi"],
+          [[o["id"], o["name"], o["en"], o["sector"], o["isco"], o["soc"], o.get("p29"), o["fo"], o["llm"],
+            1 if o.get("p29Imp") else 0] for o in sorted(occupations, key=lambda x: -(x.get("p29") or 0))])
+write_csv("paparan_negara_2029.csv",
+          ["iso3", "negara", "tahun_data_ilo", "porsi_pekerja_fo_di_atas_0_70_pct", "rata2_peluang_tergeser_2029",
+           "cakupan_pct", "log_upah_ppp_terstandar"],
+          [[c["iso3"], c["name"], c["emp"]["y"], c["emp"]["hi"], c["emp"]["p"], c["emp"]["cov"], c.get("lwz")]
+           for c in clist if c.get("emp")])
 write_csv("klaim_media.csv", ["tanggal", "media", "judul", "url", "sektor", "sikap_manual", "sikap_aturan_kata"],
           [[m["date"], m["outlet"], m["title"], m["url"], ";".join(m["sectors"]), m["stance"], m["auto"]] for m in AI_STUDY["media"]["items"]])
 
