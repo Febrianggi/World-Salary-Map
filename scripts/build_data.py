@@ -1,0 +1,676 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Peta Gaji Dunia: membangun dataset dashboard dari data mentah.
+
+Input  : data/raw/*            (data resmi ILOSTAT, BLS, ONS, BPS/Pemprov + metadata negara)
+         scripts/catalog_*.py  (katalog 322 pekerjaan: nama, sektor, kode ISCO/SOC, deskripsi)
+Output : data/data.js          (window.DASHBOARD_DATA, dipakai index.html)
+         data/export/*.csv|json (salinan rapi untuk diunduh / dianalisis ulang)
+
+Hanya memakai library standar Python 3.8+.
+Jalankan dari folder repo:  python3 scripts/build_data.py
+
+Kolom data mentah (untuk memperbarui data; kolom `cs` = checksum baris, opsional):
+  ilo_occ_mean.csv    iso3, year, cls (versi ISCO), src (kode sumber ILO, label di ilo_sources.csv),
+                      ng (jumlah kelompok berdata), fx (mata uang lokal per US$), ppp (rasio PPP$ terhadap US$),
+                      T, M, F (rata-rata total/pria/wanita, US$ per bulan), G1..G9, G0 (per kelompok ISCO, US$),
+                      ly, lT, lfx, lppp (tahun & nilai rata-rata total terbaru, untuk pembaruan ke tahun terkini)
+  ilo_occ_median.csv  iso3, year, T, G1..G9 (median, US$ per bulan)
+  ilo_total.csv       iso3, ly, T, M, F, fx, ppp, by, bT (rata-rata total terbaru, dan nilainya pada tahun rincian jabatan)
+  ilo_sector.csv      iso3, year, TOT, SA..SU (rata-rata per seksi ISIC Rev.4, US$ per bulan)
+  ilo_minwage.csv     iso3, year, usd, lcu, ppp (upah minimum bulanan)
+  bls_oews_2025.csv   soc, title, employ, amw (rata-rata tahunan US$), p10, p25, p50, p75, p90
+  bls_ep_2025_35.csv  code, type, emp25, emp35, pct, open, wage, edu, exp, train
+  ons_ashe_2026p_ft.csv  code (SOC 2020), desc, jobs (ribu), median, mean, p10, p25, p75, p90 (GBP per tahun)
+  indonesia_ump_2027.csv provinsi, ump_2027
+Jika nama file berganti tahun, sesuaikan nama file di skrip ini.
+"""
+import csv
+import datetime
+import json
+import math
+import os
+import statistics
+import sys
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+RAW = os.path.join(ROOT, "data", "raw")
+OUT = os.path.join(ROOT, "data")
+EXP = os.path.join(OUT, "export")
+sys.path.insert(0, HERE)
+import catalog_rows  # noqa: E402
+import catalog_text  # noqa: E402
+
+BUILD_DATE = datetime.date.today().isoformat()
+
+# --------------------------------------------------------------------------------------
+# Label & klasifikasi
+# --------------------------------------------------------------------------------------
+GROUPS = {  # ISCO-08 kelompok besar (nama mengikuti KBJI 2014)
+    1: "Manajer",
+    2: "Profesional",
+    3: "Teknisi & Asisten Profesional",
+    4: "Tenaga Tata Usaha",
+    5: "Tenaga Usaha Jasa & Penjualan",
+    6: "Pekerja Terampil Pertanian, Kehutanan & Perikanan",
+    7: "Pekerja Pengolahan, Kerajinan & Konstruksi",
+    8: "Operator & Perakit Mesin",
+    9: "Pekerja Kasar (Elementer)",
+}
+SKILL_LEVEL = {1: "3–4", 2: "4", 3: "3", 4: "2", 5: "2", 6: "2", 7: "2", 8: "2", 9: "1"}
+
+ISIC = {
+    "A": "Pertanian, Kehutanan & Perikanan", "B": "Pertambangan & Penggalian", "C": "Industri Pengolahan",
+    "D": "Listrik & Gas", "E": "Air, Limbah & Daur Ulang", "F": "Konstruksi",
+    "G": "Perdagangan & Reparasi Kendaraan", "H": "Transportasi & Pergudangan", "I": "Akomodasi & Makan Minum",
+    "J": "Informasi & Komunikasi", "K": "Jasa Keuangan & Asuransi", "L": "Real Estat",
+    "M": "Jasa Profesional, Ilmiah & Teknis", "N": "Jasa Persewaan & Penunjang Usaha",
+    "O": "Administrasi Pemerintahan & Pertahanan", "P": "Jasa Pendidikan", "Q": "Kesehatan & Kegiatan Sosial",
+    "R": "Kesenian, Hiburan & Rekreasi", "S": "Kegiatan Jasa Lainnya", "T": "Rumah Tangga Pemberi Kerja",
+    "U": "Badan Internasional",
+}
+
+SECTORS = [  # kunci, nama, kode ISIC Rev.4 terkait (untuk rata-rata gaji sektor per negara)
+    ("it", "Teknologi Informasi & Digital", ["J"]),
+    ("kesehatan", "Kesehatan & Medis", ["Q"]),
+    ("pendidikan", "Pendidikan", ["P"]),
+    ("keuangan", "Keuangan, Perbankan & Asuransi", ["K"]),
+    ("bisnis", "Bisnis, Manajemen & Administrasi", ["M", "N"]),
+    ("pemasaran", "Pemasaran, Penjualan & Ritel", ["G"]),
+    ("teknik", "Teknik & Rekayasa", ["M"]),
+    ("konstruksi", "Konstruksi & Properti", ["F", "L"]),
+    ("manufaktur", "Manufaktur & Industri", ["C"]),
+    ("pertanian", "Pertanian, Kehutanan & Perikanan", ["A"]),
+    ("energi", "Energi, Pertambangan & Utilitas", ["B", "D", "E"]),
+    ("transportasi", "Transportasi & Logistik", ["H"]),
+    ("pariwisata", "Pariwisata, Perhotelan & Kuliner", ["I"]),
+    ("hukum", "Hukum, Pemerintahan & Keamanan", ["O"]),
+    ("kreatif", "Media, Seni & Industri Kreatif", ["J", "R"]),
+    ("sains", "Sains & Riset", ["M"]),
+    ("sosial", "Layanan Sosial & Keagamaan", ["Q", "S"]),
+    ("jasa", "Jasa Perorangan & Kebersihan", ["S", "N"]),
+    ("perbaikan", "Teknisi, Perawatan & Perbaikan", ["G", "S"]),
+]
+
+EDU = {
+    "D": "Doktor / pendidikan profesi (mis. dokter, S3)", "M": "Magister (S2)", "B": "Sarjana (S1)",
+    "A": "Diploma (D3/associate)", "P": "Sertifikat/D1–D2 pasca-SMA", "S": "Sebagian kuliah (tanpa gelar)",
+    "H": "SMA/SMK sederajat", "N": "Tanpa ijazah formal",
+}
+EXPER = {"5": "5 tahun atau lebih", "L": "Kurang dari 5 tahun", "0": "Tidak perlu"}
+TRAIN = {"I": "Magang/residensi", "A": "Apprenticeship (magang kejuruan)", "LT": "Pelatihan kerja jangka panjang",
+         "MT": "Pelatihan kerja jangka menengah", "ST": "Pelatihan kerja singkat", "0": "Tidak ada"}
+AI = {"L": "Rendah", "M": "Sedang", "H": "Tinggi", "V": "Sangat tinggi"}
+WEF_LABEL = {
+    "fast_grow": "Tumbuh tercepat (%)", "fast_decline": "Menurun tercepat (%)",
+    "big_grow": "Pertambahan terbesar (jumlah)", "big_decline": "Penurunan terbesar (jumlah)",
+}
+
+CONT = {"AF": "Afrika", "AS": "Asia", "EU": "Eropa", "NA": "Amerika Utara & Tengah", "SA": "Amerika Selatan", "OC": "Oseania"}
+REGION_ID = {
+    "Eastern Africa": "Afrika Timur", "Middle Africa": "Afrika Tengah", "Northern Africa": "Afrika Utara",
+    "Southern Africa": "Afrika Bagian Selatan", "Western Africa": "Afrika Barat", "Caribbean": "Karibia",
+    "Central America": "Amerika Tengah", "South America": "Amerika Selatan", "Northern America": "Amerika Bagian Utara",
+    "Central Asia": "Asia Tengah", "Eastern Asia": "Asia Timur", "South-eastern Asia": "Asia Tenggara",
+    "Southern Asia": "Asia Selatan", "Western Asia": "Asia Barat", "Eastern Europe": "Eropa Timur",
+    "Northern Europe": "Eropa Utara", "Southern Europe": "Eropa Selatan", "Western Europe": "Eropa Barat",
+    "Australia and New Zealand": "Australia & Selandia Baru", "Melanesia": "Melanesia", "Micronesia": "Mikronesia",
+    "Polynesia": "Polinesia",
+}
+
+# Wilayah non-negara tanpa data kelompok jabatan: tidak ditampilkan (data terlalu tipis)
+SKIP_TERRITORIES = {"GUM", "IMN", "NCL", "CUW", "REU", "GIB", "AND", "NRU"}
+EXCLUDE_BAD = {"MDG"}  # ILOSTAT 2022: nilai USD tidak konsisten (≈0,1 USD/bulan) → dikeluarkan
+MINWAGE_EXCLUDE = {"IRN"}  # dikonversi dengan kurs resmi yang jauh dari kurs pasar
+# Indonesia: ILO memakai UMP DKI Jakarta (provinsi tertinggi), wajar di atas rata-rata upah nasional.
+MINWAGE_RATIO_EXEMPT = {"IDN"}
+
+
+def num(v):
+    if v is None:
+        return None
+    v = str(v).strip()
+    if v == "" or v.lower() in ("x", "na", "nan"):
+        return None
+    try:
+        return float(v)
+    except ValueError:
+        return None
+
+
+def read_csv(name, delim=","):
+    path = os.path.join(RAW, name)
+    with open(path, newline="", encoding="utf-8") as f:
+        rd = csv.DictReader(f, delimiter=delim)
+        first = rd.fieldnames[0]
+        return [r for r in rd if not (r.get(first) or "").startswith("#")]
+
+
+def r1(x, nd=1):
+    return None if x is None else round(x, nd)
+
+
+def gmean(xs):
+    xs = [x for x in xs if x and x > 0]
+    return math.exp(sum(math.log(x) for x in xs) / len(xs)) if xs else None
+
+
+# --------------------------------------------------------------------------------------
+# 1) Metadata negara
+# --------------------------------------------------------------------------------------
+meta = json.load(open(os.path.join(RAW, "countries_meta.json"), encoding="utf-8"))
+regions = {r["iso3"]: r for r in read_csv("country_regions.csv")}
+meta["KOS"] = {"a2": "XK", "num": None, "id": "Kosovo", "idShort": "Kosovo", "en": "Kosovo", "cur": "EUR",
+               "c": [20.9, 42.6], "in110": False}
+NAME_FIX = {"GBR": "Inggris (Britania Raya)", "USA": "Amerika Serikat", "KOR": "Korea Selatan", "PRK": "Korea Utara",
+            "HKG": "Hong Kong", "MAC": "Makau", "COD": "Kongo (Rep. Demokratik)", "COG": "Kongo",
+            "CIV": "Pantai Gading", "LAO": "Laos", "RUS": "Rusia", "VNM": "Vietnam", "MDA": "Moldova",
+            "TZA": "Tanzania", "BOL": "Bolivia", "IRN": "Iran", "SYR": "Suriah", "VEN": "Venezuela",
+            "CZE": "Ceko", "MKD": "Makedonia Utara", "PSE": "Palestina", "TLS": "Timor Leste", "SWZ": "Eswatini",
+            "BRN": "Brunei Darussalam", "FSM": "Mikronesia", "CPV": "Tanjung Verde", "KGZ": "Kirgizstan",
+            "NLD": "Belanda", "BHS": "Bahama", "PRI": "Puerto Riko", "ABW": "Aruba", "BMU": "Bermuda"}
+
+
+def country_base(iso3):
+    m = meta.get(iso3) or {}
+    reg = regions.get("XKX" if iso3 == "KOS" else iso3) or {}
+    cont, unreg = reg.get("continent"), reg.get("unregion")
+    if cont == "America":
+        ck = "SA" if unreg == "South America" else "NA"
+    else:
+        ck = {"Africa": "AF", "Asia": "AS", "Europe": "EU", "Oceania": "OC"}.get(cont)
+    return {
+        "iso3": iso3, "iso2": m.get("a2"), "num": m.get("num"),
+        "name": NAME_FIX.get(iso3) or m.get("idShort") or m.get("id") or reg.get("name_en") or iso3,
+        "nameEn": m.get("en") or reg.get("name_en") or iso3,
+        "cont": ck, "reg": REGION_ID.get(unreg, unreg), "cur": m.get("cur"),
+        "pt": m.get("c"), "in110": bool(m.get("in110")),
+    }
+
+
+# --------------------------------------------------------------------------------------
+# 2) Data ILOSTAT
+# --------------------------------------------------------------------------------------
+src_label = {r["code"]: r["label"] for r in read_csv("ilo_sources.csv", delim="|")}
+occ_mean = {r["iso3"]: r for r in read_csv("ilo_occ_mean.csv")}
+occ_med = {r["iso3"]: r for r in read_csv("ilo_occ_median.csv")}
+totals = {r["iso3"]: r for r in read_csv("ilo_total.csv")}
+sectors_raw = {r["iso3"]: r for r in read_csv("ilo_sector.csv")}
+minwage = {r["iso3"]: r for r in read_csv("ilo_minwage.csv")}
+
+# Kurs EUR per USD per tahun (dideteksi dari negara zona euro) → untuk mengenali data EU-SILC yang dicatat dalam EUR
+EURO_CORE = {"DEU", "FRA", "ITA", "ESP", "AUT", "BEL", "NLD", "FIN", "IRL", "PRT", "GRC", "LUX", "LVA", "LTU",
+             "EST", "SVK", "SVN", "CYP", "MLT", "HRV"}
+eur_rate = {}
+for iso, r in list(occ_mean.items()) + list(totals.items()):
+    if iso in EURO_CORE:
+        y = int(r.get("year") or r.get("ly"))
+        fx = num(r.get("fx"))
+        if fx:
+            eur_rate[y] = fx
+
+
+def is_eur(year, fx):
+    er = eur_rate.get(year)
+    return bool(er and fx and abs(er - fx) < 0.0006)
+
+
+G_KEYS = ["G%d" % i for i in range(1, 10)]
+
+# rasio struktur (kelompok/total) dari negara dengan data resmi → dipakai untuk mengisi celah
+struct = {}
+for iso, r in occ_mean.items():
+    if iso in EXCLUDE_BAD:
+        continue
+    T = num(r["T"])
+    if not T:
+        continue
+    struct[iso] = {g: (num(r[g]) / T if num(r[g]) else None) for g in G_KEYS}
+
+
+def ref_ratios(iso3, T):
+    """Median rasio kelompok/total dari negara pembanding (benua sama; atau negara bergaji tinggi)."""
+    cb = country_base(iso3)
+    if T >= 2000:
+        pool = [i for i in struct if num(occ_mean[i]["T"]) and num(occ_mean[i]["T"]) >= 2000 and i != iso3]
+    else:
+        pool = [i for i in struct if country_base(i)["cont"] == cb["cont"] and i != iso3]
+        if len(pool) < 5:
+            pool = [i for i in struct if i != iso3]
+    out = {}
+    for g in G_KEYS:
+        vals = [struct[i][g] for i in pool if struct[i][g]]
+        out[g] = statistics.median(vals) if vals else 1.0
+    return out
+
+
+countries = {}
+for iso in sorted(set(occ_mean) | set(totals)):
+    if iso in EXCLUDE_BAD or iso in SKIP_TERRITORIES:
+        continue
+    om, tt = occ_mean.get(iso), totals.get(iso)
+    flags = []
+    if om:
+        base_year = int(om["year"])
+        T = num(om["T"])
+        fx, ppp = num(om["fx"]), num(om["ppp"])
+        g = {k: num(om[k]) for k in G_KEYS}
+        M, F = num(om["M"]), num(om["F"])
+        method = "resmi"
+        cls = "ISCO-08" if om["cls"] == "08" else "ISCO-88"
+        src = src_label.get(om["src"], om["src"])
+        ref_year = base_year
+        scale = 1.0
+        # nowcast dengan seri rata-rata total ILO (jika tahunnya lebih baru & pertumbuhannya wajar)
+        if tt and tt.get("by") and num(tt.get("bT")) and int(tt["ly"]) > base_year:
+            ly, lT, bT = int(tt["ly"]), num(tt["T"]), num(tt["bT"])
+            gr = (lT / bT) ** (1.0 / (ly - base_year)) - 1
+            if -0.20 <= gr <= 0.30:
+                scale = lT / bT
+                ref_year = ly
+                fx = num(tt["fx"]) or fx
+                ppp = num(tt["ppp"]) or ppp
+                flags.append("nowcast")
+        missing = [k for k in G_KEYS if not g[k]]
+        if missing:
+            rr = ref_ratios(iso, T)
+            for k in missing:
+                g[k] = T * rr[k]
+            flags.append("isi:" + ",".join(k[1] for k in missing))
+        g = {k: v * scale for k, v in g.items()}
+        T, M, F = T * scale, (M * scale if M else None), (F * scale if F else None)
+        med = occ_med.get(iso)
+        gmed = None
+        if med and int(med["year"]) == base_year:
+            gmed = [r1(num(med[k]) * scale if num(med[k]) else None) for k in ["T"] + G_KEYS]
+    else:
+        if not tt:
+            continue
+        ly = int(tt["ly"])
+        if ly < 2014:
+            continue
+        T = num(tt["T"])
+        if not T:
+            continue
+        fx, ppp = num(tt["fx"]), num(tt["ppp"])
+        rr = ref_ratios(iso, T)
+        g = {k: T * rr[k] for k in G_KEYS}
+        M, F = num(tt["M"]), num(tt["F"])
+        method = "estimasi"
+        cls = ""
+        src = "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding"
+        base_year = ref_year = ly
+        gmed = None
+        flags.append("struktur")
+    cb = country_base(iso)
+    cur = cb["cur"]
+    cur_note = None
+    if fx and abs(fx - 1.0) < 1e-9 and cur not in ("USD",):
+        if cur in ("BSD", "BMD", "PAB"):
+            pass
+        else:
+            cur = "USD"
+    if is_eur(ref_year, fx) and cur != "EUR":
+        cur_note = "Nilai mata uang lokal dilaporkan ILO dalam EUR (sumber EU-SILC/Eurostat)."
+        cur = "EUR"
+    rec = dict(cb)
+    rec.update({
+        "method": method, "cls": cls, "src": src, "year": ref_year, "baseYear": base_year,
+        "fx": fx, "ppp": ppp, "cur": cur, "curNote": cur_note,
+        "avg": r1(T), "avgM": r1(M), "avgF": r1(F),
+        "gap": r1((M - F) / M * 100) if (M and F) else None,
+        "g": [r1(g[k]) for k in G_KEYS], "gMed": gmed, "flags": flags,
+    })
+    # sektor
+    s = sectors_raw.get(iso)
+    if s:
+        sec = {}
+        for L in ISIC:
+            v = num(s.get("S" + L))
+            if v:
+                sec[L] = r1(v)
+        sy = int(s["year"])
+        # selaraskan tahun sektor dengan tahun referensi (skala rata-rata total)
+        st = num(s["TOT"])
+        if st and rec["avg"] and abs(sy - ref_year) > 0:
+            k = rec["avg"] / st
+            if 0.5 <= k <= 2.5:
+                sec = {L: r1(v * k) for L, v in sec.items()}
+                rec["secScaled"] = True
+        rec["sec"] = sec
+        rec["secYear"] = sy
+        if st:
+            rec["secR"] = {L: round(num(s.get("S" + L)) / st, 4) for L in ISIC if num(s.get("S" + L))}
+    # upah minimum
+    mw = minwage.get(iso)
+    if mw and iso not in MINWAGE_EXCLUDE:
+        mu = num(mw["usd"])
+        ok = mu is not None and mu >= 20
+        if ok and rec["avg"] and iso not in MINWAGE_RATIO_EXEMPT:
+            ratio = mu / rec["avg"]
+            ok = 0.08 <= ratio <= 1.5
+        if ok:
+            rec["mw"] = r1(mu)
+            rec["mwYear"] = int(mw["year"])
+            rec["mwLcu"] = num(mw["lcu"])
+            rec["mwPpp"] = num(mw["ppp"])
+            if iso == "IDN":
+                rec["mwNote"] = "Nilai acuan ILO = UMP DKI Jakarta 2024. Lihat tab Indonesia untuk UMP 2027 semua provinsi."
+    countries[iso] = rec
+
+# negara yang hanya punya upah minimum (tanpa data gaji) → tetap dicatat agar peta upah minimum lengkap
+for iso, mw in minwage.items():
+    if iso in countries or iso in MINWAGE_EXCLUDE or iso in EXCLUDE_BAD or iso in SKIP_TERRITORIES:
+        continue
+    mu = num(mw["usd"])
+    if mu is None or mu < 20:
+        continue
+    cb = country_base(iso)
+    if not cb["cont"]:
+        continue
+    rec = dict(cb)
+    rec.update({"method": "upah-minimum-saja", "mw": r1(mu), "mwYear": int(mw["year"]), "mwLcu": num(mw["lcu"]),
+                "mwPpp": num(mw["ppp"]), "fx": (num(mw["lcu"]) / mu) if mu else None,
+                "ppp": (num(mw["ppp"]) / mu) if (mu and num(mw["ppp"])) else None})
+    countries[iso] = rec
+
+# --------------------------------------------------------------------------------------
+# 3) Data detail pekerjaan: BLS (AS) & ONS (Inggris)
+# --------------------------------------------------------------------------------------
+oews = {r["soc"]: r for r in read_csv("bls_oews_2025.csv")}
+ep = {r["code"]: r for r in read_csv("bls_ep_2025_35.csv")}
+ai = {}
+for line in open(os.path.join(RAW, "bls_ai_exposure_2025_35.txt"), encoding="utf-8"):
+    if line.startswith("#"):
+        continue
+    for tok in line.split():
+        k, v = tok.split(":")
+        ai[k] = v
+ashe = {r["code"]: r for r in read_csv("ons_ashe_2026p_ft.csv")}
+uk_map = catalog_text.parse_uk()
+texts = catalog_text.parse_text()
+rows = catalog_rows.rows()
+
+# rasio mean/median per kelompok besar SOC Inggris → imputasi mean yang disensor ONS
+uk_major_k = {}
+for k in "123456789":
+    rr = ashe.get(k)
+    if rr and num(rr["mean"]) and num(rr["median"]):
+        uk_major_k[k] = num(rr["mean"]) / num(rr["median"])
+
+
+def uk_mean(code):
+    rr = ashe.get(code)
+    if not rr:
+        return None
+    m = num(rr["mean"])
+    if m:
+        return m
+    md = num(rr["median"])
+    return md * uk_major_k.get(code[0], 1.1) if md else None
+
+
+# rata-rata kelompok (tertimbang jumlah pekerja) dari pekerjaan dalam katalog → dasar faktor relatif
+us_sum, us_w = defaultdict(float), defaultdict(float)
+uk_sum, uk_w = defaultdict(float), defaultdict(float)
+seen_uk = set()
+for r in rows:
+    g = int(r["isco"][0])
+    o = oews.get(r["soc"])
+    if o and num(o["amw"]) and num(o["employ"]):
+        us_sum[g] += num(o["amw"]) * num(o["employ"])
+        us_w[g] += num(o["employ"])
+    u = uk_map.get(r["id"])
+    if u and (g, u) not in seen_uk:
+        m = uk_mean(u)
+        if m:
+            jobs = num(ashe[u]["jobs"]) or 3.0
+            uk_sum[g] += m * jobs
+            uk_w[g] += jobs
+            seen_uk.add((g, u))
+us_gmean = {g: us_sum[g] / us_w[g] for g in us_sum}
+uk_gmean = {g: uk_sum[g] / uk_w[g] for g in uk_sum}
+
+anchor_secR = {k: (countries.get(k) or {}).get("secR") for k in ("USA", "GBR")}
+SECTOR_CLAMP = (0.75, 1.35)
+SECTOR_ELASTICITY = 0.5  # penyesuaian parsial: kelompok jabatan & sektor saling berkorelasi
+
+
+def sector_adj(c, o):
+    """Penyesuaian premi sektor: (gaji sektor/rata-rata di negara c) ÷ (rasio yang sama di negara acuan)."""
+    if not o.get("isic") or not o.get("sp"):
+        return 1.0
+    r = (c.get("secR") or {}).get(o["isic"])
+    if not r:
+        return 1.0
+    return min(max((r / o["sp"]) ** SECTOR_ELASTICITY, SECTOR_CLAMP[0]), SECTOR_CLAMP[1])
+
+
+occupations = []
+diag = []
+for r in rows:
+    oid = r["id"]
+    g = int(r["isco"][0])
+    desc, skills = texts[oid]
+    o = oews.get(r["soc"])
+    e = ep.get(r["soc"])
+    rec = {"id": oid, "name": r["name"], "en": r["en"], "sector": r["sector"], "isco": r["isco"], "g": g,
+           "soc": r["soc"], "desc": desc, "skills": skills}
+    f_parts, lo_parts, hi_parts = [], [], []
+    if o and num(o["amw"]):
+        amw = num(o["amw"])
+        rec["us"] = {"mean": amw, "emp": num(o["employ"]),
+                     "p10": num(o["p10"]), "p25": num(o["p25"]), "p50": num(o["p50"]),
+                     "p75": num(o["p75"]), "p90": num(o["p90"]), "title": o["title"]}
+        fu = amw / us_gmean[g]
+        rec["fUS"] = round(fu, 4)
+        f_parts.append(fu)
+        if num(o["p25"]) and num(o["p75"]):
+            lo_parts.append(num(o["p25"]) / amw)
+            hi_parts.append(num(o["p75"]) / amw)
+    u = uk_map.get(oid)
+    if u:
+        m = uk_mean(u)
+        a = ashe[u]
+        if m:
+            rec["uk"] = {"soc": u, "title": a["desc"], "mean": round(m), "meanImputed": num(a["mean"]) is None,
+                         "median": num(a["median"]), "p25": num(a["p25"]), "p75": num(a["p75"]),
+                         "p10": num(a["p10"]), "p90": num(a["p90"]), "jobsK": num(a["jobs"])}
+            fk = m / uk_gmean[g]
+            rec["fUK"] = round(fk, 4)
+            f_parts.append(fk)
+            if num(a["p25"]) and num(a["p75"]):
+                lo_parts.append(num(a["p25"]) / m)
+                hi_parts.append(num(a["p75"]) / m)
+    f = gmean(f_parts) or 1.0
+    f = min(max(f, 0.3), 5.0)
+    isic = catalog_text.isic_of(oid, r["sector"])
+    if isic:
+        prem = []
+        if "fUS" in rec and (anchor_secR.get("USA") or {}).get(isic):
+            prem.append(anchor_secR["USA"][isic])
+        if "fUK" in rec and (anchor_secR.get("GBR") or {}).get(isic):
+            prem.append(anchor_secR["GBR"][isic])
+        if prem:
+            rec["isic"] = isic
+            rec["sp"] = round(gmean(prem), 4)
+    rec["f"] = round(f, 4)
+    rec["fBasis"] = "+".join(k for k, ok in (("AS", "fUS" in rec), ("UK", "fUK" in rec)) if ok) or "default"
+    rec["lo"] = round(gmean(lo_parts), 4) if lo_parts else None
+    rec["hi"] = round(gmean(hi_parts), 4) if hi_parts else None
+    if e:
+        rec["ep"] = {"emp25": num(e["emp25"]), "emp35": num(e["emp35"]), "pct": num(e["pct"]),
+                     "open": num(e["open"]), "edu": e["edu"] or ("D" if r["soc"] == "25-1000" else None),
+                     "exp": e["exp"] or None, "train": e["train"] or None}
+    if ai.get(r["soc"]):
+        rec["ai"] = ai[r["soc"]]
+    rec["wef"] = [k for k, ids in catalog_text.WEF.items() if oid in ids]
+    occupations.append(rec)
+    diag.append((oid, g, rec["fBasis"], rec.get("fUS"), rec.get("fUK"), rec["f"]))
+
+# rentang default per kelompok (median) bila tidak ada persentil
+for g in range(1, 10):
+    los = [o["lo"] for o in occupations if o["g"] == g and o["lo"]]
+    his = [o["hi"] for o in occupations if o["g"] == g and o["hi"]]
+    dlo = statistics.median(los) if los else 0.75
+    dhi = statistics.median(his) if his else 1.25
+    for o in occupations:
+        if o["g"] == g and not o["lo"]:
+            o["lo"], o["hi"], o["rangeDefault"] = round(dlo, 4), round(dhi, 4), True
+
+# --------------------------------------------------------------------------------------
+# 4) Indonesia
+# --------------------------------------------------------------------------------------
+ump = [{"prov": r["provinsi"], "ump": int(r["ump_2027"])} for r in read_csv("indonesia_ump_2027.csv")]
+indonesia = {
+    "ump": ump, "umpYear": 2027,
+    "umpSource": "Keputusan Gubernur masing-masing provinsi (dihimpun Katadata, 9 Des 2026); berlaku 1 Januari 2027",
+    "bps": [
+        {"label": "Rata-rata upah buruh, Agustus 2025", "value": 3330000},
+        {"label": "Rata-rata upah buruh, Mei 2026", "value": 3390000},
+        {"label": "Rata-rata upah buruh, Agustus 2026", "value": 3420000},
+    ],
+    "bpsSource": "BPS, Survei Angkatan Kerja Nasional (Sakernas), Berita Resmi Statistik 5 Nov 2025, 5 Agu 2026 & rilis Agustus 2026",
+}
+
+# --------------------------------------------------------------------------------------
+# 5) Sumber data
+# --------------------------------------------------------------------------------------
+SOURCES = [
+    {"id": "ilo-occ", "name": "ILOSTAT: Average monthly earnings of employees by sex, occupation and currency (EAR_EMTA_SEX_OCU_CUR_NB_A)",
+     "org": "International Labour Organization (ILO)", "url": "https://ilostat.ilo.org/data/", "license": "CC BY 4.0",
+     "use": "Rata-rata gaji bulanan per kelompok jabatan ISCO-08, per jenis kelamin, kurs USD/PPP/lokal (data tahun terbaru per negara)"},
+    {"id": "ilo-med", "name": "ILOSTAT: Median monthly earnings by sex, occupation and currency (EAR_EMTM_SEX_OCU_CUR_NB_A)",
+     "org": "ILO", "url": "https://ilostat.ilo.org/data/", "license": "CC BY 4.0", "use": "Median gaji per kelompok jabatan"},
+    {"id": "ilo-tot", "name": "ILOSTAT: Average monthly earnings by sex and currency (EAR_EMTA_SEX_CUR_NB_A)",
+     "org": "ILO", "url": "https://ilostat.ilo.org/data/", "license": "CC BY 4.0",
+     "use": "Rata-rata total terbaru (pembaruan ke tahun terkini & negara tanpa rincian jabatan)"},
+    {"id": "ilo-eco", "name": "ILOSTAT: Average monthly earnings by sex, economic activity and currency (EAR_EMTA_SEX_ECO_CUR_NB_A)",
+     "org": "ILO", "url": "https://ilostat.ilo.org/data/", "license": "CC BY 4.0", "use": "Rata-rata gaji per sektor ISIC Rev.4"},
+    {"id": "ilo-mw", "name": "ILOSTAT: Monthly minimum wage by currency (EAR_INEE_CUR_NB_A)",
+     "org": "ILO", "url": "https://ilostat.ilo.org/data/", "license": "CC BY 4.0", "use": "Upah minimum bulanan"},
+    {"id": "bls-oews", "name": "BLS Occupational Employment and Wage Statistics (OEWS), May 2025 (rilis 15 Mei 2026)",
+     "org": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/oes/", "license": "Domain publik (Pemerintah AS)",
+     "use": "Gaji rata-rata, median, persentil & jumlah pekerja per pekerjaan di AS; dasar faktor relatif"},
+    {"id": "bls-ep", "name": "BLS Employment Projections 2025–35, Table 1.2 (rilis 27 Agu 2026)",
+     "org": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm",
+     "license": "Domain publik", "use": "Proyeksi pertumbuhan, lowongan per tahun, pendidikan & pelatihan tipikal (AS)"},
+    {"id": "bls-ai", "name": "BLS: AI ('SI') exposure categories, suplemen proyeksi 2025–35",
+     "org": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/emp/publications/ai-exposure-categories.htm",
+     "license": "Domain publik", "use": "Kategori paparan relatif terhadap AI (Rendah–Sangat tinggi)"},
+    {"id": "ons-ashe", "name": "ONS Annual Survey of Hours and Earnings (ASHE) 2026 provisional, Table 14.7a (pekerja penuh waktu)",
+     "org": "Office for National Statistics (Inggris)", "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+     "license": "Open Government Licence v3.0", "use": "Gaji tahunan per pekerjaan (SOC 2020) di Inggris; faktor relatif kedua"},
+    {"id": "wef", "name": "World Economic Forum: Future of Jobs Report 2025",
+     "org": "World Economic Forum", "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
+     "license": "Dikutip sebagai referensi", "use": "Tag tren pekerjaan global 2025–2030"},
+    {"id": "bps", "name": "BPS, Sakernas: rata-rata upah buruh",
+     "org": "Badan Pusat Statistik", "url": "https://www.bps.go.id/", "license": "Dikutip sebagai referensi", "use": "Sorotan Indonesia"},
+    {"id": "ump", "name": "UMP 2027: SK Gubernur 38 provinsi (dihimpun Katadata, 9 Des 2026)",
+     "org": "Pemerintah provinsi", "url": "https://katadata.co.id/berita/industri/6b18ec5e7995c/dki-jakarta-pimpin-ump-2027-ini-daftar-upah-minimum-di-38-provinsi",
+     "license": "Dikutip sebagai referensi", "use": "Upah minimum provinsi Indonesia"},
+    {"id": "geo", "name": "Natural Earth via world-atlas (TopoJSON 1:110m), d3.js, i18n-iso-countries, country_converter",
+     "org": "Natural Earth / open-source", "url": "https://github.com/topojson/world-atlas", "license": "Domain publik / ISC / MIT / GPL-3 (alat build)",
+     "use": "Peta, nama negara (Bahasa Indonesia), pengelompokan benua (UN M49)"},
+]
+
+# --------------------------------------------------------------------------------------
+# 6) Tulis keluaran
+# --------------------------------------------------------------------------------------
+clist = sorted(countries.values(), key=lambda c: c["name"])
+ukfx = countries.get("GBR", {}).get("fx")
+data = {
+    "meta": {
+        "title": "Peta Gaji Dunia", "built": BUILD_DATE, "nCountries": sum(1 for c in clist if c.get("avg")),
+        "nOccupations": len(occupations), "ukFx": ukfx, "usYear": 2025, "ukYear": 2026,
+        "model": "estimasi = rata-rata gaji kelompok jabatan ILO di negara tsb × faktor relatif pekerjaan (rata-rata geometrik faktor AS & Inggris) × penyesuaian premi sektor",
+        "sectorClamp": list(SECTOR_CLAMP), "sectorElasticity": SECTOR_ELASTICITY,
+    },
+    "groups": GROUPS, "skillLevel": SKILL_LEVEL, "isic": ISIC,
+    "sectors": [{"key": k, "name": n, "isic": s} for k, n, s in SECTORS],
+    "skills": catalog_text.SKILLS, "edu": EDU, "exper": EXPER, "train": TRAIN, "ai": AI, "wef": WEF_LABEL,
+    "continents": CONT, "countries": clist, "occupations": occupations, "indonesia": indonesia, "sources": SOURCES,
+}
+os.makedirs(EXP, exist_ok=True)
+with open(os.path.join(OUT, "data.js"), "w", encoding="utf-8") as f:
+    f.write("/* Dibangun otomatis oleh scripts/build_data.py pada %s, jangan diedit manual. */\n" % BUILD_DATE)
+    f.write("window.DASHBOARD_DATA=")
+    json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    f.write(";\n")
+with open(os.path.join(EXP, "dataset.json"), "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=1)
+
+
+def write_csv(name, header, rows_):
+    with open(os.path.join(EXP, name), "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        w.writerows(rows_)
+
+
+write_csv("pekerjaan.csv",
+          ["id", "nama", "nama_en", "sektor", "isco08", "kelompok_isco", "soc2018_as", "soc2020_uk", "faktor_relatif",
+           "basis_faktor", "as_rata2_tahunan_usd", "as_median_tahunan_usd", "uk_rata2_tahunan_gbp", "proyeksi_as_2025_35_pct",
+           "pendidikan_tipikal_as", "paparan_ai_bls", "tag_wef", "deskripsi"],
+          [[o["id"], o["name"], o["en"], o["sector"], o["isco"], GROUPS[o["g"]], o["soc"], (o.get("uk") or {}).get("soc", ""),
+            o["f"], o["fBasis"], (o.get("us") or {}).get("mean", ""), (o.get("us") or {}).get("p50", ""),
+            (o.get("uk") or {}).get("mean", ""), (o.get("ep") or {}).get("pct", ""), EDU.get((o.get("ep") or {}).get("edu") or "", ""),
+            AI.get(o.get("ai") or "", ""), ";".join(o["wef"]), o["desc"]] for o in occupations])
+
+write_csv("negara.csv",
+          ["iso3", "nama", "benua", "subkawasan", "metode", "tahun_referensi", "tahun_dasar", "sumber", "mata_uang",
+           "kurs_lokal_per_usd", "faktor_ppp_per_usd", "rata2_bulanan_usd", "rata2_pria_usd", "rata2_wanita_usd", "kesenjangan_gender_pct"]
+          + ["kel%d_%s_usd" % (i, GROUPS[i].split(" ")[0].lower()) for i in range(1, 10)]
+          + ["upah_min_usd", "upah_min_tahun"],
+          [[c["iso3"], c["name"], CONT.get(c["cont"], ""), c.get("reg", ""), c.get("method"), c.get("year", ""), c.get("baseYear", ""),
+            c.get("src", ""), c.get("cur", ""), r1(c.get("fx"), 6) if c.get("fx") else "", r1(c.get("ppp"), 5) if c.get("ppp") else "",
+            c.get("avg", ""), c.get("avgM", ""), c.get("avgF", ""), c.get("gap", "")]
+           + (c.get("g") or [""] * 9) + [c.get("mw", ""), c.get("mwYear", "")] for c in clist])
+
+write_csv("sektor_negara.csv", ["iso3", "nama", "tahun_data", "kode_isic", "sektor", "rata2_bulanan_usd"],
+          [[c["iso3"], c["name"], c.get("secYear"), L, ISIC[L], v] for c in clist for L, v in (c.get("sec") or {}).items()])
+
+est_rows = []
+for c in clist:
+    if not c.get("g"):
+        continue
+    for o in occupations:
+        base = c["g"][o["g"] - 1]
+        if not base:
+            continue
+        v = base * o["f"] * sector_adj(c, o)
+        method = "model"
+        if c["iso3"] == "USA" and o.get("us"):
+            v, method = o["us"]["mean"] / 12, "resmi BLS OEWS 2025"
+        elif c["iso3"] == "GBR" and o.get("uk") and ukfx:
+            v, method = o["uk"]["mean"] / ukfx / 12, "resmi ONS ASHE 2026p (penuh waktu)"
+        est_rows.append([c["iso3"], c["name"], o["id"], o["name"], round(v, 1), round(v * o["lo"], 1), round(v * o["hi"], 1),
+                         c.get("year"), method])
+write_csv("estimasi_gaji_bulanan_usd.csv",
+          ["iso3", "negara", "id_pekerjaan", "pekerjaan", "estimasi_rata2_bulanan_usd", "rentang_bawah_p25", "rentang_atas_p75",
+           "tahun_referensi", "metode"], est_rows)
+
+with open(os.path.join(EXP, "sumber_data.json"), "w", encoding="utf-8") as f:
+    json.dump(SOURCES, f, ensure_ascii=False, indent=2)
+
+# --------------------------------------------------------------------------------------
+# Ringkasan
+# --------------------------------------------------------------------------------------
+n_off = sum(1 for c in clist if c.get("method") == "resmi")
+n_est = sum(1 for c in clist if c.get("method") == "estimasi")
+n_mw = sum(1 for c in clist if c.get("mw"))
+print("Negara: %d resmi + %d struktur-estimasi (+%d hanya upah minimum) | upah minimum: %d" % (
+    n_off, n_est, sum(1 for c in clist if c.get("method") == "upah-minimum-saja"), n_mw))
+print("Pekerjaan: %d | basis faktor: %s" % (len(occupations), dict(
+    (b, sum(1 for o in occupations if o["fBasis"] == b)) for b in ("AS+UK", "AS", "UK", "default"))))
+print("Rata-rata kelompok AS (OEWS, katalog):", {g: round(v) for g, v in sorted(us_gmean.items())})
+usa = countries.get("USA")
+if usa:
+    print("Rata-rata kelompok AS (ILO×12):        ", {i + 1: round(v * 12) for i, v in enumerate(usa["g"])})
+print("Baris estimasi:", len(est_rows))
+if "--diag" in sys.argv:
+    for d in sorted(diag, key=lambda x: -x[5]):
+        print(d)

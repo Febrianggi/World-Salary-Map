@@ -1,0 +1,106 @@
+[
+  {
+    "id": "ilo-occ",
+    "name": "ILOSTAT: Average monthly earnings of employees by sex, occupation and currency (EAR_EMTA_SEX_OCU_CUR_NB_A)",
+    "org": "International Labour Organization (ILO)",
+    "url": "https://ilostat.ilo.org/data/",
+    "license": "CC BY 4.0",
+    "use": "Rata-rata gaji bulanan per kelompok jabatan ISCO-08, per jenis kelamin, kurs USD/PPP/lokal (data tahun terbaru per negara)"
+  },
+  {
+    "id": "ilo-med",
+    "name": "ILOSTAT: Median monthly earnings by sex, occupation and currency (EAR_EMTM_SEX_OCU_CUR_NB_A)",
+    "org": "ILO",
+    "url": "https://ilostat.ilo.org/data/",
+    "license": "CC BY 4.0",
+    "use": "Median gaji per kelompok jabatan"
+  },
+  {
+    "id": "ilo-tot",
+    "name": "ILOSTAT: Average monthly earnings by sex and currency (EAR_EMTA_SEX_CUR_NB_A)",
+    "org": "ILO",
+    "url": "https://ilostat.ilo.org/data/",
+    "license": "CC BY 4.0",
+    "use": "Rata-rata total terbaru (pembaruan ke tahun terkini & negara tanpa rincian jabatan)"
+  },
+  {
+    "id": "ilo-eco",
+    "name": "ILOSTAT: Average monthly earnings by sex, economic activity and currency (EAR_EMTA_SEX_ECO_CUR_NB_A)",
+    "org": "ILO",
+    "url": "https://ilostat.ilo.org/data/",
+    "license": "CC BY 4.0",
+    "use": "Rata-rata gaji per sektor ISIC Rev.4"
+  },
+  {
+    "id": "ilo-mw",
+    "name": "ILOSTAT: Monthly minimum wage by currency (EAR_INEE_CUR_NB_A)",
+    "org": "ILO",
+    "url": "https://ilostat.ilo.org/data/",
+    "license": "CC BY 4.0",
+    "use": "Upah minimum bulanan"
+  },
+  {
+    "id": "bls-oews",
+    "name": "BLS Occupational Employment and Wage Statistics (OEWS), May 2025 (rilis 15 Mei 2026)",
+    "org": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/oes/",
+    "license": "Domain publik (Pemerintah AS)",
+    "use": "Gaji rata-rata, median, persentil & jumlah pekerja per pekerjaan di AS; dasar faktor relatif"
+  },
+  {
+    "id": "bls-ep",
+    "name": "BLS Employment Projections 2025–35, Table 1.2 (rilis 27 Agu 2026)",
+    "org": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm",
+    "license": "Domain publik",
+    "use": "Proyeksi pertumbuhan, lowongan per tahun, pendidikan & pelatihan tipikal (AS)"
+  },
+  {
+    "id": "bls-ai",
+    "name": "BLS: AI ('SI') exposure categories, suplemen proyeksi 2025–35",
+    "org": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/emp/publications/ai-exposure-categories.htm",
+    "license": "Domain publik",
+    "use": "Kategori paparan relatif terhadap AI (Rendah–Sangat tinggi)"
+  },
+  {
+    "id": "ons-ashe",
+    "name": "ONS Annual Survey of Hours and Earnings (ASHE) 2026 provisional, Table 14.7a (pekerja penuh waktu)",
+    "org": "Office for National Statistics (Inggris)",
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "license": "Open Government Licence v3.0",
+    "use": "Gaji tahunan per pekerjaan (SOC 2020) di Inggris; faktor relatif kedua"
+  },
+  {
+    "id": "wef",
+    "name": "World Economic Forum: Future of Jobs Report 2025",
+    "org": "World Economic Forum",
+    "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
+    "license": "Dikutip sebagai referensi",
+    "use": "Tag tren pekerjaan global 2025–2030"
+  },
+  {
+    "id": "bps",
+    "name": "BPS, Sakernas: rata-rata upah buruh",
+    "org": "Badan Pusat Statistik",
+    "url": "https://www.bps.go.id/",
+    "license": "Dikutip sebagai referensi",
+    "use": "Sorotan Indonesia"
+  },
+  {
+    "id": "ump",
+    "name": "UMP 2027: SK Gubernur 38 provinsi (dihimpun Katadata, 9 Des 2026)",
+    "org": "Pemerintah provinsi",
+    "url": "https://katadata.co.id/berita/industri/6b18ec5e7995c/dki-jakarta-pimpin-ump-2027-ini-daftar-upah-minimum-di-38-provinsi",
+    "license": "Dikutip sebagai referensi",
+    "use": "Upah minimum provinsi Indonesia"
+  },
+  {
+    "id": "geo",
+    "name": "Natural Earth via world-atlas (TopoJSON 1:110m), d3.js, i18n-iso-countries, country_converter",
+    "org": "Natural Earth / open-source",
+    "url": "https://github.com/topojson/world-atlas",
+    "license": "Domain publik / ISC / MIT / GPL-3 (alat build)",
+    "use": "Peta, nama negara (Bahasa Indonesia), pengelompokan benua (UN M49)"
+  }
+]

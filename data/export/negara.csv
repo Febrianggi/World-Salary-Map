@@ -1,0 +1,183 @@
+﻿iso3,nama,benua,subkawasan,metode,tahun_referensi,tahun_dasar,sumber,mata_uang,kurs_lokal_per_usd,faktor_ppp_per_usd,rata2_bulanan_usd,rata2_pria_usd,rata2_wanita_usd,kesenjangan_gender_pct,kel1_manajer_usd,kel2_profesional_usd,kel3_teknisi_usd,kel4_tenaga_usd,kel5_tenaga_usd,kel6_pekerja_usd,kel7_pekerja_usd,kel8_operator_usd,kel9_pekerja_usd,upah_min_usd,upah_min_tahun
+AFG,Afghanistan,Asia,Asia Selatan,resmi,2020,2020,LFS - Labour Force Survey,AFN,76.8135,4.8656,171.9,175.0,141.2,19.3,238.7,161.9,166.6,209.5,144.0,138.4,112.3,167.1,111.8,71.6,2020
+ZAF,Afrika Selatan,Afrika,Afrika Bagian Selatan,resmi,2020,2020,HIES - National Income Dynamic Survey,ZAR,16.4591,2.2193,608.8,714.2,480.2,32.8,882.7,1102.0,635.3,378.7,359.3,134.5,419.0,571.8,207.7,260.6,2024
+CAF,Afrika Tengah,Afrika,Afrika Tengah,upah-minimum-saja,,,,XAF,606.585789,2.30329,,,,,,,,,,,,,,57.7,2024
+ALB,Albania,Eropa,Eropa Selatan,resmi,2022,2022,ADM-IR - General Directorate of Taxation,ALL,113.042,2.3131,547.6,564.2,529.1,6.2,917.6,723.6,609.2,571.8,414.4,356.8,392.0,406.5,346.1,460.8,2025
+DZA,Algeria,Afrika,Afrika Utara,upah-minimum-saja,,,,DZD,134.048257,3.17158,,,,,,,,,,,,,,149.2,2024
+USA,Amerika Serikat,Amerika Utara & Tengah,Amerika Bagian Utara,resmi,2025,2025,LFS - Current Population Survey,USD,1.0,1.0,6273.0,7206.0,5270.0,26.9,10342.0,8638.0,6509.0,4487.0,3699.0,3565.0,5382.0,4736.0,3623.0,1257.0,2026
+AGO,Angola,Afrika,Afrika Tengah,resmi,2024,2024,LFS - Employment Survey,AOA,869.844,2.7953,128.6,140.1,103.7,26.0,221.7,222.6,244.6,130.3,84.3,52.6,88.8,97.5,46.9,80.5,2024
+ATG,Antigua dan Barbuda,Amerika Utara & Tengah,Karibia,estimasi,2023,2023,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,XCD,2.7,1.2545,1052.0,1115.0,993.6,10.9,2207.0,1796.2,1359.4,972.8,810.2,785.3,889.9,934.2,617.7,577.3,2024
+SAU,Arab Saudi,Asia,Asia Barat,resmi,2022,2022,LFS - Labour Force Survey,SAR,3.75,1.9326,1799.0,1836.0,1645.0,10.4,4174.0,3119.0,2188.0,1722.0,1020.0,490.7,751.5,668.3,610.9,1067.0,2024
+ARG,Argentina,Amerika Selatan,Amerika Selatan,resmi,2025,2025,"LFS - Permanent Household Survey, Urban",ARS,1240.85,1.8764,811.4,925.3,680.6,26.4,2286.0,1068.0,993.6,961.0,645.2,643.1,771.4,869.0,410.1,296.9,2024
+ARM,Armenia,Asia,Asia Barat,resmi,2023,2017,LFS - Household Labour Force Survey,AMD,392.476,2.4256,405.3,478.1,330.6,30.8,630.8,455.0,364.5,355.2,373.4,308.3,409.3,440.3,299.4,191.0,2024
+ABW,Aruba,Amerika Utara & Tengah,Karibia,resmi,2010,2010,PC - Population and Housing Census,AWG,1.79,1.1052,1683.0,1865.0,1516.0,18.7,3364.0,2862.0,2219.0,1560.0,1187.0,1239.0,1375.0,1291.0,879.3,,
+AUS,Australia,Oseania,Australia & Selandia Baru,resmi,2021,2021,"HIES - Household, Income and Labour Dynamics Survey",AUD,1.33122,0.88495,4436.0,5138.0,3715.0,27.7,7187.0,5516.0,4354.0,3256.0,2367.0,3507.0,4519.0,4664.0,2423.0,2655.0,2024
+AUT,Austria,Eropa,Eropa Barat,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.1794,6155.0,7152.0,4994.0,30.2,9796.0,7831.0,6187.0,4920.0,3958.0,4296.0,5481.0,5436.0,3831.0,,
+AZE,Azerbaijan,Asia,Asia Barat,estimasi,2022,2022,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,AZN,1.7,3.3405,493.8,566.3,385.5,31.9,924.7,713.9,601.5,490.0,388.8,352.2,437.5,455.5,302.5,202.9,2024
+BHS,Bahama,Amerika Utara & Tengah,Karibia,resmi,2024,2024,LFS - Labour Force & Household Survey,BSD,1.0,0.90354,2966.0,3119.0,2828.0,9.3,4484.0,3325.0,3434.0,2862.0,2641.0,2864.0,2947.0,1794.0,2566.0,1126.0,2024
+BHR,Bahrain,Asia,Asia Barat,estimasi,2020,2020,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,BHD,0.376,1.8962,938.8,893.6,1237.0,-38.4,1758.0,1357.2,1143.6,931.6,739.2,669.5,831.8,865.9,575.0,797.9,2024
+BGD,Bangladesh,Asia,Asia Selatan,resmi,2024,2024,LFS - Labour Force Survey,BDT,115.603,3.5041,134.2,139.0,109.3,21.4,326.0,199.4,194.8,196.2,125.0,112.0,126.5,134.1,92.1,108.1,2024
+BRB,Barbados,Amerika Utara & Tengah,Karibia,resmi,2016,2016,HIES - Survey on Living Conditions,BBD,2.0,0.8334,1340.0,1376.0,1311.0,4.7,2560.0,2247.0,1736.0,1320.0,880.5,805.9,1086.0,1016.0,749.4,736.7,2024
+NLD,Belanda,Eropa,Eropa Barat,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.1533,6402.0,7453.0,5308.0,28.8,10989.0,7681.0,6192.0,4941.0,3782.0,3979.0,5366.0,5444.0,3446.0,2538.0,2025
+BLR,Belarusia,Eropa,Eropa Timur,upah-minimum-saja,,,,BYN,3.246888,3.97147,,,,,,,,,,,,,,192.8,2024
+BEL,Belgia,Eropa,Eropa Barat,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.1467,7044.0,7777.0,6325.0,18.7,10824.0,8095.0,7286.0,6453.0,5056.0,5150.0,6442.0,6318.0,4298.0,2387.0,2025
+BLZ,Belize,Amerika Utara & Tengah,Amerika Tengah,resmi,2020,2020,LFS - Labour Force Survey,BZD,2.0,1.6885,510.0,510.0,450.0,11.8,1710.0,1230.0,990.0,570.0,390.0,390.0,510.0,510.0,330.0,519.6,2024
+BEN,Benin,Afrika,Afrika Barat,resmi,2022,2022,HIES - Monitoring Survey of the Modular and Integrated Survey of Household Living Conditions,XOF,622.913,3.0309,135.7,153.9,92.5,39.9,510.7,218.4,162.7,206.4,77.4,53.9,92.6,118.7,62.8,85.8,2024
+BMU,Bermuda,Amerika Utara & Tengah,Amerika Bagian Utara,resmi,2013,2013,LFS - Labour Force Survey,BMD,1.0,0.56881,6221.0,6330.0,6092.0,3.8,8615.0,8894.0,8701.0,5649.0,4466.0,4893.0,4786.0,4943.0,4425.0,,
+BTN,Bhutan,Asia,Asia Selatan,resmi,2025,2024,LFS - Labour Force Survey,BTN,87.1584,4.1401,322.1,332.8,291.0,12.6,457.3,497.2,330.7,264.6,253.6,173.7,246.2,253.3,197.3,44.8,2024
+BOL,Bolivia,Amerika Selatan,Amerika Selatan,resmi,2025,2025,LFS - Continuous Employment Survey,BOB,6.90999,2.56,461.6,505.8,402.9,20.3,1010.0,709.2,546.9,453.2,308.4,388.3,421.3,525.6,316.5,361.8,2024
+BIH,Bosnia dan Herzegovina,Eropa,Eropa Selatan,resmi,2025,2025,LFS - Labour Force Survey,BAM,1.73593,2.2573,998.7,1019.0,966.7,5.1,1101.0,1100.0,1071.0,1034.0,926.7,938.9,982.5,1024.0,889.8,346.3,2024
+BWA,Botswana,Afrika,Afrika Bagian Selatan,resmi,2024,2024,HS - Multi-Topic Household Survey,BWP,13.5631,2.553,482.6,529.8,441.3,16.7,1389.0,1536.0,932.6,346.6,270.0,271.2,349.7,345.0,106.5,138.8,2024
+BRA,Brasil,Amerika Selatan,Amerika Selatan,resmi,2025,2025,HS - Continuous National Household Sample Survey,BRL,5.58729,2.1644,607.3,664.0,543.2,18.2,1432.0,1173.0,775.3,494.5,412.1,354.7,473.0,502.8,290.8,262.0,2024
+BRN,Brunei Darussalam,Asia,Asia Tenggara,resmi,2014,2014,LFS - Labour Force Survey,BND,1.26704,1.6728,1420.0,1489.0,1330.0,10.7,4104.0,2691.0,1738.0,1024.0,644.1,547.8,673.3,734.4,458.4,,
+BGR,Bulgaria,Eropa,Eropa Timur,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,2.1344,1573.0,1636.0,1504.0,8.1,2430.0,2390.0,1834.0,1536.0,1190.0,902.2,1314.0,1302.0,956.4,622.6,2025
+BFA,Burkina Faso,Afrika,Afrika Barat,resmi,2025,2025,LFS - Labour Force Survey,XOF,581.93,3.0135,212.2,249.4,131.5,47.3,318.5,362.8,299.8,189.3,115.2,344.8,85.7,176.9,140.4,74.2,2024
+BDI,Burundi,Afrika,Afrika Timur,resmi,2020,2020,HIES - Living Standards Survey,BIF,1915.04,3.0211,50.6,53.8,44.6,17.1,176.5,126.3,135.0,140.0,47.0,19.2,69.0,70.3,24.0,,
+CZE,Ceko,Eropa,Eropa Timur,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.4929,2716.0,3095.0,2316.0,25.2,4320.0,3452.0,2882.0,2395.0,2049.0,1976.0,2419.0,2465.0,1737.0,950.6,2025
+TCD,Chad,Afrika,Afrika Tengah,resmi,2022,2022,HIES - Modular and Integrated Household Survey on Living Conditions,XAF,623.759,2.9502,206.0,210.3,181.8,13.6,456.4,346.4,232.2,322.7,155.2,47.9,135.8,193.2,99.1,99.0,2024
+CHL,Chile,Amerika Selatan,Amerika Selatan,resmi,2024,2024,HIES - Supplemental Income Survey,CLP,943.572,2.0297,1024.0,1116.0,903.6,19.0,2505.0,1609.0,1056.0,830.5,677.7,640.1,794.2,843.6,530.3,529.9,2024
+CHN,China,Asia,Asia Timur,estimasi,2022,2022,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,CNY,6.73716,1.7782,806.9,,,,1511.0,1166.5,982.9,800.7,635.4,575.5,715.0,744.3,494.2,268.1,2024
+DNK,Denmark,Eropa,Eropa Utara,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,0.95668,6992.0,7572.0,6344.0,16.2,13344.0,8082.0,7777.0,6069.0,4657.0,5402.0,6370.0,6403.0,4558.0,,
+DJI,Djibouti,Afrika,Afrika Timur,resmi,2017,2017,HS - Djiboutian Household Survey,DJF,177.721,1.8046,537.4,536.2,542.6,-1.2,927.5,777.0,619.8,451.0,380.7,221.4,460.3,382.2,200.0,,
+DMA,Dominika,Amerika Utara & Tengah,Karibia,upah-minimum-saja,,,,XCD,2.699896,1.73018,,,,,,,,,,,,,,577.8,2024
+ECU,Ekuador,Amerika Selatan,Amerika Selatan,resmi,2025,2025,"LFS - National Survey on Employment, Unemployment and Underemployment",USD,1.0,2.265,538.5,528.9,557.0,-5.3,1402.0,948.9,756.0,636.3,502.5,319.5,466.5,594.5,381.6,,
+SLV,El Salvador,Amerika Utara & Tengah,Amerika Tengah,resmi,2025,2025,HS - Multi-purpose Household Survey,USD,1.0,2.1329,507.0,518.1,489.8,5.5,1075.0,869.1,684.5,615.0,451.7,388.9,462.0,522.0,340.7,365.0,2024
+EST,Estonia,Eropa,Eropa Utara,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.3174,3218.0,3521.0,2926.0,16.9,5204.0,4530.0,3393.0,2477.0,1896.0,2274.0,2486.0,2300.0,1494.0,1001.0,2025
+SWZ,Eswatini,Afrika,Afrika Bagian Selatan,resmi,2025,2025,LFS - Labour Force Survey,SZL,17.8889,,638.2,709.0,546.5,22.9,1352.0,1110.0,389.1,678.4,396.2,372.5,740.7,465.6,460.0,,
+ETH,Ethiopia,Afrika,Afrika Timur,resmi,2021,2021,LFS - Labor Force Survey,ETB,43.7339,3.2548,95.9,105.6,78.6,25.6,183.2,180.4,129.2,97.1,50.8,67.5,70.9,102.8,48.1,,
+FJI,Fiji,Oseania,Melanesia,resmi,2024,2024,"LFS - Employment, Unemployment Survey",FJD,2.2683,2.4489,613.7,618.3,606.1,2.0,984.6,825.9,789.1,603.0,504.6,431.0,543.0,472.9,425.9,412.3,2024
+PHL,Filipina,Asia,Asia Tenggara,resmi,2025,2024,LFS - Labour Force Survey,PHP,57.505,2.8005,346.7,338.9,358.6,-5.8,703.3,654.1,456.5,410.2,292.8,253.3,308.2,319.8,232.6,144.9,2024
+FIN,Finlandia,Eropa,Eropa Utara,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.1034,5760.0,6310.0,5223.0,17.2,11935.0,7136.0,5738.0,4634.0,4186.0,3903.0,4857.0,4767.0,3761.0,,
+GAB,Gabon,Afrika,Afrika Tengah,upah-minimum-saja,,,,XAF,606.305578,2.13945,,,,,,,,,,,,,,247.4,2024
+GMB,Gambia,Afrika,Afrika Barat,resmi,2018,2018,LFS - Labour Force Survey,GMD,48.152,3.2307,82.8,84.9,77.9,8.2,174.2,104.8,97.2,85.4,71.7,80.5,74.8,83.9,66.5,,
+GEO,Georgia,Asia,Asia Barat,resmi,2023,2021,ES - Wage Survey,GEL,2.62796,2.4004,648.4,764.5,524.6,31.4,1200.5,663.0,593.3,569.0,453.2,393.5,585.8,552.8,335.0,,
+GHA,Ghana,Afrika,Afrika Barat,resmi,2025,2025,LFS - Labour Force Survey,GHS,12.5568,2.3918,217.3,254.0,155.5,38.8,394.7,279.3,380.5,203.0,129.6,123.7,205.5,218.4,172.4,33.2,2024
+GRD,Grenada,Amerika Utara & Tengah,Karibia,upah-minimum-saja,,,,XCD,2.70027,1.58596,,,,,,,,,,,,,,444.4,2024
+GTM,Guatamala,Amerika Utara & Tengah,Amerika Tengah,resmi,2025,2025,LFS - Employment and Income Survey,GTQ,7.68013,2.2377,500.7,521.6,458.4,12.1,1459.0,985.9,805.3,691.7,487.2,329.3,417.5,563.6,304.1,430.9,2024
+GIN,Guinea,Afrika,Afrika Barat,resmi,2019,2019,LFS - National Survey on Employment and the Informal Sector,GNF,9183.89,3.0502,192.3,201.0,162.8,19.0,251.0,192.6,237.3,197.4,231.2,125.9,115.8,201.4,108.3,46.0,2020
+GNQ,Guinea Khatulistiwa,Afrika,Afrika Tengah,resmi,2023,2023,HIES - National Household Survey,XAF,606.57,2.1997,388.3,440.6,299.4,32.0,1340.0,470.2,509.9,482.1,277.1,298.4,407.6,317.1,201.5,193.4,2023
+GNB,Guinea-Bissau,Afrika,Afrika Barat,resmi,2022,2022,HIES - Harmonized Survey on Household Living Conditions,XOF,623.762,2.8252,141.0,148.8,119.4,19.8,306.4,193.1,162.2,191.1,107.5,133.7,119.5,123.2,81.7,31.4,2024
+GUY,Guyana,Amerika Selatan,Amerika Selatan,resmi,2024,2024,LFS - Labour Force Survey,GYD,208.5,2.1449,655.0,715.3,571.9,20.0,1171.0,767.4,781.7,616.0,493.8,555.9,732.5,791.8,503.2,288.5,2024
+HTI,Haiti,Amerika Utara & Tengah,Karibia,upah-minimum-saja,,,,HTG,131.828275,1.23686,,,,,,,,,,,,,,135.1,2024
+HND,Honduras,Amerika Utara & Tengah,Amerika Tengah,resmi,2025,2025,HS - Continuous Multi-Purpose Household Survey,HNL,25.9527,2.057,433.4,417.8,466.7,-11.7,935.7,968.6,714.7,639.4,404.7,335.0,438.7,480.4,237.0,464.0,2024
+HKG,Hong Kong,Asia,Asia Timur,resmi,2016,2016,LFS - General Household Survey,HKD,7.76225,1.2024,1932.0,2319.0,1546.0,33.3,5153.0,5153.0,2577.0,1778.0,1546.0,1868.0,1932.0,1932.0,901.8,887.8,2024
+HUN,Hungaria,Eropa,Eropa Timur,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.7265,1290.0,1381.0,1190.0,13.8,2276.0,1732.0,1361.0,1074.0,962.4,854.0,1101.0,1160.0,733.7,823.5,2025
+IND,India,Asia,Asia Selatan,resmi,2025,2025,LFS - Periodic Labour Force Survey,INR,87.1584,4.3933,254.9,274.9,200.1,27.2,579.1,439.4,300.0,278.3,178.7,150.8,193.0,198.8,132.3,55.3,2024
+IDN,Indonesia,Asia,Asia Tenggara,resmi,2024,2024,LFS - National Labour Force Survey,IDR,15855.4,3.1059,180.5,194.6,152.4,21.7,496.4,235.2,294.7,227.7,155.3,117.1,161.7,205.3,122.6,319.6,2024
+GBR,Inggris (Britania Raya),Eropa,Eropa Utara,resmi,2025,2025,LFS - Labour Force Survey,GBP,0.759474,1.0826,4157.0,4763.0,3576.0,24.9,6025.0,5097.0,4171.0,3003.0,2572.0,2833.0,3915.0,3598.0,1980.0,2532.0,2024
+IRQ,Irak,Asia,Asia Barat,upah-minimum-saja,,,,IQD,1300.148588,2.32578,,,,,,,,,,,,,,269.2,2024
+IRL,Irlandia,Eropa,Eropa Utara,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,0.97897,5697.0,6547.0,4820.0,26.4,8771.0,7996.0,5706.0,4468.0,3252.0,3374.0,4712.0,4571.0,2990.0,2579.0,2025
+ISL,Islandia,Eropa,Eropa Utara,resmi,2020,2020,HIES - EU Statistics on Income and Living Conditions,EUR,0.875503,0.87446,6349.0,7148.0,5521.0,22.8,9540.0,7393.0,6413.0,5548.0,4187.0,9701.0,6132.0,5526.0,4309.0,3088.0,2024
+ISR,Israel,Asia,Asia Barat,resmi,2021,2021,HIES - Income Survey,ILS,3.2302,0.79797,3383.0,4064.0,2684.0,34.0,6335.0,4798.0,3414.0,2290.0,1819.0,2534.0,2937.0,2874.0,1588.0,1589.0,2024
+ITA,Italia,Eropa,Eropa Selatan,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.3724,3994.0,4473.0,3427.0,23.4,11769.0,5036.0,4671.0,3902.0,2855.0,2397.0,3446.0,3711.0,2467.0,,
+JAM,Jamaika,Amerika Utara & Tengah,Karibia,resmi,2014,2014,LFS - Labour Force Survey,JMD,110.934,1.5871,334.8,335.8,333.9,0.6,936.8,771.5,415.4,298.9,236.6,216.6,233.3,227.3,161.3,415.2,2024
+JPN,Jepang,Asia,Asia Timur,estimasi,2021,2021,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,JPY,109.754,1.0028,2801.0,3072.0,2311.0,24.8,4617.9,3560.0,2945.0,2363.0,1847.2,1917.5,2416.7,2412.9,1670.8,1207.0,2024
+DEU,Jerman,Eropa,Eropa Barat,resmi,2022,2022,HIES - EU Statistics on Income and Living Conditions,EUR,0.949668,1.3203,4647.0,5440.0,3741.0,31.2,9267.0,6331.0,4772.0,4006.0,2916.0,3317.0,4142.0,3874.0,2479.0,2442.0,2025
+KHM,Kamboja,Asia,Asia Tenggara,resmi,2025,2025,LFS - Labour Force Survey,KHR,4013.43,2.725,295.4,318.1,266.7,16.2,352.5,459.7,409.7,380.8,262.8,297.6,288.6,287.1,199.4,,
+CMR,Kamerun,Afrika,Afrika Tengah,resmi,2014,2014,HS - Household Survey,XAF,493.758,2.0636,269.9,310.1,172.6,44.3,479.3,416.5,316.9,265.9,189.9,275.6,154.9,271.4,115.6,72.5,2024
+CAN,Kanada,Amerika Utara & Tengah,Amerika Bagian Utara,resmi,2025,2014,LFS - Labour Force Survey,CAD,1.39811,1.1092,4001.6,4558.9,3435.1,24.7,6961.2,5566.7,4127.8,2848.2,2360.2,3143.9,4609.0,4243.8,2636.6,2106.0,2024
+KAZ,Kazakhstan,Asia,Asia Tengah,resmi,2022,2017,ADM-EBR - Businesses and Organizations register,KZT,460.165,3.0358,673.4,801.6,543.7,32.2,1339.7,730.7,568.6,584.3,440.7,411.4,713.4,752.9,275.9,181.3,2024
+KEN,Kenya,Afrika,Afrika Timur,resmi,2019,2019,HS - Continuous household survey,KES,101.992,2.3575,136.6,143.8,124.2,13.6,574.3,308.0,273.2,248.7,120.6,43.7,82.6,130.7,47.1,118.9,2024
+MHL,Kepulauan Marshall,Oseania,Mikronesia,resmi,2019,2019,HIES - Household Income and Expenditure Survey,USD,1.0,1.0066,798.3,766.3,872.3,-13.8,1531.0,968.1,890.1,561.1,606.4,408.6,683.1,649.0,620.3,624.0,2024
+SLB,Kepulauan Solomon,Oseania,Melanesia,upah-minimum-saja,,,,SBD,8.455285,1.1128,,,,,,,,,,,,,,196.8,2024
+KGZ,Kirgizstan,Asia,Asia Tengah,estimasi,2022,2022,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,KGS,84.1162,3.2795,329.1,372.7,296.7,20.4,616.3,475.8,400.9,326.6,259.1,234.7,291.6,303.6,201.6,29.1,2024
+KIR,Kiribati,Oseania,Mikronesia,resmi,2023,2023,HIES - Household Income and Expenditure Survey,AUD,1.50519,1.6031,357.7,351.6,366.6,-4.3,723.8,426.5,432.6,378.0,257.7,417.3,300.8,345.1,294.2,178.4,2024
+COL,Kolombia,Amerika Selatan,Amerika Selatan,resmi,2025,2025,LFS - Integrated Household Survey,COP,4053.14,2.4335,499.0,504.5,492.2,2.4,870.3,952.1,620.2,463.4,379.3,335.2,390.9,415.5,310.9,319.1,2024
+COM,Komoro,Afrika,Afrika Timur,resmi,2021,2021,LFS - National Survey on Employment and the Informal Sector,KMF,415.955,1.824,253.3,274.3,204.9,25.3,437.3,288.9,211.7,309.5,173.8,309.0,207.1,254.6,200.7,121.0,2024
+COG,Kongo,Afrika,Afrika Tengah,upah-minimum-saja,,,,XAF,606.366852,2.61445,,,,,,,,,,,,,,197.9,2024
+COD,Kongo (Rep. Demokratik),Afrika,Afrika Tengah,resmi,2016,2016,HS - Core Welfare Indicators Questionnaire,CDF,1010.3,2.058,144.6,157.2,101.9,35.2,240.0,250.5,105.1,195.8,127.8,41.5,161.6,154.1,80.4,78.6,2023
+KOR,Korea Selatan,Asia,Asia Timur,resmi,2022,2022,ES - Survey on labor conditions by employment type,KRW,1291.45,1.4286,3168.0,3659.0,2423.0,33.8,9216.0,3592.0,3330.9,3528.0,2158.0,2163.0,2872.0,2937.0,1850.0,1511.0,2024
+KOS,Kosovo,Eropa,Eropa Selatan,estimasi,2019,2019,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,EUR,0.893216,2.2226,533.7,,,,875.2,678.7,567.1,452.9,370.2,361.6,464.5,464.0,327.6,,
+CRI,Kosta Rika,Amerika Utara & Tengah,Amerika Tengah,resmi,2025,2025,LFS - Continuous Employment Survey,CRC,503.497,1.6007,1205.0,1197.0,1215.0,-1.5,3581.0,2445.0,1429.0,1037.0,845.7,930.4,963.4,903.5,674.7,696.2,2024
+HRV,Kroasia,Eropa,Eropa Selatan,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.6993,2494.0,2659.0,2324.0,12.6,4548.0,3523.0,3061.0,2269.0,1809.0,1623.0,1921.0,1954.0,1577.0,1096.0,2025
+KWT,Kuwait,Asia,Asia Barat,estimasi,2016,2016,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,KWD,0.302138,1.5647,1168.0,,,,2187.2,1688.5,1422.7,1159.0,919.7,833.0,1034.9,1077.3,715.4,244.5,2024
+LAO,Laos,Asia,Asia Tenggara,resmi,2022,2022,LFS - Labour Force Survey,LAK,14035.2,3.7814,178.4,194.3,150.7,22.4,199.3,168.4,183.2,202.7,140.6,179.6,175.1,221.8,192.3,79.3,2024
+LVA,Latvia,Eropa,Eropa Utara,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.6028,2624.0,2933.0,2362.0,19.5,4319.0,3454.0,2811.0,2171.0,1621.0,1785.0,2241.0,2202.0,1474.0,836.2,2025
+LBN,Lebanon,Asia,Asia Barat,resmi,2019,2019,LFS - Labour Force Survey,LBP,1507.5,2.0145,780.1,769.6,806.1,-4.7,1700.0,1103.0,951.7,854.5,672.1,429.8,575.3,631.7,426.3,201.1,2024
+LSO,Lesotho,Afrika,Afrika Bagian Selatan,resmi,2024,2024,LFS - Integrated Labour Force Survey,LSL,18.3287,2.9856,136.1,143.7,127.2,11.5,347.6,370.8,303.2,171.6,123.3,83.3,120.5,168.8,71.4,102.6,2024
+LBR,Liberia,Afrika,Afrika Barat,resmi,2017,2017,LFS - Labour Force Survey,USD,1.0,2.4806,1309.0,1259.0,1466.0,-16.4,2107.0,1417.0,875.0,1259.0,1340.0,382.4,1499.0,1446.0,1302.0,,
+LBY,Libya,Afrika,Afrika Utara,upah-minimum-saja,,,,LYD,4.833253,2.67376,,,,,,,,,,,,,,206.9,2024
+LIE,Liechtenstein,Eropa,Eropa Barat,estimasi,2018,2018,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,CHF,0.977892,,6826.0,6215.0,7286.0,-17.2,11253.7,8675.8,7177.0,5758.5,4501.6,4672.8,5889.4,5880.2,4071.6,,
+LTU,Lithuania,Eropa,Eropa Utara,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.6101,2634.0,2911.0,2370.0,18.6,4324.0,3316.0,2895.0,2225.0,1684.0,1964.0,1992.0,2133.0,1451.0,1173.0,2025
+LUX,Luxemburg,Eropa,Eropa Barat,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.0137,9150.0,10089.0,8026.0,20.4,14593.0,11617.0,9512.0,8180.0,5243.0,4634.0,5676.0,5420.0,4042.0,3056.0,2025
+MAC,Makau,Asia,Asia Timur,resmi,2018,2018,LFS - Employment Survey,MOP,8.07251,1.3515,1957.0,2106.0,1858.0,11.8,4707.0,4955.0,3283.0,2478.0,1487.0,1395.7,1734.0,1982.0,780.4,,
+MKD,Makedonia Utara,Eropa,Eropa Selatan,resmi,2014,2014,ES - Structure of Earnings Survey,MKD,46.4371,2.0158,655.0,684.1,619.3,9.5,1302.0,901.6,729.6,588.6,442.3,430.8,480.2,468.5,423.3,659.4,2025
+MWI,Malawi,Afrika,Afrika Timur,resmi,2013,2013,LFS - Labour Force Survey,MWK,364.407,3.0645,57.8,66.0,44.7,32.3,204.9,133.2,64.4,129.6,51.3,28.8,78.8,79.9,38.4,43.1,2023
+MYS,Malaysia,Asia,Asia Tenggara,resmi,2020,2020,ES - Salaries and Wages Survey,MYR,4.20348,2.6741,697.8,704.9,687.3,2.5,1541.0,1261.0,788.2,563.8,458.2,368.0,449.9,456.3,410.9,327.8,2024
+MDV,Maldives,Asia,Asia Selatan,resmi,2025,2025,LFS - Labour Force Survey,MVR,15.4157,1.6101,922.7,898.9,992.4,-10.4,1640.0,1339.0,1128.0,827.6,685.2,658.1,649.7,809.2,515.1,370.5,2022
+MLI,Mali,Afrika,Afrika Barat,resmi,2024,2024,LFS - Continuous Household Employment Survey,XOF,606.344,3.1521,176.0,193.6,113.1,41.6,401.5,294.7,238.7,180.2,147.0,257.1,101.7,144.7,65.8,66.0,2024
+MLT,Malta,Eropa,Eropa Selatan,resmi,2020,2020,HIES - EU Statistics on Income and Living Conditions,EUR,0.875503,1.3928,2573.0,2781.0,2283.0,17.9,4188.0,3361.0,2726.0,2083.0,1647.0,1574.0,2021.0,1928.0,1566.0,1086.0,2025
+MRT,Mauritania,Afrika,Afrika Barat,upah-minimum-saja,,,,MRU,36.945813,3.00739,,,,,,,,,,,,,,81.2,2022
+MUS,Mauritius,Afrika,Afrika Timur,resmi,2024,2024,LFS - Continuous Multi-Purpose Household Survey,MUR,46.4147,2.3305,699.0,758.8,628.9,17.1,1893.0,1024.0,841.0,603.4,565.1,404.8,504.0,559.7,387.4,323.2,2024
+MEX,Meksiko,Amerika Utara & Tengah,Amerika Tengah,resmi,2025,2025,LFS - National Occupation and Employment Survey,MXN,19.2375,1.7011,551.5,589.8,496.4,15.8,1153.0,901.3,714.5,606.1,460.7,395.7,575.7,581.4,366.8,353.3,2024
+EGY,Mesir,Afrika,Afrika Utara,resmi,2025,2024,LFS - Labour Force Sample Survey,EGP,49.2278,6.3751,128.0,130.9,111.7,14.7,165.3,137.0,131.4,129.2,108.0,123.0,135.8,130.0,113.1,132.5,2024
+MDA,Moldova,Eropa,Eropa Timur,resmi,2025,2025,LFS - Labour Force Survey,MDL,17.3779,1.9808,501.2,544.3,468.5,13.9,770.2,671.4,553.0,556.7,405.2,331.7,509.8,491.1,345.2,316.5,2025
+MCO,Monako,Eropa,Eropa Barat,upah-minimum-saja,,,,EUR,0.923993,,,,,,,,,,,,,,,2184.0,2024
+MNG,Mongolia,Asia,Asia Timur,resmi,2025,2025,LFS - Labour Force Survey,MNT,3545.14,3.0025,560.7,627.0,487.1,22.3,726.2,604.0,577.1,456.5,434.8,329.3,575.8,679.4,388.1,194.7,2024
+MNE,Montenegro,Eropa,Eropa Selatan,resmi,2022,2014,ES - Structure of Earnings Survey,EUR,0.949668,2.3307,929.8,977.4,888.7,9.1,1992.4,1265.4,1051.8,760.3,570.3,630.0,809.2,777.0,566.4,757.1,2025
+MAR,Moroko,Afrika,Afrika Utara,upah-minimum-saja,,,,MAD,9.942639,2.46208,,,,,,,,,,,,,,313.8,2024
+MOZ,Mozambik,Afrika,Afrika Timur,resmi,2022,2022,HIES - Household Budget Survey,MZN,63.8509,2.6471,212.5,222.9,190.1,14.7,825.8,402.7,268.9,224.5,140.2,92.2,184.9,197.3,78.8,148.6,2024
+MMR,Myanmar,Asia,Asia Tenggara,resmi,2020,2020,LFS - Labour Force Survey,MMK,1381.62,3.1724,136.0,143.0,125.3,12.4,313.9,161.6,225.0,188.4,140.7,96.4,140.4,170.3,103.5,90.3,2020
+NAM,Namibia,Afrika,Afrika Bagian Selatan,resmi,2018,2018,LFS - Labour Force Survey,NAD,13.2339,1.8445,546.6,573.8,515.4,10.2,1485.0,1471.0,961.7,561.5,288.2,157.6,426.2,545.2,174.7,,
+NPL,Nepal,Asia,Asia Selatan,resmi,2017,2017,LFS - Labour Force Survey,NPR,104.512,3.4433,170.3,186.1,130.4,29.9,318.1,201.6,236.9,154.6,135.1,126.9,205.3,166.5,130.3,129.4,2024
+NER,Niger,Afrika,Afrika Barat,resmi,2022,2022,HIES - National Survey on Household Living Conditions,XOF,623.76,3.0683,120.4,123.0,110.0,10.6,572.4,268.5,165.3,252.9,101.1,38.3,105.9,190.9,63.4,69.3,2024
+NGA,Nigeria,Afrika,Afrika Barat,resmi,2024,2024,HS - General Household Survey,NGN,1478.96,5.5696,51.7,56.6,41.3,27.0,72.0,51.3,63.4,49.6,39.9,36.5,49.3,61.5,38.3,44.0,2024
+NIC,Nikaragua,Amerika Utara & Tengah,Amerika Tengah,resmi,2014,2014,HIES - National Household Survey on Measuring Living Conditions,NIO,25.9589,2.4852,381.3,362.9,415.7,-14.5,1230.0,802.4,552.4,504.4,303.8,343.0,311.2,391.8,210.8,210.0,2024
+NOR,Norwegia,Eropa,Eropa Utara,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.0394,6440.0,7200.0,5573.0,22.6,10232.0,7190.0,7376.0,4999.0,3930.0,3716.0,5897.0,5722.0,3899.0,,
+OMN,Oman,Asia,Asia Barat,upah-minimum-saja,,,,OMR,0.384479,2.07855,,,,,,,,,,,,,,845.3,2024
+PAK,Pakistan,Asia,Asia Selatan,resmi,2025,2025,LFS - Labour Force Survey,PKR,281.143,4.2991,94.7,97.1,74.7,23.1,134.8,127.4,140.2,94.4,115.7,96.6,102.7,102.7,89.5,132.8,2024
+PLW,Palau,Oseania,Mikronesia,resmi,2023,2023,HIES - Household Income and Expenditure Survey,USD,1.0,0.99956,1042.0,991.0,1117.0,-12.7,1495.0,1358.0,1331.0,1080.0,805.2,458.6,841.7,943.6,654.4,883.0,2024
+PAN,Panama,Amerika Utara & Tengah,Amerika Tengah,resmi,2025,2025,LFS - Labour Market Survey,PAB,1.0,2.0133,928.6,900.1,963.1,-7.0,1823.0,1636.0,1084.0,821.9,685.7,521.9,726.7,829.3,449.0,482.2,2024
+CIV,Pantai Gading,Afrika,Afrika Barat,resmi,2022,2022,HIES - Living Standards Measurement Survey,XOF,623.76,2.6837,206.7,214.4,185.7,13.4,590.4,475.1,369.7,282.1,148.6,119.5,179.6,215.5,117.9,123.7,2024
+PNG,Papua Nugini,Oseania,Melanesia,upah-minimum-saja,,,,PGK,3.851852,1.41799,,,,,,,,,,,,,,189.0,2024
+PRY,Paraguay,Amerika Selatan,Amerika Selatan,resmi,2025,2025,HS - Continuous Permanent Household Survey,PYG,7545.44,2.6249,428.8,448.1,402.0,10.3,896.9,700.6,495.0,416.6,355.0,311.7,383.0,425.2,281.0,370.1,2024
+FRA,Perancis,Eropa,Eropa Barat,resmi,2025,2025,LFS - Employment Survey,EUR,0.884956,1.2081,2552.0,2824.0,2284.0,19.1,4201.0,3413.0,2453.0,2101.0,1767.0,1715.0,2294.0,2216.0,1506.0,2036.0,2025
+PER,Peru,Amerika Selatan,Amerika Selatan,resmi,2025,2025,"LFS - Permanent Employment Survey, National",PEN,3.56706,1.8511,562.9,608.3,500.1,17.8,1910.0,1058.0,656.5,585.0,354.7,546.2,466.5,577.9,353.5,273.2,2024
+POL,Polandia,Eropa,Eropa Timur,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.8227,2302.0,2474.0,2135.0,13.7,3349.0,2875.0,2347.0,1942.0,1624.0,1580.0,1983.0,2247.0,1525.0,1241.0,2025
+PRT,Portugal,Eropa,Eropa Selatan,resmi,2025,2025,LFS - Employment Survey,EUR,0.884955,1.5398,1426.0,1535.0,1325.0,13.7,2183.0,1924.0,1525.0,1206.0,1102.0,1051.0,1192.0,1248.0,892.5,1147.0,2025
+PRI,Puerto Riko,Amerika Utara & Tengah,Karibia,resmi,2020,2020,PC - Population Census,USD,1.0,1.0666,2233.0,2391.0,2075.0,13.2,4701.0,3290.0,2496.0,1533.0,1732.0,964.0,1570.0,1939.0,1249.0,,
+QAT,Qatar,Asia,Asia Barat,resmi,2022,2022,LFS - Labor Force Sample Survey,QAR,3.64,1.2858,3287.0,3259.0,3362.0,-3.2,11727.0,7416.0,5093.0,5263.0,1783.0,1026.0,1154.0,1140.0,891.2,274.7,2024
+DOM,Republik Dominika,Amerika Utara & Tengah,Karibia,resmi,2025,2025,LFS - Continuous National Labour Force Survey,DOP,61.9865,2.6035,485.1,519.8,451.8,13.1,1222.0,903.6,547.7,410.2,395.4,324.3,446.7,428.3,289.5,326.5,2024
+ROU,Rumania,Eropa,Eropa Timur,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,2.0502,1722.0,1829.0,1583.0,13.4,2628.0,2229.0,1836.0,1683.0,1378.0,1471.0,1620.0,1634.0,1334.0,905.9,2025
+RUS,Rusia,Eropa,Eropa Timur,resmi,2021,2021,ES - Establishments sample Survey on employees' wages by Occupation,RUB,73.6543,2.8597,777.1,910.4,659.8,27.5,1524.0,863.1,727.7,506.1,480.6,504.2,702.4,719.1,389.2,207.9,2024
+RWA,Rwanda,Afrika,Afrika Timur,resmi,2024,2024,LFS - Labour Force Survey,RWF,1318.14,3.6474,53.0,63.0,40.4,35.9,266.8,145.2,182.1,133.6,53.6,29.4,97.5,119.9,27.1,,
+KNA,Saint Kitts dan Nevis,Amerika Utara & Tengah,Karibia,upah-minimum-saja,,,,XCD,2.699896,1.28107,,,,,,,,,,,,,,577.8,2024
+LCA,Saint Lucia,Amerika Utara & Tengah,Karibia,estimasi,2016,2016,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,XCD,2.7,1.3601,785.7,829.3,740.6,10.7,1648.4,1341.5,1015.3,726.6,605.1,586.5,664.6,697.7,461.3,,
+VCT,Saint Vincent dan the Grenadines,Amerika Utara & Tengah,Karibia,upah-minimum-saja,,,,XCD,2.699918,1.57935,,,,,,,,,,,,,,485.2,2024
+WSM,Samoa,Oseania,Polinesia,resmi,2022,2022,LFS - Labour Force Survey,WST,2.689,1.4631,613.0,606.8,622.1,-2.5,1322.0,894.3,658.3,597.2,411.6,611.1,446.0,539.6,386.0,302.1,2024
+SMR,San Marino,Eropa,Eropa Selatan,estimasi,2022,2022,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,EUR,0.949668,1.286,2317.0,,,,3819.9,2944.9,2436.1,1954.7,1528.0,1586.1,1999.1,1996.0,1382.1,1871.0,2024
+NZL,Selandia Baru,Oseania,Australia & Selandia Baru,estimasi,2022,2022,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,NZD,1.57718,1.0701,3798.0,4337.0,3234.0,25.4,6261.6,4827.2,3993.3,3204.0,2504.7,2600.0,3276.9,3271.7,2265.5,2427.0,2024
+SEN,Senegal,Afrika,Afrika Barat,resmi,2025,2025,LFS - National Employment Survey,XOF,581.929,2.5691,278.2,300.8,216.2,28.1,519.5,504.0,369.2,448.4,267.1,161.3,231.5,237.4,155.6,105.8,2024
+SRB,Serbia,Eropa,Eropa Selatan,resmi,2025,2025,HIES - Survey on Income and living Conditions,EUR,0.884955,1.9644,1559.0,1686.0,1421.0,15.7,2554.0,2174.0,1659.0,1346.0,1172.0,948.6,1383.0,1482.0,1039.0,696.3,2025
+SYC,Seychelles,Afrika,Afrika Timur,estimasi,2022,2022,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,SCR,14.2728,1.5278,1049.0,,,,2279.5,1793.5,1327.4,1115.1,790.3,589.5,858.4,1003.7,551.5,456.2,2024
+SLE,Sierra Leone,Afrika,Afrika Barat,upah-minimum-saja,,,,SLE,21.276596,4.01862,,,,,,,,,,,,,,37.6,2023
+SGP,Singapura,Asia,Asia Tenggara,resmi,2021,2021,LFS - Labour Force Survey,SGD,1.34348,1.2687,3483.0,3629.0,3303.0,9.0,7160.0,5189.0,3067.0,2264.0,1934.0,2384.3,2098.0,1604.0,1219.0,,
+CYP,Siprus,Asia,Asia Barat,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.4942,3287.0,3787.0,2761.0,27.1,7726.0,4511.0,3704.0,2344.0,2447.0,3291.0,2633.0,2862.0,1489.0,1130.0,2025
+SVK,Slovakia,Eropa,Eropa Timur,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.5642,2496.0,2814.0,2188.0,22.2,3823.0,3238.0,2694.0,2125.0,2009.0,1803.0,2244.0,2178.0,1625.0,922.1,2025
+SVN,Slovenia,Eropa,Eropa Selatan,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.4928,3694.0,3987.0,3372.0,15.4,6454.0,4636.0,3873.0,3121.0,2727.0,2908.0,3147.0,3142.0,2430.0,1444.0,2025
+ESP,Spanyol,Eropa,Eropa Selatan,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.4559,3574.0,3902.0,3222.0,17.4,7508.0,4998.0,3821.0,3400.0,2483.0,2264.0,3111.0,3206.0,2237.0,1561.0,2025
+LKA,Sri Lanka,Asia,Asia Selatan,resmi,2025,2025,LFS - Labour Force Survey,LKR,300.852,3.7082,182.7,193.1,164.6,14.8,392.8,299.4,231.1,181.3,162.0,131.1,157.1,163.6,116.3,57.9,2024
+SDN,Sudan,Afrika,Afrika Utara,resmi,2022,2022,LFS - Labor Market Panel Survey,SDG,546.76,2.4378,284.2,312.3,125.3,59.9,127.1,201.1,208.1,120.7,402.6,166.3,206.1,422.2,334.4,,
+SUR,Suriname,Amerika Selatan,Amerika Selatan,resmi,2022,2022,HIES - Survey on Living Conditions,SRD,24.7092,2.7633,264.1,280.2,242.5,13.5,432.7,354.6,385.2,265.0,204.0,131.1,219.7,300.7,187.5,125.4,2024
+SWE,Sweden,Eropa,Eropa Utara,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.1048,4783.0,5202.0,4349.0,16.4,8052.0,5394.0,5112.0,3812.0,3449.0,3218.0,4194.0,4090.0,2853.0,,
+CHE,Swiss,Eropa,Eropa Barat,resmi,2025,2025,LFS - Labour Force Survey,CHF,0.831356,0.78022,7780.0,9164.0,6299.0,31.3,13709.0,9617.0,7877.0,6716.0,4530.0,5012.0,6352.0,6702.0,4335.0,4784.0,2024
+TJK,Tajikistan,Asia,Asia Tengah,estimasi,2019,2019,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,TJS,9.53037,3.2825,140.1,,,,262.4,202.5,170.7,139.0,110.3,99.9,124.1,129.2,85.8,74.1,2024
+CPV,Tanjung Verde,Afrika,Afrika Barat,resmi,2015,2015,LFS - Continuous Multi-Objective Survey Employment and Labor Market Statistics,CVE,99.3857,1.973,323.9,335.4,310.7,7.4,900.6,537.7,414.6,571.4,209.2,158.9,245.5,224.6,170.3,147.2,2024
+TZA,Tanzania,Afrika,Afrika Timur,resmi,2024,2024,LFS - Labour Force Survey,TZS,2597.9,3.9514,211.6,222.3,192.1,13.6,560.0,603.3,390.1,321.2,138.4,94.7,129.7,177.7,104.7,57.7,2024
+THA,Thailand,Asia,Asia Tenggara,resmi,2025,2025,LFS - Labour Force Survey,THB,32.8828,3.1003,507.8,505.1,510.8,-1.1,927.6,899.4,726.1,519.1,417.3,266.6,415.1,443.7,302.5,254.0,2024
+TLS,Timor Leste,Asia,Asia Tenggara,resmi,2021,2021,LFS - Labour Force Survey,USD,1.0,2.2444,257.6,262.8,243.3,7.4,196.8,299.5,317.7,249.1,193.2,239.0,294.9,212.5,186.4,115.0,2024
+TGO,Togo,Afrika,Afrika Barat,resmi,2022,2022,HIES - Living Standards Measurement Survey,XOF,623.761,2.8276,137.7,148.9,104.8,29.6,222.2,218.3,143.0,182.2,82.9,43.9,101.7,109.6,82.5,86.6,2024
+TON,Tonga,Oseania,Polinesia,resmi,2023,2023,LFS - Labour Force Survey,TOP,2.3637,1.2978,662.8,685.2,634.2,7.4,1099.0,634.6,659.5,501.7,488.3,728.0,732.3,792.3,713.6,,
+TTO,Trinidad dan Tobago,Amerika Utara & Tengah,Karibia,resmi,2016,2016,LFS - Continuous Sample Survey of the Population,TTD,6.66897,1.4783,863.5,911.0,805.2,11.6,1179.0,1385.0,1113.0,796.6,769.5,653.4,807.4,973.8,570.6,525.9,2024
+TUN,Tunisia,Afrika,Afrika Utara,resmi,2019,2019,LFS - National Population and Employment Survey,TND,2.93444,3.5776,252.1,266.0,231.1,13.1,455.1,397.2,299.4,267.0,223.6,170.4,206.3,192.3,170.8,158.2,2024
+TUR,Turki,Asia,Asia Barat,resmi,2025,2025,LFS - Household Labour Force Survey,TRY,39.4548,2.2235,1001.0,1047.0,912.3,12.9,1794.0,1604.0,1172.0,937.8,739.8,665.1,781.2,832.8,685.0,659.1,2025
+UGA,Uganda,Afrika,Afrika Timur,resmi,2021,2021,LFS - National Labour Force Survey,UGX,3587.06,2.7272,161.0,187.3,103.4,44.8,843.2,352.0,322.8,171.6,94.8,51.0,102.8,141.6,43.6,34.6,2024
+UKR,Ukraina,Eropa,Eropa Timur,resmi,2022,2016,"ES - Survey on wages of employees by gender, age, education and Occupational group",UAH,32.3423,3.3551,427.6,487.4,374.7,23.1,672.8,490.6,403.4,287.3,240.9,296.6,424.0,389.6,225.5,191.9,2025
+URY,Uruguay,Amerika Selatan,Amerika Selatan,resmi,2024,2024,LFS - Continuous Household Survey Implantation,UYU,40.2128,1.3725,1192.0,1307.0,1063.0,18.7,3352.0,1870.0,1580.0,1239.0,846.3,946.6,1198.0,1197.0,655.1,,
+UZB,Uzbekistan,Asia,Asia Tengah,resmi,2022,2022,OE - Official Estimates,UZS,11050.1,3.6843,382.7,429.0,309.2,27.9,573.6,374.2,303.9,298.3,166.5,185.7,291.8,294.0,166.0,83.0,2024
+VUT,Vanuatu,Oseania,Melanesia,resmi,2010,2010,HIES - Household Income and Expenditure Survey,VUV,96.9059,0.81813,418.4,458.2,351.9,23.2,850.8,535.5,561.6,536.7,389.5,352.6,353.1,464.6,274.5,479.7,2024
+VNM,Vietnam,Asia,Asia Tenggara,resmi,2024,2024,LFS - Labour Force Survey,VND,24164.9,3.3746,355.0,372.5,333.2,10.6,578.1,494.0,414.6,376.0,300.3,257.5,337.1,359.6,262.8,205.3,2024
+YEM,Yaman,Asia,Asia Barat,resmi,2014,2010,LFS - Labour Force Survey,YER,214.89,3.3149,285.8,288.6,242.9,15.8,241.2,532.2,553.1,339.3,293.5,272.5,181.7,282.0,303.6,,
+JOR,Yordania,Asia,Asia Barat,resmi,2024,2024,LFS - Employment and Unemployment Survey,JOD,0.709999,2.2104,494.8,498.5,480.1,3.7,897.6,715.3,577.9,573.8,441.1,403.5,450.7,478.6,356.1,366.2,2024
+GRC,Yunani,Eropa,Eropa Selatan,resmi,2025,2025,HIES - EU Statistics on Income and Living Conditions,EUR,0.884956,1.5256,2185.0,2345.0,1994.0,15.0,4498.0,2572.0,2332.0,2041.0,1925.0,1558.0,2176.0,2154.0,1760.0,1161.0,2025
+ZMB,Zambia,Afrika,Afrika Timur,resmi,2024,2024,LFS - Labour Force Survey,ZMW,26.1664,3.4582,170.4,174.5,161.5,7.4,509.0,311.4,330.5,218.5,144.4,62.4,159.9,166.0,68.0,49.7,2024

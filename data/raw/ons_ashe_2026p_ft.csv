@@ -1,0 +1,229 @@
+code,desc,jobs,median,mean,p10,p25,p75,p90,cs
+ALL,"All employees",18184,40911,52109,25288,30600,56842,82680,306614
+1,"Managers, directors and senior officials",2409,60000,88421,30446,40682,93618,147294,462870
+1111,"Chief executives and senior officials",145,95516,174391,31947,54046,163111,,519156
+1121,"Production managers and directors in manufacturing",351,59695,73174,31585,43013,87192,125969,420979
+1131,"Financial managers and directors",343,80000,138044,35570,52043,133539,,439539
+1132,"Marketing, sales and advertising directors",193,96393,125571,46363,68288,140018,,476826
+1133,"Public relations and communications directors",14,79560,95792,55251,63212,,,293829
+1134,"Purchasing managers and directors",51,59192,66327,33206,43778,81398,,283952
+1136,"Human resource managers and directors",157,61445,75400,34555,46053,86079,116689,420378
+1139,"Functional managers and directors n.e.c.",119,84439,101001,42969,57795,119577,,405900
+1171,"Health services and public health managers and directors",59,63574,76386,37821,49265,87288,,314393
+1172,"Social services managers and directors",10,49460,53369,,38377,,,141216
+1211,"Managers and proprietors in agriculture and horticulture",11,39185,45869,,31695,,,116760
+1221,"Hotel and accommodation managers and proprietors",17,35933,44122,27985,30256,,,138313
+1222,"Restaurant and catering establishment managers and proprieto",40,33972,38213,25651,29602,43085,,170563
+1243,"Managers in logistics",28,50163,55428,30939,37859,64307,,238724
+1251,"Property, housing and estate managers",99,46068,55850,28885,35624,64754,,231280
+2,"Professional occupations",5949,50683,59368,31601,39933,66407,90363,344304
+2111,"Chemical scientists",13,42153,54667,,34481,,,131314
+2112,"Biological scientists",12,49001,53177,,34093,,,136283
+2113,"Biochemists and biomedical scientists",49,49121,51284,30672,38621,58247,,227994
+2114,"Physical scientists",11,52044,,,35607,,,87662
+2115,"Social and humanities scientists",11,45837,45465,,32056,,,123369
+2119,"Natural and social science professionals n.e.c.",31,44644,61141,29724,36157,58975,,230672
+2121,"Civil engineers",61,52456,58860,33167,41252,69429,,255225
+2122,"Mechanical engineers",67,52527,56539,34241,41938,64856,,250168
+2123,"Electrical engineers",33,63136,68147,39006,47732,83995,,302049
+2124,"Electronics engineers",,,66278,,48774,,,115052
+2125,"Production and process engineers",53,48700,51972,,39390,59569,,199684
+2126,"Aerospace engineers",,59529,72436,,,,,131965
+2127,"Engineering project managers and project engineers",65,53959,59950,33506,43176,71223,,261879
+2129,"Engineering professionals n.e.c.",146,50307,56978,33759,39741,63946,,244877
+2132,"IT managers",205,58086,68367,35014,44526,79585,103474,389257
+2133,"IT business analysts, architects and systems designers",184,64326,73232,36577,47285,86010,,307614
+2134,"Programmers and software development professionals",362,59863,69121,33352,43509,82149,114051,402407
+2135,"Cyber security professionals",42,55373,65522,35843,45758,74299,,276837
+2136,"IT quality and testing professionals",20,45165,47938,,,,,93123
+2137,"IT network professionals",25,56591,64051,35250,45628,71354,,272899
+2139,"Information technology professionals n.e.c.",64,59048,66137,32091,44569,77228,,279137
+2141,"Web design professionals",11,50963,54533,,38634,,,144141
+2142,"Graphic and multimedia designers",48,35703,39895,25587,28827,44916,,174976
+2151,"Conservation professionals",,,42558,,,,,42558
+2152,"Environment professionals",46,46042,50795,29765,36230,55340,,218218
+2161,"Research and development (R&D) managers",77,57455,66583,36591,46683,77661,,285050
+2211,"Generalist medical practitioners",48,59325,62244,,46541,73421,,241579
+2212,"Specialist medical practitioners",171,108281,112573,55084,74081,145061,178865,674116
+2221,"Physiotherapists",43,46303,46835,33026,39342,53486,,219035
+2222,"Occupational therapists",27,43823,43902,32437,38299,50213,,208701
+2223,"Speech and language therapists",8,40499,43256,,34049,,,117812
+2225,"Clinical psychologists",9,53164,55861,,41244,,,150278
+2229,"Therapy professionals n.e.c.",17,36422,41006,29046,31132,49752,,187375
+2231,"Midwifery nurses",26,47552,48057,35706,40663,53837,,225841
+2234,"Nurse practitioners",80,47673,47663,30372,39372,55181,,220341
+2237,"Other nursing professionals",469,44601,45616,32211,37956,51934,60048,272835
+2240,"Veterinarians",12,51113,52116,,37405,,,140646
+2251,"Pharmacists",46,55410,55196,33940,44992,64793,,254377
+2252,"Optometrists",,,66456,,,,,66456
+2254,"Medical radiographers",40,49713,49260,34746,40359,56586,,230704
+2255,"Paramedics",39,52875,52967,38440,43501,60794,,248616
+2311,"Higher education teaching professionals",241,53159,56383,30146,41724,67158,83060,331871
+2312,"Further education teaching professionals",45,43938,43559,,36292,50177,,174011
+2313,"Secondary education teaching professionals",344,49492,48962,33297,40184,56331,65268,293878
+2314,"Primary education teaching professionals",255,47207,47034,32012,39451,52932,61869,280760
+2315,"Nursery education teaching professionals",8,33452,38925,,27366,,,99751
+2316,"Special needs education teaching professionals",28,49335,45497,25342,36235,53700,,210137
+2317,"Teachers of English as a foreign language",,,43478,,,,,43478
+2319,"Teaching professionals n.e.c.",20,35290,38270,23737,28907,46832,,173056
+2321,"Head teachers and principals",49,73110,78755,52886,61538,88719,,355057
+2322,"Education managers",42,48633,53809,31185,36890,62684,,233243
+2329,"Other educational professionals n.e.c",19,37646,44935,24797,29929,,,137326
+2411,"Barristers and judges",,55412,,,30425,,,85837
+2412,"Solicitors and lawyers",108,57198,74738,,41654,80734,,254432
+2421,"Chartered and certified accountants",57,50745,54782,28314,36210,68619,,238727
+2422,"Finance and investment analysts and advisers",183,53940,71475,29743,39666,75790,,270797
+2431,"Management consultants and business analysts",208,56203,66163,32628,42734,74277,99560,371773
+2432,"Marketing and commercial managers",102,55215,62463,33878,40908,72160,,264726
+2433,"Actuaries, economists and statisticians",50,60263,69736,36117,45004,81467,,292637
+2434,"Business and related research professionals",83,42561,58349,29333,35747,52669,,218742
+2439,"Business, research and administrative professionals n.e.c.",86,58847,59802,36675,46496,70516,,272422
+2440,"Business and financial project management professionals",283,63046,74796,36446,48092,83712,108651,415026
+2451,"Architects",25,47665,52665,,38387,,,138742
+2452,"Chartered architectural technologists, planning officers and",20,43307,45427,,33742,52378,,174874
+2453,"Quantity surveyors",43,52492,55243,27719,37702,68982,,242181
+2454,"Chartered surveyors",55,48087,51594,30205,37642,62085,,229668
+2455,"Construction project managers and related professionals",30,49319,54598,,37074,,,141021
+2461,"Social workers",86,45912,45570,31944,39677,51479,,214668
+2463,"Clergy",29,32569,35316,26710,31132,40319,,166075
+2471,"Librarians",8,38857,43794,,31710,,,114369
+2491,"Newspaper and periodical editors",23,44792,55512,31310,36289,,,167926
+2492,"Newspaper and periodical journalists and reporters",14,48153,51470,,36247,,,135884
+2493,"Public relations professionals",36,40043,43328,,32260,49620,,165287
+2494,"Advertising accounts managers and creative directors",30,50121,57581,31775,40558,68791,,248856
+3,"Associate professional occupations",3089,40000,48611,26337,31261,53809,73581,276688
+3111,"Laboratory technicians",43,29334,32913,23433,26031,36454,,148208
+3112,"Electrical and electronics technicians",14,37625,44008,,31762,,,113409
+3113,"Engineering technicians",73,45867,48658,28191,35265,57765,,215819
+3114,"Building and civil engineering technicians",10,36360,39071,,30133,,,105574
+3120,"CAD, drawing and architectural technicians",37,35471,38426,,29320,43797,,147051
+3131,"IT operations technicians",62,38189,42935,26980,30762,48947,,187875
+3132,"IT user support technicians",125,36320,39396,26081,29908,45063,56405,233298
+3133,"Database administrators and web content technicians",32,40998,48652,26744,33641,53601,,203668
+3212,"Pharmaceutical technicians",18,30967,32694,24902,27369,37777,,153727
+3214,"Complementary health associate professionals",,,27809,,,,,27809
+3224,"Counsellors",11,31421,36810,,27258,,,95500
+3229,"Welfare and housing associate professionals n.e.c.",98,31265,32307,,27061,36618,,127349
+3312,"Police officers (sergeant and below)",225,52569,52607,35590,42412,60591,69225,313219
+3313,"Fire service officers (watch manager and below)",41,44844,46326,32658,39296,51397,,214562
+3314,"Prison service officers (below principal officer)",11,41015,42943,,33679,,,117648
+3411,"Artists",,40718,40992,,,,,81710
+3412,"Authors, writers and translators",17,41250,50582,27528,33584,,,152961
+3416,"Arts officers, producers and directors",22,41984,49833,29714,35076,54178,,210807
+3417,"Photographers, audio-visual and broadcasting equipment opera",20,34261,37310,26478,29604,41584,,169257
+3421,"Interior designers",14,38947,44979,,30000,,,113940
+3422,"Clothing, fashion and accessories designers",,,36838,,,,,36838
+3429,"Design occupations n.e.c.",17,43850,60290,27815,34996,,,166968
+3432,"Sports coaches, instructors and officials",20,29434,38679,20740,24842,35225,,148940
+3433,"Fitness and wellbeing instructors",7,29053,29801,,24622,,,83483
+3511,"Aircraft pilots and air traffic controllers",7,,111595,,73171,,,184773
+3512,"Ship and hovercraft officers",,57956,62479,,,,,120435
+3520,"Legal associate professionals",33,37148,50459,24248,28387,,,140275
+3532,"Insurance underwriters",23,51226,77989,31206,36187,,,196631
+3541,"Estimators, valuers and assessors",44,41372,49129,28377,33518,54763,,207203
+3551,"Buyers and procurement officers",53,39405,43730,27730,32426,49182,,192526
+3552,"Business sales executives",146,41694,50662,27370,32359,55620,,207851
+3554,"Marketing associate professionals",108,35000,44119,25497,29000,45317,,179041
+3555,"Estate agents and auctioneers",17,31947,36072,23821,27073,41974,,160904
+3557,"Events managers and organisers",34,33987,38183,24947,28303,42284,,167738
+3571,"Human resources and industrial relations officers",124,36612,42101,26576,30292,46621,,182326
+3572,"Careers advisers and vocational guidance specialists",,32891,33845,,,,,66736
+3574,"Other vocational and industrial trainers",97,38380,40674,26496,30342,47576,,183565
+3581,"Inspectors of standards and regulations",19,40175,43105,29435,33349,48604,,194687
+3582,"Health and safety managers and officers",58,48105,50969,31067,,58914,,189113
+4,"Administrative and secretarial occupations",1600,31918,34843,24250,27228,39403,49898,209140
+4122,"Book-keepers, payroll managers and wages clerks",160,32598,36483,25157,28277,42056,52962,217693
+4123,"Bank and post office clerks",54,32585,35290,25471,28238,40044,,161682
+4131,"Records clerks and assistants",90,29679,31487,24072,25878,35598,41800,188604
+4133,"Stock control clerks and assistants",56,31956,34503,25680,28358,37866,,158419
+4134,"Transport and distribution clerks and assistants",52,35618,37188,25963,28808,42614,,170243
+4152,"Data entry administrators",12,30162,32218,24762,26842,36518,,150514
+4159,"Other administrative occupations n.e.c.",333,29803,31800,23014,25846,36200,44254,191250
+4212,"Legal secretaries",15,27824,30395,22220,24737,33984,,139175
+4215,"Personal assistants and other secretaries",74,36929,40207,25468,29561,48002,58890,239131
+4216,"Receptionists",72,25865,26936,20484,23229,30077,34625,161288
+5,"Skilled trades occupations",1314,37419,40177,25108,29842,47354,59519,240733
+5113,"Gardeners and landscape gardeners",27,29589,30467,,26725,33231,,120039
+5119,"Agricultural and fishing trades n.e.c.",14,30167,32076,,,,,62257
+5213,"Welding trades",35,35977,37367,25874,30040,42630,,171923
+5221,"Metal machining setters and setter-operators",45,36342,38194,26256,30414,43413,,174664
+5223,"Metal working production and maintenance fitters",201,41943,44391,26363,32443,53826,67597,266764
+5225,"Air-conditioning and refrigeration installers and repairers",7,42199,44717,,35633,,,122556
+5231,"Vehicle technicians, mechanics and electricians",102,38042,40052,24815,31203,47424,57157,238795
+5232,"Vehicle body builders and repairers",16,36189,38765,27966,31739,44385,,179060
+5234,"Aircraft maintenance and related trades",9,48965,52951,,39219,,,141144
+5241,"Electricians and electrical fitters",95,40717,42186,24846,32274,50018,60164,250300
+5242,"Telecoms and related network installers and repairers",41,41989,44821,31888,37294,50214,,206247
+5244,"Computer system and equipment installers and servicers",11,38492,42467,,29671,,,110641
+5246,"Electrical service and maintenance mechanics and repairers",37,44785,45933,28510,35096,53009,,207370
+5313,"Bricklayers",8,33011,35299,,28903,,,97221
+5314,"Roofers, roof tilers and slaters",12,31960,34084,,27247,39971,,133274
+5315,"Plumbers & heating and ventilating installers and repairers",51,39179,40360,26510,32721,47096,,185917
+5316,"Carpenters and joiners",54,35579,37975,24399,29888,43264,,171159
+5319,"Construction and building trades n.e.c.",35,36620,41701,25256,29961,46831,,180404
+5322,"Floorers and wall tilers",8,35850,35375,,28356,,,99589
+5323,"Painters and decorators",18,32421,32996,21154,27186,36821,,150596
+5330,"Construction and building trades supervisors",44,45510,47690,29821,37742,55252,,216059
+5413,"Tailors and dressmakers",,,30820,,,,,30820
+5422,"Printers",,,35003,,,,,35003
+5431,"Butchers",19,30806,31443,,26775,,,89043
+5432,"Bakers and flour confectioners",10,28768,29764,,24825,34448,,117815
+5434,"Chefs",90,33334,34766,23503,27433,40166,,159292
+5435,"Cooks",19,26140,27806,20160,22770,31156,,128051
+5442,"Furniture makers and other craft woodworkers",10,31444,35502,,26003,,,92959
+6,"Caring, leisure and other service occupations",1149,28497,29429,19695,24151,33898,40179,176998
+6111,"Early education and childcare assistants",44,25558,25851,18195,22062,29322,,121032
+6112,"Teaching assistants",101,22018,22838,17869,19592,25721,29289,137428
+6121,"Pest control officers",,31020,33277,,,,,64297
+6129,"Animal care services occupations n.e.c.",17,26939,27699,20866,24727,30227,,130475
+6131,"Nursing auxiliaries and assistants",249,30383,30938,23099,26598,34971,40506,186744
+6135,"Care workers and home carers",340,28738,29129,19371,24274,34111,40191,176154
+6212,"Travel agents",14,29362,32602,24387,26100,36324,,148789
+6213,"Air travel assistants",8,30165,31848,,26729,,,88750
+6219,"Leisure and travel service occupations n.e.c.",,28143,28184,,,,,56327
+6221,"Hairdressers and barbers",14,25491,25592,15623,19936,29495,,116151
+6222,"Beauticians and related occupations",9,26046,26343,,22594,28581,,103573
+6231,"Housekeepers and related occupations",17,26177,26995,19979,23702,29534,,126404
+7,"Sales and customer service occupations",614,28276,30367,21147,24738,34251,42396,181789
+7111,"Sales and retail assistants",214,26124,27839,19792,23066,30842,38036,165913
+7112,"Retail cashiers and check-out operators",23,25013,25663,20081,21976,28541,,121297
+7113,"Telephone salespersons",6,31309,32599,,26730,,,90644
+7122,"Debt, rent and other cash collectors",7,30038,33424,,26926,,,90395
+7132,"Sales supervisors - retail and wholesale",62,31397,32841,23669,27171,37630,43567,196337
+7219,"Customer service occupations n.e.c.",171,28761,30890,22998,25673,34166,42781,185440
+8,"Process, plant and machine operatives",1021,34936,37911,24836,28638,44303,54064,225709
+8111,"Food, drink and tobacco process operatives",112,30400,31627,23302,26319,35712,42677,190149
+8113,"Chemical and related process operatives",20,34538,38679,,28215,,,101452
+8114,"Plastics process operatives",11,32592,34335,,,,,66938
+8134,"Water and sewerage plant operatives",12,39440,39861,,,,,79313
+8141,"Assemblers (electrical and electronic products)",16,29863,31740,23861,26059,35334,,146873
+8143,"Routine inspectors and testers",32,33348,36721,25462,28804,42203,,166570
+8146,"Sewing machinists",9,25442,26262,,23155,28463,,103331
+8149,"Assemblers and routine operatives n.e.c.",40,30343,32071,24095,26529,35980,,149058
+8160,"Production, factory and assembly supervisors",20,38303,41488,28280,32039,49424,,189554
+8211,"Large goods vehicle drivers",183,41735,42086,28997,34896,49027,55556,252480
+8212,"Bus and coach drivers",63,36488,37501,26725,30965,44853,50995,227590
+8214,"Delivery drivers and couriers",85,29914,31408,22670,25898,35161,42035,187171
+8221,"Crane drivers",6,49106,53027,,41576,,,143715
+8222,"Fork-lift truck drivers",15,32308,32908,25235,27342,37612,,155420
+8229,"Mobile machine drivers and operatives n.e.c.",33,39461,40664,26300,31557,47714,,185729
+8231,"Train and tram drivers",20,74376,74751,52135,67374,82880,,351536
+8232,"Marine and waterways transport operatives",,44520,46355,,,,,90875
+9,"Elementary occupations",1038,29135,30310,20997,25242,34933,41459,183114
+9111,"Farm workers",21,30725,31734,19015,25507,37822,,144824
+9112,"Forestry and related workers",,,36193,,,,,36193
+9129,"Elementary construction occupations n.e.c.",33,29223,31426,21277,25237,36247,,143443
+9132,"Packers, bottlers, canners and fillers",48,28523,30117,23471,25526,33501,,141186
+9139,"Elementary process plant occupations n.e.c.",37,31209,33331,24052,26632,37696,,152957
+9211,"Postal workers, mail sorters and messengers",82,32895,33959,25445,29735,37735,43771,203622
+9223,"Cleaners and domestics",84,25732,26305,19342,22766,29979,35200,159408
+9224,"Launderers, dry cleaners and pressers",9,25835,26039,,23723,28887,,104493
+9225,"Refuse and salvage occupations",17,29832,31421,25296,27336,33429,,147331
+9231,"Security guards and related occupations",81,35336,35587,25628,30148,41040,46653,214473
+9241,"Shelf fillers",,,29066,,,,,29066
+9252,"Warehouse operatives",333,29379,30759,23388,26054,34619,41533,186065
+9253,"Delivery operatives",12,29488,30838,24465,25898,35360,,146061
+9263,"Kitchen and catering assistants",86,24950,25047,16443,20311,29285,,116122
+9264,"Waiters and waitresses",39,24647,24411,14837,19955,29241,,113130
+9265,"Bar staff",18,23676,24385,14398,19220,29247,,110944
+9266,"Coffee shop workers",5,21376,20343,,,,,41724
