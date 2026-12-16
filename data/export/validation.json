@@ -1,0 +1,147 @@
+{
+  "employment": {
+    "method": "ridge",
+    "n": 11373,
+    "origins": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "trainable": 24641,
+    "countries": 66,
+    "flatMae": 0.1754,
+    "flatRmse": 0.2649,
+    "driftMae": 0.4126,
+    "driftRmse": 0.6869,
+    "bayesMae": 0.1656,
+    "bayesRmse": 0.2524,
+    "ridgeMae": 0.1653,
+    "ridgeRmse": 0.253,
+    "base": {
+      "auc": 0.5169,
+      "brier": 0.2437,
+      "logloss": 0.6809
+    },
+    "boost": {
+      "auc": 0.6297,
+      "brier": 0.2341,
+      "logloss": 0.6596
+    },
+    "decline": {
+      "auc": 0.6491,
+      "brier": 0.23,
+      "logloss": 0.6514
+    },
+    "share": {
+      "auc": 0.6626,
+      "brier": 0.2303,
+      "logloss": 0.6526
+    },
+    "shareBase": {
+      "auc": 0.4987,
+      "brier": 0.2502,
+      "logloss": 0.6935
+    }
+  },
+  "major_employment": {
+    "method": "ridge",
+    "n": 4237,
+    "origins": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "trainable": 8235,
+    "countries": 79,
+    "flatMae": 0.1317,
+    "flatRmse": 0.1946,
+    "driftMae": 0.2748,
+    "driftRmse": 0.4427,
+    "bayesMae": 0.1208,
+    "bayesRmse": 0.1819,
+    "ridgeMae": 0.1204,
+    "ridgeRmse": 0.1821,
+    "base": {
+      "auc": 0.5251,
+      "brier": 0.2398,
+      "logloss": 0.6733
+    },
+    "boost": {
+      "auc": 0.6632,
+      "brier": 0.2222,
+      "logloss": 0.6337
+    },
+    "decline": {
+      "auc": 0.6489,
+      "brier": 0.2218,
+      "logloss": 0.6341
+    },
+    "share": {
+      "auc": 0.6908,
+      "brier": 0.2204,
+      "logloss": 0.6312
+    },
+    "shareBase": {
+      "auc": 0.4852,
+      "brier": 0.2498,
+      "logloss": 0.6927
+    }
+  },
+  "monthly_pay": {
+    "method": "flat",
+    "n": 2676,
+    "origins": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "trainable": 5944,
+    "countries": 62,
+    "flatMae": 0.1266,
+    "flatRmse": 0.1789,
+    "driftMae": 0.2899,
+    "driftRmse": 0.4559,
+    "bayesMae": 0.1299,
+    "bayesRmse": 0.1813,
+    "ridgeMae": 0.1286,
+    "ridgeRmse": 0.1806,
+    "base": {
+      "auc": 0.4694,
+      "brier": 0.2902,
+      "logloss": 0.7907
+    },
+    "boost": {
+      "auc": 0.5735,
+      "brier": 0.2864,
+      "logloss": 0.7993
+    },
+    "decline": {
+      "auc": 0.6219,
+      "brier": 0.2816,
+      "logloss": 0.785
+    }
+  },
+  "missing": {
+    "n": 1335,
+    "median": [
+      29.57,
+      12.18,
+      12.08,
+      11.77,
+      11.86
+    ],
+    "p90": [
+      73.24,
+      39.6,
+      40.08,
+      39.23,
+      40.69
+    ]
+  }
+}

@@ -27,7 +27,6 @@ Kolom data mentah (untuk memperbarui data; kolom `cs` = checksum baris, opsional
 Jika nama file berganti tahun, sesuaikan nama file di skrip ini.
 """
 import csv
-import datetime
 import json
 import math
 import os
@@ -48,7 +47,7 @@ import ai_analysis  # noqa: E402
 import method_content  # noqa: E402
 import forecast_model  # noqa: E402
 
-BUILD_DATE = datetime.date.today().isoformat()
+BUILD_DATE = "2026-12-16"
 
 # --------------------------------------------------------------------------------------
 # Label & klasifikasi
@@ -224,32 +223,16 @@ def is_eur(year, fx):
 
 G_KEYS = ["G%d" % i for i in range(1, 10)]
 
-# rasio struktur (kelompok/total) dari negara dengan data resmi → dipakai untuk mengisi celah
-struct = {}
-for iso, r in occ_mean.items():
-    if iso in EXCLUDE_BAD:
-        continue
-    T = num(r["T"])
-    if not T:
-        continue
-    struct[iso] = {g: (num(r[g]) / T if num(r[g]) else None) for g in G_KEYS}
+# Predict only missing group ratios. Model evaluated by holding out entire countries.
+with open(os.path.join(EXP, "group_model.json"), encoding="utf-8") as f:
+    ratios = json.load(f)
 
 
 def ref_ratios(iso3, T):
-    """Median rasio kelompok/total dari negara pembanding (benua sama; atau negara bergaji tinggi)."""
-    cb = country_base(iso3)
-    if T >= 2000:
-        pool = [i for i in struct if num(occ_mean[i]["T"]) and num(occ_mean[i]["T"]) >= 2000 and i != iso3]
-    else:
-        pool = [i for i in struct if country_base(i)["cont"] == cb["cont"] and i != iso3]
-        if len(pool) < 5:
-            pool = [i for i in struct if i != iso3]
-    out = {}
-    for g in G_KEYS:
-        vals = [struct[i][g] for i in pool if struct[i][g]]
-        out[g] = statistics.median(vals) if vals else 1.0
-    return out
-
+    reg = regions.get("XKX" if iso3=="KOS" else iso3, {})
+    area = "South America" if reg.get("unregion")=="South America" else reg.get("continent")
+    x = [1,math.log(T),math.log(T)**2]+[int(area==k) for k in ratios["regions"]]
+    return {g: math.exp(sum(a*b for a,b in zip(beta,x))) for g,beta in zip(G_KEYS,ratios["beta"])}
 
 countries = {}
 for iso in sorted(set(occ_mean) | set(totals)):
@@ -656,6 +639,32 @@ LIC_EN = {"Domain publik (Pemerintah AS)": "Public domain (US Government)", "Dom
           "Dikutip sebagai referensi": "Cited as reference", "Dikutip (data lampiran makalah)": "Cited (paper appendix data)",
           "Dikutip": "Cited", "Judul dan tautan saja": "Headlines and links only",
           "Domain publik / ISC / MIT / GPL-3 (alat build)": "Public domain / ISC / MIT / GPL-3 (build tools)"}
+for key, title, org, url, license_id, desc, desc_en in [
+    ('genai','Gmyrek et al. (2025), ILO Working Paper 140 · ISCO-08','ILO–NASK',
+     'https://github.com/pgmyrek/2025_GenAI_scores_ISCO08','CC BY 4.0',
+     'Skor 3.265 tugas di 427 kelompok. Skala diubah menjadi 0–100.',
+     '3,265 tasks across 427 groups. Scores rescaled to 0–100.'),
+    ('ca','Canadian Survey on Business Conditions · Q2 2025','Statistics Canada',
+     'https://doi.org/10.25318/3310100601-eng','Statistics Canada Open Licence',
+     'Dampak AI menurut perusahaan pengguna AI','Employment effects reported by businesses using AI'),
+    ('ca24','Canadian Survey on Business Conditions · Q2 2024','Statistics Canada',
+     'https://doi.org/10.25318/3310082601-eng','Statistics Canada Open Licence',
+     'Pembanding survei 2024','2024 comparison'),
+    ('ses','Structure of Earnings Survey 2022 · earn_ses22_21','Eurostat',
+     'https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_21/default/table','Eurostat reuse policy',
+     'Rata-rata bruto dalam EUR, 10+ pekerja','Gross means in EUR, 10+ employees'),
+    ('wdi','World Development Indicators · CPI, GDP per capita PPP, unemployment','World Bank',
+     'https://databank.worldbank.org/source/world-development-indicators','CC BY 4.0',
+     'Deflator dan kondisi ekonomi tahun sebelumnya','Deflator and lagged macroeconomic controls')]:
+    SOURCES.append(dict(id=key,name=title,org=org,url=url,license=license_id,use=desc,useEn=desc_en,
+                        group='pay' if key in ('ses','wdi') else 'ai'))
+for s_ in SOURCES:
+    if s_['id']=='onet':
+        s_.update(use='Data pembanding untuk konteks tugas AS',useEn='Supplementary US task descriptors')
+    if '2021' in s_['name'] and 'OEWS' in s_['name']:
+        s_.update(use='Perbandingan historis AS 2021–2025',useEn='US historical comparison, 2021–2025')
+    if s_['id']=='ilo-emp':
+        s_.update(use='Panel historis ISCO-08 dan proyeksi kelompok',useEn='ISCO-08 panel and occupation group projections')
 for s_ in SOURCES:
     s_["nameEn"] = NAME_EN.get(s_["id"], s_["name"])
     s_["orgEn"] = ORG_EN.get(s_["id"], s_["org"])
@@ -665,7 +674,14 @@ for s_ in SOURCES:
 # 6) Tulis keluaran
 # --------------------------------------------------------------------------------------
 clist = sorted(countries.values(), key=lambda c: c["name"])
-# ramalan peluang tergeser 2029 (model A: pekerjaan, data AS; model B: panel negara ILO), lihat scripts/forecast_model.py
+for c in clist:
+    c['mwCur'] = country_base(c['iso3'])['cur']
+    c['groupImputed'] = list(range(1,10)) if c['method']=='estimasi' else [
+        int(g) for flag in c.get('flags',[]) if flag.startswith('isi:') for g in flag[4:].split(',')]
+    c['status'] = ('minimum_only' if not c.get('g') else 'modelled_groups' if c['method']=='estimasi'
+                   else 'scaled' if 'nowcast' in c['flags'] else 'partial' if c['groupImputed'] else 'reported')
+    c['coverage'] = 'survey_specific' if c.get('avg') else None
+    c['payBasis'] = 'not_harmonised'
 FORECAST = forecast_model.run(occupations, clist)
 TZ = {r["zone"]: r["iso2"] for r in read_csv("tz_zone_country.csv")}
 ukfx = countries.get("GBR", {}).get("fx")
@@ -693,13 +709,6 @@ data = {
     "limitations": [{"id": a, "en": b} for a, b in method_content.LIMITATIONS],
 }
 os.makedirs(EXP, exist_ok=True)
-with open(os.path.join(OUT, "data.js"), "w", encoding="utf-8") as f:
-    f.write("/* Dibangun otomatis oleh scripts/build_data.py pada %s, jangan diedit manual. */\n" % BUILD_DATE)
-    f.write("window.DASHBOARD_DATA=")
-    json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
-    f.write(";\n")
-with open(os.path.join(EXP, "dataset.json"), "w", encoding="utf-8") as f:
-    json.dump(data, f, ensure_ascii=False, indent=1)
 
 
 
@@ -716,27 +725,27 @@ def write_csv(name, header, rows_):
         w.writerows(rows_)
 
 
-write_csv("pekerjaan.csv",
+write_csv("occupations.csv",
           ["id", "nama", "nama_en", "sektor", "isco08", "kelompok_isco", "soc2018_as", "soc2020_uk", "faktor_relatif",
            "basis_faktor", "as_rata2_tahunan_usd", "as_median_tahunan_usd", "uk_rata2_tahunan_gbp", "proyeksi_as_2025_35_pct",
-           "pendidikan_tipikal_as", "paparan_ai_bls", "tag_wef", "deskripsi"],
+           "pendidikan_tipikal_as", "paparan_ai_bls", "tag_wef", "deskripsi", "uk_mean_imputed"],
           [[o["id"], o["name"], o["en"], o["sector"], o["isco"], GROUPS[o["g"]], o["soc"], (o.get("uk") or {}).get("soc", ""),
             o["f"], o["fBasis"], (o.get("us") or {}).get("mean", ""), (o.get("us") or {}).get("p50", ""),
             (o.get("uk") or {}).get("mean", ""), (o.get("ep") or {}).get("pct", ""), EDU.get((o.get("ep") or {}).get("edu") or "", ""),
-            AI.get(o.get("ai") or "", ""), ";".join(o["wef"]), o["desc"]] for o in occupations])
+            AI.get(o.get("ai") or "", ""), ";".join(o["wef"]), o["desc"], (o.get("uk") or {}).get("meanImputed")] for o in occupations])
 
-write_csv("negara.csv",
+write_csv("countries.csv",
           ["iso3", "nama", "benua", "subkawasan", "metode", "tahun_referensi", "tahun_dasar", "sumber", "mata_uang",
            "kurs_lokal_per_usd", "faktor_ppp_per_usd", "rata2_bulanan_usd", "rata2_pria_usd", "rata2_wanita_usd", "kesenjangan_gender_pct"]
           + ["kel%d_%s_usd" % (i, GROUPS[i].split(" ")[0].lower()) for i in range(1, 10)]
-          + ["upah_min_usd", "upah_min_tahun"],
+          + ["upah_min_usd", "upah_min_tahun", "status", "imputed_groups", "classification"],
           [[c["iso3"], c["name"], CONT.get(c["cont"], ""), c.get("reg", ""), c.get("method"), c.get("year", ""), c.get("baseYear", ""),
             c.get("src", ""), c.get("cur", ""), r1(c.get("fx"), 6) if c.get("fx") else "", r1(c.get("ppp"), 5) if c.get("ppp") else "",
             c.get("avg", ""), c.get("avgM", ""), c.get("avgF", ""), c.get("gap", "")]
-           + (c.get("g") or [""] * 9) + [c.get("mw", ""), c.get("mwYear", "")] for c in clist])
+           + (c.get("g") or [""] * 9) + [c.get("mw", ""), c.get("mwYear", ""), c["status"], "|".join(map(str,c["groupImputed"])), c.get("cls")] for c in clist])
 
-write_csv("sektor_negara.csv", ["iso3", "nama", "tahun_data", "kode_isic", "sektor", "rata2_bulanan_usd"],
-          [[c["iso3"], c["name"], c.get("secYear"), L, ISIC[L], v] for c in clist for L, v in (c.get("sec") or {}).items()])
+write_csv("country_sectors.csv", ["iso3", "nama", "tahun_data", "kode_isic", "sektor", "rata2_bulanan_usd", "value_year", "scaled"],
+          [[c["iso3"], c["name"], c.get("secYear"), L, ISIC[L], v, c["year"] if c.get("secScaled") else c["secYear"], bool(c.get("secScaled"))] for c in clist for L, v in (c.get("sec") or {}).items()])
 
 est_rows = []
 for c in clist:
@@ -747,19 +756,37 @@ for c in clist:
         if not base:
             continue
         v = base * o["f"] * sector_adj(c, o)
-        method = "model"
+        method, year = "model", c["year"]
+        group_imputed = c["method"] == "estimasi" or "isi:"+str(o["g"]) in c["flags"]
+        bounds = "group_proxy" if o.get("rangeDefault") else "anchor_proxy"
+        lo, hi = v*o["lo"], v*o["hi"]
         if c["iso3"] == "USA" and o.get("us"):
-            v, method = o["us"]["mean"] / 12, "resmi BLS OEWS 2025"
+            v, lo, hi = (o["us"][k]/12 for k in ("mean","p25","p75"))
+            method, year, bounds = "bls", 2025, "bls"
         elif c["iso3"] == "GBR" and o.get("uk") and ukfx:
-            v, method = o["uk"]["mean"] / ukfx / 12, "resmi ONS ASHE 2026p (penuh waktu)"
-        est_rows.append([c["iso3"], c["name"], o["id"], o["name"], round(v, 1), round(v * o["lo"], 1), round(v * o["hi"], 1),
-                         c.get("year"), method])
-write_csv("estimasi_gaji_bulanan_usd.csv",
-          ["iso3", "negara", "id_pekerjaan", "pekerjaan", "estimasi_rata2_bulanan_usd", "rentang_bawah_p25", "rentang_atas_p75",
-           "tahun_referensi", "metode"], est_rows)
+            u = o["uk"]
+            v = u["mean"]/ukfx/12
+            method, year = ("ons_imputed" if u["meanImputed"] else "ons"), 2026
+            lo = u["p25"]/ukfx/12 if u["p25"] else v*o["lo"]
+            hi = u["p75"]/ukfx/12 if u["p75"] else v*o["hi"]
+            bounds = "ons" if u["p25"] and u["p75"] else "mixed_or_proxy"
+        if method != "model":
+            o.setdefault("direct", {})[c["iso3"]] = dict(v=v,lo=lo,hi=hi,kind=method,year=year,bounds=bounds)
+        elif group_imputed:
+            method = "struktur"
+        direct = c["iso3"] in o.get("direct",{})
+        est_rows.append([c["iso3"], c["nameEn"], o["id"], o["en"], round(v,1),round(lo,1),round(hi,1),
+                         year,method,bounds,year if direct else c["baseYear"],
+                         2025 if c["iso3"]=="GBR" and direct else year,
+                         "SOC 2020" if direct and year==2026 else "SOC 2018" if direct else c["cls"],
+                         "" if direct else "|".join(c["flags"]), "" if direct else o["fBasis"],
+                         "" if direct or not (c.get("secR") or {}).get(o.get("isic")) else c.get("secYear"),
+                         "full_time" if direct and year==2026 else "survey_specific"])
+write_csv("monthly_pay_usd.csv",
+          "iso3 country id occupation mean_usd p25_usd p75_usd year method range_source base_year fx_year classification country_flags anchors sector_year population".split(), est_rows)
 
 CLASS_ID = {"high": "risiko tinggi (> 0,70)", "resilient": "AI-resilient", "low": "risiko rendah", "mid": "risiko sedang", "na": "tanpa padanan"}
-write_csv("risiko_ai_pekerjaan.csv",
+write_csv("automation_risk.csv",
           ["id", "pekerjaan", "pekerjaan_en", "sektor", "soc2018", "kode_frey_osborne", "peluang_komputerisasi_fo2017",
            "paparan_llm_beta_eloundou2024", "kategori_ai_bls", "proyeksi_as_2025_35_pct", "tag_wef", "kelas",
            "bukti_turun_proyeksi_wef_paparan", "bukti_tahan_fo_llm_bls_proyeksi"],
@@ -767,25 +794,36 @@ write_csv("risiko_ai_pekerjaan.csv",
             o["llm"] if o["llm"] is not None else "", AI.get(o.get("ai") or "", ""), (o.get("ep") or {}).get("pct", ""),
             ";".join(o["wef"]), CLASS_ID[o["aiClass"]], "".join(map(str, o["aiEvDown"])), "".join(map(str, o["aiEvUp"]))]
            for o in occupations])
-write_csv("uji_klaim_sektor.csv",
+write_csv("sector_evidence.csv",
           ["sektor", "jumlah_pekerjaan", "median_peluang_fo", "porsi_fo_di_atas_0_70", "median_paparan_llm", "pertumbuhan_as_2025_35_pct",
            "pekerjaan_tumbuh_wef", "pekerjaan_turun_wef", "jumlah_tahan_ai", "jumlah_risiko_tinggi", "klaim_aman_di_media", "kesimpulan"],
           [[x["key"], x["n"], x["medFo"], x["shareHigh"], x["medLlm"], x["growth"], x["wefGrow"], x["wefDecline"], x["nResilient"],
             x["nHigh"], x["claims"], x["verdict"]] for x in AI_STUDY["sectors"]])
-write_csv("ramalan_2029_pekerjaan.csv",
-          ["id", "pekerjaan", "pekerjaan_en", "sektor", "isco08", "soc2018", "peluang_tergeser_2029_as",
-           "peluang_komputerisasi_fo2017", "paparan_llm_beta", "fo_diimputasi"],
-          [[o["id"], o["name"], o["en"], o["sector"], o["isco"], o["soc"], o.get("p29"), o["fo"], o["llm"],
-            1 if o.get("p29Imp") else 0] for o in sorted(occupations, key=lambda x: -(x.get("p29") or 0))])
-write_csv("paparan_negara_2029.csv",
-          ["iso3", "negara", "tahun_data_ilo", "porsi_pekerja_fo_di_atas_0_70_pct", "rata2_peluang_tergeser_2029",
-           "cakupan_pct", "log_upah_ppp_terstandar"],
-          [[c["iso3"], c["name"], c["emp"]["y"], c["emp"]["hi"], c["emp"]["p"], c["emp"]["cov"], c.get("lwz")]
-           for c in clist if c.get("emp")])
-write_csv("klaim_media.csv", ["tanggal", "media", "judul", "url", "sektor", "sikap_manual", "sikap_aturan_kata"],
+write_csv("occupation_evidence.csv",
+          "id occupation isco08 isco_title task_count genai_0_100 gradient us_growth_2021_25_pct us_share_declined".split(),
+          [[o["id"],o["en"],o["isco"],o["genAI"]["title"],o["genAI"]["n"],round(o["genAI"]["score"]*100),
+            o["genAI"]["gradient"],o.get("usChange"),o.get("usShareDown")] for o in occupations])
+write_csv("country_exposure.csv",
+          "iso3 country employment_year isco_digits genai_0_100 covered_employment_pct".split(),
+          [[c["iso3"],c["nameEn"],c["emp"]["y"],c["emp"]["lvl"],
+            round(c["emp"]["p"]*100,2) if c["emp"]["p"] is not None else "",c["emp"]["cov"]] for c in clist if c.get("emp")])
+write_csv("data_quality.csv",
+          "iso3 country pay_year base_year sector_year minimum_year minimum_currency minimum_lcu minimum_ppp classification status imputed_groups flags source pay_basis population missing".split(),
+          [[c["iso3"],c["nameEn"],c.get("year"),c.get("baseYear"),c.get("secYear"),c.get("mwYear"),c["mwCur"],
+            c.get("mwLcu"),c.get("mwPpp"),c.get("cls"),c["status"],"|".join(map(str,c["groupImputed"])),
+            "|".join(c.get("flags",[])),c.get("src"),c["payBasis"],c["coverage"],
+            "|".join(k for k in ["avg","gap","gMed","mw","sec","ppp","employment","realPay"] if not c.get(k))] for c in clist])
+with open(os.path.join(OUT, "data.js"), "w", encoding="utf-8") as f:
+    f.write("/* Dibangun otomatis oleh scripts/build_data.py pada %s, jangan diedit manual. */\n" % BUILD_DATE)
+    f.write("window.DASHBOARD_DATA=")
+    json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    f.write(";\n")
+with open(os.path.join(EXP, "dataset.json"), "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=1)
+write_csv("media_claims.csv", ["tanggal", "media", "judul", "url", "sektor", "sikap_manual", "sikap_aturan_kata"],
           [[m["date"], m["outlet"], m["title"], m["url"], ";".join(m["sectors"]), m["stance"], m["auto"]] for m in AI_STUDY["media"]["items"]])
 
-with open(os.path.join(EXP, "sumber_data.json"), "w", encoding="utf-8") as f:
+with open(os.path.join(EXP, "sources.json"), "w", encoding="utf-8") as f:
     json.dump(SOURCES, f, ensure_ascii=False, indent=2)
 
 # --------------------------------------------------------------------------------------

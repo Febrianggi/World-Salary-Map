@@ -1,0 +1,46 @@
+{
+  "monthly.json": {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_ses22_21?lang=en&sex=T&age=TOTAL&unit=EUR",
+    "sha256": "563349b1bd4119af676d19b298eb5db9365d11342e230dc3198276bd2d23e3ee"
+  },
+  "tasks.xlsx": {
+    "url": "https://raw.githubusercontent.com/pgmyrek/2025_GenAI_scores_ISCO08/main/Final_Scores_ISCO08_Gmyrek_et_al_2025.xlsx",
+    "sha256": "c1940b87e7293b1eb95b530b6d3da7cd806b61d217c4bff1e69372b2cff5c90a"
+  },
+  "ca.zip": {
+    "url": "https://www150.statcan.gc.ca/n1/tbl/csv/33101006-eng.zip",
+    "sha256": "a9dcd471f205a03ca77f87a2a8c25bc2b36da8c543b692f3cb356ca95769f4e3"
+  },
+  "can24.zip": {
+    "url": "https://www150.statcan.gc.ca/n1/tbl/csv/33100826-eng.zip",
+    "sha256": "03620b7b0759c3d9cab377cb9ba0181543130608486b51d3c949046af143b73f"
+  },
+  "EAR_EMTA_SEX_OCU_CUR_NB_A.csv": {
+    "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_OCU_CUR_NB_A",
+    "sha256": "591e02f94912e0479c0e749ccbd301162a379c891a2e4c4267b26a92e8c5d673"
+  },
+  "EMP_TEMP_SEX_OC2_NB_A.csv": {
+    "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OC2_NB_A",
+    "sha256": "e6628246ab6a363420044149131a7a4c3d26cd795ad61882d7d47fb206ec397a"
+  },
+  "EMP_TEMP_SEX_OCU_NB_A.csv": {
+    "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_OCU_NB_A",
+    "sha256": "7d86be40025107e2f9b6de9f7baba27cbd4e311f5633fadf04188a3b63c46cf3"
+  },
+  "EAR_INEE_CUR_NB_A.csv": {
+    "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_INEE_CUR_NB_A",
+    "sha256": "ffd9fd4426b00e4dcca3590d78e0349bd416c373cfcec874e762f75753f836a0"
+  },
+  "cpi.json": {
+    "url": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL?date=2009:2025&format=json&per_page=6000",
+    "sha256": "80370006479a5c50b7e3ce848ef8820359bd1cbc0b9b1c99ae83dd9d6012173d"
+  },
+  "gdp.json": {
+    "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?date=2009:2025&format=json&per_page=6000",
+    "sha256": "a0689160e7b189eecd097accba25c28d91fba917739d6ab058fd9fbdf059a79b"
+  },
+  "unemp.json": {
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?date=2009:2025&format=json&per_page=6000",
+    "sha256": "d7539137e64ba73c8cfd664b6313b6d514195d4785b1e452c04b84681da3965e"
+  }
+}

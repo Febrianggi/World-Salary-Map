@@ -2,14 +2,14 @@
 """Gabungkan dashboard menjadi SATU file HTML (CSS, JS, peta, dan data di-inline).
 
 Berguna untuk dibagikan lewat email/chat atau dibuka tanpa server.
-Sumbernya dashboard/index.html (halaman depan tidak ikut). Tautan "Unduh data"
-(data/export/...) hanya berfungsi pada versi repo/GitHub Pages.
+Sumbernya dashboard/index.html (halaman depan tidak ikut). Unduhan data disertakan dalam berkas HTML.
 
 Pemakaian:
-    python3 scripts/make_standalone.py               # -> dist/peta-gaji-dunia.html
+    python3 scripts/make_standalone.py               # -> dist/world-salary-map.html
     python3 scripts/make_standalone.py keluaran.html
 """
 import base64
+import json
 import pathlib
 import re
 import sys
@@ -27,7 +27,7 @@ def safe_js(code):
 
 
 def main():
-    out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist" / "peta-gaji-dunia.html"
+    out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist" / "world-salary-map.html"
     html = read("dashboard/index.html")
     # tautan logo ke halaman depan tidak ada di versi satu file: arahkan ke repo
     html = html.replace('href="../" id="brand-link"', 'href="https://github.com/gregopradana-ship-it/World-Salary-Map" id="brand-link"')
@@ -51,6 +51,29 @@ def main():
     if n_js != 7:
         sys.exit("Diharapkan 7 tag <script src>, ditemukan %d" % n_js)
 
+    # Preserve downloads when the dashboard travels without its sibling directories.
+    files = list((ROOT/'data/export').glob('*.*'))
+    files += [ROOT/'data/raw'/name for name in ('employment_panel.csv','major_employment_panel.csv',
+              'monthly_pay_panel.csv','macro.csv','eurostat_monthly_2022.csv','minimum_wage_notes.csv',
+              'evidence_sources.json','genai_tasks.csv','canada_ai.csv')]
+    files.append(ROOT/'docs/data-credits.md')
+    encoded = {'../'+p.relative_to(ROOT).as_posix():base64.b64encode(p.read_bytes()).decode() for p in files}
+    hook = """<script>
+    (function (files) {
+      document.addEventListener('click', function(e) {
+        var a=e.target.closest('a[href]');
+        var path=a && a.getAttribute('href');
+        if (!files[path]) return;
+        e.preventDefault();
+        var link=document.createElement('a');
+        link.download=path.split('/').pop();
+        link.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(files[path]), function(c){return c.charCodeAt(0);})]));
+        link.click();
+        setTimeout(function(){URL.revokeObjectURL(link.href);},3000);
+      });
+    })(""" + json.dumps(encoded) + """);
+    </script>"""
+    html = html.replace('</body>',hook+'</body>')
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     print("Tersimpan: %s (%.0f KB)" % (out, out.stat().st_size / 1024))

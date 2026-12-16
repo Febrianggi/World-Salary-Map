@@ -1,7 +1,7 @@
 /* ==========================================================================
    World Salary Map: landing.js
    Halaman depan: kalimat interaktif "Sebagai [pekerjaan] di [negara]" yang
-   langsung menjawab gaji dan peluang tergeser 2029, peta latar, tiga temuan.
+   langsung menjawab gaji dan risiko AI, peta latar, tiga temuan.
    Memakai data/data.js dan assets/js/model.js yang sama dengan dashboard.
    ========================================================================== */
 (function () {
@@ -39,8 +39,8 @@
     NF1 = new Intl.NumberFormat(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     NF2 = new Intl.NumberFormat(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
-  /* 1 desimal; nilai di bawah ambang 70% paling tinggi tampil 69,9% */
-  function pp(p) { if (p == null) return '–'; var v = Math.round(p * 1000) / 10; return NF1.format(p < 0.7 ? Math.min(v, 69.9) : v) + '%'; }
+
+  function pp(p) { if (p == null) return '–'; return NF1.format(p * 100) + '%'; }
   function cName(c) { return LANG === 'en' ? (c.nameEn || c.name) : c.name; }
   function jobName(o) { return LANG === 'en' ? o.en : o.name; }
   function secName(k) { return LANG === 'en' ? D.en.sectors[k] : sectorBy.get(k).name; }
@@ -62,7 +62,7 @@
   // ------------------------------------------------------------------ data
   var CONT_ORDER = ['AS', 'EU', 'AF', 'NA', 'SA', 'OC'];
   var AGG_MIN_YEAR = 2015;
-  var occ = D.occupations.filter(function (o) { return o.p29 != null; });
+  var occ = D.occupations.filter(function (o) { return o.genAI != null; });
   var byId = new Map(D.occupations.map(function (o) { return [o.id, o]; }));
   var byIso = new Map(D.countries.map(function (c) { return [c.iso3, c]; }));
   var byNum = new Map(D.countries.map(function (c) { return [String(c.num), c]; }));
@@ -74,7 +74,7 @@
   if (guess && byIso.has(guess)) { state.iso = guess; state.how = 'tz'; }
 
   function ranked(c) {
-    return occ.map(function (o) { return { o: o, p: W.p29(D, c, o) }; }).sort(function (a, b) { return b.p - a.p; });
+    return occ.map(function (o) { return { o: o, p: o.genAI.score }; }).sort(function (a, b) { return b.p - a.p; });
   }
 
   // ------------------------------------------------------------------ pilihan
@@ -115,33 +115,35 @@
     if (est) {
       var hasLocal = c.fx && c.cur && c.cur !== 'USD';
       $('#pay-v').textContent = hasLocal ? local(est.v * c.fx, c.cur) : usd(est.v);
-      var basis = est.kind === 'bls' ? L('data resmi BLS', 'official BLS data') : est.kind === 'ons' ? L('data resmi ONS', 'official ONS data') : L('estimasi model', 'model estimate');
-      $('#pay-s').textContent = L('per bulan', 'per month') + (hasLocal ? ', ' + L('setara ', 'about ') + usd(est.v) : '') + '; ' + basis + (c.year ? ' (' + c.year + ')' : '');
+      var basis = est.kind === 'bls' ? L('data resmi BLS', 'official BLS data') : est.kind === 'ons' ? L('data resmi ONS', 'official ONS data') : est.kind === 'ons_imputed' ? L('imputasi ONS','imputed ONS mean') : est.kind === 'struktur' ? L('kelompok diimputasi','imputed group') : L('estimasi model','model estimate');
+      $('#pay-s').textContent = L('per bulan', 'per month') + (hasLocal ? ', ' + L('setara ', 'about ') + usd(est.v) : '') + '; ' + basis + (est.year ? ' (' + est.year + ')' : '');
     } else {
       $('#pay-v').textContent = L('Belum ada', 'Not yet');
       $('#pay-s').textContent = L('ILOSTAT belum punya data upah negara ini. Pilih negara lain atau lihat dashboard.', 'ILOSTAT has no wage data for this country yet. Pick another country or open the dashboard.');
     }
 
     var R = ranked(c);
-    var idx = 0;
-    R.forEach(function (x, i) { if (x.o.id === o.id) idx = i; });
-    var p = R[idx].p;
-    $('#p29-k').textContent = L('Peluang tergeser', 'Chance of displacement');
-    $('#p29-v').textContent = pp(p);
-    $('#p29-s').textContent = L('peringkat ' + (idx + 1) + ' dari ' + R.length + ' pekerjaan di ' + cName(c) + ' (1 = paling rawan)', 'rank ' + (idx + 1) + ' of ' + R.length + ' occupations in ' + cName(c) + ' (1 = most at risk)') +
-      (c.lwz == null ? L('; memakai model dasar AS karena data upah negara ini kurang', '; uses the US base model because wage data for this country are thin') : '');
+    var group = W.outlook(c,o);
+    var score = Math.round(o.genAI.score*100);
+    $('#p29-k').textContent = L('Paparan tugas terhadap GenAI','GenAI task exposure');
+    $('#p29-v').textContent = score + '/100';
+    $('#p29-s').textContent = L('Skor ILO–NASK untuk ' + o.genAI.n + ' tugas. Peluang PHK pribadi belum diketahui.',
+      'Mean across ' + o.genAI.n + ' tasks in ILO–NASK. This score does not measure layoff probability.');
     var fill = $('#meter-fill');
-    fill.style.width = (p * 100) + '%';
-    fill.className = p >= 0.7 ? 'hi' : '';
-    $('#meter-legend').textContent = (p >= 0.7 ? L('Termasuk rawan: 70% ke atas. ', 'At risk: 70% or more. ') : '') +
-      L('Artinya peluang porsi pekerja di pekerjaan ini menyusut antara 2025 dan 2029. Garis tegak menandai ambang rawan 70%.', 'This is the chance that the share of workers in this job shrinks between 2025 and 2029. The vertical line marks the 70% at-risk threshold.');
+    fill.style.width = score + '%';
+    fill.className = score >= 50 ? 'hi' : '';
+    $('#meter-legend').textContent = group ?
+      L('Peluang jumlah pekerja kelompok ISCO ' + group.code + ' di ' + cName(c) + ' turun pada ' + group.year + '–2029 sebesar ',
+        'Chance of fewer workers in ISCO group ' + group.code + ' in ' + cName(c) + ' over ' + group.year + '–2029 is ') +
+      (group.decline < .5 && group.decline >= .4995 ? '<50%' : pp(group.decline)) + L(' dari semua penyebab.', ' across all causes.') :
+      L('Data lokal belum cukup untuk meramalkan jumlah pekerja kelompok ini hingga 2029.', 'Local data are insufficient for a 2029 employment forecast for this group.');
 
     var curPart = c.fx && c.cur && c.cur !== 'USD' ? '&m=LCU' : '';
     $('#cta-country').href = 'dashboard/#t=negaraku&n=' + c.iso3 + curPart;
     $('#cta-country').textContent = L('Ringkasan ' + cName(c), cName(c) + ' summary');
     $('#cta-job').href = 'dashboard/#t=pekerjaan&n=' + c.iso3 + curPart + '&kerja=' + encodeURIComponent(o.id);
     $('#cta-job').textContent = L('Profil pekerjaan ini', 'This job\'s profile');
-    $('#f2-link').href = 'dashboard/#t=ai&n=' + c.iso3 + '&ai=p70';
+    $('#f2-link').href = 'dashboard/#t=ai&n=' + c.iso3 + (R.some(function(x){return W.pressure(c,x.o);}) ? '&ai=both' : '&ai=top');
     markMap(true);
     renderRisky(c, R);
   }
@@ -226,23 +228,25 @@
     $('#f3-link').textContent = L('Cek klaim sektor lain', 'Check claims about other sectors');
   }
   function renderRisky(c, R) {
-    var n70 = R.filter(function (x) { return x.p >= 0.7; }).length;
-    $('#f2-h').textContent = L('Pekerjaan paling rawan di ' + cName(c) + ' hingga 2029', 'Most at-risk jobs in ' + cName(c) + ' by 2029');
-    $('#f2-sub').textContent = L(n70 + ' dari ' + R.length + ' pekerjaan berpeluang tergeser 70% atau lebih. Model dilatih pada data AS, lalu disesuaikan dengan tingkat upah tiap negara.',
-      n70 + ' of ' + R.length + ' occupations have a 70% or higher chance of displacement. The model is trained on US data, then adjusted for each country\'s wage level.');
+    var joint = R.filter(function(x) { return W.pressure(c,x.o); });
+    if (joint.length) R = joint;
+    $('#f2-h').textContent = joint.length ? L('Paparan AI dan penurunan lapangan kerja di ', 'AI exposure and declining employment in ') + cName(c) : L('Tugas paling terpapar GenAI', 'Tasks most exposed to GenAI');
+    $('#f2-sub').textContent = joint.length ?
+      L('Ada ' + joint.length + ' profesi dengan skor GenAI minimal 50 dan peluang jumlah pekerja kelompoknya turun minimal 50%. Batang menunjukkan skor tugas.',
+        joint.length + ' occupations score at least 50 for GenAI with at least a 50% chance of a group employment decline. Bars show task scores.') :
+      L('Skor global ILO–NASK per 100. Belum ada dua sinyal bersamaan yang dapat ditampilkan di sini.', 'Global ILO–NASK scores out of 100. No overlapping signals are available here.');
     var ol = $('#f2-list'); ol.textContent = '';
     R.slice(0, 10).forEach(function (x) {
       ol.appendChild(el('li', null, [el('a', { href: 'dashboard/#t=ai&n=' + c.iso3 + '&kerja=' + encodeURIComponent(x.o.id) }, [
         el('span', { class: 'jl-name', text: jobName(x.o) }),
-        el('span', { class: 'jl-bar', 'aria-hidden': 'true' }, [el('i', { class: x.p >= 0.7 ? 'hi' : null, style: { width: (x.p * 100) + '%' } }), el('b')]),
-        el('span', { class: 'jl-v', text: pp(x.p) })
+        el('span', { class: 'jl-bar', 'aria-hidden': 'true' }, [el('i', { class: x.p >= 0.5 ? 'hi' : null, style: { width: (x.p * 100) + '%' } }), el('b')]),
+        el('span', { class: 'jl-v', text: Math.round(x.p * 100) + "/100" })
       ])]));
     });
     $('#f2-link').textContent = L('Lihat semua di tab AI 2029', 'See them all in the AI 2029 tab');
   }
 
   function renderHow() {
-    var FA = D.forecast.a;
     var steps = [
       [L('Kumpulkan data resmi', 'Collect official data'),
         L('Upah dan jumlah pekerja dari ILOSTAT untuk ' + D.meta.nCountries + ' negara, gaji per pekerjaan dari BLS (AS) dan ONS (Inggris), serta upah minimum dari BPS.',
@@ -250,9 +254,9 @@
       [L('Perkirakan gaji tiap pekerjaan', 'Estimate pay for each job'),
         L('Rata-rata gaji kelompok jabatan di tiap negara dikalikan faktor pekerjaan dari data AS dan Inggris. Hasilnya estimasi, dan dashboard menandainya dengan pola titik.',
           'Each country\'s average pay by occupation group is multiplied by a job factor from US and UK data. The result is an estimate, and the dashboard marks it with a dotted fill.')],
-      [L('Ramal peluang tergeser 2029', 'Forecast displacement by 2029'),
-        L('Ridge logistic regression belajar dari pekerjaan AS yang porsinya menyusut pada 2021 sampai 2025, lalu disesuaikan per negara dengan data ILO. Cross-validation memberi AUC ' + NF2.format(FA.cv.logit.auc) + ': lebih baik dari tebakan acak (0,5), jauh dari pasti.',
-          'A ridge logistic regression learns from US jobs whose share shrank between 2021 and 2025, then is adjusted per country with ILO data. Cross-validation gives an AUC of ' + NF2.format(FA.cv.logit.auc) + ': better than a coin flip (0.5), far from certain.')]
+      [L('Periksa risiko penggantian oleh AI','Assess the risk of AI replacement'),
+        L('Bandingkan paparan tugas menurut ILO–NASK dengan tren tenaga kerja setempat. Proyeksi 2029 memakai riwayat kelompok pekerja dari ILOSTAT.',
+          'Compare ILO–NASK task exposure with local employment trends. The 2029 outlook uses ILOSTAT histories for occupation groups.')]
     ];
     var ol = $('#steps'); ol.textContent = '';
     steps.forEach(function (s) { ol.appendChild(el('li', null, [el('h3', { text: s[0] }), el('p', { text: s[1] })])); });
@@ -265,7 +269,7 @@
   // ------------------------------------------------------------------ teks statis
   function renderStatic() {
     document.documentElement.lang = LANG;
-    document.title = L('World Salary Map | Gaji dan peluang tergeser AI 2029', 'World Salary Map | Pay and the chance of AI displacement by 2029');
+    document.title = L('World Salary Map | Gaji, risiko AI dan pekerjaan 2029','World Salary Map | Pay, AI risk and jobs in 2029');
     var T = {
       skip: L('Lewati ke konten', 'Skip to content'),
       brand: L('World Salary Map', 'World Salary Map'),
@@ -279,8 +283,8 @@
     $('#l-theme').setAttribute('aria-label', L('Ganti tema terang/gelap', 'Switch light/dark theme'));
     $('#l-theme').title = L('Tema terang/gelap', 'Light/dark theme');
     $('#lbl-locate').textContent = L('Pakai lokasi saya', 'Use my location');
-    $('#foot-sources').textContent = L('Sumber: ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 dan 2025, Proyeksi 2025-35; ONS ASHE 2026; O*NET; Frey & Osborne (2017); Eloundou dkk. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Estimasi gaji dan ramalan 2029 adalah hasil model.',
-      'Sources: ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 and 2025, Projections 2025-35; ONS ASHE 2026; O*NET; Frey & Osborne (2017); Eloundou et al. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Pay estimates and the 2029 forecast are model results.');
+    $('#foot-sources').textContent = L('Sumber: ILO–NASK 2025, ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 dan 2025, Proyeksi 2025-35; ONS ASHE 2026; O*NET; Frey & Osborne (2017); Eloundou dkk. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Estimasi gaji dan ramalan 2029 adalah hasil model.',
+      'Sources: ILO–NASK 2025, ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 and 2025, Projections 2025-35; ONS ASHE 2026; O*NET; Frey & Osborne (2017); Eloundou et al. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Pay estimates and the 2029 forecast are model results.');
     $('#foot-repo').textContent = L('Kode dan data di GitHub', 'Code and data on GitHub');
     $('#foot-log').textContent = L('Catatan perubahan', 'Changelog');
     $('#foot-log').href = 'https://github.com/gregopradana-ship-it/World-Salary-Map/blob/main/' + (LANG === 'en' ? 'CHANGELOG.md' : 'CHANGELOG.id.md');

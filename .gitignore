@@ -8,3 +8,6 @@ dist/
 # sistem
 .DS_Store
 Thumbs.db
+
+# Optional source downloads
+.cache/

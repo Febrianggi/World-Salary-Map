@@ -36,14 +36,15 @@ Setelah itu, buka http://localhost:8000 untuk halaman depan atau http://localhos
 
 - Gunakan statistik resmi (misalnya ILOSTAT, badan statistik nasional, BLS, ONS, atau BPS) atau studi yang sudah melalui peer review. Angka dari iklan lowongan atau situs gaji yang diisi sendiri oleh pengguna tidak bisa dipakai.
 - Simpan berkas sumber mentah di `data/raw/`, dan catat nama sumber, lisensi, serta tanggal unduhnya.
-- `data/data.js` dan isi folder `data/export/` dibuat otomatis oleh skrip build, jadi jangan diubah secara manual. Setiap kali Anda mengubah isi `data/raw/` atau `scripts/`, bangun ulang datanya lalu cek hasilnya:
+- Latih ulang dengan `python scripts/train_models.py` setelah input panel atau imputasi berubah. Pasang `requirements-models.txt` terlebih dahulu. Build situs membaca hasil tersebut.
 
 ```bash
 python scripts/build_data.py
 python scripts/verify_checksums.py   # baris terakhir harus berbunyi: SEMUA COCOK
+python scripts/check_data.py
 ```
 
-- Kalau perubahan Anda menyentuh model ramalan, jelaskan di pull request bagaimana hasilnya ikut berubah, misalnya nilai AUC atau jumlah pekerjaan dengan peluang 70% ke atas.
+- Laporkan hasil uji menurut target dan tingkat ISCO. Pisahkan paparan dari tren tenaga kerja dan cek perilaku saat data kosong.
 
 ## Mengubah tampilan
 
@@ -55,7 +56,7 @@ python scripts/verify_checksums.py   # baris terakhir harus berbunyi: SEMUA COCO
 ## Mengirim pull request
 
 1. Jelaskan apa yang diubah dan alasannya, lalu tautkan issue terkait kalau ada.
-2. Kalau Anda mengubah data atau model, jalankan dua perintah di bagian [Bekerja dengan data](#bekerja-dengan-data).
+2. Kalau Anda mengubah data atau model, jalankan perintah di bagian [Bekerja dengan data](#bekerja-dengan-data).
 3. Buka halaman depan dan dashboard untuk memastikan semuanya masih berjalan normal.
 4. Kalau perubahan Anda memengaruhi apa yang dilihat pembaca atau cara menjalankan proyek, perbarui juga `README.md` dan `README.id.md`.
 

@@ -73,6 +73,7 @@
     var loc = LANG === 'en' ? 'en-US' : 'id-ID';
     NF0 = new Intl.NumberFormat(loc, { maximumFractionDigits: 0 });
     NF1 = new Intl.NumberFormat(loc, { maximumFractionDigits: 1 });
+    NF3 = new Intl.NumberFormat(loc,{maximumFractionDigits:3,minimumFractionDigits:3});
     NF2 = new Intl.NumberFormat(loc, { maximumFractionDigits: 2 });
     NFC = new Intl.NumberFormat(loc, { notation: 'compact', maximumFractionDigits: 1 });
     PCT = new Intl.NumberFormat(loc, { maximumFractionDigits: 1, signDisplay: 'exceptZero' });
@@ -111,8 +112,101 @@
   function jobAlt(o) { return LANG === 'en' ? o.name : o.en; }
   function jobDesc(o) { return LANG === 'en' ? o.descEn : o.desc; }
   function pct100(p, nd) { return p == null ? '–' : (nd ? NF1 : NF0).format(p * 100) + '%'; }
-  /** Peluang tergeser 2029: 1 desimal; nilai di bawah ambang 70% paling tinggi tampil 69,9%. */
-  function pp(p) { if (p == null) return '–'; var v = Math.round(p * 1000) / 10; return NF1.format(p < 0.7 ? Math.min(v, 69.9) : v) + '%'; }
+  function pp(p) { return p == null ? '–' : NF0.format(p * 100) + '/100'; }
+  function signed(x) { return (x > 0 ? '+' : '') + NF1.format(x) + '%'; }
+  function chance(p) { return (p < .5 && p >= .4995) ? '<50%' : pct100(p,true); }
+  function minimum(c, cur) { return WSM.minimum(c, cur || state.cur, state.per === 'y'); }
+
+  function qualityBadge(c) {
+    if (c.baseYear!==c.year) return h('span',{class:'badge est',text:L('Disesuaikan','Scaled')});
+    if (c.groupImputed.length) return h('span',{class:'badge est',text:L('Imputasi parsial','Partial imputation')});
+    return h('span',{class:'badge ok',title:c.src},swatch(false),L('Resmi ILO','Official ILO'));
+  }
+  function evidenceNote(c) {
+    var items = [];
+    if (c.g) {
+      items.push((c.method==='estimasi' ? L('ILOSTAT dan Ridge','ILOSTAT and Ridge') : c.src) + ' · ' + c.baseYear + (c.cls ? ' · ' + c.cls : ''));
+      if (c.baseYear !== c.year) items.push(L('Gaji kelompok disesuaikan ke ', 'Group pay scaled to ') + c.year);
+      if (c.groupImputed.length) items.push(L('Kelompok hasil imputasi Ridge ', 'Ridge-imputed groups ') + c.groupImputed.join(', '));
+      if (c.cls === 'ISCO-88') items.push(L('Padanan kelompok ISCO-08 bersifat perkiraan', 'Approximate match to ISCO-08 groups'));
+      if (c.year < 2018) items.push(L('Data lama. Bandingkan dengan hati-hati', 'Older data. Compare with care'));
+      if (c.secYear && c.secYear !== c.year) items.push(L('Survei sektor ', 'Sector survey ') + c.secYear);
+    }
+    if (c.mwLcu && c.mwCur) items.push(L('Upah minimum ', 'Minimum wage ') + c.mwYear + ' · ' + c.mwCur + ' ' + NF0.format(c.mwLcu) + L(' per bulan',' per month') + (c.mwNote ? ' (DKI Jakarta)' : ''));
+    if (c.ses && c.ses.TOTAL) items.push(L('Pembanding Eurostat 2022, bruto per bulan untuk tempat kerja dengan 10+ pekerja ', 'Eurostat 2022 comparison, gross monthly pay for workplaces with 10+ employees ') + '€' + NF0.format(c.ses.TOTAL) + L(' (cakupan berbeda)', ' (different coverage)'));
+    return h('p',{class:'note',text:items.join('. ') + (items.length ? '.' : '')});
+  }
+
+  function groupOutlook(c, o) {
+    var box = h('div', {class:'stack-s outlook'});
+    var f = WSM.outlook(c,o), pay = c && c.realPay && c.realPay[o.g];
+    box.appendChild(h('h4',{class:'mini-h',text: L('Prospek kelompok hingga 2029','Group outlook to 2029') + (c ? ' · '+cName(c) : '')}));
+    if (!c) {
+      box.appendChild(h('p',{class:'note',text:L('Pilih negara untuk melihat proyeksi tenaga kerja dan upah riil.', 'Choose a country for employment and real pay projections.')}));
+      return box;
+    }
+    if (f) {
+      box.appendChild(h('p',{text:'ISCO '+f.code+' · '+isoGroupName(f.code)+' · '+f.year+'–2029'}));
+      box.appendChild(tableEl([L('Jumlah pekerja','Employment'),L('Proyeksi','Outlook')],[
+        [L('Perubahan total','Total change'),signed(f.growth)],
+        [L('Rentang galat historis 90%','90% historical error range'),signed(f.lo)+' / '+signed(f.hi)],
+        [L('Peluang jumlah turun','Chance of fewer workers'),chance(f.decline)],
+        [L('Peluang pangsa turun','Chance of falling share'),pct100(f.share,true)]
+      ]));
+      box.appendChild(h('p',{class:'note',text:L('Semua penyebab termasuk perubahan permintaan. Jumlah pekerja bisa naik sementara pangsanya turun.','Includes all causes, such as changes in demand. Headcount can rise while its share falls.')}));
+    } else box.appendChild(h('p',{class:'note',text:L('Data lokal belum cukup untuk proyeksi jumlah pekerja.', 'Insufficient local history for employment projections.')}));
+    if (pay) {
+      box.appendChild(h('p',null,h('strong',{text:L('Upah riil ', 'Real pay ') + '· '+grp(o.g)+' · '+pay.year+'–2029. '}),
+        L('Skenario acuan tetap setelah inflasi. Rentang galat historis 90% ','The baseline holds purchasing power flat. The 90% historical error range is ')+signed(pay.lo)+L(' hingga ',' to ')+signed(pay.hi)+'.'));
+    } else box.appendChild(h('p',{class:'small muted',text:L('Riwayat untuk upah riil belum cukup.', 'Insufficient history for real pay.')}));
+    return box;
+  }
+
+  function aiEvidence(c, o) {
+    var g = o.genAI;
+    var box = h('div',{class:'stack-s'},
+      h('div',{class:'hl2029'},h('div',{class:'big29',text:pp(g.score)}),
+        h('p',{text:L('Paparan GenAI untuk ', 'GenAI exposure across ') + g.n + L(' tugas kelompok ', ' tasks in ') + g.title + ' · ILO–NASK 2025.'}),
+        h('p',{class:'small muted',text:L('Skor global menunjukkan kemampuan teknis AI. Peluang kehilangan pekerjaan pribadi belum dapat dihitung.', 'This global score describes technical capability. Individual job loss probabilities are unknown.')})));
+    if (WSM.pressure(c,o)) box.appendChild(h('p',{class:'note',text:L('Dua sinyal muncul bersama. Paparan tugas minimal 50/100 dan peluang jumlah pekerja kelompok menyusut mencapai 50% atau lebih. Penyebabnya belum diketahui.', 'Both signals are present. Exposure reaches 50/100 and the chance of group contraction reaches at least 50%. The cause is unknown.')}));
+    var samples = h('details',{class:'how'},h('summary',{text:L('Tugas mana yang bisa diambil alih AI?', 'Which tasks could AI take over?')}),
+      h('p',{class:'note',text:L('Contoh pada dua ujung rentang skor. Teks asli ILO dalam bahasa Inggris.', 'Examples from both ends of the score range, in the original ILO wording.')}));
+    g.examples.forEach(function(ex,i){
+      samples.appendChild(h('p',null,h('strong',{text:(i ? L('Terendah','Lowest') : L('Tertinggi','Highest'))+' · '+pp(ex[1])+'  '}),h('span',{lang:'en',text:ex[0]})));
+    });
+    box.appendChild(samples);
+    box.appendChild(groupOutlook(c,o));
+    if (c && c.ses && c.ses[o.g]) box.appendChild(h('p',{class:'note',text:'Eurostat SES 2022 · '+grp(o.g)+' · €'+NF0.format(c.ses[o.g])+L(' bruto per bulan untuk tempat kerja dengan 10+ pekerja.', ' gross per month for workplaces with 10+ employees.')}));
+    return box;
+  }
+
+  function diagnostics(md) {
+    var V=D.forecast.validation;
+    md.appendChild(h('p',{class:'note',text:L('Uji model mengukur tren kelompok. Tidak ada label PHK akibat AI. AUC mengukur urutan risiko. Untuk Brier dan log loss, angka lebih kecil lebih baik.', 'The tests measure group trends. No labels identify AI layoffs. AUC measures ranking. Lower Brier scores and log loss are better.')}));
+    md.appendChild(h('p',{text:L('Lima pengujian dimulai pada 2017–2021. Setiap model memakai hasil yang selesai sebelum tahun awal dan meramalkan empat atau lima tahun ke depan. Jendela saling tumpang tindih. Data historis dapat memuat revisi terbaru.',
+      'Five rolling tests start in 2017–2021. Training outcomes end before each origin. Horizons span four or five years. Windows overlap and historical releases can contain revisions.')}));
+    var keys=['employment','major_employment','monthly_pay'];
+    var labels=['ISCO 2','ISCO 1',L('Upah riil','Real pay')];
+    md.appendChild(tableEl([L('Target turun','Decline target'),'N','AUC','Brier','Log loss'],keys.flatMap(function(k,i){
+      var r=V[k];
+      return ['base','boost','decline'].concat(k==='monthly_pay' ? [] : ['share']).map(function(m,j){
+        return [labels[i]+' · '+['Base rate','Boosting','Ridge logistic',L('Pangsa · Ridge','Share · Ridge')][j],NF0.format(r.n),NF3.format(r[m].auc),NF3.format(r[m].brier),NF3.format(r[m].logloss)];
+      });
+    })));
+    md.appendChild(h('p',{text:L('Galat absolut rata-rata pada perubahan log. Nilai lebih kecil lebih baik. Model jumlah pekerja memakai Ridge. Untuk upah riil, asumsi daya beli tetap memberi galat terkecil.',
+      'Mean absolute error in log changes. Lower is better. Employment uses Ridge. Holding purchasing power flat gives the lowest real pay error.')}));
+    md.appendChild(tableEl([L('Seri','Series'),L('Tetap','Flat'),'Drift','Ridge','Bayesian Ridge'],keys.map(function(k,i){
+      return [labels[i]].concat(['flat','drift','ridge','bayes'].map(function(m){return NF3.format(V[k][m+'Mae']);}));
+    })));
+    md.appendChild(h('p',{class:'note',text:L('Kalibrasi jumlah pekerja, ISCO dua digit. Setiap baris mengelompokkan prediksi historis menurut kisaran peluang.', 'Calibration for two-digit ISCO headcount declines. Each row groups historical predictions by probability range.')}));
+    md.appendChild(tableEl([L('Kisaran','Band'),'N',L('Prediksi','Predicted'),L('Terjadi','Observed')],D.forecast.calibration.map(function(b){return [b[0]+'–'+b[1]+'%',NF0.format(b[2]),pct100(b[3],true),pct100(b[4],true)];})));
+    md.appendChild(h('p',{text:L('Imputasi diuji dengan menyembunyikan semua kelompok satu negara bergiliran. Angka berikut mengukur galat kelompok, bukan galat profesi individual.',
+      'Imputation hides all groups of one country at a time. Errors refer to occupation groups. Individual occupation accuracy remains unknown.')}));
+    md.appendChild(tableEl([L('Imputasi','Imputation'),'MdAPE','P90'],[L('Rata-rata nasional','National mean'),L('Median regional','Regional median'),'KNN','Ridge',L('Regresi berantai','Chained regression')].map(function(k,i){
+      return [k,NF2.format(V.missing.median[i])+'%',NF2.format(V.missing.p90[i])+'%'];
+    })));
+  }
+  var NF3;
 
   // ------------------------------------------------------------------ state + URL
   var state = {
@@ -152,9 +246,8 @@
   var WSM = window.WSM;
   function sectorAdj(c, o) { return WSM.sectorAdj(D, c, o); }
   function estUSD(c, o) { return WSM.estUSD(D, c, o); }
-  /** Negara untuk ramalan 2029: negara terpilih; tanpa pilihan = model dasar AS. */
   function fcCountry() { return state.iso ? byIso.get(state.iso) : null; }
-  function pc(o, c) { return WSM.p29(D, c === undefined ? fcCountry() : c, o); }
+  function pc(o) { return o.genAI.score; }
   function isEst(kind) { return kind !== 'bls' && kind !== 'ons'; }
   function curCode() {
     if (state.cur === 'PPP') return 'PPP';
@@ -210,7 +303,7 @@
     occ.forEach(function (o) {
       if (state.iso) {
         var c = list[0]; var e = c && estUSD(c, o);
-        cache.set(o.id, e ? { v: conv(e.v, c), lo: conv(e.lo, c), hi: conv(e.hi, c), n: 1, kind: e.kind } : null);
+        cache.set(o.id, e && conv(e.v,c) != null ? { v: conv(e.v, c), lo: conv(e.lo, c), hi: conv(e.hi, c), n: 1, kind: e.kind } : null);
         return;
       }
       var vs = [], los = [], his = [];
@@ -259,6 +352,7 @@
   function badgeFor(kind) {
     var b = function (est, text, title) { return h('span', { class: 'badge ' + (est ? 'est' : 'ok'), title: title }, swatch(est), text); };
     if (kind === 'bls') return b(false, L('Resmi BLS', 'Official BLS'), L('Data resmi BLS OEWS Mei 2025', 'Official BLS OEWS data, May 2025'));
+    if (kind === 'ons_imputed') return b(true,L('Imputasi ONS','ONS imputation'),L('Rata-rata diimputasi','Mean imputed'));
     if (kind === 'ons') return b(false, L('Resmi ONS', 'Official ONS'), L('Data resmi ONS ASHE 2026 (sementara), pekerja penuh waktu', 'Official ONS ASHE 2026 (provisional), full-time employees'));
     if (kind === 'median') return b(true, L('Median estimasi', 'Median estimate'), L('Median estimasi model di negara-negara wilayah ini', 'Median of model estimates across the countries in this area'));
     if (kind === 'struktur') return b(true, L('Estimasi (struktur)', 'Estimate (structure)'), L('Negara tanpa rincian jabatan dari ILO: struktur kelompok diestimasi', 'Country without an ILO occupation breakdown: group structure estimated'));
@@ -388,9 +482,9 @@
   var TABS_SHORT = { ringkasan: ['Ringkasan', 'Overview'], pekerjaan: ['Pekerjaan', 'Jobs'], ai: ['AI 2029', 'AI 2029'], negara: ['Negara', 'Countries'], sektor: ['Sektor', 'Sectors'], negaraku: ['Negara Anda', 'Your Country'], metodologi: ['Metode', 'Method'] };
   function applyStatic() {
     document.documentElement.lang = LANG;
-    document.title = L('Dashboard World Salary Map: gaji dan peluang tergeser 2029', 'World Salary Map dashboard: pay and displacement to 2029');
+    document.title = L('World Salary Map | Gaji dan risiko AI','World Salary Map | Pay and AI risk');
     $('#brand-title').textContent = L('World Salary Map', 'World Salary Map');
-    $('#tagline').textContent = L('Gaji ' + D.meta.nOccupations + ' pekerjaan di ' + D.meta.nCountries + ' negara dan peluang tergeser hingga 2029, dari data resmi.', 'Pay for ' + D.meta.nOccupations + ' occupations in ' + D.meta.nCountries + ' countries and the chance of being displaced by 2029, from official data.');
+    $('#tagline').textContent = L('Gaji 322 profesi di 163 negara, paparan AI dan prospek kerja hingga 2029.', 'Pay for 322 occupations across 163 countries, AI exposure and the outlook to 2029.');
     $('.skip').textContent = L('Lewati ke konten', 'Skip to content');
     $('#lbl-share').textContent = L('Salin tautan', 'Copy link');
     $('#btn-share').setAttribute('aria-label', L('Salin tautan tampilan ini', 'Copy a link to this view'));
@@ -414,8 +508,8 @@
     $('#f-cur button[data-v="LCU"]').textContent = L('Lokal', 'Local');
     $('#f-cur button[data-v="USD"]').title = L('Dolar AS, kurs pasar tahun data', 'US dollars at the market rate of the data year');
     $('#f-cur button[data-v="PPP"]').title = L('Dolar internasional (paritas daya beli 2021)', 'International dollars (2021 purchasing power parity)');
-    $('#foot-sources').textContent = L('Sumber: ILOSTAT (ILO, CC BY 4.0) · U.S. BLS OEWS 2025, Proyeksi 2025–35 & AI exposure · ONS ASHE 2026 · Frey & Osborne (2017) · Eloundou dkk. (2024) · O*NET · WEF Future of Jobs 2025 · Pew Research Center 2025 · Ipsos AI Monitor 2026 · BPS & SK Gubernur (UMP 2027). Estimasi gaji dan ramalan 2029 adalah hasil model; lihat Metodologi & Sumber.',
-      'Sources: ILOSTAT (ILO, CC BY 4.0) · U.S. BLS OEWS 2025, Projections 2025–35 & AI exposure · ONS ASHE 2026 · Frey & Osborne (2017) · Eloundou et al. (2024) · O*NET · WEF Future of Jobs 2025 · Pew Research Center 2025 · Ipsos AI Monitor 2026 · BPS & provincial decrees (UMP 2027). Pay estimates and the 2029 forecast are model results; see Method & Sources.');
+    $('#foot-sources').textContent = L('Sumber: ILO–NASK 2025, Statistics Canada, Eurostat, World Bank, ILOSTAT (ILO, CC BY 4.0) · U.S. BLS OEWS 2025, Proyeksi 2025–35 & AI exposure · ONS ASHE 2026 · Frey & Osborne (2017) · Eloundou dkk. (2024) · O*NET · WEF Future of Jobs 2025 · Pew Research Center 2025 · Ipsos AI Monitor 2026 · BPS & SK Gubernur (UMP 2027). Estimasi gaji dan ramalan 2029 adalah hasil model; lihat Metodologi & Sumber.',
+      'Sources: ILO–NASK 2025, Statistics Canada, Eurostat, World Bank, ILOSTAT (ILO, CC BY 4.0) · U.S. BLS OEWS 2025, Projections 2025–35 & AI exposure · ONS ASHE 2026 · Frey & Osborne (2017) · Eloundou et al. (2024) · O*NET · WEF Future of Jobs 2025 · Pew Research Center 2025 · Ipsos AI Monitor 2026 · BPS & provincial decrees (UMP 2027). Pay estimates and the 2029 forecast are model results; see Method & Sources.');
     $('#foot-build').textContent = L('Dataset dibangun ', 'Dataset built ') + D.meta.built + ' · ' + D.meta.nOccupations + L(' pekerjaan · ', ' occupations · ') + D.meta.nCountries + L(' negara · Kode MIT.', ' countries · MIT-licensed code.');
     var fc = $('#f-cont'); fc.textContent = '';
     fc.appendChild(h('option', { value: 'ALL', text: L('Seluruh dunia', 'Whole world') }));
@@ -480,9 +574,9 @@
     var note;
     if (state.iso) {
       var c = byIso.get(state.iso);
-      if (c.curNote && state.cur === 'LCU') note = c.curNote;
+      if (c.curNote && state.cur === 'LCU') note = L(c.curNote,'ILOSTAT reports pay in EUR for this survey.');
       else if (!c.g) note = L('Negara ini hanya memiliki data upah minimum.', 'This country only has minimum wage data.');
-      else note = L('Tahun data ', 'Data year ') + c.year + (c.method === 'estimasi' ? L(' · struktur jabatan diestimasi', ' · occupation structure estimated') : '') + '.';
+      else note = L('Tahun gaji ', 'Pay year ') + c.year + (c.baseYear !== c.year ? L(' · basis ', ' · base ')+c.baseYear : '') + (c.method === 'estimasi' ? L(' · struktur jabatan diestimasi', ' · occupation structure estimated') : '') + '.';
     } else note = L('Angka wilayah: median antarnegara, data ' + AGG_MIN_YEAR + ' ke atas.', 'Area figures: median across countries, data from ' + AGG_MIN_YEAR + ' onward.');
     $('#filter-note').textContent = note;
   }
@@ -504,7 +598,7 @@
   }
   function mapValue(c, cur) {
     if (!c) return null;
-    if (state.metric === 'mw') return c.mw ? conv(c.mw, c, cur) : null;
+    if (state.metric === 'mw') return minimum(c,cur);
     if (state.metric === 'job') { var e = estUSD(c, byId.get(state.mapJob)); return e ? conv(e.v, c, cur) : null; }
     return c.avg ? conv(c.avg, c, cur) : null;
   }
@@ -575,7 +669,7 @@
   function attachMapHover(node, c, v, cur) {
     var show = function (e) {
       showTip(e, function (el) {
-        var rows = [[L('Tahun data', 'Data year'), String(c.year || c.mwYear || '–')]];
+        var rows = [[L('Tahun data', 'Data year'), String((state.metric==='mw' ? c.mwYear : state.metric==='job' ? (estUSD(c,byId.get(state.mapJob))||{}).year : c.year) || '–')]];
         if (state.metric === 'avg' && c.avgM && c.avgF) rows.push([L('Pria / Wanita', 'Men / Women'), money(conv(c.avgM, c, cur), { code: cur, compact: true }) + ' / ' + money(conv(c.avgF, c, cur), { code: cur, compact: true })]);
         if (c.method === 'estimasi' && state.metric !== 'mw') rows.push([L('Metode', 'Method'), L('struktur jabatan diestimasi', 'occupation structure estimated')]);
         if (state.metric === 'mw' && c.mwNote) rows.push([L('Catatan', 'Note'), L('UMP DKI Jakarta (provinsi tertinggi)', 'DKI Jakarta provincial minimum (highest)')]);
@@ -610,7 +704,7 @@
     var steps = [
       [L('Pilih wilayah', 'Pick an area'), L('Benua, negara, periode, dan mata uang di bilah atas berlaku untuk semua tab.', 'Continent, country, period and currency in the top bar apply to every tab.')],
       [L('Baca peta dan daftar', 'Read the map and lists'), L('Arahkan kursor untuk angka persis; dotted fill berarti estimasi.', 'Hover for exact figures; dotted fills mean estimates.')],
-      [L('Buka satu pekerjaan', 'Open one occupation'), L('Klik nama pekerjaan untuk gaji, perbandingan negara, dan peluang tergeser hingga 2029. Tab Negara Anda merangkum satu negara.', 'Click an occupation for pay, country comparison and the chance of displacement by 2029. The Your Country tab sums up one country.')]
+      [L('Buka satu pekerjaan', 'Open one occupation'), L('Klik nama pekerjaan untuk gaji, perbandingan negara, dan risiko AI hingga 2029. Tab Negara Anda merangkum satu negara.', 'Click an occupation for pay, country comparison and the AI exposure and the 2029 outlook. The Your Country tab sums up one country.')]
     ];
     return h('ol', { class: 'guide', 'aria-label': L('Cara memakai dashboard', 'How to use the dashboard') }, steps.map(function (st) { return h('li', null, h('strong', { text: st[0] }), h('span', { text: st[1] })); }));
   }
@@ -626,9 +720,9 @@
     };
     fact(state.iso ? L('Upah minimum', 'Minimum wage') : L('Upah minimum (median)', 'Minimum wage (median)'), money(mw, { compact: true }), c1 && c1.mwYear ? L('tahun ', 'year ') + c1.mwYear + (c1.mwNote ? L(', UMP DKI Jakarta', ', DKI Jakarta UMP') : '') : L('data ILO', 'ILO data'));
     fact(L('Selisih gaji pria dan wanita', 'Gender pay gap'), gap == null ? '–' : NF1.format(gap) + '%', L('belum disesuaikan dengan jabatan', 'not adjusted for job'));
-    var n70 = occ.filter(function (o) { var p = pc(o); return p != null && p >= 0.7; }).length;
-    fact(L('Berpeluang tergeser hingga 2029', 'Likely displaced by 2029'), n70 + ' / ' + occ.length, (c1 ? L('pekerjaan 70% atau lebih di ' + cName(c1) + '.', 'occupations at 70% or more in ' + cName(c1) + '.') : L('pekerjaan 70% atau lebih (model AS).', 'occupations at 70% or more (US model).')), L('Lihat AI 2029', 'See AI 2029'), function () { go('ai'); }, 'is29');
-    if (c1) fact(L('Sumber data', 'Data source'), c1.method === 'estimasi' ? L('ILO + estimasi', 'ILO + estimate') : 'ILO', c1.method === 'estimasi' ? L('struktur jabatan diestimasi', 'occupation structure estimated') : c1.year ? L('survei tahun ', 'survey year ') + c1.year : L('hanya upah minimum', 'minimum wage only'));
+    var exposed = occ.filter(function(o){return pc(o)>=.5;}).length;
+    fact(L('Paparan GenAI','GenAI exposure'),exposed + ' / '+occ.length,L('profesi mencapai 50/100 di indeks tugas global.', 'occupations score at least 50/100 on the global task index.'),L('Lihat AI 2029','See AI 2029'),function(){go('ai');},'is29');
+    if (c1) fact(L('Sumber data', 'Data source'), c1.method === 'estimasi' ? L('ILO + estimasi', 'ILO + estimate') : 'ILO', c1.method === 'estimasi' ? L('struktur jabatan diestimasi', 'occupation structure estimated') : c1.year ? L('survei tahun ', 'survey year ') + c1.baseYear : L('hanya upah minimum', 'minimum wage only'));
     else fact(L('Negara berdata gaji', 'Countries with pay data'), NF0.format(regionCountries(false).length), L('dari ', 'of ') + countries.length + L(' negara/wilayah', ' countries/territories'));
     return h('section', { class: 'lead-block', 'aria-label': L('Ringkasan ', 'Summary of ') + regionName() }, left, h('div', null, facts));
   }
@@ -645,7 +739,7 @@
     var vals = jobValues();
     var avg = regionAvg();
     var c1 = state.iso ? byIso.get(state.iso) : null;
-    var mw = state.iso ? (c1 && c1.mw ? conv(c1.mw, c1) : null) : median(countries.filter(function (c) { return c.mw && (state.cont === 'ALL' || c.cont === state.cont); }).map(function (c) { return conv(c.mw, c); }));
+    var mw = state.iso ? minimum(c1) : median(countries.filter(function (c) { return c.mw && (state.cont === 'ALL' || c.cont === state.cont); }).map(function (c) { return minimum(c); }));
     var gap = state.iso ? (c1 && c1.gap) : median(list.map(function (c) { return c.gap; }));
     root.appendChild(leadBlock(avg, mw, gap, list, c1, vals));
     root.appendChild(guide());
@@ -682,7 +776,7 @@
     var grpRows = [];
     for (var gi = 1; gi <= 9; gi++) {
       var gv = state.iso ? (c1 && c1.g ? conv(c1.g[gi - 1], c1) : null) : median(list.map(function (c) { return conv(c.g[gi - 1], c); }));
-      if (gv != null) grpRows.push({ label: grp(gi), sub: 'ISCO ' + gi, value: gv, text: money(gv, { compact: true }), est: !!(c1 && c1.method === 'estimasi') });
+      if (gv != null) grpRows.push({ label: grp(gi), sub: 'ISCO ' + gi, value: gv, text: money(gv, { compact: true }), est: !!(c1 && (c1.groupImputed.includes(gi) || c1.baseYear!==c1.year)) });
     }
     var second;
     if (!state.iso && state.cont === 'ALL') {
@@ -704,7 +798,7 @@
       second = chartCard(L('Rata-rata gaji per sektor (ISIC)', 'Average pay by sector (ISIC)'), cName(c1) + (c1.secYear ? L(' · data ', ' · data ') + c1.secYear : ''), sectorRowsFor([c1]), {}, [L('Sektor', 'Sector'), L('Rata-rata', 'Average')], c1.secScaled ? L('Disesuaikan ke tahun referensi ', 'Scaled to the reference year ') + c1.year + L(' memakai rata-rata total ILO.', ' with the ILO national average.') : null);
     }
     root.appendChild(h('div', { class: 'grid two' },
-      chartCard(L('Gaji per kelompok jabatan (ISCO-08)', 'Pay by occupation group (ISCO-08)'), (state.iso ? regionTitle() : L('Median antarnegara · ', 'Median across countries · ') + regionTitle()) + ' · ' + curLabel() + ' ' + perLabel(), grpRows, {}, [L('Kelompok', 'Group'), L('Rata-rata', 'Average')], L('Sumber: ILOSTAT (rata-rata gaji bulanan karyawan per kelompok jabatan).', 'Source: ILOSTAT (average monthly pay of employees by occupation group).')),
+      chartCard(L('Gaji per kelompok jabatan (ISCO-08)', 'Pay by occupation group (ISCO-08)'), (state.iso ? regionTitle() : L('Median antarnegara · ', 'Median across countries · ') + regionTitle()) + ' · ' + curLabel() + ' ' + perLabel(), grpRows, {}, [L('Kelompok', 'Group'), L('Rata-rata', 'Average')], L('Sumber: ILO–NASK 2025, Statistics Canada, Eurostat, World Bank, ILOSTAT (rata-rata gaji bulanan karyawan per kelompok jabatan).', 'Source: ILOSTAT (average monthly pay of employees by occupation group).')),
       second));
     return root;
   }
@@ -718,7 +812,7 @@
       if (state.grp && String(o.g) !== state.grp) return false;
       if (state.edu && (!o.ep || o.ep.edu !== state.edu)) return false;
       if (state.tag) {
-        if (state.tag === 'p70') { var pp = pc(o); if (pp == null || pp < 0.7) return false; }
+        if (state.tag === 'p70') { var pp = pc(o); if (pp == null || pp < 0.5) return false; }
         else if (state.tag === 'risk-high') { if (o.aiClass !== 'high') return false; }
         else if (state.tag === 'resilient') { if (o.aiClass !== 'resilient') return false; }
         else if (state.tag.indexOf('ai-') === 0) { if (o.ai !== state.tag.slice(3)) return false; }
@@ -769,7 +863,7 @@
     sel(L('Sektor', 'Sector'), 'sec', [['', L('Semua sektor', 'All sectors')]].concat(sectors.map(function (x) { return [x.key, secName(x.key)]; })));
     sel(L('Kelompok ISCO', 'ISCO group'), 'grp', [['', L('Semua kelompok', 'All groups')]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (k) { return [String(k), k + ' · ' + grp(k)]; })));
     sel(L('Pendidikan (AS)', 'Education (US)'), 'edu', [['', L('Semua jenjang', 'All levels')]].concat(['D', 'M', 'B', 'A', 'P', 'S', 'H', 'N'].map(function (k) { return [k, eduName(k)]; })));
-    sel(L('AI & tren', 'AI & trends'), 'tag', [['', L('Semua', 'All')], ['p70', L('Peluang tergeser 2029 70% ke atas', 'Displacement 2029 at 70% or more')], ['risk-high', L('Risiko teknis > 70% (Frey & Osborne)', 'Technical risk > 70% (Frey & Osborne)')], ['resilient', L('AI-resilient (4 uji bukti)', 'AI-resilient (4 tests)')],
+    sel(L('AI & tren', 'AI & trends'), 'tag', [['', L('Semua', 'All')], ['p70', L('Skor GenAI ≥ 50', 'GenAI score ≥ 50')], ['risk-high', L('Risiko teknis > 70% (Frey & Osborne)', 'Technical risk > 70% (Frey & Osborne)')], ['resilient', L('AI-resilient (4 uji bukti)', 'AI-resilient (4 tests)')],
       ['fast_grow', L('WEF: tumbuh tercepat', 'WEF: fastest growing')], ['big_grow', L('WEF: pertambahan terbesar', 'WEF: largest growth')], ['fast_decline', L('WEF: menurun tercepat', 'WEF: fastest declining')], ['big_decline', L('WEF: penurunan terbesar', 'WEF: largest decline')],
       ['ai-V', L('AI exposure BLS sangat tinggi', 'BLS AI exposure very high')], ['ai-H', L('AI exposure BLS tinggi', 'BLS AI exposure high')], ['ai-M', L('AI exposure BLS sedang', 'BLS AI exposure moderate')], ['ai-L', L('AI exposure BLS rendah', 'BLS AI exposure low')]]);
     var dl = h('button', { class: 'btn', type: 'button', title: L('Unduh tabel yang sedang tampil (CSV)', 'Download the table as shown (CSV)') }, icon('download'), h('span', { text: 'CSV' }));
@@ -778,7 +872,7 @@
     root.appendChild(tb);
     root.appendChild(tableHost);
     renderJobsTable(tableHost, count);
-    root.appendChild(h('p', { class: 'card-foot' }, L('Pendidikan, proyeksi, dan AI exposure mengacu pada data AS (BLS 2025–35); syarat di negara lain bisa berbeda. Kolom Tergeser 2029 adalah ramalan model untuk negara yang dipilih (tanpa negara: model AS).', 'Education, projections and AI exposure refer to US data (BLS 2025–35); requirements elsewhere may differ. The Displaced 2029 column is the model forecast for the selected country (no country: US model).')));
+    root.appendChild(h('p',{class:'card-foot', text:L('GenAI mengukur paparan tugas per 100. Pilih profesi untuk melihat tugas dan proyeksi kelompok hingga 2029. Proyeksi AS mengacu pada 2025–2035.', 'GenAI measures task exposure out of 100. Open an occupation for tasks and group forecasts to 2029. US outlook covers 2025–2035.')}));
     return root;
   }
   function renderJobsTable(host, countEl) {
@@ -796,7 +890,7 @@
       } else cell.textContent = label;
       return cell;
     }
-    t.appendChild(h('thead', null, h('tr', null, th(L('Pekerjaan', 'Occupation'), 'name'), th(L('Kelompok', 'Group'), 'group'), th(L('Gaji', 'Pay'), 'pay', true), th(L('Rentang P25–P75', 'P25–P75 range'), null, true), th(L('Proyeksi AS', 'US outlook'), 'growth', true), th(L('Tergeser 2029', 'Displaced 2029'), 'risk', true))));
+    t.appendChild(h('thead', null, h('tr', null, th(L('Pekerjaan', 'Occupation'), 'name'), th(L('Kelompok', 'Group'), 'group'), th(L('Gaji', 'Pay'), 'pay', true), th(L('Rentang P25–P75', 'P25–P75 range'), null, true), th(L('Proyeksi AS', 'US outlook'), 'growth', true), th(L('GenAI /100', 'GenAI /100'), 'risk', true))));
     var tbody = h('tbody');
     if (!rows.length) tbody.appendChild(h('tr', null, h('td', { colspan: 6, class: 'empty', text: L('Tidak ada pekerjaan yang cocok. Coba kata kunci lain atau hapus filter.', 'No matching occupations. Try another keyword or clear the filters.') })));
     rows.forEach(function (r) {
@@ -812,7 +906,7 @@
       tr.appendChild(h('td', { class: 'num muted small', text: v ? money(v.lo, { compact: true }) + ' – ' + money(v.hi, { compact: true }) : '–' }));
       tr.appendChild(h('td', { class: 'num' }, growth(o.ep ? o.ep.pct : null)));
       var p29v = pc(o);
-      tr.appendChild(h('td', { class: 'num', title: L('Probability of computerisation (Frey & Osborne): ', 'Probability of computerisation (Frey & Osborne): ') + pct100(o.fo) }, h('span', { class: 'risk-cell' }, h('span', { class: 'pbar', 'aria-hidden': 'true' }, h('i', { class: p29v >= 0.7 ? 'hi' : null, style: { width: ((p29v || 0) * 100) + '%' } })), pp(p29v), p29v >= 0.7 ? h('span', { class: 'rtag high', text: L('Rawan', 'At risk') }) : o.aiClass === 'resilient' ? riskTag(o) : null)));
+      tr.appendChild(h('td', { class: 'num', title: L('Probability of computerisation (Frey & Osborne): ', 'Probability of computerisation (Frey & Osborne): ') + pct100(o.fo) }, h('span', { class: 'risk-cell' }, h('span', { class: 'pbar', 'aria-hidden': 'true' }, h('i', { class: p29v >= 0.5 ? 'hi' : null, style: { width: ((p29v || 0) * 100) + '%' } })), pp(p29v), p29v >= 0.5 ? h('span', { class: 'rtag high', text: L('Terpapar', 'Exposed') }) : o.aiClass === 'resilient' ? riskTag(o) : null)));
       tbody.appendChild(tr);
     });
     t.appendChild(tbody);
@@ -822,15 +916,19 @@
   function csvCell(x) { var s2 = String(x == null ? '' : x); return /[",\n]/.test(s2) ? '"' + s2.replace(/"/g, '""') + '"' : s2; }
   function downloadJobsCsv() {
     var rows = filteredJobs();
-    var head = LANG === 'en' ? ['id', 'occupation', 'occupation_id', 'sector', 'isco08', 'group', 'area', 'currency', 'period', 'pay', 'p25', 'p75', 'us_outlook_2025_35_pct', 'displacement_chance_2029', 'probability_computerisation_fo2017', 'llm_exposure_beta', 'ai_class']
-      : ['id', 'pekerjaan', 'nama_en', 'sektor', 'isco08', 'kelompok', 'wilayah', 'mata_uang', 'periode', 'gaji', 'p25', 'p75', 'proyeksi_as_2025_35_pct', 'peluang_tergeser_2029', 'peluang_komputerisasi_fo2017', 'paparan_llm_beta', 'kelas_ai'];
+    var head = LANG === 'en' ? ['id', 'occupation', 'occupation_id', 'sector', 'isco08', 'group', 'area', 'currency', 'period', 'pay', 'p25', 'p75', 'us_outlook_2025_35_pct', 'genai_score_0_100', 'probability_computerisation_fo2017', 'llm_exposure_beta', 'ai_class']
+      : ['id', 'pekerjaan', 'nama_en', 'sektor', 'isco08', 'kelompok', 'wilayah', 'mata_uang', 'periode', 'gaji', 'p25', 'p75', 'proyeksi_as_2025_35_pct', 'genai_score_0_100', 'peluang_komputerisasi_fo2017', 'paparan_llm_beta', 'kelas_ai'];
+    head.push('pay_year','pay_method','range_source','employment_isco','base_year','growth_pct','decline_probability','share_decline_probability');
     var lines = [head.join(',')];
     rows.forEach(function (r) {
       var o = r.o, v = r.v;
-      lines.push([o.id, jobName(o), jobAlt(o), secName(o.sector), o.isco, grp(o.g), regionTitle(), curCode(), perLabel(), v ? Math.round(v.v) : '', v ? Math.round(v.lo) : '', v ? Math.round(v.hi) : '', o.ep ? o.ep.pct : '', pc(o) == null ? '' : Math.round(pc(o) * 1000) / 1000, o.fo == null ? '' : o.fo, o.llm == null ? '' : o.llm, o.aiClass].map(csvCell).join(','));
+      var c = fcCountry(), pay = estUSD(c,o), f = WSM.outlook(c,o);
+      lines.push([o.id, jobName(o), jobAlt(o), secName(o.sector), o.isco, grp(o.g), regionTitle(), curCode(), perLabel(), v ? Math.round(v.v) : '', v ? Math.round(v.lo) : '', v ? Math.round(v.hi) : '', o.ep ? o.ep.pct : '', pc(o) == null ? '' : Math.round(pc(o)*100), o.fo == null ? '' : o.fo, o.llm == null ? '' : o.llm, o.aiClass,
+        pay ? pay.year : '', pay ? pay.kind : v ? 'area_median' : '', pay ? pay.bounds : '',
+        f ? f.code : '', f ? f.year : '', f ? f.growth : '', f ? f.decline : '', f ? f.share : ''].map(csvCell).join(','));
     });
     var blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
-    var a = h('a', { href: URL.createObjectURL(blob), download: (LANG === 'en' ? 'occupation-pay-' : 'gaji-pekerjaan-') + norm(regionTitle()).replace(/[^a-z0-9]+/g, '-') + '.csv' });
+    var a = h('a',{href:URL.createObjectURL(blob),download:'occupation-pay-'+(state.iso || state.cont || 'all').toLowerCase()+'.csv'});
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
 
@@ -861,11 +959,11 @@
     svg.appendChild(s('text', { class: 'ax-t', x: (m.l + W - m.r) / 2, y: Hh - 6, 'text-anchor': 'middle', text: W < 560 ? L('Probability of computerisation (FO 2017)', 'Computerisation (FO 2017)') : L('Probability of computerisation (Frey & Osborne 2017)', 'Probability of computerisation (Frey & Osborne 2017)') }));
     svg.appendChild(s('text', { class: 'ax-t', x: 12, y: (m.t + Hh - m.b) / 2, 'text-anchor': 'middle', transform: 'rotate(-90 12 ' + (m.t + Hh - m.b) / 2 + ')', text: W < 560 ? L('LLM exposure', 'LLM exposure') : L('LLM exposure (Eloundou dkk. 2024)', 'LLM exposure (Eloundou et al. 2024)') }));
     var q = [[x(0.02), y(0.97), L('generative AI', 'Generative AI'), 'start'], [x(0.98), y(0.97), L('Keduanya', 'Both'), 'end'], [x(0.98), y(0.03) - 4, L('Mesin & rutin', 'Machines & routine'), 'end'], [x(0.02), y(0.03) - 4, L('Paling tahan', 'Most resilient'), 'start']];
-    var cls = function (o) { var p = pc(o); return p != null && p >= 0.7 ? 'hi' : o.aiClass === 'resilient' ? 'res' : 'oth'; };
+    var cls = function (o) { var p = pc(o); return p != null && p >= 0.5 ? 'hi' : o.aiClass === 'resilient' ? 'res' : 'oth'; };
     pts.sort(function (a, b) { return (cls(a) !== 'oth') - (cls(b) !== 'oth'); });
     pts.forEach(function (o) {
       var c = s('circle', { class: 'pt ' + cls(o), cx: x(o.fo), cy: y(o.llm), r: 4.5 });
-      var show = function (e) { showTip(e, function (el) { tipLines(el, jobName(o), secName(o.sector), [[L('Peluang tergeser 2029', 'Displacement chance 2029'), pp(pc(o))], [L('Probability of computerisation', 'Probability of computerisation'), pct100(o.fo)], [L('LLM exposure', 'LLM exposure'), pct100(o.llm)]]); }); };
+      var show = function (e) { showTip(e, function (el) { tipLines(el, jobName(o), secName(o.sector), [[L('Skor GenAI', 'GenAI score'), pp(pc(o))], [L('Probability of computerisation', 'Probability of computerisation'), pct100(o.fo)], [L('LLM exposure', 'LLM exposure'), pct100(o.llm)]]); }); };
       c.addEventListener('pointermove', show); c.addEventListener('pointerleave', hideTip);
       c.addEventListener('click', function () { hideTip(); selectJob(o.id); });
       svg.appendChild(c);
@@ -889,68 +987,68 @@
   function viewAI() {
     var root = h('div', { class: 'stack' });
     var vals = jobValues();
-    var C = A.counts, FA = D.forecast.a, FB = D.forecast.b;
-    var c1 = fcCountry();
-    var where = c1 ? cName(c1) : L('AS (model dasar)', 'the US (base model)');
-    var P = occ.map(function (o) { return { o: o, p: pc(o) }; }).filter(function (x) { return x.p != null; }).sort(function (a, b) { return b.p - a.p; });
-    var n70 = P.filter(function (x) { return x.p >= 0.7; }).length;
-    var meanP = c1 && c1.emp ? c1.emp.p : P.reduce(function (t, x) { return t + x.p; }, 0) / P.length;
-    var hiShare = c1 && c1.emp ? c1.emp.hi / 100 : C.usEmpShareHigh;
-    var xw = FB.coef.filter(function (k) { return k.key === 'xw'; })[0];
-    root.appendChild(h('section', { class: 'lead-block' },
-      h('div', null,
-        h('h2', null, h('span', { class: 'y29' }, '2029'), ' ', L('Pekerjaan mana yang paling mungkin tergeser di ' + where + '?', 'Which jobs are most likely to be displaced in ' + where + '?')),
-        h('p', { class: 'hero-figure lime-ink' }, NF0.format(n70), h('span', { class: 'unit', text: L('dari ' + P.length + ' pekerjaan berpeluang 70% atau lebih', 'of ' + P.length + ' occupations have a chance of 70% or more') })),
-        h('p', { class: 'lead-text', text: L('Tergeser berarti porsi pekerjaan itu dalam total lapangan kerja turun antara 2025 dan 2029. Peluangnya diramalkan dengan logistic regression yang belajar dari perubahan nyata di AS pada 2021 sampai 2025, lalu disesuaikan per negara dengan data ILO.', 'Displaced means the job\'s share of total employment falls between 2025 and 2029. The chance is forecast with a logistic regression that learned from real US changes between 2021 and 2025, then adjusted per country with ILO data.') }),
-        c1 ? null : h('p', { class: 'note', style: { marginTop: '12px' } }, L('Pilih satu negara di filter atas atau buka ', 'Pick a country in the top bar or open '), h('button', { class: 'linkish', type: 'button', onclick: function () { go('negaraku'); } }, L('Negara Anda', 'Your Country')), L(' untuk ramalan per negara.', ' for a country-specific forecast.'))),
-      h('div', null, (function () {
-        var f = h('dl', { class: 'facts' });
-        [[L('Rata-rata peluang tergeser', 'Average displacement chance'), pp(meanP), c1 && c1.emp ? L('ditimbang jumlah pekerja (ILO ' + c1.emp.y + ')', 'weighted by workers (ILO ' + c1.emp.y + ')') : L('rata-rata ' + P.length + ' pekerjaan', 'average of ' + P.length + ' occupations'), true],
-          [L('Pekerja di pekerjaan berisiko teknis tinggi', 'Workers in high technical-risk jobs'), pct100(hiShare, true), L('probability of computerisation > 70% (Frey & Osborne)', 'probability of computerisation > 70% (Frey & Osborne)')],
-          [L('Akurasi model (AUC)', 'Model accuracy (AUC)'), NF2.format(FA.cv.logit.auc), L('0,5 = menebak; Frey & Osborne saja ' + NF2.format(FA.cv.foOnly.auc), '0.5 = guessing; Frey & Osborne alone ' + NF2.format(FA.cv.foOnly.auc))],
-          [L('AI-resilient', 'AI-resilient'), NF0.format(C.resilient), L('lolos keempat uji bukti', 'pass all four evidence tests')]].forEach(function (x) {
-          f.appendChild(h('div', { class: x[3] ? 'is29' : null }, h('dt', { text: x[0] }), h('dd', null, x[1], h('small', { text: x[2] }))));
-        });
-        return f;
-      })())));
-    root.appendChild(h('p', { class: 'note' }, h('strong', { text: L('Cara membaca. ', 'How to read this. ') }), L('Ini ramalan model, bukan ramalan PHK: porsi pekerjaan bisa turun karena tumbuh lebih lambat, dan isi pekerjaan bisa berubah tanpa hilang. Tidak ada studi berindeks yang memberi angka per pekerjaan khusus 2029; batasan lengkap ada di Metodologi & Sumber.', 'This is a model forecast, not a layoff forecast: a job\'s share can fall because it grows more slowly, and jobs can change without disappearing. No indexed study gives job-level numbers for 2029 specifically; full limitations are in Method & Sources.')));
-
-    // 2029. peringkat peluang tergeser (negara terpilih)
-    var segP = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': L('Saring daftar', 'Filter list') });
-    [['top', L('20 teratas', 'Top 20')], ['p70', L('70% atau lebih', '70% or more')], ['all', L('Semua', 'All')]].forEach(function (m) {
-      segP.appendChild(h('button', { type: 'button', role: 'radio', 'aria-checked': String(state.aiView === m[0]), onclick: function () { state.aiView = m[0]; render(); } }, m[1]));
+    var C = A.counts, c1 = fcCountry(), ca = D.forecast.canada;
+    var P = occ.map(function(o){return {o:o,p:pc(o),f:WSM.outlook(c1,o)};}).sort(function(a,b){return b.p-a.p;});
+    var exposed = P.filter(function(x){return x.p>=.5;});
+    var joint = exposed.filter(function(x){return WSM.pressure(c1,x.o);});
+    var covered = P.filter(function(x){return x.f;});
+    var local = covered.length > 0;
+    var thresholds=[.4,.5,.6].map(function(t){return exposed.filter(function(x){return x.f && x.f.decline>=t;}).length;});
+    root.appendChild(h('section',{class:'lead-block'},
+      h('div',null,
+        h('h2',null,h('span',{class:'y29'},'2029'),' ',L('Pekerjaan mana yang berisiko digantikan AI?', 'Which jobs are at risk of AI replacement?')),
+        h('p',{class:'hero-figure lime-ink'},NF0.format(exposed.length),h('span',{class:'unit',text:L('dari '+P.length+' profesi mencapai skor GenAI 50/100','of '+P.length+' occupations score at least 50/100 for GenAI')})),
+        h('p',{class:'lead-text',text:L('Periksa dua hal. Bisakah GenAI mengerjakan tugasnya? Apakah jumlah pekerja di kelompok itu diperkirakan turun? Keduanya bisa terjadi bersamaan tanpa membuktikan AI penyebabnya.',
+          'Ask two questions. Could GenAI perform the tasks? Could employment in that group shrink? Both can occur without AI causing the decline.')}),
+        local ? null : h('p',{class:'note'},c1 ? L('Riwayat negara ini belum cukup. Skor paparan berlaku global.', 'Local history is insufficient. Exposure scores are global.') : L('Untuk menilai tren setempat, pilih negara atau buka ', 'For local trends, select a country or open '),
+          c1 ? null : h('button',{type:'button',class:'linkish',onclick:function(){go('negaraku');}},L('Negara Anda','Your Country')))),
+      h('dl',{class:'facts'},[
+        [L('Dua sinyal','Both signals'),local ? joint.length+' / '+covered.length : '–', local ? cName(c1)+L(', profesi dengan proyeksi kelompok',', jobs with group projections') : L('Pilih negara dengan data','Select a covered country')],
+        [L('Paparan tertimbang','Weighted exposure'), c1 && c1.emp ? pp(c1.emp.p) : '–', c1 && c1.emp ? L('Komposisi pekerja ','Workforce mix ')+c1.emp.y+L(', bobot AS dalam kelompok',', US mix within groups') : L('Butuh data pekerja lokal','Local weights needed')],
+        [L('Pekerja berkurang','Fewer workers'),NF1.format(ca[2025].decreased)+'%',L('perusahaan pengguna AI di Kanada, 2025','Canadian businesses using AI, 2025')],
+        [L('Jumlah pekerja tetap','Unchanged staffing'),NF1.format(ca[2025]['did not change'])+'%',L('survei yang sama, semua industri','same survey, all industries')]
+      ].map(function(r){return h('div',null,h('dt',{text:r[0]}),h('dd',null,r[1],h('small',{text:r[2]})));}))));
+    root.appendChild(h('p',{class:'note',text:L('Dua sinyal berarti skor tugas minimal 50/100 dan peluang jumlah pekerja kelompok turun minimal 50% hingga 2029. Ambang ini dipilih untuk menyaring daftar. Skor tugas tidak mengukur peluang seseorang di-PHK.',
+      'Both signals means at least 50/100 task exposure and at least a 50% chance of group employment falling by 2029. These are screening thresholds. Task scores do not measure individual layoff risk.')}));
+    if(local) root.appendChild(h('details',{class:'how'},h('summary',{text:L('Seberapa peka hasilnya terhadap ambang?', 'How sensitive are the results to the cutoff?')}),
+      h('p',{class:'note',text:L('Skor paparan tetap minimal 50. Jika peluang penurunan jumlah pekerja dibatasi pada 40%, 50%, lalu 60%, jumlah profesi yang memenuhi kedua syarat berubah sebagai berikut.', 'Hold exposure at 50 or above. Changing the group decline cutoff to 40%, 50% and 60% gives the following counts.')}),
+      tableEl([L('Batas peluang','Decline cutoff'),'40%','50%','60%'],[[cName(c1)].concat(thresholds)])));
+    var segP = h('div',{class:'seg',role:'radiogroup','aria-label':L('Saring daftar','Filter list')});
+    var filters=[['top',L('20 teratas','Top 20')],['p70',L('Skor ≥ 50','Score ≥ 50')],['all',L('Semua','All')]];
+    if (local) filters.unshift(['both',L('Dua sinyal','Both signals')]);
+    var active = !local && state.aiView==='both' ? 'top' : state.aiView;
+    filters.forEach(function(m){
+      segP.appendChild(h('button',{type:'button',role:'radio','aria-checked':String(active===m[0]),onclick:function(){state.aiView=m[0];render();}},m[1]));
     });
-    var listP = state.aiView === 'p70' ? P.filter(function (x) { return x.p >= 0.7; }) : state.aiView === 'all' ? P : P.slice(0, 20);
-    var rowsP = listP.map(function (x) {
-      var o = x.o, v = vals.get(o.id);
-      return { label: jobName(o), sub: secName(o.sector) + (v ? ', ' + money(v.v, { compact: true }) : ''), value: x.p, text: pp(x.p), risk: x.p >= 0.7, onClick: function () { selectJob(o.id); },
-        tip: [[L('Probability of computerisation', 'Probability of computerisation'), pct100(o.fo)], [L('LLM exposure', 'LLM exposure'), pct100(o.llm)], c1 ? [L('Model dasar AS', 'US base model'), pp(o.p29)] : null] };
+    var listP=active==='both'?joint:active==='p70'?exposed:active==='all'?P:P.slice(0,20);
+    var rowsP=listP.map(function(x){
+      var o=x.o, v=vals.get(o.id);
+      var detail=x.f ? L('Turun ', 'Decline ')+chance(x.f.decline)+' · ISCO '+x.f.code : secName(o.sector);
+      return {label:jobName(o),sub:detail+(v?' · '+money(v.v,{compact:true}):''),value:x.p,text:pp(x.p),
+        risk:!!WSM.pressure(c1,o),onClick:function(){selectJob(o.id);},
+        tip:[['ISCO-08',o.isco],[L('Tugas','Tasks'),String(o.genAI.n)],[L('Paparan','Exposure'),pp(x.p)]]};
     });
-    var chartP = h('div', { class: state.aiView === 'all' ? 'scroll-y' : null }, rowsP.length ? barChart(rowsP, { max: 1, compact: true, ref: { value: 0.7, label: '70%', cls: 'lime' } }) : h('p', { class: 'empty', text: L('Tidak ada pekerjaan dengan peluang 70% atau lebih di ' + where + '. Lihat 20 teratas.', 'No occupation reaches 70% in ' + where + '. See the top 20.') }));
-    var wtP = withTable(chartP, [L('Pekerjaan', 'Occupation'), L('Peluang tergeser 2029', 'Displacement chance 2029'), L('Probability of computerisation', 'Probability of computerisation'), L('LLM exposure', 'LLM exposure')],
-      listP.map(function (x) { return [jobName(x.o), pp(x.p), pct100(x.o.fo), pct100(x.o.llm)]; }));
-    var cardP = card(L('Peluang tergeser hingga 2029 di ', 'Chance of displacement by 2029 in ') + where,
-      L('Batang merah: 70% atau lebih. Garis putus-putus hijau lime menandai ambang 70%. Klik pekerjaan untuk alasannya.', 'Red bars: 70% or more. The dashed lime line marks the 70% threshold. Click an occupation to see why.'),
-      wtP.body, [segP, wtP.tool], c1 ? L('Gaji di bawah nama mengikuti negara dan mata uang yang dipilih.', 'Pay under each name follows the selected country and currency.') : L('Tanpa negara terpilih, angka memakai model dasar AS.', 'With no country selected, figures use the US base model.'));
+    var chartP=h('div',{class:active==='all'?'scroll-y':null},rowsP.length?barChart(rowsP,{max:1,compact:true,ref:{value:.5,label:'50',cls:'lime'}}):
+      h('p',{class:'empty',text:L('Belum ada profesi dengan dua sinyal. Pilih 20 teratas untuk melihat paparan.', 'No occupation meets both thresholds. Select Top 20 to see exposure.')}));
+    var wtP=withTable(chartP,[L('Pekerjaan','Occupation'),'GenAI','ISCO',L('Jumlah turun','Headcount decline'),L('Pangsa turun','Share decline')],
+      listP.map(function(x){return [jobName(x.o),pp(x.p),x.f?x.f.code:'–',x.f?chance(x.f.decline):'–',x.f?pct100(x.f.share,true):'–'];}));
+    var cardP=card(L('Paparan tugas terhadap GenAI','Task exposure to GenAI'),
+      L('Pilih profesi untuk melihat contoh tugas dan rentang proyeksi. Angka turun mengacu pada jumlah pekerja kelompok. Merah menandai dua sinyal.', 'Open a job for tasks and forecast ranges. Decline refers to group headcount. Red marks both signals.'),
+      wtP.body,[segP,wtP.tool],L('Skor ILO–NASK sama di semua negara. Proyeksi ILOSTAT dihitung per kelompok ISCO.','ILO–NASK scores apply globally. Our forecasts use ILOSTAT data by ISCO group.'));
     cardP.classList.add('is29');
     root.appendChild(cardP);
-
-    // cara model meramalkan
-    var aucRows = [
-      { label: L('Menebak', 'Guessing'), sub: L('semua 50:50', 'always 50:50'), value: FA.cv.base.auc, text: NF2.format(FA.cv.base.auc) },
-      { label: L('Frey & Osborne saja', 'Frey & Osborne alone'), sub: L('logistik 1 fitur', 'one-feature logistic'), value: FA.cv.foOnly.auc, text: NF2.format(FA.cv.foOnly.auc) },
-      { label: 'Gradient boosting', sub: L('pohon kedalaman 2', 'depth-2 trees'), value: FA.cv.gbm.auc, text: NF2.format(FA.cv.gbm.auc), hl: FA.chosen === 'gbm' },
-      { label: L('Ridge logistic regression', 'Ridge logistic regression'), sub: FA.chosen === 'logit' ? L('dipakai', 'used') : '', value: FA.cv.logit.auc, text: NF2.format(FA.cv.logit.auc), hl: FA.chosen === 'logit' }];
-    var coefRows = FA.coef.filter(function (k) { return k.key !== 'covid'; }).slice().sort(function (a, b) { return b.beta - a.beta; }).map(function (k) { return { label: LANG === 'en' ? k.en : k.id, value: k.beta }; });
-    root.appendChild(card(L('Cara model meramalkan 2029', 'How the model forecasts 2029'),
-      L('Model dilatih pada ' + FA.n + ' pekerjaan: apakah porsinya turun antara 2021 dan 2025. Diuji dengan cross-validation 5 lipat yang diulang 10 kali; makin dekat ke 1 makin baik.', 'The model is trained on ' + FA.n + ' occupations: did their share fall between 2021 and 2025. It is tested with 5-fold cross-validation repeated 10 times; closer to 1 is better.'),
-      h('div', { class: 'split' },
-        h('div', null, h('h4', { class: 'mini-h', text: L('Ketepatan memilah (AUC cross-validation)', 'Ranking accuracy (cross-validated AUC)') }), barChart(aucRows, { max: 1, compact: true, emph: true })),
-        h('div', null, h('h4', { class: 'mini-h', text: L('Pengaruh tiap fitur (log-odds per 1 simpangan baku)', 'Effect of each feature (log-odds per 1 standard deviation)') }), divBars(coefRows))),
-      null,
-      L('Uji eksternal: ramalan cocok dengan arah proyeksi resmi BLS 2025–35 dengan AUC ' + NF2.format(FA.externalAuc) + '. Penyesuaian negara memakai ILO panel model (' + FB.nCountries + ' negara, ' + NF0.format(FB.n) + ' pasangan negara x kelompok jabatan): di negara berupah tinggi, pekerjaan yang mudah diotomatisasi lebih cepat tergeser (interaksi ' + NF2.format(xw.beta) + ', selang 90% ' + NF2.format(xw.lo) + ' sampai ' + NF2.format(xw.hi) + ').',
-        'External check: the forecast agrees with the direction of the official BLS 2025–35 projections with an AUC of ' + NF2.format(FA.externalAuc) + '. The country adjustment uses an ILO panel model (' + FB.nCountries + ' countries, ' + NF0.format(FB.n) + ' country x occupation-group pairs): in high-wage countries, easily automated jobs lose ground faster (interaction ' + NF2.format(xw.beta) + ', 90% interval ' + NF2.format(xw.lo) + ' to ' + NF2.format(xw.hi) + ').')));
-
+    root.appendChild(card(L('Saat AI mengambil alih tugas, apa yang terjadi pada pekerja?', 'What happens to workers when AI takes over tasks?'),
+      L('Kanada, survei perusahaan pengguna AI pada kuartal II tiap tahun.', 'Canada, businesses using AI surveyed in the second quarter of each year.'),
+      tableEl([L('Dampak yang dilaporkan','Reported impact'),'2024','2025'],[
+        ['no extent',L('Tidak ada tugas yang berkurang','No task reduction')],
+        ['large extent',L('Tugas berkurang banyak','Large task reduction')],
+        ['increased',L('Jumlah pekerja naik','Staffing increased')],
+        ['did not change',L('Jumlah pekerja tetap','Staffing unchanged')],
+        ['decreased',L('Jumlah pekerja turun','Staffing decreased')]
+      ].map(function(m){return [m[1],NF1.format(ca[2024][m[0]])+'%',NF1.format(ca[2025][m[0]])+'%'];})),null,
+      L('Statistics Canada. Dua baris pertama menunjukkan ujung skala pertanyaan tugas. Tiga baris terakhir menjawab pertanyaan terpisah tentang jumlah pekerja.', 'Statistics Canada. The first two rows show the extremes of the task question. The last three answer a separate staffing question.')));
+    root.appendChild(h('p',{class:'note',text:L('Di AS, '+D.forecast.us.grew+' dari '+D.forecast.us.fell+' profesi yang pangsanya turun pada 2021–2025 justru menambah pekerja. Itu sebabnya jumlah dan pangsa ditampilkan terpisah.',
+      'In the US, '+D.forecast.us.grew+' of '+D.forecast.us.fell+' occupations losing share during 2021–2025 still added workers. That is why headcount and share appear separately.')}));
     // A. risiko tinggi
     var high = occ.filter(function (o) { return o.aiClass === 'high'; }).sort(function (a, b) { return b.fo - a.fo || (b.aiEvDown.reduce(function (p, q) { return p + q; }, 0) - a.aiEvDown.reduce(function (p, q) { return p + q; }, 0)); });
     var corr = high.filter(function (o) { return o.aiEvDown.reduce(function (p, q) { return p + q; }, 0) >= 2; });
@@ -982,7 +1080,7 @@
 
     // B. dua jenis risiko
     var hostB = h('div', { class: 'scatter-wrap' });
-    var legB = h('p', { class: 'key' }, h('span', null, h('i', { class: 'pt-key hi' }), L('Peluang tergeser 2029: 70% atau lebih', 'Displacement chance 2029: 70% or more')), h('span', null, h('i', { class: 'pt-key res' }), L('AI-resilient', 'AI-resilient')), h('span', null, h('i', { class: 'pt-key oth' }), L('Lainnya', 'Other')), h('span', null, L('Garis putus-putus: ambang 70% dan paparan 50%.', 'Dashed lines: 70% threshold and 50% exposure.')));
+    var legB = h('p', { class: 'key' }, h('span', null, h('i', { class: 'pt-key hi' }), L('Skor GenAI ≥ 50', 'GenAI score ≥ 50')), h('span', null, h('i', { class: 'pt-key res' }), L('AI-resilient', 'AI-resilient')), h('span', null, h('i', { class: 'pt-key oth' }), L('Lainnya', 'Other')), h('span', null, L('Garis putus-putus: ambang 70% dan paparan 50%.', 'Dashed lines: 70% threshold and 50% exposure.')));
     var wtB = withTable(h('div', null, hostB, legB), [L('Pekerjaan', 'Occupation'), L('Probability of computerisation', 'Probability of computerisation'), L('LLM exposure', 'LLM exposure'), L('Kelas', 'Class')],
       occ.filter(function (o) { return o.fo != null; }).sort(function (a, b) { return b.fo - a.fo; }).map(function (o) { return [jobName(o), pct100(o.fo), pct100(o.llm), o.aiClass === 'high' ? L('Risiko tinggi', 'High risk') : o.aiClass === 'resilient' ? L('AI-resilient', 'AI-resilient') : '–']; }));
     root.appendChild(card(L('Dua jenis risiko: mesin dan generative AI', 'Two kinds of risk: machines and generative AI'),
@@ -993,7 +1091,7 @@
     // C. AI-resilient
     var res = occ.filter(function (o) { return o.aiClass === 'resilient'; }).sort(function (a, b) { return a.fo - b.fo || a.llm - b.llm; });
     var t = h('table', { class: 'data res-table' });
-    t.appendChild(h('thead', null, h('tr', null, [L('Pekerjaan', 'Occupation'), L('Gaji', 'Pay'), L('Tergeser 2029', 'Displaced 2029'), L('Probability of computerisation', 'Probability of computerisation'), L('LLM exposure', 'LLM exposure'), L('AI exposure (BLS)', 'AI exposure (BLS)'), L('Proyeksi AS 2025–35', 'US outlook 2025–35'), 'WEF 2025'].map(function (x, i) { return h('th', { class: i && i < 7 ? 'num' : null, scope: 'col', text: x }); }))));
+    t.appendChild(h('thead', null, h('tr', null, [L('Pekerjaan', 'Occupation'), L('Gaji', 'Pay'), L('GenAI /100', 'GenAI /100'), L('Probability of computerisation', 'Probability of computerisation'), L('LLM exposure', 'LLM exposure'), L('AI exposure (BLS)', 'AI exposure (BLS)'), L('Proyeksi AS 2025–35', 'US outlook 2025–35'), 'WEF 2025'].map(function (x, i) { return h('th', { class: i && i < 7 ? 'num' : null, scope: 'col', text: x }); }))));
     var tb = h('tbody');
     res.forEach(function (o) {
       var v = vals.get(o.id);
@@ -1011,7 +1109,7 @@
       tb.appendChild(tr);
     });
     t.appendChild(tb);
-    root.appendChild(card(L('Pekerjaan AI-resilient hingga 2029, beserta buktinya', 'AI-resilient occupations to 2029, with the evidence'),
+    root.appendChild(card(L('Pekerjaan AI-resilient menurut empat indikator AS', 'AI-resilient occupations on four US indicators'),
       L('Lolos empat uji sekaligus: probability of computerisation < 30%, LLM exposure < 30%, AI exposure BLS rendah atau sedang, dan proyeksi lapangan kerja AS tidak turun.', 'Pass four tests at once: probability of computerisation < 30%, LLM exposure < 30%, BLS AI exposure low or moderate, and no projected US job decline.'),
       h('div', { class: 'table-wrap' }, t), null,
       L('Kesamaan mereka: kerja fisik di tempat yang tidak teratur, keputusan cepat dengan risiko keselamatan, atau sentuhan langsung dengan orang, yaitu hambatan otomatisasi yang disebut Frey & Osborne (2017) dan Autor (2015). "Tahan" berarti sulit digantikan, bukan tidak berubah.', 'What they share: physical work in unstructured places, quick decisions with safety stakes, or hands-on contact with people, the bottlenecks to automation named by Frey & Osborne (2017) and Autor (2015). "Resilient" means hard to replace, not unchanged.')));
@@ -1092,7 +1190,7 @@
     root.appendChild(h('p', { class: 'lead', text: L('Daftar negara di ' + regionName() + '. Klik baris untuk profil negara: gaji per kelompok jabatan, per sektor, upah minimum, kesenjangan gender, dan estimasi tiap pekerjaan.', 'Countries in ' + regionName() + '. Click a row for a country profile: pay by occupation group and sector, minimum wage, gender gap, and estimates for every occupation.') }));
     var list = countries.filter(function (c) { return (state.cont === 'ALL' || c.cont === state.cont) && (c.g || c.mw); });
     var key = state.csort, dir = state.cdir === 'asc' ? 1 : -1;
-    var get = { name: cName, year: function (c) { return c.year || c.mwYear; }, avg: function (c) { return countryAvg(c); }, mw: function (c) { return c.mw ? conv(c.mw, c) : null; }, gap: function (c) { return c.gap; }, ratio: function (c) { return c.mw && c.avg ? c.mw / c.avg * 100 : null; } };
+    var get = { name: cName, year: function (c) { return c.year || c.mwYear; }, avg: function (c) { return countryAvg(c); }, mw: function (c) { return c.mw ? minimum(c) : null; }, gap: function (c) { return c.gap; }, ratio: function (c) { return c.mw && c.avg && c.mwYear===c.year && !c.mwNote ? c.mw / c.avg * 100 : null; } };
     list.sort(function (a, b) {
       var x = get[key](a), y = get[key](b);
       if (key === 'name') return dir * String(x).localeCompare(String(y), LANG);
@@ -1114,14 +1212,14 @@
       tr.appendChild(h('td', null, h('div', { class: 'job-name', text: cName(c) }), h('div', { class: 'job-en', text: contName(c.cont) + (regName(c) ? ' · ' + regName(c) : '') })));
       tr.appendChild(h('td', { class: 'num' }, c.year && c.year < 2018 ? yearBadge(c) : String(c.year || c.mwYear || '–')));
       tr.appendChild(h('td', { class: 'num', text: money(countryAvg(c)) }));
-      tr.appendChild(h('td', { class: 'num', text: c.mw ? money(conv(c.mw, c)) : '–' }));
+      tr.appendChild(h('td',{class:'num'}, c.mw ? money(minimum(c)) : '–', c.mw ? h('div',{class:'job-en',text:c.mwYear+(c.mwNote?' · DKI Jakarta':'')}) : null));
       tr.appendChild(h('td', { class: 'num', text: get.ratio(c) ? NF0.format(get.ratio(c)) + '%' : '–' }));
       tr.appendChild(h('td', { class: 'num', text: c.gap != null ? NF1.format(c.gap) + '%' : '–' }));
-      tr.appendChild(h('td', null, c.method === 'resmi' ? h('span', { class: 'badge ok', title: c.src }, swatch(false), L('Resmi ILO', 'Official ILO')) : c.method === 'estimasi' ? h('span', { class: 'badge est', title: c.src }, swatch(true), L('Struktur estimasi', 'Estimated structure')) : h('span', { class: 'badge', text: L('Upah minimum saja', 'Minimum wage only') })));
+      tr.appendChild(h('td', null, c.method === 'resmi' ? qualityBadge(c) : c.method === 'estimasi' ? h('span', { class: 'badge est', title: c.src }, swatch(true), L('Struktur estimasi', 'Estimated structure')) : h('span', { class: 'badge', text: L('Upah minimum saja', 'Minimum wage only') })));
       tb.appendChild(tr);
     });
     t.appendChild(tb);
-    root.appendChild(card(L('Negara · ', 'Countries · ') + regionTitle(), list.length + L(' negara/wilayah · ', ' countries/territories · ') + curLabel() + ' ' + perLabel(), h('div', { class: 'table-wrap' }, t), null, L('Kesenjangan gender = selisih rata-rata gaji bulanan pria dan wanita ÷ rata-rata pria, tanpa penyesuaian jam kerja atau jabatan.', 'Gender gap = difference between men\'s and women\'s average monthly pay ÷ men\'s average, not adjusted for hours or job.')));
+    root.appendChild(card(L('Negara · ', 'Countries · ') + regionTitle(), list.length + L(' negara/wilayah · ', ' countries/territories · ') + curLabel() + ' ' + perLabel(), h('div', { class: 'table-wrap' }, t), null, L('Rasio upah minimum hanya untuk tahun yang sama dan mengecualikan acuan DKI. Kesenjangan gender = selisih rata-rata gaji bulanan pria dan wanita ÷ rata-rata pria, tanpa penyesuaian jam kerja atau jabatan.', 'Minimum wage ratios require matching years and exclude the Jakarta proxy. Gender gap = difference between men\'s and women\'s average monthly pay ÷ men\'s average, not adjusted for hours or job.')));
     return root;
   }
   function countryProfile(c) {
@@ -1129,12 +1227,11 @@
     root.appendChild(h('div', { class: 'card' },
       h('div', { class: 'card-head' },
         h('div', null, h('h3', { class: 'h-country', text: cName(c) }), h('div', { class: 'sub', text: contName(c.cont) + (regName(c) ? ' · ' + regName(c) : '') + (c.cur ? L(' · mata uang ', ' · currency ') + c.cur : '') })),
-        h('div', { class: 'card-tools' }, yearBadge(c), c.method === 'resmi' ? h('span', { class: 'badge ok' }, swatch(false), L('Rincian jabatan resmi ILO', 'Official ILO occupation breakdown')) : c.method === 'estimasi' ? h('span', { class: 'badge est' }, swatch(true), L('Struktur jabatan diestimasi', 'Estimated occupation structure')) : null,
+        h('div', { class: 'card-tools' }, yearBadge(c), c.method === 'resmi' ? qualityBadge(c) : c.method === 'estimasi' ? h('span', { class: 'badge est' }, swatch(true), L('Struktur jabatan diestimasi', 'Estimated occupation structure')) : null,
           h('button', { class: 'btn', type: 'button', onclick: function () { selectCountry(''); } }, icon('close'), h('span', { text: L('Semua negara', 'All countries') })))),
-      c.src ? h('p', { class: 'small muted' }, L('Sumber survei: ', 'Survey source: '), c.src, c.cls ? L(' · klasifikasi ', ' · classification ') + c.cls : '', c.baseYear && c.year !== c.baseYear ? L(' · rincian jabatan tahun ' + c.baseYear + ', disesuaikan ke ' + c.year, ' · occupation breakdown from ' + c.baseYear + ', scaled to ' + c.year) : '') : null,
-      c.curNote ? h('p', { class: 'small muted', text: c.curNote }) : null));
+      c.curNote ? h('p',{class:'small muted',text:L(c.curNote,'ILOSTAT reports pay in EUR for this survey.')}) : null));
     if (!c.g) {
-      root.appendChild(h('div', { class: 'kpis' }, tile(L('Upah minimum bulanan', 'Monthly minimum wage'), money(conv(c.mw, c)), L('Tahun ', 'Year ') + c.mwYear + ' · ILO', true)));
+      root.appendChild(h('div', { class: 'kpis' }, tile(L('Upah minimum ', 'Minimum wage ')+perLabel(), money(minimum(c)), L('Tahun ', 'Year ') + c.mwYear + ' · ILO', true)));
       root.appendChild(h('p', { class: 'note', text: L('ILO belum memiliki data rata-rata gaji untuk negara ini, sehingga estimasi per pekerjaan tidak tersedia.', 'The ILO has no average pay data for this country, so occupation estimates are not available.') }));
       return root;
     }
@@ -1142,21 +1239,22 @@
     kp.appendChild(tile(L('Rata-rata gaji karyawan', 'Average pay of employees'), money(countryAvg(c)), curLabel() + ' ' + perLabel(), true));
     kp.appendChild(tile(L('Pria', 'Men'), money(conv(c.avgM, c), { compact: true }), L('rata-rata', 'average')));
     kp.appendChild(tile(L('Wanita', 'Women'), money(conv(c.avgF, c), { compact: true }), c.gap != null ? L('kesenjangan ', 'gap ') + NF1.format(c.gap) + '%' : L('rata-rata', 'average')));
-    kp.appendChild(tile(L('Upah minimum', 'Minimum wage'), c.mw ? money(conv(c.mw, c), { compact: true }) : '–', c.mw ? L('Tahun ', 'Year ') + c.mwYear + (c.mwNote ? ' · DKI Jakarta' : '') : L('tidak tersedia', 'not available')));
+    kp.appendChild(tile(L('Upah minimum', 'Minimum wage'), c.mw ? money(minimum(c), { compact: true }) : '–', c.mw ? L('Tahun ', 'Year ') + c.mwYear + (c.mwNote ? ' · DKI Jakarta' : '') : L('tidak tersedia', 'not available')));
     kp.appendChild(tile(L('Kurs (lokal per US$)', 'Rate (local per US$)'), c.fx ? NF1.format(c.fx) + ' ' + (c.cur || '') : '–', c.ppp ? L('Faktor PPP: ', 'PPP factor: ') + NF1.format(c.ppp) + '×' : L('PPP tidak tersedia', 'PPP not available')));
     root.appendChild(kp);
+    root.appendChild(evidenceNote(c));
     if (c.mwNote) root.appendChild(h('p', { class: 'note', text: L(c.mwNote, 'The ILO reference value is the 2024 DKI Jakarta provincial minimum wage. See the Your Country tab (Indonesia) for 2027 minimum wages in every province.') }));
     var grpRows = [];
     for (var gi = 1; gi <= 9; gi++) {
       var v = conv(c.g[gi - 1], c);
       var md = c.gMed && c.gMed[gi] ? conv(c.gMed[gi], c) : null;
-      var filled = (c.flags || []).some(function (f) { return f.indexOf('isi:') === 0 && f.indexOf(String(gi)) > 0; }) || c.method === 'estimasi';
+      var filled = c.groupImputed.includes(gi) || c.year!==c.baseYear;
       grpRows.push({ label: grp(gi), sub: 'ISCO ' + gi + (filled ? L(' · diestimasi', ' · estimated') : ''), value: v, text: money(v, { compact: true }), est: filled, tip: md ? [[L('Median', 'Median'), money(md, { compact: true })]] : null });
     }
     root.appendChild(h('div', { class: 'grid two' },
-      chartCard(L('Rata-rata gaji per kelompok jabatan', 'Average pay by occupation group'), 'ISCO-08 · ' + curLabel() + ' ' + perLabel(), grpRows, {}, [L('Kelompok', 'Group'), L('Rata-rata', 'Average')], c.gMed ? L('Arahkan kursor untuk melihat median.', 'Hover to see the median.') : null),
+      chartCard(L('Rata-rata gaji per kelompok jabatan', 'Average pay by occupation group'), (c.cls || 'ISCO') + ' · ' + curLabel() + ' ' + perLabel(), grpRows, {}, [L('Kelompok', 'Group'), L('Rata-rata', 'Average')], c.gMed ? L('Arahkan kursor untuk melihat median.', 'Hover to see the median.') : null),
       chartCard(L('Rata-rata gaji per sektor (ISIC Rev.4)', 'Average pay by sector (ISIC Rev.4)'), c.secYear ? L('Data sektor ', 'Sector data ') + c.secYear : L('Data sektor tidak tersedia', 'No sector data'), sectorRowsFor([c]), {}, [L('Sektor', 'Sector'), L('Rata-rata', 'Average')])));
-    var vals = new Map(occ.map(function (o) { var e = estUSD(c, o); return [o.id, e ? { v: conv(e.v, c), lo: conv(e.lo, c), hi: conv(e.hi, c), kind: e.kind } : null]; }));
+    var vals = new Map(occ.map(function (o) { var e = estUSD(c, o); return [o.id, e && conv(e.v,c) != null ? { v: conv(e.v, c), lo: conv(e.lo, c), hi: conv(e.hi, c), kind: e.kind } : null]; }));
     var ranked = occ.filter(function (o) { return vals.get(o.id); }).sort(function (a, b) { return vals.get(b.id).v - vals.get(a.id).v; });
     var rows = ranked.slice(0, 15).map(function (o) { return jobRow(o, vals.get(o.id)); });
     var mid = ranked.slice(Math.floor(ranked.length / 2) - 6, Math.floor(ranked.length / 2) + 6).map(function (o) { return jobRow(o, vals.get(o.id)); });
@@ -1267,11 +1365,11 @@
     root.appendChild(h('section', { class: 'country-head' },
       h('div', null,
         h('h2', { text: c ? cName(c) : L('Pilih negara Anda', 'Pick your country') }),
-        h('p', { class: 'context', text: c ? [contName(c.cont), regName(c), c.cur ? L('mata uang ', 'currency ') + c.cur : ''].filter(Boolean).join(', ') : L('Ringkasan gaji, peluang tergeser 2029, dan pandangan publik untuk satu negara.', 'A summary of pay, the chance of displacement by 2029 and public opinion for one country.') }), note),
+        h('p', { class: 'context', text: c ? [contName(c.cont), regName(c), c.cur ? L('mata uang ', 'currency ') + c.cur : ''].filter(Boolean).join(', ') : L('Ringkasan gaji, risiko AI 2029, dan pandangan publik untuk satu negara.', 'A summary of pay, the AI exposure and the 2029 outlook and public opinion for one country.') }), note),
       countryPicker()));
     if (!c) return root;
 
-    var vals = new Map(occ.map(function (o) { var e = estUSD(c, o); return [o.id, e ? { v: conv(e.v, c), lo: conv(e.lo, c), hi: conv(e.hi, c), kind: e.kind } : null]; }));
+    var vals = new Map(occ.map(function (o) { var e = estUSD(c, o); return [o.id, e && conv(e.v,c) != null ? { v: conv(e.v, c), lo: conv(e.lo, c), hi: conv(e.hi, c), kind: e.kind } : null]; }));
     // angka utama
     var kp = h('div', { class: 'kpis' });
     if (c.g) {
@@ -1281,26 +1379,27 @@
       kp.appendChild(tile(L('Peringkat daya beli', 'Purchasing-power rank'), rank ? '#' + rank : '–', rank ? L('dari ' + ranked.length + ' negara (PPP$)', 'of ' + ranked.length + ' countries (PPP$)') : L('tidak masuk peringkat', 'not ranked')));
       kp.appendChild(tile(L('Selisih gaji pria dan wanita', 'Gender pay gap'), c.gap != null ? NF1.format(c.gap) + '%' : '–', L('belum disesuaikan dengan jabatan', 'not adjusted for job')));
     }
-    kp.appendChild(tile(L('Upah minimum', 'Minimum wage'), c.mw ? money(conv(c.mw, c), { compact: true }) : '–', c.mw ? L('tahun ', 'year ') + c.mwYear + (c.mwNote ? L(', UMP DKI Jakarta (tertinggi di Indonesia)', ', DKI Jakarta UMP (the highest in Indonesia)') : '') + (c.avg ? L(', ' + NF0.format(c.mw / c.avg * 100) + '% dari rata-rata nasional', ', ' + NF0.format(c.mw / c.avg * 100) + '% of the national average') : '') : L('tidak tersedia', 'not available')));
+    kp.appendChild(tile(L('Upah minimum', 'Minimum wage'), c.mw ? money(minimum(c), { compact: true }) : '–', c.mw ? L('tahun ', 'year ') + c.mwYear + (c.mwNote ? L(', UMP DKI Jakarta (tertinggi di Indonesia)', ', DKI Jakarta UMP (the highest in Indonesia)') : '') + (c.avg && c.mwYear===c.year && !c.mwNote ? L(', ' + NF0.format(c.mw / c.avg * 100) + '% dari rata-rata nasional', ', ' + NF0.format(c.mw / c.avg * 100) + '% of the national average') : '') : L('tidak tersedia', 'not available')));
     kp.appendChild(tile(L('Tahun data', 'Data year'), String(c.year || c.mwYear || '–'), c.method === 'estimasi' ? L('struktur jabatan diestimasi', 'occupation structure estimated') : c.g ? 'ILOSTAT' : L('hanya upah minimum', 'minimum wage only')));
     root.appendChild(kp);
+    root.appendChild(evidenceNote(c));
 
     // 2029
     var P = occ.map(function (o) { return { o: o, p: pc(o, c) }; }).filter(function (x) { return x.p != null; }).sort(function (a, b) { return b.p - a.p; });
-    var n70 = P.filter(function (x) { return x.p >= 0.7; }).length;
+    var joint = P.filter(function(x){return WSM.pressure(c,x.o);});
     var listRows = function (arr) {
       return arr.map(function (x) {
         var v = vals.get(x.o.id);
-        return { label: jobName(x.o), sub: v ? money(v.v, { compact: true }) : secName(x.o.sector), value: x.p, text: pp(x.p), risk: x.p >= 0.7, onClick: function () { selectJob(x.o.id); } };
+        return { label: jobName(x.o), sub: v ? money(v.v, { compact: true }) : secName(x.o.sector), value: x.p, text: pp(x.p), risk: x.p >= 0.5, onClick: function () { selectJob(x.o.id); } };
       });
     };
     var left = h('div', { class: 'stack-s' },
       h('div', { class: 'hl2029' },
-        h('div', { class: 'big29', text: c.emp ? pp(c.emp.p) : NF0.format(n70) }),
-        h('p', { text: c.emp ? L('rata-rata peluang tergeser hingga 2029, ditimbang jumlah pekerja (ILO ' + c.emp.y + '). ' + n70 + ' dari ' + P.length + ' pekerjaan berpeluang 70% atau lebih.', 'average chance of displacement by 2029, weighted by workers (ILO ' + c.emp.y + '). ' + n70 + ' of ' + P.length + ' occupations are at 70% or more.') : L('pekerjaan berpeluang tergeser 70% atau lebih hingga 2029. Data jumlah pekerja ILO untuk negara ini tidak tersedia.', 'occupations with a 70% or higher chance of displacement by 2029. ILO employment data for this country is not available.') }),
-        c.emp ? h('p', { class: 'small muted', text: L(NF1.format(c.emp.hi) + '% pekerja ada di pekerjaan berisiko teknis tinggi (Frey & Osborne > 70%).', NF1.format(c.emp.hi) + '% of workers are in high technical-risk jobs (Frey & Osborne > 70%).') }) : null),
-      h('h4', { class: 'mini-h', text: L('Paling mungkin tergeser', 'Most likely displaced') }), barChart(listRows(P.slice(0, 6)), { max: 1, compact: true }),
-      h('h4', { class: 'mini-h', text: L('Paling kecil kemungkinannya', 'Least likely displaced') }), barChart(listRows(P.slice(-6).reverse()), { max: 1, compact: true }));
+        h('div',{class:'big29',text:c.emp ? pp(c.emp.p) : '–'}),
+        h('p',{text:L('Skor paparan GenAI tertimbang tenaga kerja. Komposisi profesi di dalam kelompok mengikuti AS.', 'Employment-weighted GenAI exposure. The mix within groups uses US weights.')}),
+        h('p',{class:'small muted',text:(c.emp ? 'ILO '+c.emp.y+' · '+L('cakupan ','coverage ')+NF1.format(c.emp.cov)+'%. ' : '')+(c.employment ? joint.length+L(' profesi dengan dua sinyal.', ' occupations with both signals.') : L('Proyeksi lokal belum tersedia.', 'Local projections unavailable.'))})),
+      h('h4',{class:'mini-h',text:joint.length ? L('Dua sinyal','Both signals') : L('Paparan tugas tertinggi','Highest task exposure')}),barChart(listRows((joint.length ? joint : P).slice(0,6)),{max:1,compact:true}),
+      h('h4', { class: 'mini-h', text: L('Paparan tugas terendah', 'Lowest task exposure') }), barChart(listRows(P.slice(-6).reverse()), { max: 1, compact: true }));
     var right = h('div', { class: 'stack-s' });
     if (c.emp) {
       var top = Object.keys(c.emp.g).map(function (k) { return [k, c.emp.g[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 7);
@@ -1317,8 +1416,8 @@
           ch.slice(0, 3).map(function (kv) { return h('div', null, h('dt', { text: isoGroupName(kv[0]) }), h('dd', { class: 'trend-down', text: fmtPP(kv[1]) })); }),
           ch.slice(-3).reverse().map(function (kv) { return h('div', null, h('dt', { text: isoGroupName(kv[0]) }), h('dd', { class: 'trend-up', text: fmtPP(kv[1]) })); })));
       }
-    } else right.appendChild(h('p', { class: 'note', text: L('ILOSTAT belum punya data jumlah pekerja per kelompok jabatan untuk negara ini, sehingga ramalan memakai penyesuaian upah saja.', 'ILOSTAT has no employment by occupation group for this country, so the forecast uses the wage adjustment only.') }));
-    var card29 = card(L('2029 di ', '2029 in ') + cName(c), L('Ramalan model: peluang porsi tiap pekerjaan turun antara 2025 dan 2029. Klik pekerjaan untuk alasannya.', 'Model forecast: the chance that each job\'s share falls between 2025 and 2029. Click an occupation to see why.'),
+    } else right.appendChild(h('p',{class:'note',text:L('Bobot tenaga kerja lokal belum tersedia.', 'Local employment weights unavailable.')}));
+    var card29 = card(L('2029 di ', '2029 in ') + cName(c),L('Dua sinyal berarti paparan ≥ 50/100 dan peluang jumlah pekerja kelompok turun ≥ 50%. Klik profesi untuk melihat rinciannya.', 'Both signals means exposure ≥ 50/100 and a group decline chance ≥ 50%. Open an occupation for details.'),
       h('div', { class: 'split' }, left, right), [h('button', { class: 'btn', type: 'button', onclick: function () { go('ai'); } }, L('Buka AI 2029', 'Open AI 2029'))]);
     card29.classList.add('is29');
     root.appendChild(card29);
@@ -1332,9 +1431,9 @@
         chartCard(L('Gaji tertinggi', 'Highest pay'), curLabel() + ' ' + perLabel(), rowsOf(est.slice(0, 8)), {}, [L('Pekerjaan', 'Occupation'), L('Gaji', 'Pay')]),
         chartCard(L('Gaji terendah', 'Lowest pay'), curLabel() + ' ' + perLabel(), rowsOf(est.slice(-8).reverse()), { max: maxv }, [L('Pekerjaan', 'Occupation'), L('Gaji', 'Pay')], L('Skala sama dengan grafik gaji tertinggi.', 'Same scale as the highest-pay chart.'))));
       var grpRows = [];
-      for (var gi = 1; gi <= 9; gi++) { var gv = conv(c.g[gi - 1], c); if (gv != null) grpRows.push({ label: grp(gi), sub: 'ISCO ' + gi, value: gv, text: money(gv, { compact: true }), est: c.method === 'estimasi' }); }
+      for (var gi = 1; gi <= 9; gi++) { var gv = conv(c.g[gi - 1], c); if (gv != null) grpRows.push({ label: grp(gi), sub: 'ISCO ' + gi, value: gv, text: money(gv, { compact: true }), est: c.groupImputed.includes(gi) || c.year!==c.baseYear }); }
       root.appendChild(h('div', { class: 'grid two' },
-        chartCard(L('Gaji per kelompok jabatan', 'Pay by occupation group'), 'ISCO-08, ' + curLabel() + ' ' + perLabel(), grpRows, {}, [L('Kelompok', 'Group'), L('Rata-rata', 'Average')]),
+        chartCard(L('Gaji per kelompok jabatan', 'Pay by occupation group'), (c.cls || 'ISCO')+', ' + curLabel() + ' ' + perLabel(), grpRows, {}, [L('Kelompok', 'Group'), L('Rata-rata', 'Average')]),
         chartCard(L('Gaji per sektor ekonomi', 'Pay by economic sector'), c.secYear ? L('ISIC Rev.4, data ', 'ISIC Rev.4, data ') + c.secYear : L('Data sektor tidak tersedia', 'No sector data'), sectorRowsFor([c]), {}, [L('Sektor', 'Sector'), L('Rata-rata', 'Average')])));
       root.appendChild(keyLegend());
     }
@@ -1380,34 +1479,22 @@
     setTimeout(setAllLabel, 0);
 
     var m = sec('metode', L('Metode', 'Method'));
-    m.appendChild(h('p', { text: L('Semua langkah dijalankan dengan Python (standard library) di scripts/build_data.py dan scripts/ai_analysis.py, lalu disimpan ke data/data.js.', 'Every step runs in Python (standard library) in scripts/build_data.py and scripts/ai_analysis.py and is saved to data/data.js.') }));
+    m.appendChild(h('p',{text:L('Data diolah dengan Python. Model dilatih terpisah dengan scikit-learn. Hasil dan data uji bisa diunduh di bawah.', 'Python prepares the data. Models are fitted separately with scikit-learn. Outputs and validation data are available below.')}));
     var steps = [
       [L('Data gaji resmi.', 'Official pay data.'), L(' ILOSTAT memberi rata-rata gaji bulanan karyawan untuk 9 kelompok jabatan ISCO-08, per sektor ISIC, per jenis kelamin, dan upah minimum, dalam mata uang lokal, US$, dan PPP$.', ' ILOSTAT provides average monthly pay of employees for the 9 ISCO-08 groups, by ISIC sector and sex, and minimum wages, in local currency, US$ and PPP$.')],
-      [L('Estimasi per pekerjaan.', 'Occupation estimates.'), L(' Gaji = rata-rata kelompok ISCO di negara itu × posisi pekerjaan di dalam kelompoknya (rata-rata geometrik rasio di AS dari BLS dan di Inggris dari ONS) × premi sektor yang diredam (pangkat ' + NF1.format(SE) + ', dibatasi ' + NF2.format(SC[0]) + ' sampai ' + NF2.format(SC[1]) + '). AS dan Inggris memakai angka resmi BLS dan ONS langsung.', ' Pay = the country\'s ISCO group average × the job\'s position within its group (geometric mean of the US ratio from BLS and the UK ratio from ONS) × a damped sector premium (power ' + NF1.format(SE) + ', capped ' + NF2.format(SC[0]) + ' to ' + NF2.format(SC[1]) + '). The US and UK use official BLS and ONS figures directly.')],
-      [L('Penyesuaian tahun.', 'Year update.'), L(' Bila rincian jabatan lebih lama dari rata-rata nasional terbaru, nilai disesuaikan ke tahun terbaru hanya jika pertumbuhan tahunannya antara -20% dan +30%. 14 negara tanpa rincian jabatan memakai struktur median negara pembanding.', ' When the occupation breakdown is older than the latest national average, values are scaled to the latest year only if annual growth is between -20% and +30%. 14 countries without a breakdown use the median structure of comparable countries.')],
+      [L('Estimasi per pekerjaan.', 'Occupation estimates.'), L(' Gaji = rata-rata kelompok ISCO di negara itu × posisi pekerjaan di dalam kelompoknya (rata-rata geometrik rasio di AS dari BLS dan di Inggris dari ONS) × premi sektor yang diredam (pangkat ' + NF1.format(SE) + ', dibatasi ' + NF2.format(SC[0]) + ' sampai ' + NF2.format(SC[1]) + '). Jika tersedia, BLS dan ONS dipakai langsung. Lima rata-rata Inggris memakai imputasi.', ' Pay = the country\'s ISCO group average × the job\'s position within its group (geometric mean of the US ratio from BLS and the UK ratio from ONS) × a damped sector premium (power ' + NF1.format(SE) + ', capped ' + NF2.format(SC[0]) + ' to ' + NF2.format(SC[1]) + '). BLS and ONS figures take priority when available. Five UK means are imputed.')],
+      [L('Penyesuaian tahun.', 'Year update.'), L(' Bila rincian jabatan lebih lama dari rata-rata nasional terbaru, nilai disesuaikan ke tahun terbaru hanya jika pertumbuhan tahunannya antara -20% dan +30%. Ridge mengisi kelompok yang hilang dengan rasio berdasarkan wilayah dan upah nasional.', ' When the occupation breakdown is older than the latest national average, values are scaled to the latest year only if annual growth is between -20% and +30%. Ridge fills missing groups from region and national pay.')],
       [L('Agregasi wilayah.', 'Area aggregation.'), L(' Angka benua dan dunia adalah median antarnegara dengan data tahun ' + AGG_MIN_YEAR + ' ke atas.', ' Continent and world figures are medians across countries with data from ' + AGG_MIN_YEAR + ' onward.')],
       [L('Risiko otomatisasi.', 'Automation risk.'), L(' Setiap pekerjaan dipadankan ke daftar 702 pekerjaan Frey & Osborne (2017); kode SOC 2018 yang berubah dipadankan manual dan nilainya dirata-ratakan bila memakai beberapa kode. Peluang > 0,70 = risiko tinggi, sesuai ambang makalah aslinya. Bukti terkini yang dicatat: proyeksi BLS 2025–35 turun, tag WEF 2025 menurun, dan AI exposure tinggi (beta LLM ≥ 0,50 atau kategori BLS tinggi).', ' Each occupation is matched to Frey & Osborne\'s (2017) list of 702 occupations; changed SOC 2018 codes are matched by hand and averaged when several codes apply. A probability > 0.70 = high risk, the threshold of the original paper. Recent signals recorded: a falling BLS 2025–35 projection, a WEF 2025 declining tag, and high AI exposure (LLM beta ≥ 0.50 or a high BLS category).')],
       [L('Ketahanan AI.', 'AI resilience.'), L(' AI-resilient bila lolos empat uji: peluang < 0,30, LLM exposure (Eloundou dkk. 2024, penilai manusia) < 0,30, kategori AI BLS rendah atau sedang, dan proyeksi lapangan kerja AS tidak turun.', ' AI-resilient when four tests pass: probability < 0.30, LLM exposure (Eloundou et al. 2024, human raters) < 0.30, BLS AI category low or moderate, and no projected US job decline.')],
       [L('Uji klaim dan sentimen publik.', 'Claim check and public sentiment.'), L(' Per sektor dihitung tiga sinyal dari median pekerjaannya: generative AI (LLM exposure), otomatisasi (peluang Frey & Osborne), dan permintaan (proyeksi BLS dan tag WEF). Sentimen publik diambil dari survei Pew 2025 dan Ipsos 2026, serta 25 judul media Indonesia yang dikodekan manual dan dicek dengan aturan kata kunci.', ' For each sector three signals are computed from its occupations\' medians: generative AI (LLM exposure), automation (Frey & Osborne probability) and demand (BLS projection and WEF tags). Public sentiment comes from the Pew 2025 and Ipsos 2026 surveys and 25 Indonesian media headlines coded by hand and checked with keyword rules.')],
-      [L('Ramalan 2029.', 'The 2029 forecast.'), L(' Target: porsi pekerjaan dalam total lapangan kerja AS turun antara Mei 2021 dan Mei 2025 (OEWS). Fitur: probability of computerisation, LLM exposure, kategori AI BLS, empat konteks kerja O*NET, upah median relatif, pendidikan tipikal, dan kontrol pemulihan pandemi. Ridge logistic regression dibandingkan dengan gradient boosting dan model satu fitur lewat cross-validation 5 lipat x 10; model dengan log loss terendah dipakai. Untuk 2025-2029 fitur tahun 2025 dipakai, kontrol pandemi dimatikan, dan intersep dikoreksi ke base rate dari proyeksi BLS 2025-35 (King & Zeng 2001).', ' Target: a job\'s share of total US employment fell between May 2021 and May 2025 (OEWS). Features: probability of computerisation, LLM exposure, BLS AI category, four O*NET work contexts, relative median wage, typical education and a pandemic recovery control. Ridge logistic regression is compared with gradient boosting and a one-feature model through 5-fold x 10 cross-validation; the model with the lowest log loss is used. For 2025-2029 the 2025 features are used, the pandemic control is switched off and the intercept is corrected to the base rate implied by the BLS 2025-35 projections (King & Zeng 2001).')],
-      [L('Penyesuaian per negara.', 'Country adjustment.'), L(' Panel model kedua memakai data ILOSTAT jumlah pekerja per kelompok jabatan ISCO-08 2 digit di ' + D.forecast.b.nCountries + ' negara: apakah porsi kelompok turun dalam jendela 3-5 tahun terakhir, dijelaskan oleh automation exposure dan LLM kelompok, upah negara (PPP), dan interaksinya. Hanya suku upah dan interaksinya yang menggeser log-odds pekerjaan dari model AS, memakai probability of computerisation dan LLM exposure pekerjaan itu sendiri, sehingga untuk AS penyesuaiannya nol. Di negara berupah rendah, penyesuaian dibatasi: paling jauh menghapus pengaruh probability of computerisation, tidak membaliknya.', ' A second panel model uses ILOSTAT employment by ISCO-08 sub-major group in ' + D.forecast.b.nCountries + ' countries: did the group\'s share fall over the last 3-5 year window, explained by the group\'s automation and LLM exposure, the country\'s wage level (PPP) and their interactions. Only the wage terms and interactions shift a job\'s log-odds from the US model, using that job\'s own computerisation probability and LLM exposure, so the adjustment is zero for the US. In low-wage countries the adjustment is capped: at most it removes the effect of computerisation probability, it never reverses it.')],
+      [L('Paparan tugas.', 'Task exposure.'),L(' ILO–NASK memberi skor rata-rata tugas per kode ISCO-08 empat digit. Angka dikalikan 100. Profesi berkode sama memiliki skor yang sama.', ' ILO–NASK supplies a mean task score per four-digit ISCO-08 code. We multiply by 100. Jobs sharing a code share a score.')],
+      [L('Proyeksi 2029.', '2029 outlook.'),L(' Riwayat ILOSTAT 2009–2025 dipisah menurut negara dan sumber. Ridge mengukur perubahan jumlah pekerja. Regresi logistik memperkirakan penurunan jumlah dan pangsa secara terpisah. Kelompok dua digit didahulukan, lalu satu digit jika perlu. Upah riil memakai CPI. Rentang memakai persentil 90 galat absolut log uji terdahulu.', ' ILOSTAT series from 2009–2025 are separated by country and source. Ridge estimates changes in employment. Logistic models assess headcount and share declines separately. Two-digit groups take priority over one-digit groups. CPI deflates wages. Ranges use the 90th percentile of earlier absolute log errors.')]
     ];
     m.appendChild(h('ol', { class: 'steps' }, steps.map(function (st) { return h('li', null, h('strong', { text: st[0] }), st[1]); })));
-    m.appendChild(h('div', { class: 'formula', text: L('gaji(pekerjaan, negara) = rata-rata kelompok ISCO (ILO) × posisi dalam kelompok × premi sektor\nrisiko teknis  : peluang Frey & Osborne > 0,70\nAI-resilient       : peluang < 0,30  DAN  LLM exposure < 0,30  DAN  AI BLS rendah/sedang  DAN  proyeksi AS ≥ 0\ntergeser 2029  : logit p = b0 + Σ b_k·x_k (ridge), b0 dikoreksi ke base rate BLS 2025-35\nnegara         : logit p_negara = logit p_AS + (b_w + b_xw·x_kelompok + b_lw·l_kelompok)·(w_negara − w_AS)',
-      'pay(occupation, country) = ISCO group average (ILO) × position within group × sector premium\ntechnical risk: Frey & Osborne probability > 0.70\nAI-resilient  : probability < 0.30  AND  LLM exposure < 0.30  AND  BLS AI low/moderate  AND  US outlook ≥ 0\ndisplaced 2029: logit p = b0 + Σ b_k·x_k (ridge), b0 corrected to the BLS 2025-35 base rate\ncountry       : logit p_country = logit p_US + (b_w + b_xw·x_group + b_lw·l_group)·(w_country − w_US)') }));
 
     var md = sec('model', L('Kinerja model ramalan', 'Forecast model performance'));
-    var FA = D.forecast.a, FB = D.forecast.b;
-    md.appendChild(h('p', { text: L('Angka cross-validation (rata-rata ulangan). AUC: makin dekat 1 makin baik memilah; Brier dan log loss: makin kecil makin baik.', 'Cross-validation scores (average over repeats). AUC: closer to 1 ranks better; Brier and log loss: lower is better.') }));
-    md.appendChild(tableEl([L('Model', 'Model'), 'AUC', 'Brier', 'Log loss'], [
-      [L('Menebak (base rate)', 'Guessing (base rate)'), NF2.format(FA.cv.base.auc), NF2.format(FA.cv.base.brier), NF2.format(FA.cv.base.logloss)],
-      [L('Frey & Osborne saja', 'Frey & Osborne alone'), NF2.format(FA.cv.foOnly.auc), NF2.format(FA.cv.foOnly.brier), NF2.format(FA.cv.foOnly.logloss)],
-      ['Gradient boosting (' + FA.nTrees + L(' pohon)', ' trees)'), NF2.format(FA.cv.gbm.auc), NF2.format(FA.cv.gbm.brier), NF2.format(FA.cv.gbm.logloss)],
-      [L('Ridge logistic regression (λ = ', 'Ridge logistic regression (λ = ') + FA.lambda + ')' + (FA.chosen === 'logit' ? L(', dipakai', ', used') : ''), NF2.format(FA.cv.logit.auc), NF2.format(FA.cv.logit.brier), NF2.format(FA.cv.logit.logloss)],
-      [L('Country panel model (ILO)', 'Country panel model (ILO)'), NF2.format(FB.cv.auc), NF2.format(FB.cv.brier), NF2.format(FB.cv.logloss)]], [1, 2, 3]));
-    md.appendChild(h('p', { text: L('Uji eksternal terhadap proyeksi BLS 2025-35: AUC ' + NF2.format(FA.externalAuc) + ' (' + FA.nExternal + ' pekerjaan). Base rate latih ' + pct100(FA.ybar) + ', base rate ramalan ' + pct100(FA.tau) + '.', 'External check against the BLS 2025-35 projections: AUC ' + NF2.format(FA.externalAuc) + ' (' + FA.nExternal + ' occupations). Training base rate ' + pct100(FA.ybar) + ', forecast base rate ' + pct100(FA.tau) + '.') }));
-    md.appendChild(tableEl([L('Koefisien country panel model', 'Country panel coefficient'), L('Nilai', 'Value'), L('Selang 90% (bootstrap per negara)', '90% interval (country bootstrap)')],
-      FB.coef.map(function (k) { return [LANG === 'en' ? k.en : k.id, NF2.format(k.beta), NF2.format(k.lo) + L(' sampai ', ' to ') + NF2.format(k.hi)]; }), [1, 2]));
+    diagnostics(md);
 
 
     var b = sec('batasan', L('Batasan', 'Limitations'));
@@ -1438,8 +1525,26 @@
     gl.appendChild(h('dl', { class: 'glossary' }, D.glossary.map(function (x) { return h('div', null, h('dt', { text: LANG === 'en' ? x.en : x.id }), h('dd', { text: LANG === 'en' ? x.defEn : x.defId })); })));
 
     var u = sec('unduh', L('Unduh data & lisensi', 'Downloads & licence'));
-    var files = [['ramalan_2029_pekerjaan.csv', L('peluang tergeser 2029 (model dasar AS) per pekerjaan', 'displacement chance 2029 (US base model) per occupation')], ['paparan_negara_2029.csv', L('rata-rata peluang tergeser dan porsi pekerja berisiko per negara', 'average displacement chance and share of workers at risk per country')], ['pekerjaan.csv', L('katalog pekerjaan, faktor, data AS/UK, proyeksi', 'occupation catalogue, factors, US/UK data, projections')], ['risiko_ai_pekerjaan.csv', L('probability of computerisation, LLM exposure, bukti, dan kelas AI per pekerjaan', 'probability of computerisation, LLM exposure, evidence and AI class per occupation')], ['uji_klaim_sektor.csv', L('sinyal dan kesimpulan uji klaim per sektor', 'signals and verdict of the claim check per sector')], ['klaim_media.csv', L('25 judul media beserta kode sikap', 'the 25 media headlines with stance codes')], ['negara.csv', L('data per negara', 'country data')], ['sektor_negara.csv', L('rata-rata gaji per sektor ISIC', 'average pay by ISIC sector')], ['estimasi_gaji_bulanan_usd.csv', L('semua estimasi negara × pekerjaan', 'every country × occupation estimate')], ['dataset.json', L('seluruh dataset dashboard', 'the full dashboard dataset')]];
-    u.appendChild(h('ul', null, files.map(function (f) { return h('li', null, h('a', { href: '../data/export/' + f[0], text: f[0] }), ': ' + f[1]); })));
+    var files = [
+      ['occupation_evidence.csv',L('Paparan tugas dan riwayat AS','Task exposure and US history')],
+      ['outlook_2029.csv',L('Proyeksi kelompok 2029','2029 group outlook')],
+      ['country_exposure.csv',L('Paparan tertimbang','Weighted exposure')],
+      ['monthly_pay_usd.csv',L('Gaji dan sumber rentang','Pay and range sources')],
+      ['data_quality.csv',L('Tahun, klasifikasi dan imputasi','Years, classifications and imputation')],
+      ['countries.csv',L('Negara','Countries')],['occupations.csv',L('Profesi','Occupations')],
+      ['country_sectors.csv',L('Upah per sektor','Sector pay')],['automation_risk.csv',L('Otomatisasi','Automation')],
+      ['sector_evidence.csv',L('Bukti sektor','Sector evidence')],['media_claims.csv',L('Klaim media','Media claims')],
+      ['imputation_errors.csv',L('Galat imputasi per kelompok','Group imputation errors')],
+      ['rolling_validation.csv',L('Periode latih dan uji','Training and test periods')],
+      ['calibration.csv',L('Kalibrasi','Calibration')],['validation.json',L('Evaluasi','Evaluation')],
+      ['sources.json',L('Sumber','Sources')],['dataset.json',L('Dataset lengkap','Complete dataset')]
+    ];
+    u.appendChild(h('ul', null, files.map(function (f) { return h('li', null, h('a', { href: '../data/export/' + f[0], download:f[0], text: f[0] }), ': ' + f[1]); })));
+    u.appendChild(h('details',{class:'how'},h('summary',{text:L('Panel historis dan sumber mentah','Historical panels and source extracts')}),
+      h('ul',null,['employment_panel.csv','major_employment_panel.csv','monthly_pay_panel.csv','macro.csv','eurostat_monthly_2022.csv','minimum_wage_notes.csv','evidence_sources.json'].map(function(file){
+        return h('li',null,h('a',{href:'../data/raw/'+file,download:file,text:file}));
+      }))));
+    u.appendChild(h('p',null,h('a',{href:'../docs/data-credits.md',text:L('Atribusi dan lisensi data','Data credits and licences')}),' · ',h('a',{href:'../data/raw/genai_tasks.csv',text:'genai_tasks.csv'}),' · ',h('a',{href:'../data/raw/canada_ai.csv',text:'canada_ai.csv'})));
     u.appendChild(h('p', { text: L('Kode berlisensi MIT. Data mengikuti lisensi sumbernya (ILOSTAT CC BY 4.0, BLS domain publik, ONS Open Government Licence v3.0, data Eloundou dkk. MIT). Saat mengutip angka estimasi, tulis "World Salary Map, estimasi model berbasis ILOSTAT, BLS OEWS, ONS ASHE, O*NET, Frey & Osborne (2017), dan Eloundou dkk. (2024)". Dataset dibangun ' + D.meta.built + '.',
       'Code is MIT licensed. Data keep their source licences (ILOSTAT CC BY 4.0, BLS public domain, ONS Open Government Licence v3.0, Eloundou et al. data MIT). When citing an estimate, write "World Salary Map, model estimate based on ILOSTAT, BLS OEWS, ONS ASHE, O*NET, Frey & Osborne (2017) and Eloundou et al. (2024)". Dataset built ' + D.meta.built + '.') }));
     return h('div', { class: 'stack' }, root);
@@ -1491,6 +1596,14 @@
       sec1.appendChild(h('p', { class: 'd-sub' }, h('span', { text: curLabel() + ' ' + perLabel() + L('. Separuh pekerja di tengah: ', '. Middle half of workers: ') + money(v.lo, { compact: true }) + L(' sampai ', ' to ') + money(v.hi, { compact: true }) + L(' (P25 sampai P75).', ' (P25 to P75).') }), badgeFor(v.kind)));
       if (state.iso) {
         var c = byIso.get(state.iso);
+        var source=estUSD(c,o);
+        if (source.year < 2018 || c.baseYear < 2018 && !o.direct?.[c.iso3]) sec1.appendChild(yearBadge({year:c.baseYear}));
+        sec1.appendChild(h('p',{class:'small muted',text:L('Tahun gaji ','Pay year ')+source.year+
+          (source.year===2026 ? L(' · ONS sementara, penuh waktu, kurs 2025',' · provisional ONS, full time, 2025 FX') : '')+
+          (source.kind==='ons_imputed' ? L(' · rata-rata diimputasi',' · imputed mean'):'')+
+          (source.kind==='struktur' ? L(' · kelompok diimputasi',' · imputed group'):'')+
+          (source.kind==='model'||source.kind==='struktur' ? ' · '+(c.cls || 'Ridge')+(c.year!==c.baseYear ? L(' · basis ',' · base ')+c.baseYear:''):'')+
+          (source.bounds==='bls'||source.bounds==='ons' ? L(' · persentil sumber',' · source percentiles') : L(' · rentang memakai rasio pembanding',' · range uses proxy ratios'))}));
         if (v.kind === 'model' || v.kind === 'struktur') {
           var base = conv(c.g[o.g - 1], c), adj = sectorAdj(c, o);
           sec1.appendChild(h('details', { class: 'how' }, h('summary', { text: L('Cara angka ini dihitung', 'How this number is computed') }),
@@ -1502,21 +1615,11 @@
 
     // AI & masa depan
     var cF = fcCountry();
-    var pF = pc(o, cF);
-    var sAI = h('section', null, h('h3', null, h('span', { class: 'y29' }, '2029'), ' ', L('Peluang tergeser', 'Chance of displacement')));
-    if (pF != null) {
-      var allP = occ.map(function (x) { return pc(x, cF); }).filter(function (x) { return x != null; });
-      var below = allP.filter(function (x) { return x < pF; }).length / allP.length;
-      sAI.appendChild(h('div', { class: 'hl2029' },
-        h('div', { class: 'big29', text: pp(pF) }),
-        h('p', { text: L('Peluang porsi pekerjaan ini turun antara 2025 dan 2029 di ' + (cF ? cName(cF) : 'AS (model dasar)') + '. Lebih tinggi dari ' + NF0.format(below * 100) + '% pekerjaan lain.', 'Chance that this job\'s share falls between 2025 and 2029 in ' + (cF ? cName(cF) : 'the US (base model)') + '. Higher than ' + NF0.format(below * 100) + '% of other occupations.') }),
-        cF ? h('p', { class: 'small muted', text: L('Model dasar AS: ', 'US base model: ') + pp(o.p29) + L('. Selisihnya berasal dari upah di negara ini (ILO panel model).', '. The difference comes from this country\'s wage level (ILO panel model).') }) : null,
-        o.p29Imp ? h('p', { class: 'small muted', text: L('Tanpa padanan Frey & Osborne; probability of computerisation diisi rata-rata kelompok jabatannya.', 'No Frey & Osborne match; the probability of computerisation uses its occupation-group average.') }) : null));
-    }
+    var sAI=h('section',null,h('h3',null,h('span',{class:'y29'},'2029'),' ',L('Risiko penggantian oleh AI','AI replacement risk')),aiEvidence(cF,o));
     var verdict;
     if (o.fo == null) verdict = L('Pekerjaan ini tidak punya padanan di daftar Frey & Osborne, sehingga probability of computerisationnya tidak tersedia.', 'This occupation has no match in the Frey & Osborne list, so no probability of computerisation is available.');
     else if (o.aiClass === 'high') verdict = L('Risiko teknis tinggi: probability of computerisation ' + pct100(o.fo) + '. Bukti terkini yang mendukung: ' + o.aiEvDown.reduce(function (a, b) { return a + b; }, 0) + ' dari 3.', 'High technical risk: probability of computerisation ' + pct100(o.fo) + '. Recent signals in support: ' + o.aiEvDown.reduce(function (a, b) { return a + b; }, 0) + ' of 3.');
-    else if (o.aiClass === 'resilient') verdict = L('AI-resilient hingga 2029: lolos keempat uji bukti.', 'AI-resilient to 2029: passes all four evidence tests.');
+    else if (o.aiClass === 'resilient') verdict = L('AI-resilient menurut empat indikator AS.', 'AI-resilient on four US indicators.');
     else verdict = L('Probability of computerisation ' + pct100(o.fo, o.fo < 0.1) + '; lolos ' + o.aiEvUp.reduce(function (a, b) { return a + b; }, 0) + ' dari 4 uji ketahanan.', 'Probability of computerisation ' + pct100(o.fo, o.fo < 0.1) + '; passes ' + o.aiEvUp.reduce(function (a, b) { return a + b; }, 0) + ' of 4 resilience tests.');
     sAI.appendChild(h('p', { class: 'd-verdict', style: { marginTop: '16px' } }, riskTag(o), h('span', { text: verdict })));
     if (o.fo != null) {
@@ -1547,7 +1650,7 @@
         arr = arr.slice(0, 15);
         if (sel.length && arr.indexOf(sel[0]) < 0) arr = arr.concat(sel);
       }
-      var rows = arr.map(function (x) { return { label: cName(x.c), sub: L('data ', 'data ') + x.c.year + (x.kind === 'bls' ? L(' · resmi BLS', ' · official BLS') : x.kind === 'ons' ? L(' · resmi ONS', ' · official ONS') : ''), value: x.v, text: money(x.v, { code: cur, compact: true }), est: isEst(x.kind), hl: x.c.iso3 === state.iso, onClick: function () { selectCountry(x.c.iso3); } }; });
+      var rows = arr.map(function (x) { return { label: cName(x.c), sub: L('data ', 'data ') + (x.kind && x.kind.startsWith('ons') ? 2026 : x.c.year) + (x.kind === 'bls' ? L(' · resmi BLS', ' · official BLS') : x.kind === 'ons' ? L(' · resmi ONS', ' · official ONS') : ''), value: x.v, text: money(x.v, { code: cur, compact: true }), est: isEst(x.kind), hl: x.c.iso3 === state.iso, onClick: function () { selectCountry(x.c.iso3); } }; });
       host.textContent = '';
       host.appendChild(barChart(rows, { emph: !!state.iso, compact: true, max: cvals.length ? cvals[0].v : null }));
       if (cvals.length > 16) host.appendChild(h('button', { class: 'linkish', type: 'button', onclick: function () { showAll = !showAll; drawCmp(); } }, showAll ? L('Tampilkan 15 teratas', 'Show top 15') : L('Tampilkan semua ' + cvals.length + ' negara', 'Show all ' + cvals.length + ' countries')));

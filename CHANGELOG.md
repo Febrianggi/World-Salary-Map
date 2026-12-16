@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-15: Add a 3D globe and collapsible method sections](#2026-12-15-add-a-3d-globe-and-collapsible-method-sections)
+- [2026-12-16: Separate AI task exposure from employment forecasts](#2026-12-16-separate-ai-task-exposure-from-employment-forecasts)
+- [`053a991` (2026-12-15): Add a 3D globe and collapsible method sections](#053a991-2026-12-15-add-a-3d-globe-and-collapsible-method-sections)
 - [`599c39a` (2026-12-15): Keep numbers and labels inside their boxes](#599c39a-2026-12-15-keep-numbers-and-labels-inside-their-boxes)
 - [`ec09534` (2026-12-15): Add contributing guides and keep English terms in Indonesian text](#ec09534-2026-12-15-add-contributing-guides-and-keep-english-terms-in-indonesian-text)
 - [`1194208` (2026-12-15): Forecast displacement to 2029, add a home page and a Your Country tab](#1194208-2026-12-15-forecast-displacement-to-2029-add-a-home-page-and-a-your-country-tab)
@@ -18,7 +19,81 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-15: Add a 3D globe and collapsible method sections
+## 2026-12-16: Separate AI task exposure from employment forecasts
+
+Readers can now see which tasks GenAI could perform and whether employment in a local occupation group could fall by 2029. The dashboard shows the limits of these estimates and where pay figures come from.
+
+### What changed
+
+- **AI and work.** `app.js` and `forecast_model.py` combine task descriptions, separate worker counts and shares, and explain how changing the thresholds affects the results.
+- **Pay and evidence.** `build_data.py` tracks reference years and missing values. The website and standalone downloads use English filenames in both languages.
+- **Validation.** `train_models.py` tests forecasts against later years and compares five imputation methods on held-out countries. `check_data.py` compares the browser calculations with the exported data.
+
+<details><summary>Changed files (57)</summary>
+
+- `M` `.gitignore` — Exclude optional downloads
+- `M` `CHANGELOG.id.md` — Record the same changes in Indonesian
+- `M` `CHANGELOG.md` — Record this release and the globe commit
+- `M` `CONTRIBUTING.id.md` — Explain checks in Indonesian
+- `M` `CONTRIBUTING.md` — Document data and model checks
+- `M` `README.id.md` — Update Indonesian findings and instructions
+- `M` `README.md` — Explain findings, filters and reproduction
+- `M` `assets/css/landing.css` — Fit updated job summaries
+- `M` `assets/css/style.css` — Fit evidence panels and tables on narrow screens
+- `M` `assets/js/app.js` — Show local evidence, uncertainty and downloads in both languages
+- `M` `assets/js/landing.js` — Use the selected country and job for the new indicators
+- `M` `assets/js/model.js` — Align pay calculations and local group lookups
+- `M` `dashboard/index.html` — Update dashboard controls and copy
+- `M` `data/data.js` — Bundle the revised dashboard data
+- `R` `data/export/risiko_ai_pekerjaan.csv` -> `data/export/automation_risk.csv` — Keep historical automation measures under an English name
+- `A` `data/export/calibration.csv` — Compare forecast probabilities and observed frequencies
+- `R` `data/export/negara.csv` -> `data/export/countries.csv` — Use an English filename and refresh country statistics
+- `A` `data/export/country_exposure.csv` — Report weighted exposure and workforce coverage
+- `A` `data/export/country_sectors.csv` — Include sector reference years and scaling flags
+- `A` `data/export/data_quality.csv` — List source, population, missingness and imputation flags
+- `M` `data/export/dataset.json` — Refresh the full machine-readable dataset
+- `D` `data/export/estimasi_gaji_bulanan_usd.csv` — Retire the old monthly export
+- `A` `data/export/group_model.json` — Store fitted group results for offline builds
+- `A` `data/export/imputation_errors.csv` — Report held-out errors for five pay methods
+- `R` `data/export/klaim_media.csv` -> `data/export/media_claims.csv` — Use an English name for media claims
+- `A` `data/export/monthly_pay_usd.csv` — Report pay, quartiles, year and method
+- `A` `data/export/occupation_evidence.csv` — Link occupations to ISCO tasks and US trends
+- `R` `data/export/pekerjaan.csv` -> `data/export/occupations.csv` — Refresh the catalogue with English filename
+- `A` `data/export/outlook_2029.csv` — Publish group growth, uncertainty and decline estimates
+- `D` `data/export/paparan_negara_2029.csv` — Retire the old national score
+- `D` `data/export/ramalan_2029_pekerjaan.csv` — Retire the old occupation probability
+- `A` `data/export/rolling_validation.csv` — Record training and test windows
+- `R` `data/export/uji_klaim_sektor.csv` -> `data/export/sector_evidence.csv` — Rename the sector claim comparison
+- `D` `data/export/sektor_negara.csv` — Replace the previous sector export
+- `R` `data/export/sumber_data.json` -> `data/export/sources.json` — Refresh data references under an English filename
+- `A` `data/export/validation.json` — Publish out-of-time model comparisons
+- `A` `data/raw/canada_ai.csv` — Include employer responses on AI and staffing
+- `A` `data/raw/employment_panel.csv` — Include two-digit employment histories
+- `A` `data/raw/eurostat_monthly_2022.csv` — Include comparable monthly earnings cells
+- `A` `data/raw/evidence_sources.json` — Record download URLs and SHA-256 hashes
+- `A` `data/raw/genai_tasks.csv` — Include task descriptions and exposure scores
+- `A` `data/raw/macro.csv` — Include price, output and unemployment indicators
+- `A` `data/raw/major_employment_panel.csv` — Include major-group employment histories
+- `A` `data/raw/minimum_wage_notes.csv` — Retain official minimum wage metadata
+- `A` `data/raw/monthly_pay_panel.csv` — Include historical pay by group
+- `A` `docs/data-credits.md` — Credit data providers and explain adaptations
+- `M` `docs/screenshot-en.png` — Refresh the English dashboard preview
+- `M` `docs/screenshot.png` — Refresh the Indonesian dashboard preview
+- `M` `index.html` — Explain the new job and country results on the home page
+- `A` `requirements-models.txt` — List optional model dependencies
+- `M` `scripts/build_data.py` — Build quality flags, pay estimates and English exports
+- `A` `scripts/check_data.py` — Check data, splits, currencies and JavaScript parity
+- `M` `scripts/forecast_model.py` — Attach task evidence and validated group estimates
+- `A` `scripts/import_evidence.py` — Download and prepare compact public datasets
+- `M` `scripts/make_standalone.py` — Embed the revised downloads in the standalone dashboard
+- `M` `scripts/method_content.py` — Update methodology and references in both languages
+- `A` `scripts/train_models.py` — Fit and evaluate forecasts and pay imputations
+
+</details>
+
+---
+
+## `053a991` (2026-12-15): Add a 3D globe and collapsible method sections
 
 The flat world map is now a 3D globe that readers can turn, on both the dashboard and the home page. On the home page the globe sits in its own column, so every country on it can be clicked. The Method tab is easier to scan: each section opens and closes, and its text fills the width of the card.
 

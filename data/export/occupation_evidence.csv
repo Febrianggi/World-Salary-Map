@@ -1,0 +1,323 @@
+﻿id,occupation,isco08,isco_title,task_count,genai_0_100,gradient,us_growth_2021_25_pct,us_share_declined
+software-developer,Software Developer,2512,Software Developers,8,53,Exposed: Gradient 3,23.7,False
+web-developer,Web Developer,2513,Web and Multimedia Developers,5,60,Exposed: Gradient 4,-17.2,True
+ui-ux-designer,Web & Digital Interface (UI/UX) Designer,2166,Graphic and Multimedia Designers,10,49,Exposed: Gradient 2,37.6,False
+data-scientist,Data Scientist & Data Analyst,2511,Systems Analysts,7,49,Exposed: Gradient 2,147.6,False
+data-engineer,Database Architect & Data Engineer,2521,Database Designers and Administrators,6,57,Exposed: Gradient 3,33.1,False
+systems-analyst,Computer Systems Analyst,2511,Systems Analysts,7,49,Exposed: Gradient 2,2.8,True
+database-admin,Database Administrator,2521,Database Designers and Administrators,6,57,Exposed: Gradient 3,-18.5,True
+network-admin,Network & Computer Systems Administrator,2522,Systems Aministrators,5,57,Exposed: Gradient 3,-0.8,True
+network-architect,Computer Network Architect,2523,Computer Network Professionals,7,52,Exposed: Gradient 3,6.5,True
+cybersecurity,Information Security Analyst,2529,Database and Network Professionals Not Elsewhere Classified,8,49,Exposed: Gradient 2,21.3,False
+qa-tester,Software QA Analyst & Tester,2519,Software and Applications Developers and Analysts Not Elsewhere Classified,5,55,Exposed: Gradient 3,-1.8,True
+programmer,Computer Programmer,2514,Applications Programmers,5,57,Exposed: Gradient 3,-39.6,True
+it-support,Computer User Support Specialist,3512,Information and Communications Technology User Support Technicians,9,47,Exposed: Gradient 2,9.6,True
+network-support,Computer Network Support Specialist,3513,Computer Network and Systems Technicians,6,43,Exposed: Gradient 2,-17.0,True
+it-manager,Computer & Information Systems Manager,1330,Information and Communications Technology Service Managers,11,44,Exposed: Gradient 2,38.2,False
+ai-researcher,Computer & Information Research Scientist (AI/ML),2519,Software and Applications Developers and Analysts Not Elsewhere Classified,5,55,Exposed: Gradient 3,20.6,False
+devops-cloud,"DevOps & Cloud Engineer (Computer Occupations, All Other)",2529,Database and Network Professionals Not Elsewhere Classified,8,49,Exposed: Gradient 2,17.6,False
+hardware-engineer,Computer Hardware Engineer,2152,Electronics Engineers,8,42,Exposed: Gradient 2,3.9,True
+telecom-technician,Telecommunications Equipment Installer & Repairer,7422,Information and Communications Technology Installers and Servicers,7,24,Not Exposed,-18.5,True
+dokter-umum,General Practitioner (Family Medicine Physician),2211,Generalist Medical Practitioners,11,29,Not Exposed,4.4,True
+dokter-penyakit-dalam,General Internal Medicine Physician,2212,Specialist Medical Practitioners,12,27,Not Exposed,15.3,False
+dokter-anak,Pediatrician,2212,Specialist Medical Practitioners,12,27,Not Exposed,17.2,False
+dokter-bedah,Surgeon,2212,Specialist Medical Practitioners,12,27,Not Exposed,-15.0,True
+dokter-anestesi,Anesthesiologist,2212,Specialist Medical Practitioners,12,27,Not Exposed,24.5,False
+psikiater,Psychiatrist,2212,Specialist Medical Practitioners,12,27,Not Exposed,9.6,True
+dokter-kandungan,Obstetrician & Gynecologist,2212,Specialist Medical Practitioners,12,27,Not Exposed,-1.4,True
+radiolog,Radiologist,2212,Specialist Medical Practitioners,12,27,Not Exposed,-9.3,True
+dokter-kulit,Dermatologist,2212,Specialist Medical Practitioners,12,27,Not Exposed,23.2,False
+kardiolog,Cardiologist,2212,Specialist Medical Practitioners,12,27,Not Exposed,-7.1,True
+dokter-gigi,Dentist,2261,Dentists,12,15,Not Exposed,14.5,False
+apoteker,Pharmacist,2262,Pharmacists,13,33,Minimal Exposure,3.0,True
+perawat,Registered Nurse,2221,Nursing Professionals,10,25,Not Exposed,10.9,False
+perawat-praktisi,Nurse Practitioner,2221,Nursing Professionals,10,25,Not Exposed,37.6,False
+bidan,Midwife (Nurse Midwife),2222,Midwifery Professionals,8,30,Minimal Exposure,2.2,True
+asisten-dokter,Physician Assistant,2240,Paramedical Practitioners,9,23,Not Exposed,22.0,False
+perawat-vokasi,Licensed Practical Nurse,3221,Nursing Associate Professionals,6,22,Minimal Exposure,1.1,True
+fisioterapis,Physical Therapist,2264,Physiotherapists,7,28,Minimal Exposure,18.6,False
+terapis-okupasi,Occupational Therapist,2269,Health Professionals Not Elsewhere Classified,8,20,Not Exposed,27.1,False
+terapis-wicara,Speech-Language Pathologist,2266,Audiologists and Speech Therapists,7,24,Not Exposed,24.4,False
+ahli-gizi,Dietitian & Nutritionist,2265,Dieticians and Nutritionists,7,41,Minimal Exposure,16.3,False
+psikolog-klinis,Clinical & Counseling Psychologist,2634,Psychologists,9,39,Exposed: Gradient 1,30.8,False
+optometris,Optometrist,2267,Optometrists and Ophthalmic Opticians,7,24,Not Exposed,10.5,False
+dokter-hewan,Veterinarian,2250,Veterinarians,9,14,Not Exposed,8.6,True
+analis-lab-medis,Medical & Clinical Laboratory Technologist,3212,Medical and Pathology Laboratory Technicians,10,31,Minimal Exposure,4.4,True
+radiografer,Radiologic Technologist,3211,Medical Imaging and Therapeutic Equipment Technicians,8,22,Not Exposed,6.5,True
+sonografer,Diagnostic Medical Sonographer,3211,Medical Imaging and Therapeutic Equipment Technicians,8,22,Not Exposed,14.6,False
+paramedis,Paramedic,3258,Ambulance Workers,6,22,Not Exposed,4.2,True
+teknisi-farmasi,Pharmacy Technician,3213,Pharmaceutical Technicians and Assistants,9,30,Minimal Exposure,8.0,True
+terapis-gigi,Dental Hygienist,3251,Dental Assistants and Therapists,8,16,Not Exposed,7.5,True
+perekam-medis,Medical Records Specialist,3252,Medical Records and Health Information Technicians,6,52,Exposed: Gradient 3,7.8,True
+asisten-medis,Medical Assistant,3256,Medical Assistants,10,35,Exposed: Gradient 1,12.4,False
+asisten-perawat,Nursing Assistant,5321,Health Care Assistants,6,14,Not Exposed,10.2,True
+pramurukti,Home Health & Personal Care Aide,5322,Home-based Personal Care Workers,9,25,Minimal Exposure,27.9,False
+manajer-rs,Medical & Health Services Manager,1342,Health Service Managers,10,36,Minimal Exposure,36.7,False
+guru-paud,Preschool Teacher,2342,Early Childhood Educators,9,21,Not Exposed,22.2,False
+guru-sd,Elementary School Teacher,2341,Primary School Teachers,10,26,Not Exposed,4.4,True
+guru-smp,Middle School Teacher,2330,Secondary Education Teachers,11,30,Not Exposed,4.7,True
+guru-sma,Secondary School Teacher,2330,Secondary Education Teachers,11,30,Not Exposed,4.4,True
+guru-slb,Special Education Teacher,2352,Special Needs Teachers,11,28,Not Exposed,39.5,False
+dosen,Postsecondary Teacher (University Lecturer),2310,University and Higher Education Teachers,9,37,Minimal Exposure,2.2,True
+instruktur-vokasi,"Career & Technical Education Teacher, Postsecondary",2320,Vocational Education Teachers,10,35,Minimal Exposure,8.2,True
+guru-bahasa,Adult Basic Education & ESL Instructor,2353,Other Language Teachers,8,34,Minimal Exposure,-2.5,True
+guru-les,Tutor,2359,Teaching Professionals Not Elsewhere Classified,12,33,Minimal Exposure,19.0,False
+asisten-guru,Teaching Assistant,5312,Teachers' Aides,7,24,Not Exposed,19.6,False
+kepala-sekolah,K-12 Education Administrator (Principal),1345,Education Managers,11,36,Minimal Exposure,19.5,False
+admin-pendidikan-tinggi,Postsecondary Education Administrator,1345,Education Managers,11,36,Minimal Exposure,15.7,False
+desainer-instruksional,Instructional Coordinator,2351,Education Methods Specialists,10,39,Exposed: Gradient 1,23.3,False
+pustakawan,Librarian & Media Collections Specialist,2622,Librarians and Related Information Professionals,9,55,Exposed: Gradient 3,4.7,True
+konselor-sekolah,"Educational, Guidance & Career Counselor",2635,Social Work and Counselling Professionals,11,28,Not Exposed,19.2,False
+akuntan,Accountant & Auditor,2411,Accountants,8,51,Exposed: Gradient 3,9.9,True
+analis-keuangan,Financial & Investment Analyst,2413,Financial Analysts,9,62,Exposed: Gradient 4,24.0,False
+perencana-keuangan,Personal Financial Advisor,2412,Financial and Investment Advisers,6,57,Exposed: Gradient 3,1.4,True
+manajer-keuangan,Financial Manager,1211,Finance Managers,8,37,Minimal Exposure,23.6,False
+aktuaris,Actuary,2120,"Mathematicians, Actuaries and Statisticians",10,56,Exposed: Gradient 3,15.8,False
+analis-anggaran,Budget Analyst,2413,Financial Analysts,9,62,Exposed: Gradient 4,-0.6,True
+analis-kredit,Credit Analyst,2413,Financial Analysts,9,62,Exposed: Gradient 4,-6.4,True
+pemeriksa-keuangan,Financial Examiner,2411,Accountants,8,51,Exposed: Gradient 3,11.7,False
+pialang,Securities & Financial Services Sales Agent,3311,Securities and Finance Dealers and Brokers,5,63,Exposed: Gradient 4,14.7,False
+petugas-kredit,Loan Officer,3312,Credit and Loans Officers,6,60,Exposed: Gradient 4,-19.4,True
+underwriter,Insurance Underwriter,3321,Insurance Representatives,6,53,Exposed: Gradient 3,-2.1,True
+penilai-klaim,"Claims Adjuster, Examiner & Investigator",3315,Valuers and Loss Assessors,5,45,Exposed: Gradient 2,16.6,False
+agen-asuransi,Insurance Sales Agent,3321,Insurance Representatives,6,53,Exposed: Gradient 3,13.4,False
+konsultan-pajak,Tax Preparer,3313,Accounting Associate Professionals,6,49,Exposed: Gradient 2,-8.1,True
+penilai-properti,Property Appraiser & Assessor,3315,Valuers and Loss Assessors,5,45,Exposed: Gradient 2,-2.2,True
+teller,Bank Teller,4211,Bank Tellers and Related Clerks,6,58,Exposed: Gradient 3,-9.5,True
+staf-pembukuan,"Bookkeeping, Accounting & Auditing Clerk",4311,Accounting and Bookkeeping Clerks,5,64,Exposed: Gradient 4,-9.0,True
+staf-penggajian,Payroll & Timekeeping Clerk,4313,Payroll Clerks,5,61,Exposed: Gradient 4,2.6,True
+penagih,Bill & Account Collector,4214,Debt Collectors and Related Workers,5,43,Exposed: Gradient 2,-25.4,True
+ceo,Chief Executive,1120,Managing Directors and Chief Executives,11,38,Minimal Exposure,1.9,True
+manajer-umum,General & Operations Manager,1219,Business Services and Administration Managers Not Elsewhere Classified,10,42,Exposed: Gradient 2,17.4,False
+manajer-sdm,Human Resources Manager,1212,Human Resource Managers,11,36,Minimal Exposure,32.5,False
+manajer-administrasi,Administrative Services Manager,1219,Business Services and Administration Managers Not Elsewhere Classified,10,42,Exposed: Gradient 2,17.5,False
+manajer-fasilitas,Facilities Manager,1219,Business Services and Administration Managers Not Elsewhere Classified,10,42,Exposed: Gradient 2,54.3,False
+manajer-pengadaan,Purchasing Manager,1324,"Supply, Distribution and Related Managers",12,38,Minimal Exposure,21.7,False
+konsultan-manajemen,Management Analyst / Consultant,2421,Management and Organization Analysts,9,46,Exposed: Gradient 2,16.9,False
+manajer-proyek,Project Management Specialist,2421,Management and Organization Analysts,9,46,Exposed: Gradient 2,43.4,False
+spesialis-keberlanjutan,Sustainability & Business Operations Specialist,2421,Management and Organization Analysts,9,46,Exposed: Gradient 2,5.5,True
+spesialis-sdm,Human Resources Specialist / Recruiter,2423,Personnel and Careers Professionals,5,45,Exposed: Gradient 2,23.2,False
+kompensasi-benefit,Compensation & Benefits Specialist,2423,Personnel and Careers Professionals,5,45,Exposed: Gradient 2,28.1,False
+spesialis-pelatihan,Training & Development Specialist,2424,Training and Staff Development Professionals,8,41,Exposed: Gradient 2,36.4,False
+event-planner,"Meeting, Convention & Event Planner",3332,Conference and Event Planners,7,48,Exposed: Gradient 2,45.6,False
+staf-pengadaan,Buyer & Purchasing Agent,3323,Buyers,10,39,Minimal Exposure,11.9,False
+asisten-eksekutif,Executive Secretary & Administrative Assistant,3343,Administrative and Executive Secretaries,8,54,Exposed: Gradient 3,-1.5,True
+sekretaris,Secretary & Administrative Assistant,4120,Secretaries (general),8,58,Exposed: Gradient 3,-6.5,True
+staf-administrasi,General Office Clerk,4110,General Office Clerks,8,60,Exposed: Gradient 4,-4.4,True
+entri-data,Data Entry Keyer,4132,Data Entry Clerks,5,70,Exposed: Gradient 4,-13.7,True
+resepsionis,Receptionist,4226,Receptionists (general),5,57,Exposed: Gradient 3,-7.4,True
+customer-service,Customer Service Representative,4222,Contact Centre Information Clerks,6,58,Exposed: Gradient 3,-6.9,True
+manajer-pemasaran,Marketing Manager,1221,Sales and Marketing Managers,8,41,Exposed: Gradient 2,41.8,False
+manajer-penjualan,Sales Manager,1221,Sales and Marketing Managers,8,41,Exposed: Gradient 2,40.4,False
+manajer-humas,Public Relations Manager,1222,Advertising and Public Relations Managers,8,39,Minimal Exposure,25.1,False
+manajer-periklanan,Advertising & Promotions Manager,1222,Advertising and Public Relations Managers,8,39,Minimal Exposure,-4.7,True
+spesialis-pemasaran,Market Research Analyst & Marketing Specialist,2431,Advertising and Marketing Professionals,9,55,Exposed: Gradient 3,23.6,False
+spesialis-humas,Public Relations Specialist,2432,Public Relations Professionals,8,43,Exposed: Gradient 2,16.8,False
+sales-teknis,"Sales Representative, Technical & Scientific Products",2433,Technical and Medical Sales Professionals (excluding ICT),12,50,Exposed: Gradient 3,7.0,True
+sales-engineer,Sales Engineer,2433,Technical and Medical Sales Professionals (excluding ICT),12,50,Exposed: Gradient 3,-13.0,True
+sales-b2b,"Sales Representative, Wholesale & Manufacturing",3322,Commercial Sales Representatives,7,49,Exposed: Gradient 2,-0.3,True
+sales-iklan,Advertising Sales Agent,3339,Business Services Agents Not Elsewhere Classified,6,44,Exposed: Gradient 2,-5.1,True
+supervisor-toko,First-Line Supervisor of Retail Sales Workers,5222,Shop Supervisors,8,36,Minimal Exposure,-1.9,True
+pramuniaga,Retail Salesperson,5223,Shop Sales Assistants,5,38,Exposed: Gradient 1,5.5,True
+kasir,Cashier,5230,Cashiers and Ticket Clerks,8,39,Exposed: Gradient 1,-6.9,True
+telemarketer,Telemarketer,5244,Contact Centre Salespersons,8,61,Exposed: Gradient 4,-49.2,True
+insinyur-sipil,Civil Engineer,2142,Civil Engineers,7,30,Not Exposed,20.9,False
+insinyur-mesin,Mechanical Engineer,2144,Mechanical Engineers,7,32,Not Exposed,6.7,True
+insinyur-listrik,Electrical Engineer,2151,Electrical Engineers,6,31,Not Exposed,6.8,True
+insinyur-elektronika,Electronics Engineer,2152,Electronics Engineers,8,42,Exposed: Gradient 2,-9.6,True
+insinyur-kimia,Chemical Engineer,2145,Chemical Engineers,8,35,Minimal Exposure,-12.9,True
+insinyur-industri,Industrial Engineer,2141,Industrial and Production Engineers,10,37,Minimal Exposure,24.4,False
+insinyur-lingkungan,Environmental Engineer,2143,Environmental Engineers,9,38,Minimal Exposure,-10.1,True
+insinyur-dirgantara,Aerospace Engineer,2144,Mechanical Engineers,7,32,Not Exposed,19.5,False
+insinyur-biomedis,Bioengineer & Biomedical Engineer,2149,Engineering Professionals Not Elsewhere Classified,9,30,Not Exposed,36.6,False
+insinyur-material,Materials Engineer,2149,Engineering Professionals Not Elsewhere Classified,9,30,Not Exposed,5.8,True
+insinyur-nuklir,Nuclear Engineer,2149,Engineering Professionals Not Elsewhere Classified,9,30,Not Exposed,20.6,False
+insinyur-k3,Health & Safety Engineer,2149,Engineering Professionals Not Elsewhere Classified,9,30,Not Exposed,-6.2,True
+arsitek,Architect,2161,Building Architects,9,37,Minimal Exposure,6.3,True
+arsitek-lanskap,Landscape Architect,2162,Landscape Architects,9,37,Minimal Exposure,12.4,False
+surveyor,Surveyor,2165,Cartographers and Surveyors,8,44,Exposed: Gradient 2,9.6,True
+estimator-biaya,Cost Estimator,2149,Engineering Professionals Not Elsewhere Classified,9,30,Not Exposed,7.3,True
+manajer-teknik,Architectural & Engineering Manager,1223,Research and Development Managers,8,40,Minimal Exposure,17.7,False
+drafter,Architectural & Civil Drafter,3118,Draughtspersons,8,35,Minimal Exposure,2.4,True
+teknisi-sipil,Civil Engineering Technician,3112,Civil Engineering Technicians,9,28,Not Exposed,6.8,True
+teknisi-elektro,Electrical & Electronic Engineering Technician,3113,Electrical Engineering Technicians,6,27,Not Exposed,-6.2,True
+teknisi-mesin,Mechanical Engineering Technician,3115,Mechanical Engineering Technicians,8,26,Not Exposed,-9.9,True
+manajer-konstruksi,Construction Manager,1323,Construction Managers,11,34,Minimal Exposure,33.6,False
+mandor,First-Line Supervisor of Construction Trades,3123,Construction Supervisors,6,28,Not Exposed,22.0,False
+inspektur-bangunan,Construction & Building Inspector,3112,Civil Engineering Technicians,9,28,Not Exposed,24.5,False
+tukang-listrik,Electrician,7411,Building and Related Electricians,8,19,Not Exposed,16.4,False
+tukang-ledeng,"Plumber, Pipefitter & Steamfitter",7126,Plumbers and Pipe Fitters,5,18,Not Exposed,11.5,False
+tukang-kayu,Carpenter,7115,Carpenters and Joiners,5,13,Not Exposed,0.3,True
+tukang-batu,Brickmason & Blockmason,7112,Bricklayers and Related Workers,3,9,Not Exposed,-6.1,True
+tukang-cor,Cement Mason & Concrete Finisher,7114,"Concrete Placers, Concrete Finishers and Related Workers",5,10,Not Exposed,10.5,False
+tukang-besi,Reinforcing Iron & Rebar Worker,7214,Structural Metal Preparers and Erectors,6,11,Not Exposed,-16.0,True
+tukang-keramik,Tile & Stone Setter,7122,Floor Layers and Tile Setters,4,10,Not Exposed,-12.9,True
+tukang-cat,Construction Painter,7131,Painters and Related Workers,5,13,Not Exposed,5.1,True
+tukang-atap,Roofer,7121,Roofers,6,13,Not Exposed,4.3,True
+operator-alat-berat,Construction Equipment Operator,8342,Earthmoving and Related Plant Operators,7,13,Not Exposed,18.1,False
+kuli-bangunan,Construction Laborer,9313,Building Construction Labourers,6,9,Not Exposed,13.2,False
+agen-properti,Real Estate Sales Agent,3334,Real Estate Agents and Property Managers,7,35,Minimal Exposure,9.9,True
+manajer-properti,Property & Real Estate Manager,3334,Real Estate Agents and Property Managers,7,35,Minimal Exposure,32.6,False
+manajer-produksi,Industrial Production Manager,1321,Manufacturing Managers,12,38,Minimal Exposure,28.1,False
+supervisor-produksi,First-Line Supervisor of Production Workers,3122,Manufacturing Supervisors,6,35,Minimal Exposure,7.0,True
+operator-kimia,Chemical Plant & System Operator,3133,Chemical Processing Plant Controllers,6,29,Not Exposed,-23.6,True
+operator-cnc,CNC Tool Operator,7223,Metal Working Machine Tool Setters and  Operators,6,18,Not Exposed,7.4,True
+masinis-mesin,Machinist,7223,Metal Working Machine Tool Setters and  Operators,6,18,Not Exposed,-13.9,True
+tukang-las,"Welder, Cutter & Brazer",7212,Welders and Flame Cutters,8,13,Not Exposed,4.7,True
+pengrajin-mebel,Cabinetmaker & Bench Carpenter,7522,Cabinet-makers and Related Workers,6,16,Not Exposed,-17.1,True
+penjahit,Tailor & Dressmaker,7531,"Tailors, Dressmakers, Furriers and Hatters",11,15,Not Exposed,-19.4,True
+tukang-roti,Baker,7512,"Bakers, Pastry-cooks and Confectionery Makers",8,17,Not Exposed,29.9,False
+tukang-daging,Butcher & Meat Cutter,7511,"Butchers, Fishmongers and Related Food Preparers",8,13,Not Exposed,-6.5,True
+pengrajin-perhiasan,Jeweler,7313,Jewellery and Precious Metal Workers,11,18,Not Exposed,-7.8,True
+operator-cetak,Printing Press Operator,7322,Printers,9,25,Not Exposed,-0.7,True
+inspektur-qc,Quality Control Inspector,7543,Product Graders and Testers (except Foods and Beverages),9,31,Minimal Exposure,8.3,True
+operator-plastik,Plastic Molding Machine Operator,8142,Plastic Products Machine Operators,7,17,Not Exposed,-7.8,True
+operator-jahit,Sewing Machine Operator,8153,Sewing Machine Operators,8,15,Not Exposed,-9.8,True
+operator-pangan,Food Batchmaker,8160,Food and Related Products Machine Operators,7,15,Not Exposed,12.4,False
+operator-pengemasan,Packaging Machine Operator,8183,"Packing, Bottling and Labelling Machine Operators",3,22,Not Exposed,5.7,True
+perakit-elektronik,Electrical & Electronic Assembler,8212,Electrical and Electronic Equipment Assemblers,5,28,Minimal Exposure,-9.2,True
+perakit,Assembler & Fabricator,8219,Assemblers Not Elsewhere Classified,5,32,Minimal Exposure,5.8,True
+buruh-pabrik,Production Helper,9329,Manufacturing Labourers Not Elsewhere Classified,4,12,Not Exposed,-18.3,True
+manajer-pertanian,"Farmer, Rancher & Agricultural Manager",1311,Agricultural and Forestry Production Managers,12,27,Minimal Exposure,24.5,False
+ahli-agronomi,Soil & Plant Scientist,2132,"Farming, Forestry and Fisheries Advisers",12,29,Not Exposed,0.8,True
+teknisi-pertanian,Agricultural Technician,3142,Agricultural Technicians,9,26,Not Exposed,11.6,False
+pekerja-kehutanan,Forest & Conservation Worker,6210,Forestry and Related Workers,10,12,Not Exposed,-4.0,True
+nelayan,Fishing & Hunting Worker,6222,Inland and Coastal Waters Fishery Workers,10,17,Not Exposed,,
+operator-alat-pertanian,Agricultural Equipment Operator,8341,Mobile Farm and Forestry Plant Operators,8,12,Not Exposed,8.9,True
+buruh-tani,Farmworker (Crop & Greenhouse),9211,Crop Farm Labourers,8,9,Not Exposed,-4.2,True
+pekerja-peternakan,Farmworker (Livestock & Aquaculture),9212,Livestock Farm Labourers,10,12,Not Exposed,-3.9,True
+insinyur-perminyakan,Petroleum Engineer,2146,"Mining Engineers, Metallurgists and Related Professionals",9,29,Not Exposed,-18.3,True
+insinyur-pertambangan,Mining & Geological Engineer,2146,"Mining Engineers, Metallurgists and Related Professionals",9,29,Not Exposed,-17.5,True
+geolog,Geoscientist,2114,Geologists and geophysicists,12,36,Minimal Exposure,-0.6,True
+operator-pembangkit,Power Plant Operator,3131,Power Production Plant Operators,6,28,Not Exposed,1.2,True
+operator-ipal,Water & Wastewater Treatment Plant Operator,3132,Incinerator and Water Treatment Plant Operators,8,27,Not Exposed,6.1,True
+operator-kilang,Petroleum Refinery Operator,3134,Petroleum and Natural Gas Refining Plant Operators,5,29,Not Exposed,-3.1,True
+pemasang-panel-surya,Solar Photovoltaic Installer,7411,Building and Related Electricians,8,19,Not Exposed,90.9,False
+teknisi-turbin-angin,Wind Turbine Technician,7412,Electrical Mechanics and Fitters,7,17,Not Exposed,-1.2,True
+teknisi-jaringan-listrik,Electrical Power-Line Installer & Repairer,7413,Electrical Line Installers and Repairers,6,15,Not Exposed,5.8,True
+operator-tambang,Mining Machine Operator,8111,Miners and Quarriers,9,17,Not Exposed,-5.0,True
+operator-pengeboran,Rotary Drill Operator (Oil & Gas),8113,Well Drillers and Borers and Related Workers,10,19,Not Exposed,12.8,False
+pekerja-migas,Roustabout (Oil & Gas),9311,Mining and Quarrying Labourers,7,11,Not Exposed,30.3,False
+pilot,"Airline Pilot, Copilot & Flight Engineer",3153,Aircraft Pilots and Related Associate Professionals,7,27,Not Exposed,27.4,False
+atc,Air Traffic Controller,3154,Air Traffic Controllers,8,31,Minimal Exposure,6.0,True
+nakhoda,"Ship Captain, Mate & Pilot",3152,Ships' Deck Officers and Pilots,8,29,Not Exposed,10.0,True
+pramugari,Flight Attendant,5111,Travel Attendants and Travel Stewards,11,22,Not Exposed,35.9,False
+manajer-logistik,"Transportation, Storage & Distribution Manager",1324,"Supply, Distribution and Related Managers",12,38,Minimal Exposure,52.9,False
+analis-logistik,Logistician,2421,Management and Organization Analysts,9,46,Exposed: Gradient 2,32.6,False
+agen-kargo,Cargo & Freight Agent,3331,Clearing and Forwarding Aents,5,57,Exposed: Gradient 3,13.9,False
+dispatcher,Dispatcher,4323,Transport Clerks,6,50,Exposed: Gradient 3,4.4,True
+staf-pengiriman,"Shipping, Receiving & Inventory Clerk",4321,Stock Clerks,5,37,Minimal Exposure,2.7,True
+tukang-pos,Postal Service Mail Carrier,4412,Mail Carriers and Sorting Clerks,4,41,Exposed: Gradient 2,-2.0,True
+masinis-kereta,Locomotive Engineer,8311,Locomotive Engine Drivers,5,20,Not Exposed,-14.1,True
+sopir-truk,Heavy & Tractor-Trailer Truck Driver,8332,Heavy Truck and Lorry Drivers,6,24,Minimal Exposure,8.3,True
+kurir-pengiriman,Light Truck & Delivery Services Driver,8322,"Car, Taxi and Van Drivers",8,28,Exposed: Gradient 1,-2.6,True
+sopir-bus,"Bus Driver, Transit & Intercity",8331,Bus and Tram Drivers,7,18,Not Exposed,9.3,True
+sopir-taksi,Taxi Driver,8322,"Car, Taxi and Van Drivers",8,28,Exposed: Gradient 1,194.3,False
+operator-crane,Crane & Tower Operator,8343,"Crane, hoist and related plant operators",7,18,Not Exposed,-1.2,True
+operator-forklift,Industrial Truck & Tractor Operator,8344,Lifting Truck Operators,5,20,Not Exposed,2.1,True
+pelaut,Sailor & Marine Oiler,8350,Ships' Deck Crews and Related Workers,6,14,Not Exposed,19.0,False
+pekerja-gudang,"Laborer & Freight, Stock & Material Mover",9333,Freight Handlers,6,14,Not Exposed,8.1,True
+staf-stok,Stocker & Order Filler,9334,Shelf Fillers,8,20,Not Exposed,15.6,False
+kurir,Courier & Messenger,9621,"Messengers, Package Deliverers and Luggage Porters",6,37,Exposed: Gradient 1,0.5,True
+manajer-hotel,Lodging Manager,1411,Hotel Managers,10,37,Exposed: Gradient 1,18.7,False
+manajer-restoran,Food Service Manager,1412,Restaurant Managers,10,36,Minimal Exposure,13.2,False
+chef,Chef & Head Cook,3434,Chefs,10,25,Not Exposed,54.1,False
+agen-perjalanan,Travel Agent,4221,Travel Consultants and Clerks,8,56,Exposed: Gradient 3,48.2,False
+resepsionis-hotel,"Hotel, Motel & Resort Desk Clerk",4224,Hotel Receptionists,9,51,Exposed: Gradient 3,18.6,False
+pemandu-wisata,Tour & Travel Guide,5113,Travel Guides,9,32,Minimal Exposure,72.7,False
+juru-masak,Restaurant Cook,5120,Cooks,7,18,Not Exposed,18.1,False
+pelayan,Waiter & Waitress,5131,Waiters,7,28,Minimal Exposure,25.9,False
+bartender,Bartender,5132,Bartenders,10,26,Not Exposed,55.9,False
+barista,Fast Food & Counter Worker (incl. Barista),5246,Food Service Counter Attendants,8,24,Not Exposed,24.5,False
+juru-masak-cepat-saji,Fast Food Cook,9411,Fast Food Preparers,9,18,Not Exposed,-16.5,True
+pencuci-piring,Dishwasher,9412,Kitchen Helpers,6,13,Not Exposed,26.6,False
+pengacara,Lawyer,2611,Lawyers,10,36,Minimal Exposure,10.8,False
+hakim,Judge & Magistrate,2612,Judges,7,31,Not Exposed,-13.5,True
+mediator,"Arbitrator, Mediator & Conciliator",2619,Legal Professionals Not Elsewhere Classified,4,37,Minimal Exposure,25.8,False
+analis-kebijakan,Political Scientist,2633,"Philosophers, Historians and Political Scientists",8,47,Exposed: Gradient 2,-1.9,True
+perencana-kota,Urban & Regional Planner,2164,Town and Traffic Planners,8,41,Minimal Exposure,13.6,False
+ahli-k3,Occupational Health & Safety Specialist,2263,Environmental and Occupational Health and Hygiene Professionals,10,28,Not Exposed,32.2,False
+paralegal,Paralegal & Legal Assistant,3411,Legal and Related Associate Professionals,10,39,Exposed: Gradient 1,16.8,False
+sekretaris-hukum,Legal Secretary,3342,Legal Secretaries,7,55,Exposed: Gradient 3,0.7,True
+pemeriksa-pajak,"Tax Examiner, Collector & Revenue Agent",3352,Government Tax and Excise Officials,4,49,Exposed: Gradient 2,8.3,True
+detektif,Detective & Criminal Investigator,3355,Police Inspectors and Detectives,6,23,Not Exposed,6.1,True
+polisi,Police & Sheriff's Patrol Officer,5412,Police Officers,4,14,Not Exposed,0.8,True
+pemadam-kebakaran,Firefighter,5411,Fire Fighters,6,18,Not Exposed,9.0,True
+sipir,Correctional Officer & Jailer,5413,Prison Guards,7,14,Not Exposed,-3.1,True
+satpam,Security Guard,5414,Security Guards,6,20,Not Exposed,21.4,False
+art-director,Art Director,2166,Graphic and Multimedia Designers,10,49,Exposed: Gradient 2,26.1,False
+desainer-grafis,Graphic Designer,2166,Graphic and Multimedia Designers,10,49,Exposed: Gradient 2,-3.0,True
+animator,Special Effects Artist & Animator,2166,Graphic and Multimedia Designers,10,49,Exposed: Gradient 2,-2.3,True
+desainer-produk,Commercial & Industrial Designer,2163,Product and Garment Designers,9,35,Minimal Exposure,19.9,False
+desainer-fesyen,Fashion Designer,2163,Product and Garment Designers,9,35,Minimal Exposure,11.1,False
+seniman,Fine Artist & Illustrator,2651,Visual Artists,8,21,Not Exposed,19.0,False
+penulis,Writer & Author,2641,Authors and Related Writers,6,55,Exposed: Gradient 3,-3.0,True
+penulis-teknis,Technical Writer,2641,Authors and Related Writers,6,55,Exposed: Gradient 3,-4.5,True
+editor,Editor,2642,Journalists,10,54,Exposed: Gradient 3,3.3,True
+jurnalis,"News Analyst, Reporter & Journalist",2642,Journalists,10,54,Exposed: Gradient 3,0.4,True
+penerjemah,Interpreter & Translator,2643,"Translators, Interpreters and Other Linguists",6,59,Exposed: Gradient 3,-0.2,True
+produser-sutradara,Producer & Director,2654,"Film, Stage and Related Directors and Producers",7,37,Minimal Exposure,3.5,True
+penyiar,Broadcast Announcer & Radio DJ,2656,"Announcers on Radio, Television and Other Media",5,47,Exposed: Gradient 2,-13.6,True
+desainer-interior,Interior Designer,3432,Interior Designers and Decorators,10,37,Minimal Exposure,15.4,False
+fotografer,Photographer,3431,Photographers,8,39,Exposed: Gradient 1,34.7,False
+pelatih-olahraga,Coach & Scout,3422,"Sports Coaches, Instructors and Officials",11,37,Minimal Exposure,28.5,False
+videografer,"Camera Operator (TV, Video & Film)",3521,Broadcasting and Audio-visual Technicians,7,35,Minimal Exposure,6.3,True
+editor-video,Film & Video Editor,3521,Broadcasting and Audio-visual Technicians,7,35,Minimal Exposure,-8.6,True
+teknisi-audio,Sound Engineering Technician,3521,Broadcasting and Audio-visual Technicians,7,35,Minimal Exposure,21.1,False
+manajer-riset,Natural Sciences Manager,1223,Research and Development Managers,8,40,Minimal Exposure,45.4,False
+fisikawan,Physicist,2111,Physicists and Astronomers,11,38,Exposed: Gradient 1,2.0,True
+astronom,Astronomer,2111,Physicists and Astronomers,11,38,Exposed: Gradient 1,9.8,True
+meteorolog,Atmospheric & Space Scientist,2112,Meteorologists,9,54,Exposed: Gradient 3,17.4,False
+ahli-kimia,Chemist,2113,Chemists,9,39,Minimal Exposure,2.7,True
+statistikawan,Statistician,2120,"Mathematicians, Actuaries and Statisticians",10,56,Exposed: Gradient 3,-7.5,True
+matematikawan,Mathematician,2120,"Mathematicians, Actuaries and Statisticians",10,56,Exposed: Gradient 3,14.7,False
+analis-riset-operasi,Operations Research Analyst,2120,"Mathematicians, Actuaries and Statisticians",10,56,Exposed: Gradient 3,9.9,True
+biokimiawan,Biochemist & Biophysicist,2131,"Biologists, Botanists, Zoologists and Related Professionals",8,40,Exposed: Gradient 2,-3.5,True
+mikrobiolog,Microbiologist,2131,"Biologists, Botanists, Zoologists and Related Professionals",8,40,Exposed: Gradient 2,-2.5,True
+ahli-zoologi,Zoologist & Wildlife Biologist,2131,"Biologists, Botanists, Zoologists and Related Professionals",8,40,Exposed: Gradient 2,13.7,False
+ilmuwan-medis,Medical Scientist,2131,"Biologists, Botanists, Zoologists and Related Professionals",8,40,Exposed: Gradient 2,58.8,False
+epidemiolog,Epidemiologist,2131,"Biologists, Botanists, Zoologists and Related Professionals",8,40,Exposed: Gradient 2,47.8,False
+ilmuwan-lingkungan,Environmental Scientist,2133,Environmental Protection Professionals,7,38,Minimal Exposure,16.1,False
+ilmuwan-konservasi,Conservation Scientist,2133,Environmental Protection Professionals,7,38,Minimal Exposure,15.1,False
+ahli-pangan,Food Scientist & Technologist,2145,Chemical Engineers,8,35,Minimal Exposure,-3.3,True
+ekonom,Economist,2631,Economists,12,55,Exposed: Gradient 3,13.7,False
+sosiolog,Sociologist,2632,"Sociologists, Anthropologists and Related Professionals",9,48,Exposed: Gradient 2,-14.4,True
+antropolog,Anthropologist & Archeologist,2632,"Sociologists, Anthropologists and Related Professionals",9,48,Exposed: Gradient 2,35.2,False
+sejarawan,Historian,2633,"Philosophers, Historians and Political Scientists",8,47,Exposed: Gradient 2,18.6,False
+teknisi-kimia,Chemical Technician,3111,Chemical and Physical Science Technicians,6,26,Not Exposed,-0.3,True
+teknisi-biologi,Biological Technician,3141,Life Science Technicians (excluding Medical),13,38,Exposed: Gradient 1,-8.6,True
+manajer-layanan-sosial,Social & Community Service Manager,1344,Social Welfare Managers,10,37,Minimal Exposure,33.8,False
+pekerja-sosial,"Child, Family & School Social Worker",2635,Social Work and Counselling Professionals,11,28,Not Exposed,15.4,False
+pekerja-sosial-medis,Healthcare Social Worker,2635,Social Work and Counselling Professionals,11,28,Not Exposed,7.9,True
+konselor-kesehatan-mental,"Substance Abuse, Behavioral & Mental Health Counselor",2635,Social Work and Counselling Professionals,11,28,Not Exposed,58.2,False
+pemuka-agama,Clergy,2636,Religious Professionals,9,17,Not Exposed,12.6,False
+penyuluh-kesehatan,Health Education Specialist,2269,Health Professionals Not Elsewhere Classified,8,20,Not Exposed,17.7,False
+pendamping-sosial,Social & Human Service Assistant,3412,Social Work Associate Professionals,10,33,Minimal Exposure,9.9,True
+kader-kesehatan,Community Health Worker,3253,Community Health Workers,6,22,Not Exposed,1.1,True
+terapis-pijat,Massage Therapist,3255,Physiotherapy Technicians and Assistants,6,17,Not Exposed,21.9,False
+instruktur-kebugaran,Exercise Trainer & Group Fitness Instructor,3423,Fitness and Recreation Instructors and Programme Leaders,6,25,Not Exposed,45.7,False
+penata-rambut,"Hairdresser, Hairstylist & Cosmetologist",5141,Hairdressers,8,17,Not Exposed,6.9,True
+tukang-cukur,Barber,5141,Hairdressers,8,17,Not Exposed,16.2,False
+ahli-perawatan-kulit,Skincare Specialist,5142,Beauticians and Related Workers,8,18,Not Exposed,44.1,False
+manikuris,Manicurist & Pedicurist,5142,Beauticians and Related Workers,8,18,Not Exposed,26.7,False
+pengasuh-anak,Childcare Worker,5311,Child Care Workers,8,19,Not Exposed,18.3,False
+perawat-hewan,Animal Caretaker,5164,Pet Groomers and Animal Care Workers,9,14,Not Exposed,18.3,False
+pengendali-hama,Pest Control Worker,7544,Fumigators and Other Pest and Weed Controllers,7,13,Not Exposed,20.2,False
+petugas-kebersihan,Janitor & Cleaner,9112,"Cleaners and Helpers in Offices, Hotels and Other Establishments",4,12,Not Exposed,8.5,True
+housekeeping,Maid & Housekeeping Cleaner,9111,Domestic Cleaners and Helpers,7,14,Not Exposed,19.0,False
+petugas-laundry,Laundry & Dry-Cleaning Worker,9121,Hand Launderers and Pressers,4,14,Not Exposed,25.8,False
+tukang-kebun,Landscaping & Groundskeeping Worker,9214,Garden and Horticultural Labourers,9,12,Not Exposed,6.7,True
+petugas-sampah,Refuse & Recyclable Material Collector,9611,Garbage and Recycling Collectors,4,9,Not Exposed,16.8,False
+montir-mobil,Automotive Service Technician & Mechanic,7231,Motor Vehicle Mechanics and Repairers,8,18,Not Exposed,11.9,False
+mekanik-diesel,Bus & Truck Mechanic / Diesel Engine Specialist,7231,Motor Vehicle Mechanics and Repairers,8,18,Not Exposed,10.9,False
+mekanik-motor,Motorcycle Mechanic,7231,Motor Vehicle Mechanics and Repairers,8,18,Not Exposed,-10.1,True
+teknisi-bodi-mobil,Automotive Body Repairer,7213,Sheet Metal Workers,7,21,Not Exposed,8.7,True
+teknisi-pesawat,Aircraft Mechanic & Service Technician,7232,Aircraft Engine Mechanics and Repairers,10,19,Not Exposed,10.1,True
+mekanik-industri,Industrial Machinery Mechanic,7233,Agricultural and Industrial Machinery Mechanics and Repairers,7,17,Not Exposed,17.8,False
+teknisi-pemeliharaan,General Maintenance & Repair Worker,7233,Agricultural and Industrial Machinery Mechanics and Repairers,7,17,Not Exposed,8.0,True
+teknisi-ac,HVAC & Refrigeration Mechanic,7127,Air Conditioning and Refrigeration Mechanics,4,21,Not Exposed,14.8,False
+teknisi-lift,Elevator & Escalator Installer & Repairer,7412,Electrical Mechanics and Fitters,7,17,Not Exposed,5.7,True
+teknisi-elektronik,"Electrical & Electronics Repairer, Commercial & Industrial",7421,Electronics Mechanics and Servicers,9,25,Not Exposed,28.0,False
+teknisi-elektromedis,Medical Equipment Repairer,7421,Electronics Mechanics and Servicers,9,25,Not Exposed,23.6,False
+teknisi-komputer,"Computer, ATM & Office Machine Repairer",7422,Information and Communications Technology Installers and Servicers,7,24,Not Exposed,-24.1,True
+tukang-kunci,Locksmith & Safe Repairer,7222,Toolmakers and Related Workers,11,20,Not Exposed,-2.2,True

@@ -1,0 +1,15 @@
+year,question,vector,percent,quality
+2024,"Extent to which AI has reduced tasks previously performed by employees, large extent",v1589700668,7.4,A
+2024,"Extent to which AI has reduced tasks previously performed by employees, moderate extent",v1589700669,31.8,B
+2024,"Extent to which AI has reduced tasks previously performed by employees, small extent",v1589700670,44.1,B
+2024,"Extent to which AI has reduced tasks previously performed by employees, no extent",v1589700671,16.7,B
+2024,"Impact of AI use on total employment, increased",v1589700672,8.8,B
+2024,"Impact of AI use on total employment, decreased",v1589700673,6.3,A
+2024,"Impact of AI use on total employment, did not change",v1589700674,84.9,B
+2025,"Extent to which AI has reduced tasks previously performed by employees, large extent",v1671203148,5.3,A
+2025,"Extent to which AI has reduced tasks previously performed by employees, moderate extent",v1671203149,32.4,B
+2025,"Extent to which AI has reduced tasks previously performed by employees, small extent",v1671203150,47.2,B
+2025,"Extent to which AI has reduced tasks previously performed by employees, no extent",v1671203151,15.1,A
+2025,"Impact of AI use on total employment, increased",v1671203152,4.3,A
+2025,"Impact of AI use on total employment, decreased",v1671203153,6.3,A
+2025,"Impact of AI use on total employment, did not change",v1671203154,89.4,A

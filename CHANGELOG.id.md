@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-15: Menambah globe 3D dan bagian metode yang bisa dibuka-tutup](#2026-12-15-menambah-globe-3d-dan-bagian-metode-yang-bisa-dibuka-tutup)
+- [2026-12-16: Pisahkan paparan tugas terhadap AI dari proyeksi tenaga kerja](#2026-12-16-pisahkan-paparan-tugas-terhadap-ai-dari-proyeksi-tenaga-kerja)
+- [`053a991` (2026-12-15): Menambah globe 3D dan bagian metode yang bisa dibuka-tutup](#053a991-2026-12-15-menambah-globe-3d-dan-bagian-metode-yang-bisa-dibuka-tutup)
 - [`599c39a` (2026-12-15): Menjaga angka dan label tetap di dalam kotaknya](#599c39a-2026-12-15-menjaga-angka-dan-label-tetap-di-dalam-kotaknya)
 - [`ec09534` (2026-12-15): Menambah panduan kontribusi dan mempertahankan istilah Inggris di teks Indonesia](#ec09534-2026-12-15-menambah-panduan-kontribusi-dan-mempertahankan-istilah-inggris-di-teks-indonesia)
 - [`1194208` (2026-12-15): Meramal peluang tergeser 2029, menambah halaman depan dan tab Negara Anda](#1194208-2026-12-15-meramal-peluang-tergeser-2029-menambah-halaman-depan-dan-tab-negara-anda)
@@ -18,7 +19,81 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-15: Menambah globe 3D dan bagian metode yang bisa dibuka-tutup
+## 2026-12-16: Pisahkan paparan tugas terhadap AI dari proyeksi tenaga kerja
+
+Pembaca kini bisa melihat tugas yang berpotensi diambil alih GenAI dan peluang jumlah pekerja dalam kelompok pekerjaan setempat menyusut hingga 2029. Dashboard menjelaskan batas estimasi dan asal angka gaji.
+
+### Ringkasan perubahan
+
+- **AI dan pekerjaan.** `app.js` dan `forecast_model.py` menyajikan contoh tugas, membedakan jumlah pekerja dari pangsanya, dan menunjukkan pengaruh perubahan ambang.
+- **Gaji dan bukti.** `build_data.py` mencatat tahun acuan dan data yang hilang. Situs dan HTML mandiri memakai nama berkas unduhan berbahasa Inggris di kedua bahasa.
+- **Validasi.** `train_models.py` menguji proyeksi pada tahun berikutnya dan membandingkan lima metode imputasi pada negara yang disisihkan. `check_data.py` mencocokkan hitungan di peramban dengan data ekspor.
+
+<details><summary>Berkas berubah (57)</summary>
+
+- `M` `.gitignore` — Abaikan cache unduhan opsional
+- `M` `CHANGELOG.id.md` — Catat perubahan dan hash dalam bahasa Indonesia
+- `M` `CHANGELOG.md` — Catat rilis ini dan hash commit globe
+- `M` `CONTRIBUTING.id.md` — Jelaskan pemeriksaan dalam bahasa Indonesia
+- `M` `CONTRIBUTING.md` — Dokumentasikan pemeriksaan data dan model
+- `M` `README.id.md` — Perbarui temuan dan petunjuk bahasa Indonesia
+- `M` `README.md` — Jelaskan temuan, filter, dan reproduksi
+- `M` `assets/css/landing.css` — Sesuaikan tampilan ringkasan pekerjaan
+- `M` `assets/css/style.css` — Sesuaikan panel dan tabel untuk layar sempit
+- `M` `assets/js/app.js` — Tampilkan bukti lokal, ketidakpastian, dan unduhan dalam dua bahasa
+- `M` `assets/js/landing.js` — Sesuaikan indikator dengan negara dan pekerjaan pilihan
+- `M` `assets/js/model.js` — Selaraskan hitungan gaji dan pencarian kelompok lokal
+- `M` `dashboard/index.html` — Perbarui kontrol dan teks dashboard
+- `M` `data/data.js` — Kemas data dashboard terbaru
+- `R` `data/export/risiko_ai_pekerjaan.csv` -> `data/export/automation_risk.csv` — Gunakan nama Inggris untuk ukuran otomasi historis
+- `A` `data/export/calibration.csv` — Bandingkan probabilitas dan frekuensi aktual
+- `R` `data/export/negara.csv` -> `data/export/countries.csv` — Gunakan nama Inggris dan perbarui statistik negara
+- `A` `data/export/country_exposure.csv` — Laporkan paparan tertimbang dan cakupan pekerja
+- `A` `data/export/country_sectors.csv` — Sertakan tahun sektor dan penanda penyesuaian
+- `A` `data/export/data_quality.csv` — Rinci sumber, populasi, data hilang, dan imputasi
+- `M` `data/export/dataset.json` — Perbarui kumpulan data lengkap
+- `D` `data/export/estimasi_gaji_bulanan_usd.csv` — Ganti ekspor gaji bulanan lama
+- `A` `data/export/group_model.json` — Simpan hasil model kelompok untuk proses luring
+- `A` `data/export/imputation_errors.csv` — Catat galat lima metode pada data uji
+- `R` `data/export/klaim_media.csv` -> `data/export/media_claims.csv` — Gunakan nama Inggris untuk klaim media
+- `A` `data/export/monthly_pay_usd.csv` — Laporkan gaji, kuartil, tahun, dan metode
+- `A` `data/export/occupation_evidence.csv` — Hubungkan pekerjaan ke tugas ISCO dan tren AS
+- `R` `data/export/pekerjaan.csv` -> `data/export/occupations.csv` — Perbarui katalog dengan nama berkas Inggris
+- `A` `data/export/outlook_2029.csv` — Terbitkan pertumbuhan, rentang, dan peluang penurunan kelompok
+- `D` `data/export/paparan_negara_2029.csv` — Hapus skor negara lama
+- `D` `data/export/ramalan_2029_pekerjaan.csv` — Hapus probabilitas pekerjaan lama
+- `A` `data/export/rolling_validation.csv` — Catat periode pelatihan dan pengujian
+- `R` `data/export/uji_klaim_sektor.csv` -> `data/export/sector_evidence.csv` — Ganti nama berkas pengujian klaim sektor
+- `D` `data/export/sektor_negara.csv` — Ganti ekspor sektor lama
+- `R` `data/export/sumber_data.json` -> `data/export/sources.json` — Perbarui referensi dengan nama berkas Inggris
+- `A` `data/export/validation.json` — Terbitkan perbandingan kinerja lintas waktu
+- `A` `data/raw/canada_ai.csv` — Sertakan jawaban perusahaan tentang AI dan staf
+- `A` `data/raw/employment_panel.csv` — Tambahkan riwayat pekerja kelompok dua digit
+- `A` `data/raw/eurostat_monthly_2022.csv` — Tambahkan data upah bulanan yang sebanding
+- `A` `data/raw/evidence_sources.json` — Catat URL unduhan dan hash SHA-256
+- `A` `data/raw/genai_tasks.csv` — Sertakan deskripsi tugas dan skor paparan
+- `A` `data/raw/macro.csv` — Sertakan indikator harga, produksi, dan pengangguran
+- `A` `data/raw/major_employment_panel.csv` — Tambahkan riwayat pekerja kelompok utama
+- `A` `data/raw/minimum_wage_notes.csv` — Simpan metadata resmi upah minimum
+- `A` `data/raw/monthly_pay_panel.csv` — Sertakan riwayat gaji per kelompok
+- `A` `docs/data-credits.md` — Catat atribusi dan adaptasi data
+- `M` `docs/screenshot-en.png` — Perbarui pratinjau dashboard bahasa Inggris
+- `M` `docs/screenshot.png` — Perbarui pratinjau dashboard bahasa Indonesia
+- `M` `index.html` — Jelaskan hasil baru di halaman depan
+- `A` `requirements-models.txt` — Daftar pustaka opsional untuk model
+- `M` `scripts/build_data.py` — Susun penanda kualitas, estimasi gaji, dan ekspor bernama Inggris
+- `A` `scripts/check_data.py` — Uji data, pembagian waktu, mata uang, dan konsistensi JavaScript
+- `M` `scripts/forecast_model.py` — Gabungkan bukti tugas dan estimasi kelompok teruji
+- `A` `scripts/import_evidence.py` — Unduh dan siapkan data publik ringkas
+- `M` `scripts/make_standalone.py` — Sematkan unduhan baru ke dashboard mandiri
+- `M` `scripts/method_content.py` — Perbarui metode dan referensi dalam dua bahasa
+- `A` `scripts/train_models.py` — Latih dan uji proyeksi serta imputasi gaji
+
+</details>
+
+---
+
+## `053a991` (2026-12-15): Menambah globe 3D dan bagian metode yang bisa dibuka-tutup
 
 Peta dunia yang datar kini menjadi globe 3D yang bisa diputar, baik di dashboard maupun di halaman depan. Di halaman depan, globe punya kolomnya sendiri sehingga semua negara di atasnya bisa diklik. Tab Metode juga lebih mudah dipindai: tiap bagian bisa dibuka-tutup, dan teksnya memenuhi lebar kartu.
 

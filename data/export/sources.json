@@ -240,8 +240,8 @@
     "org": "U.S. Bureau of Labor Statistics",
     "url": "https://github.com/openai/GPTs-are-GPTs",
     "license": "Domain publik (BLS); salinan MIT",
-    "use": "Jumlah pekerja dan upah median 2021 per pekerjaan: titik awal target model ramalan (2021 ke 2025)",
-    "useEn": "2021 employment and median wage per occupation: the starting point of the forecast model's target (2021 to 2025)",
+    "use": "Perbandingan historis AS 2021–2025",
+    "useEn": "US historical comparison, 2021–2025",
     "nameEn": "BLS OEWS May 2021 (national), via the GPTs-are-GPTs repository data",
     "orgEn": "U.S. Bureau of Labor Statistics",
     "licenseEn": "Public domain (BLS); MIT copy"
@@ -253,8 +253,8 @@
     "org": "USDOL/ETA (O*NET)",
     "url": "https://www.onetcenter.org/database.html",
     "license": "CC BY 4.0",
-    "use": "Tingkat otomatisasi, ketelitian, tugas berulang, dan keterstrukturan kerja sebagai fitur model",
-    "useEn": "Degree of automation, exactness, repetition and structured work as model features",
+    "use": "Data pembanding untuk konteks tugas AS",
+    "useEn": "Supplementary US task descriptors",
     "nameEn": "O*NET Work Context (via the GPTs-are-GPTs repository data)",
     "orgEn": "USDOL/ETA (O*NET)",
     "licenseEn": "CC BY 4.0"
@@ -266,8 +266,8 @@
     "org": "ILO",
     "url": "https://ilostat.ilo.org/data/",
     "license": "CC BY 4.0",
-    "use": "Jumlah pekerja per kelompok jabatan ISCO-08 per negara: country panel model dan porsi pekerja berisiko",
-    "useEn": "Employment by ISCO-08 occupation group per country: the country panel model and the share of workers at risk",
+    "use": "Panel historis ISCO-08 dan proyeksi kelompok",
+    "useEn": "ISCO-08 panel and occupation group projections",
     "nameEn": "ILOSTAT: Employment by sex and occupation (EMP_TEMP_SEX_OC2_NB_A, EMP_TEMP_SEX_OCU_NB_A)",
     "orgEn": "ILO",
     "licenseEn": "CC BY 4.0"
@@ -284,5 +284,70 @@
     "nameEn": "IANA tz database (zone.tab)",
     "orgEn": "IANA",
     "licenseEn": "Public domain"
+  },
+  {
+    "id": "genai",
+    "name": "Gmyrek et al. (2025), ILO Working Paper 140 · ISCO-08",
+    "org": "ILO–NASK",
+    "url": "https://github.com/pgmyrek/2025_GenAI_scores_ISCO08",
+    "license": "CC BY 4.0",
+    "use": "Skor 3.265 tugas di 427 kelompok. Skala diubah menjadi 0–100.",
+    "useEn": "3,265 tasks across 427 groups. Scores rescaled to 0–100.",
+    "group": "ai",
+    "nameEn": "Gmyrek et al. (2025), ILO Working Paper 140 · ISCO-08",
+    "orgEn": "ILO–NASK",
+    "licenseEn": "CC BY 4.0"
+  },
+  {
+    "id": "ca",
+    "name": "Canadian Survey on Business Conditions · Q2 2025",
+    "org": "Statistics Canada",
+    "url": "https://doi.org/10.25318/3310100601-eng",
+    "license": "Statistics Canada Open Licence",
+    "use": "Dampak AI menurut perusahaan pengguna AI",
+    "useEn": "Employment effects reported by businesses using AI",
+    "group": "ai",
+    "nameEn": "Canadian Survey on Business Conditions · Q2 2025",
+    "orgEn": "Statistics Canada",
+    "licenseEn": "Statistics Canada Open Licence"
+  },
+  {
+    "id": "ca24",
+    "name": "Canadian Survey on Business Conditions · Q2 2024",
+    "org": "Statistics Canada",
+    "url": "https://doi.org/10.25318/3310082601-eng",
+    "license": "Statistics Canada Open Licence",
+    "use": "Pembanding survei 2024",
+    "useEn": "2024 comparison",
+    "group": "ai",
+    "nameEn": "Canadian Survey on Business Conditions · Q2 2024",
+    "orgEn": "Statistics Canada",
+    "licenseEn": "Statistics Canada Open Licence"
+  },
+  {
+    "id": "ses",
+    "name": "Structure of Earnings Survey 2022 · earn_ses22_21",
+    "org": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_21/default/table",
+    "license": "Eurostat reuse policy",
+    "use": "Rata-rata bruto dalam EUR, 10+ pekerja",
+    "useEn": "Gross means in EUR, 10+ employees",
+    "group": "pay",
+    "nameEn": "Structure of Earnings Survey 2022 · earn_ses22_21",
+    "orgEn": "Eurostat",
+    "licenseEn": "Eurostat reuse policy"
+  },
+  {
+    "id": "wdi",
+    "name": "World Development Indicators · CPI, GDP per capita PPP, unemployment",
+    "org": "World Bank",
+    "url": "https://databank.worldbank.org/source/world-development-indicators",
+    "license": "CC BY 4.0",
+    "use": "Deflator dan kondisi ekonomi tahun sebelumnya",
+    "useEn": "Deflator and lagged macroeconomic controls",
+    "group": "pay",
+    "nameEn": "World Development Indicators · CPI, GDP per capita PPP, unemployment",
+    "orgEn": "World Bank",
+    "licenseEn": "CC BY 4.0"
   }
 ]

@@ -1,0 +1,16 @@
+series,origin,latest_training_outcome,train_n,test_n
+employment,2017,2016,2277,2791
+employment,2018,2017,4840,2916
+employment,2019,2018,7663,2891
+employment,2020,2019,10559,2102
+employment,2021,2020,13230,673
+major_employment,2017,2016,954,881
+major_employment,2018,2017,1827,931
+major_employment,2019,2018,2736,996
+major_employment,2020,2019,3669,963
+major_employment,2021,2020,4500,466
+monthly_pay,2017,2016,670,596
+monthly_pay,2018,2017,1375,590
+monthly_pay,2019,2018,2116,580
+monthly_pay,2020,2019,2879,606
+monthly_pay,2021,2020,3555,304

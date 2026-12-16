@@ -702,3 +702,17 @@ details.how .note { margin-top: var(--s2); }
   .shell { display: block; }
   .card, .tile { break-inside: avoid; }
 }
+
+/* Keep the existing glass cards. Give long group labels and touch controls room. */
+.outlook { margin-block: var(--s4); min-width: 0; }
+.outlook .table-wrap { max-width: 100%; }
+.outlook td:first-child { white-space: normal; }
+.card-tools .seg { max-width: 100%; flex-wrap: wrap; }
+.card-tools .seg button, details.how summary { min-height: 44px; }
+details.how summary { cursor: pointer; padding-block: 10px; }
+.stack > details.how { padding-inline: var(--s4); }
+.how p { overflow-wrap: anywhere; }
+@media (max-width: 540px) {
+  .is29 .card-tools .seg button { flex: 1 1 48%; }
+  .outlook .data td { padding-inline: 5px; }
+}
