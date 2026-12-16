@@ -287,7 +287,7 @@
       'Sources: ILO–NASK 2025, ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 and 2025, Projections 2025-35; ONS ASHE 2026; O*NET; Frey & Osborne (2017); Eloundou et al. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Pay estimates and the 2029 forecast are model results.');
     $('#foot-repo').textContent = L('Kode dan data di GitHub', 'Code and data on GitHub');
     $('#foot-log').textContent = L('Catatan perubahan', 'Changelog');
-    $('#foot-log').href = 'https://github.com/gregopradana-ship-it/World-Salary-Map/blob/main/' + (LANG === 'en' ? 'CHANGELOG.md' : 'CHANGELOG.id.md');
+    $('#foot-log').href = 'https://github.com/gregopradana-ship-it/World-Salary-Map/blob/main/docs/' + (LANG === 'en' ? 'CHANGELOG.md' : 'CHANGELOG.id.md');
     document.querySelectorAll('#l-lang button').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.v === LANG)); });
   }
 

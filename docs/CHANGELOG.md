@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-16: Separate AI task exposure from employment forecasts](#2026-12-16-separate-ai-task-exposure-from-employment-forecasts)
+- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [`1296862` (2026-12-16): Separate AI task exposure from employment forecasts](#1296862-2026-12-16-separate-ai-task-exposure-from-employment-forecasts)
 - [`053a991` (2026-12-15): Add a 3D globe and collapsible method sections](#053a991-2026-12-15-add-a-3d-globe-and-collapsible-method-sections)
 - [`599c39a` (2026-12-15): Keep numbers and labels inside their boxes](#599c39a-2026-12-15-keep-numbers-and-labels-inside-their-boxes)
 - [`ec09534` (2026-12-15): Add contributing guides and keep English terms in Indonesian text](#ec09534-2026-12-15-add-contributing-guides-and-keep-english-terms-in-indonesian-text)
@@ -19,7 +20,24 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-16: Separate AI task exposure from employment forecasts
+## 2026-12-16: Manage files location
+
+Moved `README.id.md`, `CHANGELOG*.md`, and `CONTRIBUTING*.md` into `docs/`, updating footer changelog links in `index.html` and `assets/js/landing.js` as well as relative documentation links.
+
+### Changed files (8)
+
+- `M` `README.md` — Updated relative links and repository structure
+- `M` `assets/js/landing.js` — Updated asset, script, or document paths to the new locations
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Moved from `CHANGELOG.id.md` to `docs/CHANGELOG.id.md`
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Moved from `CHANGELOG.md` to `docs/CHANGELOG.md`
+- `R` `CONTRIBUTING.id.md` -> `docs/CONTRIBUTING.id.md` — Moved from `CONTRIBUTING.id.md` to `docs/CONTRIBUTING.id.md`
+- `R` `CONTRIBUTING.md` -> `docs/CONTRIBUTING.md` — Moved from `CONTRIBUTING.md` to `docs/CONTRIBUTING.md`
+- `R` `README.id.md` -> `docs/README.id.md` — Moved from `README.id.md` to `docs/README.id.md`
+- `M` `index.html` — Updated asset, script, or document paths to the new locations
+
+---
+
+## `1296862` (2026-12-16): Separate AI task exposure from employment forecasts
 
 Readers can now see which tasks GenAI could perform and whether employment in a local occupation group could fall by 2029. The dashboard shows the limits of these estimates and where pay figures come from.
 

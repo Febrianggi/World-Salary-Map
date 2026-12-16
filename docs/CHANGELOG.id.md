@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-16: Pisahkan paparan tugas terhadap AI dari proyeksi tenaga kerja](#2026-12-16-pisahkan-paparan-tugas-terhadap-ai-dari-proyeksi-tenaga-kerja)
+- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [`1296862` (2026-12-16): Pisahkan paparan tugas terhadap AI dari proyeksi tenaga kerja](#1296862-2026-12-16-pisahkan-paparan-tugas-terhadap-ai-dari-proyeksi-tenaga-kerja)
 - [`053a991` (2026-12-15): Menambah globe 3D dan bagian metode yang bisa dibuka-tutup](#053a991-2026-12-15-menambah-globe-3d-dan-bagian-metode-yang-bisa-dibuka-tutup)
 - [`599c39a` (2026-12-15): Menjaga angka dan label tetap di dalam kotaknya](#599c39a-2026-12-15-menjaga-angka-dan-label-tetap-di-dalam-kotaknya)
 - [`ec09534` (2026-12-15): Menambah panduan kontribusi dan mempertahankan istilah Inggris di teks Indonesia](#ec09534-2026-12-15-menambah-panduan-kontribusi-dan-mempertahankan-istilah-inggris-di-teks-indonesia)
@@ -19,7 +20,24 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-16: Pisahkan paparan tugas terhadap AI dari proyeksi tenaga kerja
+## 2026-12-16: Merapikan lokasi berkas
+
+Memindahkan `README.id.md`, `CHANGELOG*.md`, dan `CONTRIBUTING*.md` ke `docs/`, sekaligus memperbarui tautan catatan perubahan di `index.html` dan `assets/js/landing.js` serta seluruh tautan relatif dokumentasi.
+
+### Berkas berubah (8)
+
+- `M` `README.md` — Memperbarui tautan relatif dan struktur repositori
+- `M` `assets/js/landing.js` — Memperbarui jalur aset/skrip/dokumen ke lokasi baru
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Dipindahkan dari `CHANGELOG.id.md` ke `docs/CHANGELOG.id.md`
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Dipindahkan dari `CHANGELOG.md` ke `docs/CHANGELOG.md`
+- `R` `CONTRIBUTING.id.md` -> `docs/CONTRIBUTING.id.md` — Dipindahkan dari `CONTRIBUTING.id.md` ke `docs/CONTRIBUTING.id.md`
+- `R` `CONTRIBUTING.md` -> `docs/CONTRIBUTING.md` — Dipindahkan dari `CONTRIBUTING.md` ke `docs/CONTRIBUTING.md`
+- `R` `README.id.md` -> `docs/README.id.md` — Dipindahkan dari `README.id.md` ke `docs/README.id.md`
+- `M` `index.html` — Memperbarui jalur aset/skrip/dokumen ke lokasi baru
+
+---
+
+## `1296862` (2026-12-16): Pisahkan paparan tugas terhadap AI dari proyeksi tenaga kerja
 
 Pembaca kini bisa melihat tugas yang berpotensi diambil alih GenAI dan peluang jumlah pekerja dalam kelompok pekerjaan setempat menyusut hingga 2029. Dashboard menjelaskan batas estimasi dan asal angka gaji.
 

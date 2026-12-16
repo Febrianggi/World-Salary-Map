@@ -1,6 +1,6 @@
 # World Salary Map | Pay, AI replacement risk and the employment outlook to 2029
 
-**English** · [Bahasa Indonesia](README.id.md)
+**English** · [Bahasa Indonesia](docs/README.id.md)
 
 Explore 322 occupations across 19 sectors and 163 countries with pay data. Another 19 countries report only a minimum wage. Pick a job to see what it pays, which tasks GenAI could perform and how employment in its broader group might change.
 

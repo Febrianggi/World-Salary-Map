@@ -80,4 +80,4 @@ Before requesting a review, please confirm the following:
 
 ## License
 
-By contributing, you agree that your code is released under the [MIT License](LICENSE). Data you add keeps the licence of its source, which must allow redistribution.
+By contributing, you agree that your code is released under the [MIT License](../LICENSE). Data you add keeps the licence of its source, which must allow redistribution.

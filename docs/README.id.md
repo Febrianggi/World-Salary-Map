@@ -1,6 +1,6 @@
 # World Salary Map | Gaji, risiko penggantian oleh AI, dan prospek pekerjaan hingga 2029
 
-[English](README.md) · **Bahasa Indonesia**
+[English](../README.md) · **Bahasa Indonesia**
 
 Bandingkan 322 profesi dalam 19 sektor di 163 negara dengan data gaji. Ada 19 negara lain yang hanya melaporkan upah minimum. Pilih satu profesi untuk melihat gaji, tugas yang dapat dikerjakan GenAI, dan prospek tenaga kerja kelompoknya.
 
@@ -28,10 +28,10 @@ Filter **Dua sinyal** memilih profesi dengan skor tugas global minimal 50/100 da
 ### Risiko teknis otomatisasi
 
 - **97 dari 319 pekerjaan yang punya padanan (30%) berpeluang terkomputerisasi di atas 70%.** Pekerjaan ini menampung 40,8% dari 122 juta pekerjaan AS dalam katalog ini. Yang tertinggi adalah underwriter asuransi, konsultan pajak, petugas entri data, telemarketer, dan agen kargo (semuanya 99%).
-- **25 dari 97 pekerjaan itu didukung minimal dua bukti terkini** (proyeksi BLS 2025-35 turun, tag "menurun" WEF 2025, atau AI exposure tinggi). Sebagian besar adalah pekerjaan kantor, administrasi, dan penjualan. Daftar lengkapnya ada di [`data/export/automation_risk.csv`](data/export/automation_risk.csv).
+- **25 dari 97 pekerjaan itu didukung minimal dua bukti terkini** (proyeksi BLS 2025-35 turun, tag "menurun" WEF 2025, atau AI exposure tinggi). Sebagian besar adalah pekerjaan kantor, administrasi, dan penjualan. Daftar lengkapnya ada di [`data/export/automation_risk.csv`](../data/export/automation_risk.csv).
 - **20 pekerjaan lolos keempat uji ketahanan AI** (peluang < 30%, LLM exposure < 30%, AI exposure BLS rendah atau sedang, dan proyeksi lapangan kerja AS tidak turun): dokter spesialis bedah, dokter spesialis anestesi, dokter gigi, asisten dokter, perawat vokasi, optometris, radiografer, paramedis, mandor konstruksi, teknisi listrik bangunan, teknisi jaringan listrik, pilot, nakhoda, kepala koki, petugas pemadam kebakaran, pelatih olahraga, instruktur kebugaran, penata rambut, ahli perawatan kulit, dan teknisi elektromedis. Kesamaannya: kerja fisik di tempat yang tidak teratur, keputusan cepat dengan risiko keselamatan, atau sentuhan langsung dengan orang.
 
-![Dashboard World Salary Map dalam bahasa Indonesia: panel kaca, tab rail di kanan, dan peta dunia rata-rata gaji bulanan](docs/screenshot.png)
+![Dashboard World Salary Map dalam bahasa Indonesia: panel kaca, tab rail di kanan, dan peta dunia rata-rata gaji bulanan](screenshot.png)
 
 ## Cara memakai website
 
@@ -97,7 +97,7 @@ Pertanian menggabungkan paparan LLM yang rendah dengan paparan mekanisasi yang t
 | AI | [WEF Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/) | Pekerjaan yang tumbuh dan menurun tercepat, 2025-2030 | Dikutip |
 | Publik | [Pew Research Center (2025)](https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/) | Publik AS (n = 5.410) dan pakar AI (n = 1.013) tentang pekerjaan yang akan berkurang karena AI | Dikutip |
 | Publik | [Ipsos AI Monitor 2026](https://www.ipsos.com/en/ipsos-ai-monitor) | Pekerja di 32 negara (n = 23.532) tentang AI mengganti atau mengubah pekerjaan | Dikutip |
-| Publik | [`data/raw/public_claims_media_id.csv`](data/raw/public_claims_media_id.csv) | 25 judul media daring Indonesia tentang pekerjaan dan AI, beserta kode sikap | Judul dan tautan saja |
+| Publik | [`data/raw/public_claims_media_id.csv`](../data/raw/public_claims_media_id.csv) | 25 judul media daring Indonesia tentang pekerjaan dan AI, beserta kode sikap | Judul dan tautan saja |
 | Peta | [Natural Earth via world-atlas](https://github.com/topojson/world-atlas) dan [IANA tz database](https://www.iana.org/time-zones) (`zone.tab`) | Bentuk negara (1:110m); padanan zona waktu ke negara, untuk menebak negara pengunjung | Domain publik |
 
 ### Ringkasan alur analisis
@@ -114,7 +114,7 @@ Panel mencakup 2009–2025. Dashboard menampilkan proyeksi tenaga kerja 2029 unt
 
 Lima tahun awal uji 2017–2021 menggunakan hasil latih yang sudah berakhir sebelum tiap tahun awal. Jendela tumpang tindih dan revisi data membatasi interpretasi retrospektif. Untuk penurunan jumlah pekerja dua digit, regresi logistik Ridge mencapai AUC 0,649 dan Brier 0,230 pada 11.373 kasus. Boosting mencapai 0,630 dan 0,234. Hasil kelompok utama tersedia terpisah. Target jumlah dan pangsa berbeda. Model kelompok belum mengidentifikasi pengaruh adopsi AI.
 
-Rata-rata galat absolut log jumlah pekerja mencapai 0,1653 untuk Ridge, 0,1656 untuk Bayesian Ridge dan 0,1754 untuk asumsi tetap. Untuk upah setelah koreksi CPI, asumsi tetap (0,1266) mengungguli Ridge (0,1286) dan Bayesian Ridge (0,1299). Karena itu acuan daya beli dianggap tetap. Rentang berasal dari persentil ke-90 galat absolut log terdahulu per jenis seri. Cakupan aktual dapat berbeda. [Diagnostik](data/export/validation.json) · [Kalibrasi](data/export/calibration.csv) · [Periode uji](data/export/rolling_validation.csv)
+Rata-rata galat absolut log jumlah pekerja mencapai 0,1653 untuk Ridge, 0,1656 untuk Bayesian Ridge dan 0,1754 untuk asumsi tetap. Untuk upah setelah koreksi CPI, asumsi tetap (0,1266) mengungguli Ridge (0,1286) dan Bayesian Ridge (0,1299). Karena itu acuan daya beli dianggap tetap. Rentang berasal dari persentil ke-90 galat absolut log terdahulu per jenis seri. Cakupan aktual dapat berbeda. [Diagnostik](../data/export/validation.json) · [Kalibrasi](../data/export/calibration.csv) · [Periode uji](../data/export/rolling_validation.csv)
 
 ## Batasan
 
@@ -201,4 +201,4 @@ python scripts/build_data.py
 python scripts/check_data.py
 ```
 
-[Atribusi dan lisensi data](docs/data-credits.md) · [URL dan hash sumber](data/raw/evidence_sources.json) · [Kualitas data](data/export/data_quality.csv) · [Lisensi kode MIT](LICENSE)
+[Atribusi dan lisensi data](data-credits.md) · [URL dan hash sumber](../data/raw/evidence_sources.json) · [Kualitas data](../data/export/data_quality.csv) · [Lisensi kode MIT](../LICENSE)

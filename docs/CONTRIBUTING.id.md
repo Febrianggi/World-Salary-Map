@@ -80,4 +80,4 @@ Sebelum meminta tinjauan, pastikan hal-hal berikut sudah terpenuhi:
 
 ## Lisensi
 
-Dengan berkontribusi, Anda setuju bahwa kode Anda dirilis di bawah [Lisensi MIT](LICENSE). Data yang Anda tambahkan tetap mengikuti lisensi sumbernya, dan lisensi itu harus mengizinkan penyebaran ulang.
+Dengan berkontribusi, Anda setuju bahwa kode Anda dirilis di bawah [Lisensi MIT](../LICENSE). Data yang Anda tambahkan tetap mengikuti lisensi sumbernya, dan lisensi itu harus mengizinkan penyebaran ulang.
