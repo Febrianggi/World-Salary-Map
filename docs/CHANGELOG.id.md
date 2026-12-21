@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [2026-12-21: Menambahkan Asisten Gaji hybrid dan Cloudflare Worker proxy](#2026-12-21-menambahkan-asisten-gaji-hybrid-dan-cloudflare-worker-proxy)
+- [`9739719` (2026-12-16): Merapikan lokasi berkas](#9739719-2026-12-16-merapikan-lokasi-berkas)
 - [`1296862` (2026-12-16): Pisahkan paparan tugas terhadap AI dari proyeksi tenaga kerja](#1296862-2026-12-16-pisahkan-paparan-tugas-terhadap-ai-dari-proyeksi-tenaga-kerja)
 - [`053a991` (2026-12-15): Menambah globe 3D dan bagian metode yang bisa dibuka-tutup](#053a991-2026-12-15-menambah-globe-3d-dan-bagian-metode-yang-bisa-dibuka-tutup)
 - [`599c39a` (2026-12-15): Menjaga angka dan label tetap di dalam kotaknya](#599c39a-2026-12-15-menjaga-angka-dan-label-tetap-di-dalam-kotaknya)
@@ -20,7 +21,30 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-16: Merapikan lokasi berkas
+## 2026-12-21: Menambahkan Asisten Gaji hybrid dan Cloudflare Worker proxy
+
+Menambahkan asisten data hybrid dwibahasa ("Asisten Gaji" / "Salary Assistant") ke halaman depan dan dashboard, lengkap dengan Cloudflare Worker proxy opsional (Gemini sebagai utama, Groq sebagai cadangan) dan fallback mesin lokal otomatis tanpa internet.
+
+### Ringkasan perubahan
+
+- **Asisten data hybrid (`assets/js/bot.js`):** Tombol peluncur melayang, notifikasi sapaan, panel chat dwibahasa, dan chip contoh pertanyaan bergaya glassmorphism Midnight Cyan (mode terang dan gelap, tidak menutupi rail kanan maupun bilah bawah mobile). Menyusun konteks dinamis langsung dari `window.DASHBOARD_DATA` dan `window.WSM` agar gaji profesi, paparan tugas GenAI, proyeksi 2029, perbandingan negara, dan UMP 2027 Indonesia tetap ringkas, serta berjalan 100% lokal saat `WORKER_URL` kosong.
+- **Cloudflare Worker proxy (`worker/worker.js`, `worker/wrangler.toml`):** Worker dengan pembatasan CORS dan rate limit yang mengizinkan `gregopradana-ship-it.github.io` dan `febrianggi.github.io` (serta localhost) untuk mengakses Gemini (`gemini-3.5-flash-lite` beserta fallback) dan Groq (`llama-3.3-70b-versatile`) tanpa mengekspos API key.
+- **Integrasi halaman dan build standalone (`index.html`, `dashboard/index.html`, `scripts/make_standalone.py`):** Memuat `assets/js/bot.js` di halaman depan dan dashboard, serta memperbarui jumlah tag skrip di `scripts/make_standalone.py` dari 7 menjadi 8.
+
+### Berkas berubah (8)
+
+- `A` `assets/js/bot.js` — Widget Asisten Gaji hybrid AI + fallback lokal dwibahasa
+- `A` `worker/worker.js` — Cloudflare Worker proxy (Gemini utama, Groq cadangan)
+- `A` `worker/wrangler.toml` — Konfigurasi deploy Wrangler untuk `world-salary-bot`
+- `M` `dashboard/index.html` — Memuat `../assets/js/bot.js`
+- `M` `docs/CHANGELOG.id.md` — Mengisi hash `9739719` dan mencatat perubahan ini
+- `M` `docs/CHANGELOG.md` — Mengisi hash `9739719` dan mencatat perubahan ini dalam bahasa Inggris
+- `M` `index.html` — Memuat `assets/js/bot.js` di halaman depan
+- `M` `scripts/make_standalone.py` — Memperbarui jumlah `<script src>` dari 7 menjadi 8 untuk build HTML mandiri
+
+---
+
+## `9739719` (2026-12-16): Merapikan lokasi berkas
 
 Memindahkan `README.id.md`, `CHANGELOG*.md`, dan `CONTRIBUTING*.md` ke `docs/`, sekaligus memperbarui tautan catatan perubahan di `index.html` dan `assets/js/landing.js` serta seluruh tautan relatif dokumentasi.
 

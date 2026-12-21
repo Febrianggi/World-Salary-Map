@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [2026-12-21: Add hybrid Salary Assistant and Cloudflare Worker proxy](#2026-12-21-add-hybrid-salary-assistant-and-cloudflare-worker-proxy)
+- [`9739719` (2026-12-16): Manage files location](#9739719-2026-12-16-manage-files-location)
 - [`1296862` (2026-12-16): Separate AI task exposure from employment forecasts](#1296862-2026-12-16-separate-ai-task-exposure-from-employment-forecasts)
 - [`053a991` (2026-12-15): Add a 3D globe and collapsible method sections](#053a991-2026-12-15-add-a-3d-globe-and-collapsible-method-sections)
 - [`599c39a` (2026-12-15): Keep numbers and labels inside their boxes](#599c39a-2026-12-15-keep-numbers-and-labels-inside-their-boxes)
@@ -20,7 +21,30 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-16: Manage files location
+## 2026-12-21: Add hybrid Salary Assistant and Cloudflare Worker proxy
+
+Added a bilingual hybrid data assistant ("Salary Assistant" / "Asisten Gaji") to both the home page and the dashboard, backed by an optional Cloudflare Worker proxy (Gemini primary with Groq failover) and an automatic offline local fallback engine.
+
+### What changed
+
+- **Hybrid data assistant (`assets/js/bot.js`):** Floating launcher, greeting nudge, bilingual chat dialog, and suggestion chips styled in the Midnight Cyan glassmorphism theme (light and dark modes, positioned clear of the right rail and mobile bottom bar). Builds dynamic context directly from `window.DASHBOARD_DATA` and `window.WSM` so occupation pay, GenAI task exposure, 2029 outlooks, country comparisons, and Indonesia 2027 UMP stay within the Worker context limit, and runs 100% locally when `WORKER_URL` is empty.
+- **Cloudflare Worker proxy (`worker/worker.js`, `worker/wrangler.toml`):** CORS-restricted, rate-limited Worker allowing both `gregopradana-ship-it.github.io` and `febrianggi.github.io` (plus localhost) to query Gemini (`gemini-3.5-flash-lite` with fallbacks) and Groq (`llama-3.3-70b-versatile`) without exposing API keys.
+- **Page integration and standalone build (`index.html`, `dashboard/index.html`, `scripts/make_standalone.py`):** Loaded `assets/js/bot.js` on the home page and dashboard, and updated the expected inline script count in `scripts/make_standalone.py` from 7 to 8.
+
+### Changed files (8)
+
+- `A` `assets/js/bot.js` — Bilingual hybrid AI + local fallback Salary Assistant widget
+- `A` `worker/worker.js` — Cloudflare Worker proxy (Gemini primary, Groq failover)
+- `A` `worker/wrangler.toml` — Wrangler deployment config for `world-salary-bot`
+- `M` `dashboard/index.html` — Load `../assets/js/bot.js`
+- `M` `docs/CHANGELOG.id.md` — Backfill `9739719` and record this change in Indonesian
+- `M` `docs/CHANGELOG.md` — Backfill `9739719` and record this change
+- `M` `index.html` — Load `assets/js/bot.js` on the home page
+- `M` `scripts/make_standalone.py` — Update expected `<script src>` count from 7 to 8 for standalone HTML build
+
+---
+
+## `9739719` (2026-12-16): Manage files location
 
 Moved `README.id.md`, `CHANGELOG*.md`, and `CONTRIBUTING*.md` into `docs/`, updating footer changelog links in `index.html` and `assets/js/landing.js` as well as relative documentation links.
 

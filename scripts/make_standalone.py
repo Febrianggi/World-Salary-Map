@@ -48,8 +48,8 @@ def main():
         return "<script>/* " + src + " */\n" + safe_js(read(src)) + "\n</script>"
 
     html, n_js = re.subn(r'<script src="([^"]+)"></script>', inline, html)
-    if n_js != 7:
-        sys.exit("Diharapkan 7 tag <script src>, ditemukan %d" % n_js)
+    if n_js != 8:
+        sys.exit("Diharapkan 8 tag <script src>, ditemukan %d" % n_js)
 
     # Preserve downloads when the dashboard travels without its sibling directories.
     files = list((ROOT/'data/export').glob('*.*'))
