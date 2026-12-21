@@ -8,7 +8,9 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-21: Menambahkan Asisten Gaji hybrid dan Cloudflare Worker proxy](#2026-12-21-menambahkan-asisten-gaji-hybrid-dan-cloudflare-worker-proxy)
+- [2026-12-21: Memperbaiki nama field UMP dan gaji AS pada pembentuk konteks Asisten Gaji](#2026-12-21-memperbaiki-nama-field-ump-dan-gaji-as-pada-pembentuk-konteks-asisten-gaji)
+- [`3dddb8e` (2026-12-21): Menghubungkan URL Cloudflare Worker pada asisten](#3dddb8e-2026-12-21-menghubungkan-url-cloudflare-worker-pada-asisten)
+- [`79c1111` (2026-12-21): Menambahkan Asisten Gaji hybrid dan Cloudflare Worker proxy](#79c1111-2026-12-21-menambahkan-asisten-gaji-hybrid-dan-cloudflare-worker-proxy)
 - [`9739719` (2026-12-16): Merapikan lokasi berkas](#9739719-2026-12-16-merapikan-lokasi-berkas)
 - [`1296862` (2026-12-16): Pisahkan paparan tugas terhadap AI dari proyeksi tenaga kerja](#1296862-2026-12-16-pisahkan-paparan-tugas-terhadap-ai-dari-proyeksi-tenaga-kerja)
 - [`053a991` (2026-12-15): Menambah globe 3D dan bagian metode yang bisa dibuka-tutup](#053a991-2026-12-15-menambah-globe-3d-dan-bagian-metode-yang-bisa-dibuka-tutup)
@@ -21,7 +23,29 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-21: Menambahkan Asisten Gaji hybrid dan Cloudflare Worker proxy
+## 2026-12-21: Memperbaiki nama field UMP dan gaji AS pada pembentuk konteks Asisten Gaji
+
+Memperbaiki ketidakcocokan nama properti di `assets/js/bot.js` di mana entri `D.indonesia.ump` dibaca sebagai `.p`/`.v` alih-alih `.prov`/`.ump` (yang menyebabkan `buildContext` melempar galat dan jatuh ke mode lokal sebelum menghubungi Cloudflare Worker) serta membaca `o.us.mean / 12` untuk rata-rata gaji bulanan AS.
+
+### Berkas berubah (3)
+
+- `M` `assets/js/bot.js` — Membaca `prov`/`ump` dari `D.indonesia.ump` dan `o.us.mean / 12` untuk gaji bulanan AS
+- `M` `docs/CHANGELOG.id.md` — Mengisi hash `79c1111` dan `3dddb8e` serta mencatat perbaikan ini
+- `M` `docs/CHANGELOG.md` — Mengisi hash `79c1111` dan `3dddb8e` serta mencatat perbaikan ini dalam bahasa Inggris
+
+---
+
+## `3dddb8e` (2026-12-21): Menghubungkan URL Cloudflare Worker pada asisten
+
+Menghubungkan `assets/js/bot.js` ke endpoint Cloudflare Worker yang sudah di-deploy (`WORKER_URL`).
+
+### Berkas berubah (1)
+
+- `M` `assets/js/bot.js` — Mengisi `WORKER_URL` ke Cloudflare Worker `world-salary-bot`
+
+---
+
+## `79c1111` (2026-12-21): Menambahkan Asisten Gaji hybrid dan Cloudflare Worker proxy
 
 Menambahkan asisten data hybrid dwibahasa ("Asisten Gaji" / "Salary Assistant") ke halaman depan dan dashboard, lengkap dengan Cloudflare Worker proxy opsional (Gemini sebagai utama, Groq sebagai cadangan) dan fallback mesin lokal otomatis tanpa internet.
 

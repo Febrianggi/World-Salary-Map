@@ -305,13 +305,13 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
     const topGenAI = [...D.occupations].sort((a, b) => b.genAI.score - a.genAI.score).slice(0, 8);
     const resilient = D.occupations.filter((o) => o.aiClass === "resilient").slice(0, 10);
     const ump = D.indonesia && D.indonesia.ump ? D.indonesia.ump : [];
-    const umpSorted = [...ump].sort((a, b) => b.v - a.v);
+    const umpSorted = [...ump].sort((a, b) => b.ump - a.ump);
 
     const lines = [
-      `Dataset: World Salary Map (${D.meta.nCountries} countries, ${D.meta.nOccupations} occupations; 50 jobs have GenAI task exposure >= 50/100).`,
+      `Dataset: World Salary Map (${D.meta.nCountries} countries with pay data, ${D.meta.nOccupations} occupations; 50 jobs have GenAI task exposure >= 50/100).`,
       `Top GenAI exposure (0-100): ` + topGenAI.map((o) => `${o.en}/${o.name} ${Math.round(o.genAI.score * 100)}`).join("; "),
       `AI-resilient examples: ` + resilient.map((o) => `${o.en}/${o.name}`).join(", "),
-      umpSorted.length ? `Indonesia UMP ${D.indonesia.umpYear}: highest ${umpSorted[0].p} Rp ${umpSorted[0].v.toLocaleString("en-US")}, lowest ${umpSorted[umpSorted.length - 1].p} Rp ${umpSorted[umpSorted.length - 1].v.toLocaleString("en-US")}.` : "",
+      umpSorted.length ? `Indonesia UMP ${D.indonesia.umpYear}: highest ${umpSorted[0].prov} Rp ${Number(umpSorted[0].ump).toLocaleString("en-US")}, lowest ${umpSorted[umpSorted.length - 1].prov} Rp ${Number(umpSorted[umpSorted.length - 1].ump).toLocaleString("en-US")}.` : "",
       "Matched/Selected Countries:"
     ];
 
@@ -364,11 +364,11 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 
     // 2. Indonesia UMP 2027
     if (/\bump\b|\bumr\b|upah minimum/.test(low) && D.indonesia && D.indonesia.ump) {
-      const sorted = [...D.indonesia.ump].sort((a, b) => b.v - a.v);
+      const sorted = [...D.indonesia.ump].sort((a, b) => b.ump - a.ump);
       const hi = sorted[0], lo = sorted[sorted.length - 1];
       return lang === "id"
-        ? `UMP ${D.indonesia.umpYear} Indonesia (38 provinsi): tertinggi ${hi.p} Rp ${nf(hi.v, 0, lang)}/bulan dan terendah ${lo.p} Rp ${nf(lo.v, 0, lang)}/bulan. Rata-rata upah nasional BPS (Agustus 2026): Rp 3.420.000/bulan.`
-        : `Indonesia ${D.indonesia.umpYear} provincial minimum wages (38 provinces): highest is ${hi.p} at IDR ${nf(hi.v, 0, lang)}/month and lowest is ${lo.p} at IDR ${nf(lo.v, 0, lang)}/month.`;
+        ? `UMP ${D.indonesia.umpYear} Indonesia (38 provinsi): tertinggi ${hi.prov} Rp ${nf(hi.ump, 0, lang)}/bulan dan terendah ${lo.prov} Rp ${nf(lo.ump, 0, lang)}/bulan. Rata-rata upah nasional BPS (Agustus 2026): Rp 3.420.000/bulan.`
+        : `Indonesia ${D.indonesia.umpYear} provincial minimum wages (38 provinces): highest is ${hi.prov} at IDR ${nf(hi.ump, 0, lang)}/month and lowest is ${lo.prov} at IDR ${nf(lo.ump, 0, lang)}/month.`;
     }
 
     // 3. Compare two countries
@@ -406,9 +406,10 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
     if (js.length === 1) {
       const o = js[0];
       const gen = Math.round(o.genAI.score * 100);
+      const usMo = o.us && o.us.mean != null ? o.us.mean / 12 : null;
       return lang === "id"
-        ? `${jName(o, lang)} (ISCO ${o.isco}): skor paparan tugas GenAI ${gen}/100${o.fo != null ? `, probabilitas komputerisasi Frey & Osborne ${Math.round(o.fo * 100)}%` : ""}${o.us ? `, rata-rata AS ${fmtUSD(o.us.m, lang)}/bulan` : ""}. Sebutkan negara untuk melihat estimasi gajinya di negara tersebut.`
-        : `${jName(o, lang)} (ISCO ${o.isco}): GenAI task exposure ${gen}/100${o.fo != null ? `, Frey & Osborne computerisation probability ${Math.round(o.fo * 100)}%` : ""}${o.us ? `, US mean ${fmtUSD(o.us.m, lang)}/month` : ""}. Add a country name to see its local pay estimate.`;
+        ? `${jName(o, lang)} (ISCO ${o.isco}): skor paparan tugas GenAI ${gen}/100${o.fo != null ? `, probabilitas komputerisasi Frey & Osborne ${Math.round(o.fo * 100)}%` : ""}${usMo != null ? `, rata-rata AS ${fmtUSD(usMo, lang)}/bulan` : ""}. Sebutkan negara untuk melihat estimasi gajinya di negara tersebut.`
+        : `${jName(o, lang)} (ISCO ${o.isco}): GenAI task exposure ${gen}/100${o.fo != null ? `, Frey & Osborne computerisation probability ${Math.round(o.fo * 100)}%` : ""}${usMo != null ? `, US mean ${fmtUSD(usMo, lang)}/month` : ""}. Add a country name to see its local pay estimate.`;
     }
 
     // 8. Method / 2029 forecast

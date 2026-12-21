@@ -8,7 +8,9 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-21: Add hybrid Salary Assistant and Cloudflare Worker proxy](#2026-12-21-add-hybrid-salary-assistant-and-cloudflare-worker-proxy)
+- [2026-12-21: Fix UMP and US pay field names in Salary Assistant context builder](#2026-12-21-fix-ump-and-us-pay-field-names-in-salary-assistant-context-builder)
+- [`3dddb8e` (2026-12-21): Configure Cloudflare Worker URL for assistant](#3dddb8e-2026-12-21-configure-cloudflare-worker-url-for-assistant)
+- [`79c1111` (2026-12-21): Add hybrid Salary Assistant and Cloudflare Worker proxy](#79c1111-2026-12-21-add-hybrid-salary-assistant-and-cloudflare-worker-proxy)
 - [`9739719` (2026-12-16): Manage files location](#9739719-2026-12-16-manage-files-location)
 - [`1296862` (2026-12-16): Separate AI task exposure from employment forecasts](#1296862-2026-12-16-separate-ai-task-exposure-from-employment-forecasts)
 - [`053a991` (2026-12-15): Add a 3D globe and collapsible method sections](#053a991-2026-12-15-add-a-3d-globe-and-collapsible-method-sections)
@@ -21,7 +23,29 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-21: Add hybrid Salary Assistant and Cloudflare Worker proxy
+## 2026-12-21: Fix UMP and US pay field names in Salary Assistant context builder
+
+Fixed a property-name mismatch in `assets/js/bot.js` where `D.indonesia.ump` entries were read with `.p`/`.v` instead of `.prov`/`.ump` (causing `buildContext` to throw and fall back to local mode before reaching the Cloudflare Worker) and `o.us.m` was read instead of `o.us.mean / 12`.
+
+### Changed files (3)
+
+- `M` `assets/js/bot.js` — Read `prov`/`ump` from `D.indonesia.ump` and `o.us.mean / 12` for monthly US pay
+- `M` `docs/CHANGELOG.id.md` — Backfill `79c1111` and `3dddb8e` and record this fix in Indonesian
+- `M` `docs/CHANGELOG.md` — Backfill `79c1111` and `3dddb8e` and record this fix
+
+---
+
+## `3dddb8e` (2026-12-21): Configure Cloudflare Worker URL for assistant
+
+Connected `assets/js/bot.js` to the deployed Cloudflare Worker endpoint (`WORKER_URL`).
+
+### Changed files (1)
+
+- `M` `assets/js/bot.js` — Set `WORKER_URL` to the deployed `world-salary-bot` Cloudflare Worker
+
+---
+
+## `79c1111` (2026-12-21): Add hybrid Salary Assistant and Cloudflare Worker proxy
 
 Added a bilingual hybrid data assistant ("Salary Assistant" / "Asisten Gaji") to both the home page and the dashboard, backed by an optional Cloudflare Worker proxy (Gemini primary with Groq failover) and an automatic offline local fallback engine.
 
