@@ -9,7 +9,7 @@
 */
 // Paste your deployed Cloudflare Worker URL here (e.g. "https://world-salary-bot.yourname.workers.dev").
 // Leave empty ("") to stay 100% local.
-const WORKER_URL = "";
+const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.dev/";
 
 (function () {
   "use strict";
