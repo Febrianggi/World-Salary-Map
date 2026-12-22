@@ -2,7 +2,7 @@
 
 **English** · [Bahasa Indonesia](docs/README.id.md)
 
-Explore 322 occupations across 19 sectors and 163 countries with pay data. Another 19 countries report only a minimum wage. Pick a job to see what it pays, which tasks GenAI could perform and how employment in its broader group might change.
+Explore 322 occupations across 19 sectors and 168 countries with pay data. The catalogue covers all 193 UN members and eight other areas: 20 countries report only a minimum wage and 13 report neither, and each of those pages says why. Pick a job to see what it pays, which tasks GenAI could perform and how employment in its broader group might change.
 
 - **Website (ID/EN):** https://gregopradana-ship-it.github.io/World-Salary-Map/
 - **Dashboard:** https://gregopradana-ship-it.github.io/World-Salary-Map/dashboard/
@@ -15,14 +15,16 @@ In Canada, 6.3% of businesses using AI reported lower staffing and 89.4% reporte
 
 **How to interpret the 2029 screen**
 
-The **Both signals** filter pairs a global task score of at least 50/100 with a modelled probability of at least 50% that the local group will employ fewer people by 2029. These editorial cutoffs have no causal interpretation. In Indonesia, holding task exposure fixed and moving the decline cutoff from 40% to 50% to 60% gives 4, 0 and 0 matching occupations. Zero matches cannot establish that jobs are safe.
+The **Both signals** filter pairs a global task score of at least 50/100 with a modelled probability of at least 50% that the local group will employ fewer people by 2029. These editorial cutoffs have no causal interpretation. In Indonesia, holding task exposure fixed and moving the decline cutoff from 40% to 50% to 60% gives 4, 1 and 0 matching occupations. Zero matches cannot establish that jobs are safe.
+
+Every country has a 2029 outlook, from one of two sources. **This country's history** marks the 92 countries with a recent survey series of their own. **Regional reference** marks the other 109, where the figures describe the same occupation group in countries with a similar region, income and unemployment rate. The both-signals filter uses country histories only.
 
 ### Pay
 
-- Across the 153 countries with data from 2015 onward, the median of each country's **average monthly pay of employees is US$ 638**.
-- Continental medians run from **US$ 206 in Africa** to **US$ 2,629 in Europe**, almost 13 times apart. North and Central America sit at US$ 896, Oceania at US$ 731, South America at US$ 563 and Asia at US$ 501.
-- Medical specialists top the cross-country median estimates: cardiologists (US$ 3,294 a month), radiologists (US$ 3,016) and surgeons (US$ 2,986). Bakers (US$ 338), laundry workers (US$ 339) and housekeeping cleaners (US$ 354) are at the bottom.
-- The median **unadjusted gender pay gap** across countries is **16.7%**.
+- Across the 156 countries with data from 2015 onward, the median of each country's **average monthly pay of employees is US$ 643**.
+- Continental medians run from **US$ 206 in Africa** to **US$ 2,624 in Europe**, almost 13 times apart. North and Central America sit at US$ 896, Oceania at US$ 731, South America at US$ 563 and Asia at US$ 534.
+- Medical specialists top the cross-country median estimates: cardiologists (US$ 3,302 a month), radiologists (US$ 3,024) and surgeons (US$ 2,993). Bakers (US$ 339), laundry workers (US$ 340) and housekeeping cleaners (US$ 354) are at the bottom.
+- The median **unadjusted gender pay gap** across countries is **16.8%**.
 - **Indonesia:** employees earned Rp 2.86 million a month on average in 2024 (ILO, from the national labour force survey); men Rp 3.09 million, women Rp 2.42 million, a 21.7% gap. Statistics Indonesia (BPS) reports Rp 3.42 million for August 2026. The **2027 provincial minimum wages** range from Rp 2,602,441 (Nusa Tenggara Timur) to Rp 6,136,941 (DKI Jakarta), and in 26 of the 38 provinces the 2027 minimum is higher than the August 2026 national average wage.
 
 ### Technical risk of automation
@@ -86,6 +88,7 @@ Agriculture combines low LLM exposure with high exposure to machinery. The secto
 | Pay | [BLS OEWS, May 2025](https://www.bls.gov/oes/) | Mean, median, percentiles and employment per occupation in the US | Public domain |
 | Pay | [ONS ASHE 2026 provisional, Table 14.7a](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14) | Annual pay of full-time employees per occupation (SOC 2020) in the UK | Open Government Licence v3.0 |
 | Pay | [BPS, Sakernas](https://www.bps.go.id/) and [2027 provincial minimum wages](https://katadata.co.id/berita/industri/6b18ec5e7995c/dki-jakarta-pimpin-ump-2027-ini-daftar-upah-minimum-di-38-provinsi) | Indonesia's average wage (Aug 2025, May 2026, Aug 2026); governor decrees for 38 provinces, compiled by Katadata (9 Dec 2026) | Cited |
+| Pay | [DGBAS via Central Bank of Taiwan (2025)](https://www.cbc.gov.tw/dl-225835-da0bec44ff0f495693da7a6a72a3849e.html) and [Belstat (2025)](https://www.belstat.gov.by/upload/iblock/2d2/iotagk0izrm0ml29ar75z7rf8seyrgv1.pdf) | National average pay in Taiwan and Belarus | Cited |
 | History | [BLS OEWS 2021](https://www.bls.gov/oes/) | Headcount comparison | Public domain |
 | Panel | [ILOSTAT](https://ilostat.ilo.org/data/bulk/) and [World Bank](https://databank.worldbank.org/source/world-development-indicators) | ISCO-08 pay and employment, CPI, GDP per capita PPP and unemployment | CC BY 4.0 |
 | Pay | [Eurostat SES 2022](https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_21/default/table) | Gross monthly EUR, 10+ employees, sectors B–S excluding O | Eurostat |
@@ -102,19 +105,34 @@ Agriculture combines low LLM exposure with high exposure to machinery. The secto
 
 ### Pipeline summary
 
-The 52,486 country–occupation pairs include 321 BLS means and 273 reported UK means. Five other UK means use a major-group mean-to-median ratio. UK full-time ASHE 2026 provisional values use the 2025 exchange rate. The remaining 51,887 values use group pay × geometric mean of available US/UK relative pay factors × a sector adjustment (square root, bounded to 0.75–1.35). The country export distinguishes survey, reference and exchange years. Sector ratios default to one when unavailable.
+The 54,096 country–occupation pairs include 321 BLS means and 273 reported UK means. Five other UK means use a major-group mean-to-median ratio. UK full-time ASHE 2026 provisional values use the 2025 exchange rate. The remaining 53,497 values use group pay × geometric mean of available US/UK relative pay factors × a sector adjustment (square root, bounded to 0.75–1.35). The country export distinguishes survey, reference and exchange years. Sector ratios default to one when unavailable.
 
-Group pay is scaled only for national growth between −20% and +30% per year. A Ridge model estimates missing log group-to-national ratios from region and a quadratic in log national pay. Withholding each country's groups in turn gave median absolute percentage errors of 29.57% for national means, 12.18% for regional medians, 12.08% for ten neighbours, 11.77% for Ridge and 11.86% for chained Bayesian regression (1,335 values). Ridge's 90th percentile error was 39.23%. This test covers groups only. Accuracy of individual profession estimates outside the reference surveys remains unknown.
+Group pay is scaled only for national growth between −20% and +30% per year. A Ridge model estimates missing log group-to-national ratios from region and a quadratic in log national pay. Withholding each country's groups in turn gave median absolute percentage errors of 29.8% for national means, 12.2% for regional medians, 12.0% for ten neighbours, 11.5% for Ridge and 11.7% for chained Bayesian regression (1,326 values). Ridge's 90th percentile error was 38.9%.
+
+A job's position within its group is tested by predicting UK pay from the US factor and the reverse, for the 277 occupations found in both. The median error is 12.9% from the US to the UK and 12.4% the other way, against 16.0% without the job factor; the 90th percentiles are 39.3% and 31.2%. Errors in other countries cannot be measured and may be larger.
+
+Annual pay must fall between 0.1 and 10 times GDP per capita (PPP). Two ILOSTAT records fail this check and are left out: Madagascar at 0.1 dollars a month and Liberia at 23 times GDP per capita. ILOSTAT series for Palestine, Sierra Leone, Zimbabwe and the United Arab Emirates, and national statistics for Taiwan and Belarus, fill gaps in the main extract ([`pay_additions.csv`](data/raw/pay_additions.csv)).
 
 Global exposure uses the published mean for each four-digit ISCO code times 100. Country averages weight covered groups by ILO employment and use US catalogue weights within groups. Below 50% coverage the average is withheld. AI exposure never enters the historical employment model.
 
 ### Model performance
 
-The country panels cover 2009–2025. The 2029 dashboard covers 2,227 two-digit and 783 major-group employment projections in 89 countries, plus 597 real pay baselines in 67. The downloadable panel includes 79 more employment projections for Iran, the United Arab Emirates and Zimbabwe, outside the pay catalogue. Missing histories remain blank. Four- and five-year models use consecutive unflagged records from the same survey. Exclude XA series, groups with fewer than 5,000 workers or under 0.5% share at the employment origin. Features include previous growth, group size relative to the total, horizon, lagged macro indicators, region and occupation group. Missing macro controls and scaling use training data only.
+The country panels cover 2009–2025. Forecasts from a country's own history need consecutive unflagged records from one survey, a base year of 2024 or 2025, at least 5,000 workers and 0.5% of employment in the group: 2,279 two-digit and 810 major-group series in 92 countries, plus 597 real pay baselines in 67. Features include previous growth, group size relative to the total, horizon, lagged macro indicators, region and occupation group. The regional reference drops everything that needs a local history and covers the other 109 countries. Missing macro controls and scaling use training data only.
 
-Five rolling origins from 2017 through 2021 keep training outcomes strictly before each origin. Overlapping windows and revisions mean these results are retrospective. For two-digit employment declines, Ridge logistic regression achieved AUC 0.649 and Brier 0.230 on 11,373 cases. Boosting scored 0.630 and 0.234. Major-group results are reported separately. Headcount and share have distinct targets. Group models cannot identify the effect of AI adoption.
+Ridge estimates the log change in employment and logistic regression the chance that it is negative. The logistic chance is read as a second estimate of the change, and the two are averaged with equal weights (Bates & Granger 1969). Errors on held-out countries give the shape and a row-specific spread. The expected change and the chance of a decline come from this one distribution, so they cannot contradict each other. Shares follow the same steps.
 
-Mean absolute log error for employment was 0.1653 for Ridge, 0.1656 for Bayesian Ridge and 0.1754 with no change. For CPI-deflated pay, no change (0.1266) beat Ridge (0.1286) and Bayesian Ridge (0.1299). Real pay therefore uses a flat purchasing-power baseline. Bands use the 90th percentile of earlier absolute log errors, pooled by series. Actual coverage can vary. [Diagnostics](data/export/validation.json) · [Calibration](data/export/calibration.csv) · [Rolling splits](data/export/rolling_validation.csv)
+Five rolling origins from 2017 through 2021 keep training outcomes strictly before each origin. Overlapping windows and revisions mean these results are retrospective. The regional reference is tested on countries it has never seen. Group models cannot identify the effect of AI adoption.
+
+| Test, 2017–2021 origins | Cases | AUC | Brier (base rate) | Error against no change |
+|---|---:|---:|---:|---:|
+| Country history, two-digit groups | 11,373 | 0.643 | 0.229 (0.244) | −6.2% (−8.9% to −4.1%) |
+| Country history, major groups | 4,237 | 0.651 | 0.220 (0.240) | −9.0% (−12.1% to −5.6%) |
+| Regional reference, two-digit groups | 11,373 | 0.625 | 0.232 (0.245) | −5.7% (−8.3% to −3.7%) |
+| Real pay | 2,676 | – | – | −0.8% (−10.9% to +9.1%) |
+
+The ranges come from resampling whole countries. The gains are real but modest, and a country's own history adds little to what region, income and occupation group already say.
+
+For CPI-deflated pay no model clearly beats an unchanged level, so real pay uses a flat purchasing-power baseline. Error ranges set from training data alone contained 86.4% of outcomes against a 90% target, so the published ranges are widened until they contain 90% of the test cases. Chances above 80% are rare (8 test cases) and were usually wrong. [Diagnostics](data/export/validation.json) · [Calibration](data/export/calibration.csv) · [Rolling splits](data/export/rolling_validation.csv)
 
 ## Limitations
 
@@ -124,6 +142,7 @@ Years, worker coverage and gross/net reporting vary. Seven legacy ISCO-88 breakd
 - Occupation-level measures tend to overstate risk because tasks vary within an occupation (Arntz et al. 2017).
 - LLM exposure can mean help rather than replacement. A high value marks the tasks that change most.
 - The SOC 2018 to Frey & Osborne crosswalk sometimes uses combined codes; for example all medical specialists share one "Physicians and Surgeons" value. Three jobs (nursing assistant, solar PV installer, wind turbine technician) have no match, so no probability is shown for them.
+- The regional reference describes a group in similar countries. It cannot see a local boom, war or policy change.
 - Guessing the country from the time zone fails for time zones shared by several countries and for travellers; the country can always be changed by hand.
 - Public views come from a US survey (Pew) and a 32-country online panel (Ipsos; the Indonesian sample is more urban and educated). The media corpus has only 25 headlines collected through a search engine and does not represent all public opinion.
 
@@ -146,6 +165,7 @@ Years, worker coverage and gross/net reporting vary. Seven legacy ISCO-88 breakd
 | Dotted fill | A dot pattern on chart bars that marks a model estimate; a solid bar means official data. |
 | Logistic regression | A model that turns a weighted sum of features into a probability between 0 and 1. |
 | Ridge | A penalty that shrinks coefficients towards zero so the model does not overfit correlated features. |
+| Regional reference | A 2029 outlook for a country without a usable survey history, taken from the same occupation group in similar countries. |
 | Gradient boosting | Many small decision trees added one after another; used here as a comparison model. |
 | Cross-validation | Training on part of the data and testing on the part left out, repeated several times. |
 | Brier score | The mean squared error of the probabilities; lower is better. |
@@ -171,6 +191,7 @@ Years, worker coverage and gross/net reporting vary. Seven legacy ISCO-88 breakd
 9. Hoerl, A. E., & Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. *Technometrics, 12*(1), 55-67. https://doi.org/10.1080/00401706.1970.10488634
 10. Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. *Annals of Statistics, 29*(5), 1189-1232. https://doi.org/10.1214/aos/1013203451
 11. Gmyrek et al. (2025). *Generative AI and Jobs*. ILO Working Paper 140. https://doi.org/10.54394/HETP0387
+12. Bates, J. M., & Granger, C. W. J. (1969). The combination of forecasts. *Operational Research Quarterly, 20*(4), 451-468. https://doi.org/10.1057/jors.1969.103
 
 ## How to reproduce and run locally
 

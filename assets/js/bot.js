@@ -34,7 +34,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
       close: "Tutup",
       nudge: "Halo, saya Asisten Gaji World Salary Map. Tanya gaji profesi di suatu negara, paparan GenAI, UMP Indonesia, atau proyeksi 2029.",
       nudgeClose: "Tutup notifikasi",
-      intro: "Tanyakan gaji 322 profesi di 163 negara, paparan tugas GenAI, perbandingan negara, UMP 2027 Indonesia, atau proyeksi tenaga kerja 2029.",
+      intro: `Tanyakan gaji ${D.meta.nOccupations} profesi di ${D.meta.nCountries} negara, paparan tugas GenAI, perbandingan negara, UMP 2027 Indonesia, atau proyeksi tenaga kerja 2029.`,
       label: "Pertanyaan Anda",
       placeholder: "Contoh: Gaji kasir di Indonesia? atau pekerjaan paling terpapar AI",
       send: "Kirim",
@@ -59,7 +59,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
       close: "Close",
       nudge: "Hi, I'm the World Salary Map assistant. Ask about occupation pay by country, GenAI task exposure, Indonesia UMP 2027, or 2029 outlooks.",
       nudgeClose: "Dismiss notification",
-      intro: "Ask about pay for 322 occupations across 163 countries, GenAI task exposure, country comparisons, Indonesia 2027 UMP, or 2029 employment outlooks.",
+      intro: `Ask about pay for ${D.meta.nOccupations} occupations across ${D.meta.nCountries} countries, GenAI task exposure, country comparisons, Indonesia 2027 UMP, or 2029 employment outlooks.`,
       label: "Your question",
       placeholder: "Example: Cashier pay in Indonesia? or jobs most exposed to GenAI",
       send: "Send",
@@ -258,13 +258,8 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
         add(c);
       }
     }
-    const tokens = norm(q).split(" ");
-    for (const tok of tokens) {
-      if (tok.length === 3) {
-        const up = tok.toUpperCase();
-        if (byIso.has(up)) add(byIso.get(up));
-      }
-    }
+    // ISO codes count only in capitals: "and", "are" and "per" are also Andorra, the UAE and Peru.
+    for (const code of String(q).match(/\b[A-Z]{3}\b/g) || []) add(byIso.get(code));
     return hits;
   }
 
@@ -332,7 +327,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
           if (!c) return "";
           const e = W.estUSD(D, c, o);
           const ol = W.outlook(c, o);
-          return `${c.iso3}: ${e ? "US$" + Math.round(e.v) + "/mo (" + e.kind + ")" : "N/A"}${ol ? `, 2029_decline_prob=${Math.round(ol.decline * 100)}%` : ""}`;
+          return `${c.iso3}: ${e ? "US$" + Math.round(e.v) + "/mo (" + e.kind + ")" : "N/A"}${ol ? `, 2029_decline_prob=${Math.round(ol.decline * 100)}%${ol.regional ? " (regional reference, no local history)" : ""}` : ""}`;
         }).filter(Boolean).join(" | ");
         lines.push(`- ${o.en} / ${o.name} (ISCO ${o.isco}): GenAI=${Math.round(o.genAI.score * 100)}/100, FO=${o.fo != null ? Math.round(o.fo * 100) + "%" : "N/A"}, LLM=${o.llm != null ? Math.round(o.llm * 100) + "%" : "N/A"}, class=${o.aiClass || "other"} | ${payParts}`);
       }
@@ -359,8 +354,8 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
       const localStr = e && c.fx && c.cur && c.cur !== "USD" ? ` (~${c.cur} ${nf(e.v * c.fx, 0, lang)})` : "";
       const olStr = ol
         ? (lang === "id"
-          ? ` Peluang kelompok pekerjaan (ISCO ${ol.code}) menyusut hingga 2029: ${nf(ol.decline * 100, 1, lang)}%.`
-          : ` 2029 contraction probability for occupation group ISCO ${ol.code}: ${nf(ol.decline * 100, 1, lang)}%.`)
+          ? ` Peluang kelompok pekerjaan (ISCO ${ol.code}) menyusut hingga 2029: ${nf(ol.decline * 100, 1, lang)}%${ol.regional ? " (acuan kawasan)" : ""}.`
+          : ` 2029 contraction probability for occupation group ISCO ${ol.code}: ${nf(ol.decline * 100, 1, lang)}%${ol.regional ? " (regional reference)" : ""}.`)
         : "";
       return lang === "id"
         ? `Perkiraan gaji ${jName(o, lang)} di ${cName(c, lang)} (${c.iso3}): ${payStr}/bulan${localStr} (${e ? BASIS.id[e.kind] : "tidak tersedia"}). Skor paparan tugas GenAI: ${gen}/100.${olStr}`
@@ -420,8 +415,8 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
     // 8. Method / 2029 forecast
     if (/metode|method|2029|ramal|forecast|proyeksi|sumber|source/.test(low)) {
       return lang === "id"
-        ? "World Salary Map memisahkan skor paparan tugas GenAI (ILO-NASK 2025, 3.265 tugas) dari proyeksi tenaga kerja kelompok pekerjaan hingga 2029 (panel ILOSTAT + validasi bergulir di 89 negara). Estimasi gaji menggabungkan rata-rata kelompok ISCO negara (ILO) dengan rasio relatif AS/Inggris dan premi sektor yang diredam."
-        : "World Salary Map separates global GenAI task exposure (ILO-NASK 2025, 3,265 tasks) from 2029 local occupation-group employment forecasts (ILOSTAT panels with rolling validation across 89 countries). Pay estimates combine national ISCO group means with US/UK relative ratios and a damped sector premium.";
+        ? "World Salary Map memisahkan skor paparan tugas GenAI (ILO-NASK 2025, 3.265 tugas) dari proyeksi tenaga kerja kelompok pekerjaan hingga 2029 (panel ILOSTAT + validasi bergulir). Estimasi gaji menggabungkan rata-rata kelompok ISCO negara (ILO) dengan rasio relatif AS/Inggris dan premi sektor yang diredam."
+        : "World Salary Map separates global GenAI task exposure (ILO-NASK 2025, 3,265 tasks) from 2029 local occupation-group employment forecasts (ILOSTAT panels with rolling validation). Pay estimates combine national ISCO group means with US/UK relative ratios and a damped sector premium.";
     }
 
     return t.help;

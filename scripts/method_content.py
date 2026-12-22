@@ -43,6 +43,8 @@ REFERENCES = [
      "why":"Pembanding untuk peluang penurunan.", "whyEn":"Comparator for decline classification."},
     {"cite":"Gmyrek et al. (2025). Generative AI and Jobs. ILO Working Paper 140.", "doi":"10.54394/HETP0387",
      "why":"Skor tugas GenAI per kode ISCO.", "whyEn":"Task exposure by ISCO code."},
+    {"cite": "Bates, J. M., & Granger, C. W. J. (1969). The combination of forecasts. Operational Research Quarterly, 20(4), 451-468.", "doi": "10.1057/jors.1969.103",
+     "why": "Dasar merata-ratakan ramalan Ridge dan logistic regression.", "whyEn": "Basis for averaging the Ridge and logistic forecasts."},
 ]
 
 # Kelompok jabatan ISCO-08 2 digit (sub-major groups): (kode, label ID, label EN)
@@ -140,6 +142,8 @@ GLOSSARY = [
      "A statistical model that turns a weighted combination of features into a probability between 0 and 1."),
     ("Ridge (penalti L2)", "Ridge (L2 penalty)", "Penalti yang mengecilkan koefisien agar model tidak terlalu menyesuaikan diri dengan data latih yang sedikit.",
      "A penalty that shrinks coefficients so the model does not overfit a small training set."),
+    ("Acuan kawasan", "Regional reference", "Prospek 2029 untuk negara tanpa riwayat survei yang cukup, diambil dari kelompok pekerjaan yang sama di negara dengan kawasan, pendapatan, dan pengangguran yang mirip.",
+     "A 2029 outlook for a country without a usable survey history, taken from the same occupation group in countries with a similar region, income and unemployment rate."),
     ("Gradient boosting", "Gradient boosting", "Model pembanding yang menjumlahkan banyak decision tree kecil; lebih fleksibel tetapi lebih mudah terlalu menyesuaikan diri.",
      "A comparison model that adds up many small decision trees; more flexible but easier to overfit."),
     ("Rolling origin", "Rolling origin", "Tahun awal ramalan digeser maju dan model dilatih ulang hanya pada hasil terdahulu.", "Move the forecast origin forward, retraining on earlier outcomes only."),
@@ -158,6 +162,7 @@ LIMITATIONS = [
     ("Peluang Frey & Osborne mengukur kelayakan teknis, bukan jumlah pekerjaan yang benar-benar hilang. Angkanya disusun pada 2013, sebelum generative AI, dengan cakrawala satu sampai dua dekade.",
      "Frey & Osborne probabilities measure technical feasibility, not how many jobs are actually lost. They date from 2013, before generative AI, with a horizon of one to two decades."),
     ("Skor tugas dan tren tenaga kerja mengukur hal berbeda. Data ini belum mengidentifikasi PHK akibat AI.", "Task scores and employment trends measure different outcomes. These data cannot identify layoffs caused by AI."),
+    ("Acuan kawasan tidak bisa melihat lonjakan ekonomi, perang, atau perubahan kebijakan di satu negara.", "The regional reference cannot see a boom, war or policy change in one country."),
     ("Model dilatih pada kelompok pekerjaan. Interval galat historis bersifat perkiraan. Seri terbaru dapat memuat revisi dan perubahan survei.", "Forecasts refer to groups. Historical error bands are approximate. Releases may include revisions and survey changes."),
     ("Ukuran tingkat pekerjaan cenderung melebih-lebihkan risiko karena tugas di dalam satu pekerjaan beragam (Arntz dkk. 2017).",
      "Occupation-level measures tend to overstate risk because tasks vary within an occupation (Arntz et al. 2017)."),

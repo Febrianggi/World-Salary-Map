@@ -79,17 +79,32 @@
     return v == null ? null : v * (annual ? 12 : 1);
   }
 
+  /** Alasan sebuah negara tidak punya angka gaji. */
+  function payGapText(c, lang) {
+    var t = {
+      none: ['ILOSTAT belum menerbitkan data gaji untuk negara ini.', 'ILOSTAT publishes no pay data for this country.'],
+      too_old: ['Data gaji resmi terakhir berasal dari tahun ' + c.payGapYear + ', terlalu lama untuk dipakai.', 'The latest official pay figure dates from ' + c.payGapYear + ', too old to use.'],
+      failed_check: ['Angka gaji di ILOSTAT tidak masuk akal dibandingkan PDB per kapita, jadi tidak dipakai.', 'The ILOSTAT pay figure is implausible next to GDP per capita, so it is not used.']
+    }[c.payGap];
+    return t ? t[lang === 'en' ? 1 : 0] : '';
+  }
+
+  /** Prospek 2029: riwayat negara itu sendiri, atau acuan kawasan (regional: true) bila riwayatnya tidak ada. */
   function outlook(c, o) {
-    if (!c || !c.employment) return null;
+    if (!c) return null;
     var code = String(o.isco).slice(0,2);
-    if (!c.employment[code]) code = code[0];
-    return c.employment[code] ? Object.assign({code:code}, c.employment[code]) : null;
+    if (c.employment) {
+      if (!c.employment[code]) code = code[0];
+      return c.employment[code] ? Object.assign({code:code}, c.employment[code]) : null;
+    }
+    return c.regional && c.regional[code] ? Object.assign({code:code, regional:true}, c.regional[code]) : null;
   }
 
   // A dual signal flags exposure and a shrinking group. It does not attribute a decline to AI.
+  // It needs the country's own history: a regional reference says too little about one labour market.
   function pressure(c, o) {
     var f = outlook(c, o);
-    return f && o.genAI.score >= .5 && f.decline >= .5;
+    return f && !f.regional && o.genAI.score >= .5 && f.decline >= .5;
   }
 
   /** Tebak ISO3 negara dari zona waktu browser (tanpa jaringan). */
@@ -123,5 +138,5 @@
     }, function (err) { cb(null, err && err.code === 1 ? 'denied' : 'error'); }, { timeout: 12000, maximumAge: 600000 });
   }
 
-  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, outlook: outlook, pressure: pressure, minimum: minimum, detectIso: detectIso, locateIso: locateIso };
+  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, detectIso: detectIso, locateIso: locateIso };
 })();

@@ -125,8 +125,12 @@ REGION_ID = {
 }
 
 # Wilayah non-negara tanpa data kelompok jabatan: tidak ditampilkan (data terlalu tipis)
-SKIP_TERRITORIES = {"GUM", "IMN", "NCL", "CUW", "REU", "GIB", "AND", "NRU"}
-EXCLUDE_BAD = {"MDG"}  # ILOSTAT 2022: nilai USD tidak konsisten (≈0,1 USD/bulan) → dikeluarkan
+SKIP_TERRITORIES = {"GUM", "IMN", "NCL", "CUW", "REU", "GIB"}
+# Gaji setahun dibagi PDB per kapita (PPP) biasanya 0,2 sampai 5. Di luar rentang ini satuan mata uangnya hampir pasti keliru
+# (Madagaskar 0,1 dolar per bulan; Liberia 23 kali PDB per kapita), jadi gajinya tidak dipakai.
+PAY_TO_GDP = (0.1, 10)
+# Negara berdaulat tanpa data gaji yang bisa dipakai: tetap masuk katalog agar cakupan terlihat apa adanya.
+NO_PAY = ["CUB", "ERI", "FSM", "IRN", "LBR", "NRU", "PRK", "SOM", "SSD", "STP", "SYR", "TKM", "TUV", "VEN"]
 MINWAGE_EXCLUDE = {"IRN"}  # dikonversi dengan kurs resmi yang jauh dari kurs pasar
 # Indonesia: ILO memakai UMP DKI Jakarta (provinsi tertinggi), wajar di atas rata-rata upah nasional.
 MINWAGE_RATIO_EXEMPT = {"IDN"}
@@ -177,6 +181,9 @@ NAME_FIX = {"GBR": "Inggris (Britania Raya)", "USA": "Amerika Serikat", "KOR": "
             "NLD": "Belanda", "BHS": "Bahama", "PRI": "Puerto Riko", "ABW": "Aruba", "BMU": "Bermuda"}
 
 
+NAME_FIX_EN = {"TWN": "Taiwan", "PSE": "Palestine", "IRN": "Iran", "SYR": "Syria", "FSM": "Micronesia"}
+
+
 def country_base(iso3):
     m = meta.get(iso3) or {}
     reg = regions.get("XKX" if iso3 == "KOS" else iso3) or {}
@@ -188,7 +195,7 @@ def country_base(iso3):
     return {
         "iso3": iso3, "iso2": m.get("a2"), "num": m.get("num"),
         "name": NAME_FIX.get(iso3) or m.get("idShort") or m.get("id") or reg.get("name_en") or iso3,
-        "nameEn": m.get("en") or reg.get("name_en") or iso3,
+        "nameEn": NAME_FIX_EN.get(iso3) or m.get("en") or reg.get("name_en") or iso3,
         "cont": ck, "reg": REGION_ID.get(unreg, unreg), "regEn": unreg, "cur": m.get("cur"),
         "pt": m.get("c"), "in110": bool(m.get("in110")),
     }
@@ -203,6 +210,29 @@ occ_med = {r["iso3"]: r for r in read_csv("ilo_occ_median.csv")}
 totals = {r["iso3"]: r for r in read_csv("ilo_total.csv")}
 sectors_raw = {r["iso3"]: r for r in read_csv("ilo_sector.csv")}
 minwage = {r["iso3"]: r for r in read_csv("ilo_minwage.csv")}
+gdp = {(r["iso3"], r["year"]): num(r["gdp_ppp_constant_per_capita"]) for r in read_csv("macro.csv")}
+
+# Gaji resmi untuk negara yang tidak ada di ekstrak upah ILOSTAT utama (lihat catatan di berkasnya)
+pay_panel = {(r["iso3"], r["year"]): r for r in read_csv("monthly_pay_panel.csv")}
+for a in read_csv("pay_additions.csv"):
+    iso, scale = a["iso3"], num(a["divisor"]) * num(a["fx"])
+    row = {"year": a["year"], "ly": a["year"], "fx": a["fx"], "ppp": a["ppp"], "src": a["source"], "cls": "08", "currency": a["currency"]}
+    if a["groups"] == "panel":
+        p = pay_panel[iso, a["year"]]
+        old = totals.pop(iso, {})
+        same = old.get("ly") == a["year"]
+        row.update({"T": num(p["TOTAL"]) / scale, "M": old.get("M") if same else None, "F": old.get("F") if same else None},
+                   **{"G%d" % g: num(p[str(g)]) / scale if num(p[str(g)]) else None for g in range(1, 10)})
+        occ_mean[iso] = row
+    else:
+        row.update({"T": num(a["mean_lcu"]) / scale, "M": None, "F": None})
+        totals[iso] = row
+
+
+def plausible(iso, year, T, ppp):
+    g = gdp.get(("XKX" if iso == "KOS" else iso, str(year)))
+    return not (g and ppp) or PAY_TO_GDP[0] <= T * ppp * 12 / g <= PAY_TO_GDP[1]
+
 
 # Kurs EUR per USD per tahun (dideteksi dari negara zona euro) → untuk mengenali data EU-SILC yang dicatat dalam EUR
 EURO_CORE = {"DEU", "FRA", "ITA", "ESP", "AUT", "BEL", "NLD", "FIN", "IRL", "PRT", "GRC", "LUX", "LVA", "LTU",
@@ -236,7 +266,7 @@ def ref_ratios(iso3, T):
 
 countries = {}
 for iso in sorted(set(occ_mean) | set(totals)):
-    if iso in EXCLUDE_BAD or iso in SKIP_TERRITORIES:
+    if iso in SKIP_TERRITORIES:
         continue
     om, tt = occ_mean.get(iso), totals.get(iso)
     flags = []
@@ -249,6 +279,8 @@ for iso in sorted(set(occ_mean) | set(totals)):
         method = "official"
         cls = "ISCO-08" if om["cls"] == "08" else "ISCO-88"
         src = src_label.get(om["src"], om["src"])
+        if not plausible(iso, base_year, T, ppp):
+            continue
         ref_year = base_year
         scale = 1.0
         # nowcast dengan seri rata-rata total ILO (jika tahunnya lebih baru & pertumbuhannya wajar)
@@ -288,7 +320,7 @@ for iso in sorted(set(occ_mean) | set(totals)):
         M, F = num(tt["M"]), num(tt["F"])
         method = "estimated"
         cls = ""
-        src = "ILOSTAT (national mean) + modelled group structure"
+        src = tt.get("src") or "ILOSTAT (national mean)"
         base_year = ref_year = ly
         gmed = None
         flags.append("group_structure")
@@ -348,9 +380,15 @@ for iso in sorted(set(occ_mean) | set(totals)):
                 rec["mwNote"] = "Nilai acuan ILO = UMP DKI Jakarta 2024. Lihat tab Negara Anda (Indonesia) untuk UMP 2027 semua provinsi."
     countries[iso] = rec
 
+def pay_gap(iso):
+    """Mengapa negara ini tidak punya angka gaji di katalog."""
+    old = totals.get(iso)
+    return {"payGap": "failed_check" if iso in occ_mean else "too_old" if old else "none", "payGapYear": int(old["ly"]) if old else None}
+
+
 # negara yang hanya punya upah minimum (tanpa data gaji) → tetap dicatat agar peta upah minimum lengkap
 for iso, mw in minwage.items():
-    if iso in countries or iso in MINWAGE_EXCLUDE or iso in EXCLUDE_BAD or iso in SKIP_TERRITORIES:
+    if iso in countries or iso in MINWAGE_EXCLUDE or iso in SKIP_TERRITORIES:
         continue
     mu = num(mw["usd"])
     if mu is None or mu < 20:
@@ -361,8 +399,14 @@ for iso, mw in minwage.items():
     rec = dict(cb)
     rec.update({"method": "minimum_only", "mw": r1(mu), "mwYear": int(mw["year"]), "mwLcu": num(mw["lcu"]),
                 "mwPpp": num(mw["ppp"]), "fx": (num(mw["lcu"]) / mu) if mu else None,
-                "ppp": (num(mw["ppp"]) / mu) if (mu and num(mw["ppp"])) else None})
+                "ppp": (num(mw["ppp"]) / mu) if (mu and num(mw["ppp"])) else None, **pay_gap(iso)})
     countries[iso] = rec
+
+for iso in NO_PAY:
+    if iso not in countries:
+        rec = country_base(iso)
+        rec.update({"method": "no_pay", **pay_gap(iso)})
+        countries[iso] = rec
 
 # --------------------------------------------------------------------------------------
 # 3) Data detail pekerjaan: BLS (AS) & ONS (Inggris)
@@ -497,6 +541,18 @@ for r in rows:
     rec["wef"] = [k for k, ids in catalog_text.WEF.items() if oid in ids]
     occupations.append(rec)
     diag.append((oid, g, rec["fBasis"], rec.get("fUS"), rec.get("fUK"), rec["f"]))
+
+# Seberapa baik posisi gaji di satu negara menebak posisi di negara lain? Hanya bisa diuji untuk AS dan Inggris.
+both = [(o["fUS"], o["fUK"]) for o in occupations if "fUS" in o and "fUK" in o]
+
+
+def transfer(pairs):
+    e = sorted(abs(a / b - 1) * 100 for a, b in pairs)
+    return {"median": round(statistics.median(e), 1), "p90": round(statistics.quantiles(e, n=10, method="inclusive")[8], 1)}
+
+
+PAY_CHECK = {"n": len(both), "usToUk": transfer(both), "ukToUs": transfer([(b, a) for a, b in both]),
+             "groupOnly": transfer([(1, b) for _, b in both] + [(1, a) for a, _ in both])}
 
 # rentang default per kelompok (median) bila tidak ada persentil
 for g in range(1, 10):
@@ -646,11 +702,17 @@ for key, title, org, url, license_id, desc, desc_en in [
     ('ses','Structure of Earnings Survey 2022 · earn_ses22_21','Eurostat',
      'https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_21/default/table','Eurostat reuse policy',
      'Rata-rata bruto dalam EUR, 10+ pekerja','Gross means in EUR, 10+ employees'),
-    ('wdi','World Development Indicators · CPI, GDP per capita PPP, unemployment','World Bank',
+    ('dgbas','DGBAS total monthly earnings 2025 (Central Bank Annual Report 2025)','DGBAS, Taiwan',
+     'https://www.cbc.gov.tw/dl-225835-da0bec44ff0f495693da7a6a72a3849e.html','Cited',
+     'Rata-rata gaji nasional Taiwan','National average pay in Taiwan'),
+    ('belstat','Belstat annual labour report 2025','National Statistical Committee of Belarus',
+     'https://www.belstat.gov.by/upload/iblock/2d2/iotagk0izrm0ml29ar75z7rf8seyrgv1.pdf','Cited',
+     'Rata-rata gaji nasional Belarus','National average pay in Belarus'),
+    ('wdi','World Development Indicators · CPI, GDP per capita PPP, unemployment, exchange rates','World Bank',
      'https://databank.worldbank.org/source/world-development-indicators','CC BY 4.0',
-     'Deflator dan kondisi ekonomi tahun sebelumnya','Deflator and lagged macroeconomic controls')]:
+     'Deflator, kurs, dan kondisi ekonomi tahun sebelumnya','Deflator, exchange rates and lagged macroeconomic controls')]:
     SOURCES.append(dict(id=key,name=title,org=org,url=url,license=license_id,use=desc,useEn=desc_en,
-                        group='pay' if key in ('ses','wdi') else 'ai'))
+                        group='pay' if key in ('ses','wdi','dgbas','belstat') else 'ai'))
 for s_ in SOURCES:
     s_["nameEn"] = NAME_EN.get(s_["id"], s_["name"])
     s_["orgEn"] = ORG_EN.get(s_["id"], s_["org"])
@@ -664,7 +726,7 @@ for c in clist:
     c['mwCur'] = country_base(c['iso3'])['cur']
     c['groupImputed'] = list(range(1,10)) if c['method']=='estimated' else [
         int(g) for flag in c.get('flags',[]) if flag.startswith('imputed:') for g in flag[8:].split(',')]
-    c['status'] = ('minimum_only' if not c.get('g') else 'modelled_groups' if c['method']=='estimated'
+    c['status'] = ('no_pay' if c['method']=='no_pay' else 'minimum_only' if not c.get('g') else 'modelled_groups' if c['method']=='estimated'
                    else 'scaled' if 'nowcast' in c['flags'] else 'partial' if c['groupImputed'] else 'reported')
     c['coverage'] = 'survey_specific' if c.get('avg') else None
     c['payBasis'] = 'not_harmonised'
@@ -687,7 +749,7 @@ data = {
            "train": catalog_text_en.TRAIN_EN, "ai": catalog_text_en.AI_EN, "wef": catalog_text_en.WEF_EN,
            "continents": catalog_text_en.CONT_EN, "regions": catalog_text_en.REGION_EN},
     "aiStudy": AI_STUDY,
-    "forecast": FORECAST,
+    "forecast": FORECAST, "payCheck": PAY_CHECK,
     "isco2": {k: [a, b] for k, a, b in method_content.ISCO2},
     "tz": TZ,
     "references": method_content.REFERENCES,
@@ -790,10 +852,11 @@ write_csv("country_exposure.csv",
           [[c["iso3"],c["nameEn"],c["emp"]["y"],c["emp"]["lvl"],
             round(c["emp"]["p"]*100,2) if c["emp"]["p"] is not None else "",c["emp"]["cov"]] for c in clist if c.get("emp")])
 write_csv("data_quality.csv",
-          "iso3 country pay_year base_year sector_year minimum_year minimum_currency minimum_lcu minimum_ppp classification status imputed_groups flags source pay_basis population missing".split(),
+          "iso3 country pay_year base_year sector_year minimum_year minimum_currency minimum_lcu minimum_ppp classification status imputed_groups flags source pay_basis population pay_gap outlook_basis missing".split(),
           [[c["iso3"],c["nameEn"],c.get("year"),c.get("baseYear"),c.get("secYear"),c.get("mwYear"),c["mwCur"],
             c.get("mwLcu"),c.get("mwPpp"),c.get("cls"),c["status"],"|".join(map(str,c["groupImputed"])),
             "|".join(c.get("flags",[])),c.get("src"),c["payBasis"],c["coverage"],
+            c.get("payGap"),"local" if c.get("employment") else "regional",
             "|".join(k for k in ["avg","gap","gMed","mw","sec","ppp","employment","realPay"] if not c.get(k))] for c in clist])
 with open(os.path.join(OUT, "data.js"), "w", encoding="utf-8") as f:
     f.write("/* Dibangun otomatis oleh scripts/build_data.py pada %s, jangan diedit manual. */\n" % BUILD_DATE)
@@ -815,8 +878,8 @@ with open(os.path.join(EXP, "sources.json"), "w", encoding="utf-8") as f:
 n_off = sum(1 for c in clist if c.get("method") == "official")
 n_est = sum(1 for c in clist if c.get("method") == "estimated")
 n_mw = sum(1 for c in clist if c.get("mw"))
-print("Negara: %d resmi + %d struktur-estimasi (+%d hanya upah minimum) | upah minimum: %d" % (
-    n_off, n_est, sum(1 for c in clist if c.get("method") == "minimum_only"), n_mw))
+print("Negara: %d resmi + %d struktur-estimasi (+%d hanya upah minimum, +%d tanpa data gaji) | upah minimum: %d" % (
+    n_off, n_est, sum(1 for c in clist if c.get("method") == "minimum_only"), sum(1 for c in clist if c.get("method") == "no_pay"), n_mw))
 print("Pekerjaan: %d | basis faktor: %s" % (len(occupations), dict(
     (b, sum(1 for o in occupations if o["fBasis"] == b)) for b in ("US+UK", "US", "UK", "default"))))
 print("Rata-rata kelompok AS (OEWS, katalog):", {g: round(v) for g, v in sorted(us_gmean.items())})

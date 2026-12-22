@@ -8,6 +8,7 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
+- [2026-12-22: Beri setiap negara prospek 2029 yang konsisten](#2026-12-22-beri-setiap-negara-prospek-2029-yang-konsisten)
 - [2026-12-22: Satukan fungsi pembantu dan perbaiki label yang menyesatkan](#2026-12-22-satukan-fungsi-pembantu-dan-perbaiki-label-yang-menyesatkan)
 - [`b45b02d` (2026-12-21): Memperbaiki nama field UMP dan gaji AS pada pembentuk konteks Asisten Gaji](#b45b02d-2026-12-21-memperbaiki-nama-field-ump-dan-gaji-as-pada-pembentuk-konteks-asisten-gaji)
 - [`3dddb8e` (2026-12-21): Menghubungkan URL Cloudflare Worker pada asisten](#3dddb8e-2026-12-21-menghubungkan-url-cloudflare-worker-pada-asisten)
@@ -21,6 +22,59 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
 - [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
 - [`84c0832` (2026-12-15): Unggahan awal World-Salary-Map](#84c0832-2026-12-15-unggahan-awal-world-salary-map)
+
+---
+
+## 2026-12-22: Beri setiap negara prospek 2029 yang konsisten
+
+Prospek 2029 kini mencakup semua negara dan tidak lagi saling bertentangan. Data gaji bertambah dari 163 menjadi 168 negara, dan katalog memuat semua 193 anggota PBB beserta alasan bila gajinya kosong.
+
+### Ringkasan perubahan
+
+- **Satu ramalan per kelompok (`scripts/train_models.py`):** Perubahan jumlah pekerja dan peluang turun sebelumnya berasal dari dua model terpisah, dan 291 dari 3.010 baris berbeda arah. Sekarang keduanya berasal dari satu sebaran yang merata-ratakan Ridge dan logistic regression. Tidak ada lagi baris yang bertentangan, dan galat serta Brier score sedikit lebih baik.
+- **Acuan kawasan:** 109 negara tanpa riwayat survei yang cukup mendapat prospek dari kelompok yang sama di negara serupa. Acuan ini diuji pada negara yang disembunyikan dari model (AUC 0,625, Brier 0,232) dan selalu diberi label. Filter dua sinyal tidak memakainya.
+- **Rentang galat:** Lebarnya berbeda per kelompok dan dilebarkan sampai memuat 90% kasus uji. Rentang dari data latih saja hanya memuat 86,4%.
+- **Tambahan data gaji (`data/raw/pay_additions.csv`):** Palestina, Sierra Leone, Zimbabwe, Uni Emirat Arab, Taiwan, dan Belarus.
+- **Catatan keliru:** Gaji setahun dibandingkan dengan PDB per kapita. Liberia yang tampil 23 kali PDB per kapita ditarik, dan Madagaskar tetap di luar dengan alasan yang sama.
+- **Uji gaji per profesi:** Menebak gaji Inggris dari faktor AS, dan sebaliknya, memberi median galat sekitar 13%. Ini angka akurasi pertama untuk profesi tunggal.
+- **Dashboard dan halaman depan:** Semua negara bisa dipilih di peta dan daftar. Pekerjaan yang memakai kelompok ISCO lebih luas memberi keterangan.
+
+<details>
+<summary>Berkas berubah (31)</summary>
+
+- `M` `README.md` — Cakupan, hasil, dan tabel uji baru
+- `M` `assets/css/style.css` — Jarak tabel di tab Metode
+- `M` `assets/js/app.js` — Semua negara bisa dipilih, label sumber prospek, diagnostik baru
+- `M` `assets/js/bot.js` — Angka dari data, tandai acuan kawasan, kode negara hanya dibaca bila huruf besar
+- `M` `assets/js/landing.js` — Jelaskan gaji yang kosong dan acuan kawasan
+- `M` `assets/js/model.js` — Pakai acuan kawasan bila perlu, jelaskan gaji yang kosong
+- `M` `dashboard/index.html` — Jumlah negara di deskripsi halaman
+- `M` `data/data.js` — Dibangun ulang
+- `M` `data/export/calibration.csv` — Ramalan gabungan dan acuan kawasan
+- `M` `data/export/countries.csv` — Tambahan 19 negara
+- `M` `data/export/country_exposure.csv` — Paparan untuk negara tambahan
+- `M` `data/export/country_sectors.csv` — Tanpa Liberia, nama Inggris lebih ringkas
+- `M` `data/export/data_quality.csv` — Alasan gaji kosong dan sumber prospek
+- `M` `data/export/dataset.json` — Dibangun ulang
+- `M` `data/export/group_model.json` — Dilatih ulang tanpa dua catatan keliru, dibulatkan
+- `M` `data/export/imputation_errors.csv` — Dilatih ulang
+- `M` `data/export/monthly_pay_usd.csv` — Gaji untuk negara tambahan
+- `M` `data/export/outlook_2029.csv` — Ramalan gabungan dan acuan kawasan
+- `M` `data/export/sources.json` — Dua sumber nasional
+- `M` `data/export/validation.json` — Metrik baru beserta rentangnya
+- `A` `data/raw/pay_additions.csv` — Gaji resmi enam negara beserta kurs dan tautan
+- `M` `docs/CHANGELOG.id.md` — Catat perubahan ini
+- `M` `docs/CHANGELOG.md` — Catat perubahan ini dalam bahasa Inggris
+- `M` `docs/README.id.md` — Perubahan yang sama dalam bahasa Indonesia
+- `M` `docs/data-credits.md` — Kredit sumber gaji tambahan
+- `M` `index.html` — Jumlah negara di deskripsi halaman
+- `M` `scripts/build_data.py` — Gaji tambahan, uji kewajaran, daftar negara lengkap, uji pemindahan gaji
+- `M` `scripts/check_data.py` — Periksa cakupan, konsistensi, dan sumber prospek
+- `M` `scripts/forecast_model.py` — Pasang acuan kawasan bila tidak ada riwayat
+- `M` `scripts/method_content.py` — Rujukan, glosarium, dan batasan metode baru
+- `M` `scripts/train_models.py` — Satu sebaran gabungan dan acuan kawasan
+
+</details>
 
 ---
 
