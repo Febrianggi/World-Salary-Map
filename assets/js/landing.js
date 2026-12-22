@@ -152,11 +152,13 @@
     var c0 = byIso.get(state.iso), o = byId.get(state.job);
     if (!globe) {
       globe = WSMGlobe.create(WSMGlobe.itemsFor(D), {
-        center: c0.pt ? [c0.pt[0] - 70, c0.pt[1]] : [40, 8],
+        center: c0.pt ? [c0.pt[0] - 70, c0.pt[1]] : [40, 8], inset: 56,
         onSelect: function (it) { pickCountry(it.key, 'user'); }
       });
       host.insertBefore(globe.el, host.firstChild);
     }
+    var ctl = host.querySelector('.globe-ctl'); if (ctl) ctl.remove();
+    host.insertBefore(globe.controls(L), $('#map-cap'));
     var pay = new Map(D.countries.map(function (c) { var e = W.estUSD(D, c, o); return [c.iso3, e && e.v]; }));
     var vals = Array.from(pay.values()).filter(Boolean), top = d3.max(vals), none = cssVar('--g-nodata');
     var color = d3.scaleQuantile().domain(vals).range(W.ramp());
@@ -168,10 +170,11 @@
         return { color: v ? color(v) : none, height: v ? v / top : 0, text: c ? cName(c) + ', ' + (v ? usd(v) : L('tanpa data gaji', 'no pay data')) : it.name };
       },
       tags: [{ key: state.iso, text: cName(c0) + (pay.get(state.iso) ? ' · ' + usd(pay.get(state.iso)) : '') }].concat(goals.map(function (r) { return { key: r.c.iso3, text: cName(r.c) + ' · ' + usd(pay.get(r.c.iso3)) }; })),
+      only: state.how === 'user' || state.how === 'gps' ? [state.iso] : null,
       links: { from: state.iso, to: goals.map(function (r) { return r.c.iso3; }) }
     });
     if (c0.pt) globe.focus(WSMGlobe.frameFor(c0.pt, goals.map(function (r) { return r.c.pt; }), 42), 0.95);
-    $('#map-cap').textContent = (globe.flat ? L('Warna', 'Colour') : L('Tinggi dan warna', 'Height and colour')) + L(' menunjukkan perkiraan gaji ', ' show estimated pay for ') + jobName(o) + L(' di tiap negara. Garis menuju lima negara dengan daya beli tertinggi untuk pekerjaan ini. ', ' in each country. The lines lead to the five countries where pay for this job buys the most. ');
+    $('#map-cap').textContent = L('Warna menunjukkan perkiraan gaji ', 'Colour shows estimated pay for ') + jobName(o) + L(' di tiap negara. ', ' in each country. ') + (globe.flat ? '' : L('Klik negara untuk menaikkan negara itu saja, atau tekan 3D untuk semuanya. ', 'Click a country to raise it alone, or press 3D for all of them. ')) + L('Garis menuju lima negara dengan daya beli tertinggi untuk pekerjaan ini. ', 'The lines lead to the five countries where pay for this job buys the most. ');
     $('#map-cap').appendChild(el('a', { href: 'dashboard/#t=karier&cr=mana&n=' + state.iso + '&pj=' + encodeURIComponent(o.id), text: L('Bandingkan negara', 'Compare countries') }));
   }
 
@@ -319,5 +322,6 @@
   });
 
   renderAll();
+  document.addEventListener('DOMContentLoaded', drawMap);   // berkas globe dimuat setelah skrip ini
   document.body.classList.add('ready');
 })();

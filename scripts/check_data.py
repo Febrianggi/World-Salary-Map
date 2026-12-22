@@ -17,8 +17,13 @@ def read(file, folder=OUT):
 
 def check():
     data = json.loads((OUT/'dataset.json').read_text(encoding='utf8'))
-    js = (ROOT/'data/data.js').read_text(encoding='utf8').split('window.DASHBOARD_DATA=',1)[1].strip()
-    assert json.loads(js.removesuffix(';')) == data
+    # The dashboard loads data.js and then detail.js. Together they must equal the published dataset.
+    load = "global.window={}; const run=f=>(0,eval)(require('fs').readFileSync(f,'utf8')); run('data/data.js'); %s process.stdout.write(JSON.stringify(window.DASHBOARD_DATA))"
+    page = lambda extra: json.loads(subprocess.check_output(['node','-e',load % extra],cwd=ROOT))
+    assert page("run('data/detail.js');") == data
+    # The home page and the assistant work with data.js alone.
+    home = page('')
+    assert all('f' in o and 'direct' in o and 'score' in o['genAI'] for o in home['occupations']) and all(('employment' in c) != ('regional' in c) for c in home['countries'])
     countries = {c['iso3']: c for c in data['countries']}
     jobs = {j['id']: j for j in data['occupations']}
     assert len(jobs) == 322 and len(countries) == 201
@@ -106,10 +111,18 @@ def check():
       const r=W.recommend(D,c,{interests:'IC',priority:p});
       if(r.main.length<20 || r.main.some((x,i)=>!(x.score>=0 && x.score<=1) || i && x.score>r.main[i-1].score)) throw Error('ranking '+c.iso3);
       if(r.used[1]!==!!c.g) throw Error('pay factor '+c.iso3);
+      // Every weighting fills the top 10, so the shares add up to at least 10 (more only when jobs tie).
+      const sum=r.main.reduce((a,x)=>a+x.stable,0);
+      if(r.tries!==(c.g?1771:231) || sum<9.999 || sum>12 || r.main.some(x=>x.stable<0 || x.stable>1.000001)) throw Error('stability '+c.iso3+' '+sum);
     }
     const idn=D.countries.find(c=>c.iso3==='IDN'), best=(i,m)=>W.recommend(D,idn,{interests:i,major:m}).main.slice(0,5).map(r=>r.o.id);
     for(const [i,m,id] of [['IC','statistika','statistikawan'],['A','dkv','desainer-grafis'],['S','keperawatan','perawat'],['R','otomotif','montir-mobil']])
       if(!best(i,m).includes(id)) throw Error('job finder: '+m+' '+best(i,m));
+    // Weights set by the visitor: one factor alone sorts by that factor, and broken links fall back to Balanced.
+    const only=W.recommend(D,idn,{interests:'IC',priority:'0-100-0-0'}).main.map(r=>r.f[1]);
+    if(only.some((x,i)=>i && x>only[i-1]+1e-9)) throw Error('own weights');
+    for(const bad of ['','0-0-0-0','x','constructor','1-2-3','-5-1-1-1',undefined]) if(W.weights(bad)!==W.PRIORITY.bal) throw Error('weights fallback '+bad);
+    if(W.recommend(D,D.countries.find(c=>c.iso3==='SOM'),{interests:'IC',priority:'0-100-0-0'}).main.some(r=>!(r.score>=0))) throw Error('weight on missing pay');
     if(W.recommend(D,idn,{interests:'R',edu:'H'}).main.some(r=>r.o.ep && 'PSABMD'.includes(r.o.ep.edu))) throw Error('education limit');
     // Country comparison: sorted by purchasing power, no old data in the ranking, and matching pay that agrees with it.
     for(const home of D.countries) for(const o of D.occupations.filter((_,i)=>i%40===0)){

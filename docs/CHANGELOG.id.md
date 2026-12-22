@@ -8,7 +8,11 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-22: Bandingkan negara untuk satu pekerjaan di globe](#2026-12-22-bandingkan-negara-untuk-satu-pekerjaan-di-globe)
+- [2026-12-22: Biarkan pengunjung menentukan bobot peringkat sendiri](#2026-12-22-biarkan-pengunjung-menentukan-bobot-peringkat-sendiri)
+- [2026-12-22: Percepat halaman dan hentikan tata letak yang melompat](#2026-12-22-percepat-halaman-dan-hentikan-tata-letak-yang-melompat)
+- [2026-12-22: Naikkan hanya negara yang dipilih di globe](#2026-12-22-naikkan-hanya-negara-yang-dipilih-di-globe)
+- [2026-12-22: Tampilkan kestabilan setiap rekomendasi karier](#2026-12-22-tampilkan-kestabilan-setiap-rekomendasi-karier)
+- [`f061144` (2026-12-22): Bandingkan negara untuk satu pekerjaan di globe](#f061144-2026-12-22-bandingkan-negara-untuk-satu-pekerjaan-di-globe)
 - [`1c38b4c` (2026-12-22): Rekomendasikan karier dari minat, jurusan, dan negara](#1c38b4c-2026-12-22-rekomendasikan-karier-dari-minat-jurusan-dan-negara)
 - [`78c2260` (2026-12-22): Tampilkan grafik riwayat tenaga kerja di samping prospek 2029](#78c2260-2026-12-22-tampilkan-grafik-riwayat-tenaga-kerja-di-samping-prospek-2029)
 - [`4f3b314` (2026-12-22): Tambah pratinjau tautan dan pemeriksaan otomatis](#4f3b314-2026-12-22-tambah-pratinjau-tautan-dan-pemeriksaan-otomatis)
@@ -30,7 +34,117 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-22: Bandingkan negara untuk satu pekerjaan di globe
+## 2026-12-22: Biarkan pengunjung menentukan bobot peringkat sendiri
+
+Empat pilihan siap pakai tidak bisa mewakili "terutama gaji, sedikit AI". Pengunjung kini bisa menentukan sendiri bobot peringkat karier.
+
+### Ringkasan perubahan
+
+- **Empat penggeser:** Minat, gaji, prospek 2029, dan ketahanan terhadap AI. Empat pilihan lama tetap ada sebagai titik awal dan menggerakkan penggesernya. Persentasenya selalu berjumlah 100.
+- **Perubahan terlihat:** Pekerjaan bergeser ke posisi barunya saat bobot berubah. Setiap pekerjaan menunjukkan seberapa jauh ia bergerak dari urutan Seimbang.
+- **Bisa dibagikan:** Bobotnya ikut tersimpan di tautan. Bobot yang tidak terbaca atau nol semua kembali ke Seimbang.
+- **Mudah diakses:** Penggeser bisa dipakai dengan tombol panah. Pembaca layar mendengar tiga teratas yang baru setelah jeda, sebelumnya seluruh daftar di setiap perubahan. Setelan gerak minimal mematikan animasinya.
+
+### Berkas berubah (8)
+
+- `M` `README.md` — menjelaskan penggeser
+- `M` `assets/css/style.css` — gaya penggeser
+- `M` `assets/js/app.js` — empat penggeser, baris yang bergeser ke posisi barunya, perubahan dari urutan Seimbang
+- `M` `assets/js/model.js` — `weights()` membaca pilihan siap pakai atau bobot pengunjung
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
+- `M` `docs/README.id.md` — sama dalam bahasa Indonesia
+- `M` `scripts/check_data.py` — menguji bobot sendiri dan tautan yang rusak
+
+---
+
+## 2026-12-22: Percepat halaman dan hentikan tata letak yang melompat
+
+Halaman depan mengunduh semua yang diperlukan dashboard, dan kedua halaman bergeser saat dimuat.
+
+### Ringkasan perubahan
+
+- **Halaman depan lebih ringan:** Data halaman dibagi dua. Halaman depan kini mengunduh total 470 KB, sebelumnya 627 KB (terkompresi).
+- **Jawaban dulu:** Gaji dan paparan muncul sebelum berkas peta tiba. Globe menyusul.
+- **Tidak melompat lagi:** Tempat untuk globe dan isi tab dashboard sudah dipesan. Pergeseran tata letak turun dari 0,087 ke 0,004 di halaman depan dan dari 0,66 ke 0,04 di dashboard; 0,1 atau kurang tergolong baik.
+- **Sapaan asisten:** Menunggu gulir pertama. Sebelumnya sapaan itu menutupi jawaban setelah 2,4 detik dan menjadi elemen terbesar yang diukur Lighthouse.
+- **Hasil ukur:** Simulasi ponsel Lighthouse, median tiga kali uji: halaman depan 51 menjadi 58, dashboard 38 menjadi 63, elemen terbesar di halaman depan dari 4,9 menjadi 3,9 detik. Mesin ujinya tanpa kartu grafis dan menggambar globe lewat perangkat lunak, jadi skor di ponsel asli akan berbeda.
+
+<details>
+<summary>Berkas berubah (16)</summary>
+
+- `M` `assets/css/landing.css` — memesan tempat untuk globe
+- `M` `assets/css/style.css` — memesan tempat untuk isi tab
+- `M` `assets/js/app.js` — panel pekerjaan menambahkan grafik bila riwayatnya datang belakangan
+- `M` `assets/js/bot.js` — sapaan muncul setelah gulir pertama; gaji AS dibaca dari data inti
+- `M` `assets/js/landing.js` — menggambar globe setelah berkasnya tiba
+- `M` `dashboard/index.html` — memuat rincian; riwayat tenaga kerja dimuat terakhir
+- `M` `data/data.js` — menyimpan yang diperlukan kedua halaman, 1,0 MB dari sebelumnya 1,6 MB
+- `A` `data/detail.js` — rincian yang hanya dipakai dashboard
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
+- `M` `docs/CONTRIBUTING.id.md` — sama dalam bahasa Indonesia
+- `M` `docs/CONTRIBUTING.md` — menyebut semua berkas data hasil build
+- `M` `index.html` — data dan jawaban dimuat sebelum globe
+- `M` `scripts/build_data.py` — membagi data halaman menjadi dua berkas
+- `M` `scripts/check_data.py` — kedua berkas bila digabung harus sama dengan `dataset.json`
+- `M` `scripts/make_standalone.py` — mengharapkan sebelas skrip dan menerima atribut
+
+</details>
+
+---
+
+## 2026-12-22: Naikkan hanya negara yang dipilih di globe
+
+Memilih negara sebelumnya menaikkan satu benua, sehingga pilihannya tersamar. Kini hanya negara itu yang naik, dan globe di halaman depan bisa diratakan.
+
+### Ringkasan perubahan
+
+- **Satu negara saja:** Klik negara untuk menaikkan negara itu sendirian dengan garis tepi, di halaman depan dan di tab Ringkasan. Negara lain tetap rata dan warnanya tidak berubah. Sudut pandangnya dimiringkan supaya sisi baloknya terlihat.
+- **Tombol 3D di halaman depan:** Globe halaman depan mendapat tombol perbesar dan **3D** seperti di dashboard. **3D** menaikkan semua negara atau meratakan semuanya, dan pilihannya diingat browser. Negara yang diklik di globe rata tetap naik.
+- **Perbandingan negara:** Hanya negara yang dibandingkan yang naik.
+- **Tinggi satu negara:** Negara yang naik sendirian mendapat tinggi minimal supaya nilai kecil tetap terlihat. Nilainya ada di label. Tinggi sebanding dengan nilai bila beberapa atau semua negara dinaikkan.
+- **Kode bersama:** Kedua halaman memakai tombol yang sama dari `globe.js`.
+
+### Berkas berubah (8)
+
+- `M` `README.md` — menjelaskan perilakunya
+- `M` `assets/css/landing.css` — menempatkan tombol
+- `M` `assets/js/app.js` — hanya menaikkan negara yang dipilih atau dibandingkan dan melihatnya dari samping
+- `M` `assets/js/globe.js` — menaikkan satu, beberapa, semua, atau tidak satu pun negara; tombol perbesar dan 3D kini ada di sini
+- `M` `assets/js/landing.js` — tombol di globe halaman depan, keterangan baru
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
+- `M` `docs/README.id.md` — sama dalam bahasa Indonesia
+
+---
+
+## 2026-12-22: Tampilkan kestabilan setiap rekomendasi karier
+
+Bobot peringkat adalah pilihan redaksi, jadi pembaca perlu melihat seberapa besar pengaruhnya. Setiap pekerjaan yang direkomendasikan kini menunjukkan seberapa sering ia tetap di atas saat bobotnya diganti.
+
+### Ringkasan perubahan
+
+- **Diperbaiki:** Panel pekerjaan tidak terbuka di 109 negara yang memakai acuan kawasan. Grafik tenaga kerja dari `78c2260` mencoba menyisipkan elemen kosong di sana.
+- **Kestabilan:** Setiap daftar diurutkan ulang dengan semua susunan bobot kelipatan 5%, yaitu 1.771 susunan untuk empat faktor dan 231 bila negaranya tanpa data gaji. Pekerjaan menampilkan porsi susunan yang menempatkannya di 3 besar, atau 10 besar di daftar berisi lebih dari 20 pekerjaan.
+- **Label:** Stabil mulai 70%, cukup stabil mulai 40%, selain itu "bergantung bobot". Angkanya selalu ada di samping label.
+- **Digantikan:** Lencana "Unggul di semua prioritas", yang hanya menguji empat susunan bobot.
+- **Hasil selalu sama:** Susunan bobotnya tetap dan tidak memakai angka acak. Daftar berisi enam pekerjaan atau kurang tidak menampilkan kestabilan, karena hampir semuanya akan masuk 3 besar.
+
+### Berkas berubah (8)
+
+- `M` `README.md` — menjelaskan kestabilan
+- `M` `assets/css/style.css` — jarak lencana
+- `M` `assets/js/app.js` — menampilkan kestabilan sebagai ganti lencana lama; teks tab Metode; perbaikan panel pekerjaan
+- `M` `assets/js/model.js` — `weightGrid()` dan angka kestabilan untuk setiap pekerjaan
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/README.id.md` — sama dalam bahasa Indonesia
+- `M` `scripts/check_data.py` — menguji angkanya untuk setiap negara dan prioritas
+
+---
+
+## `f061144` (2026-12-22): Bandingkan negara untuk satu pekerjaan di globe
 
 Tab Cari Karier sudah menjawab pekerjaan apa yang cocok. Kini tab itu juga menjawab di negara mana pekerjaan itu dibayar paling baik setelah harga setempat dihitung.
 

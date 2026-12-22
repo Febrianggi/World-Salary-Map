@@ -71,7 +71,7 @@ Before requesting a review, please confirm the following:
 - [ ] My branch is up to date with `main`.
 - [ ] The pull request covers a single topic and its description explains what changed and why.
 - [ ] Every new figure comes from an official source or a peer-reviewed study, and the source and its licence are recorded.
-- [ ] I did not edit generated files (`data/data.js`, `data/export/`) by hand.
+- [ ] I did not edit generated files (`data/*.js`, `data/export/`) by hand.
 - [ ] If I changed data or the model, `build_data.py` ran without errors and `verify_checksums.py` ended with `SEMUA COCOK`.
 - [ ] New or changed text is available in Indonesian and English, or I have noted which language still needs help.
 - [ ] I checked the home page and the dashboard in light and dark themes, on desktop and at phone width, and the browser console shows no errors.

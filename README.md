@@ -41,9 +41,9 @@ On the home page, change the job and country in **As a**. The globe shows estima
 
 | Tab (rail label) | What it shows | How to use it |
 |---|---|---|
-| **Overview** | Pay, coverage and the 3D globe | Country height and colour show the chosen measure. Drag to rotate, use **+** and **−** to zoom, **3D** to switch heights off, and click a country to select it. With a keyboard: arrows, plus, minus and Enter. |
+| **Overview** | Pay, coverage and the 3D globe | Country height and colour show the chosen measure. Drag to rotate, use **+** and **−** to zoom, and click a country to raise it alone. **3D** raises every country or flattens them all. The home page globe has the same buttons. With a keyboard: arrows, plus, minus and Enter. |
 | **Occupations** | Pay, P25–P75, US growth and GenAI score | Open a row, then **Which tasks could AI take over?** or **How this number is computed**. With a country selected, a chart shows survey headcounts for the job's group and its 2029 range. |
-| **Careers** | Jobs that fit your interests, major and country | Pick up to three interests, a major or both. Change **What matters most** to weigh pay, outlook or AI exposure more. Open a job for its full profile. **Which country?** ranks countries for one job by purchasing power, draws them on the globe and works out what would match your current pay there. |
+| **Careers** | Jobs that fit your interests, major and country | Pick up to three interests, a major or both. Pick a starting point under **What matters most**, then drag the four sliders to set your own weights. Open a job for its full profile. **Which country?** ranks countries for one job by purchasing power, draws them on the globe and works out what would match your current pay there. |
 | **AI & the Future 2029** | Exposure, headcount and share | Compare **Both signals**, **Top 20** and **Table**. Expand the cutoff sensitivity check. |
 | **Countries** | Pay years, minimum wages and gender gaps | Sort columns or select a country. Minimum-to-mean ratios require matching years and exclude the Jakarta proxy. |
 | **Sectors** | Pay by sector | Select a sector to compare jobs. |
@@ -147,7 +147,7 @@ Years, worker coverage and gross/net reporting vary. Seven legacy ISCO-88 breakd
 - The SOC 2018 to Frey & Osborne crosswalk sometimes uses combined codes; for example all medical specialists share one "Physicians and Surgeons" value. Three jobs (nursing assistant, solar PV installer, wind turbine technician) have no match, so no probability is shown for them.
 - **Which country?** uses national average prices and pay years that differ between countries. Taxes, big-city rents and visas are left out, and people who move may be paid differently from the average. Pay from before 2018 is not ranked.
 - The regional reference describes a group in similar countries. It cannot see a local boom, war or policy change.
-- **Careers** relies on US interest profiles, major links and education levels. The crosswalk matches program content to jobs and does not record where graduates work. The weights are an editorial choice: switching from **Balanced** to another priority keeps 6.0 of the top 10 on average. It is neither a personality test nor a chance of being hired.
+- **Careers** relies on US interest profiles, major links and education levels. The crosswalk matches program content to jobs and does not record where graduates work. The weights are an editorial choice: switching from **Balanced** to another priority keeps 6.0 of the top 10 on average. Each result therefore shows its stability: how often it stays in the top 3 (or top 10 in long lists) under 1,771 weightings. It is neither a personality test nor a chance of being hired.
 - Guessing the country from the time zone fails for time zones shared by several countries and for travellers; the country can always be changed by hand.
 - Public views come from a US survey (Pew) and a 32-country online panel (Ipsos; the Indonesian sample is more urban and educated). The media corpus has only 25 headlines collected through a search engine and does not represent all public opinion.
 

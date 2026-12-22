@@ -71,7 +71,7 @@ Sebelum meminta tinjauan, pastikan hal-hal berikut sudah terpenuhi:
 - [ ] Branch saya sudah mengikuti perubahan terbaru di `main`.
 - [ ] Pull request ini hanya membahas satu topik, dan deskripsinya menjelaskan apa yang berubah serta alasannya.
 - [ ] Setiap angka baru berasal dari sumber resmi atau studi yang sudah melalui peer review, dan sumber serta lisensinya sudah dicatat.
-- [ ] Saya tidak mengubah berkas hasil build (`data/data.js`, `data/export/`) secara manual.
+- [ ] Saya tidak mengubah berkas hasil build (`data/*.js`, `data/export/`) secara manual.
 - [ ] Kalau saya mengubah data atau model, `build_data.py` berjalan tanpa error dan `verify_checksums.py` diakhiri dengan `SEMUA COCOK`.
 - [ ] Teks baru atau yang diubah sudah ada dalam bahasa Indonesia dan Inggris, atau saya sudah menyebutkan bahasa mana yang masih perlu dibantu.
 - [ ] Saya sudah mengecek halaman depan dan dashboard di tema terang dan gelap, di desktop dan ponsel, dan tidak ada error di console browser.

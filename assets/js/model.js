@@ -145,8 +145,27 @@
     return out;
   }
 
+  /** Bobot dari nama prioritas ('pay') atau susunan sendiri ('50-20-20-10'); yang tidak terbaca atau nol semua menjadi Seimbang. */
+  function weights(priority) {
+    if (Object.prototype.hasOwnProperty.call(PRIORITY, priority)) return PRIORITY[priority];
+    var w = /^\d{1,3}(-\d{1,3}){3}$/.test(priority || '') ? priority.split('-').map(Number) : [];
+    return w.some(Boolean) ? w : PRIORITY.bal;
+  }
   /**
-   * Urutkan pekerjaan untuk satu orang. q: { interests: 'IC' (urut, maks. 3), major: id, edu: 'B', priority: 'bal' }.
+   * Semua susunan bobot kelipatan 5% untuk faktor yang punya data: 1.771 untuk empat faktor, 231 untuk tiga.
+   * Tetap, jadi angka kestabilan selalu sama untuk pilihan yang sama.
+   */
+  function weightGrid(used) {
+    var out = [];
+    (function add(k, left, w) {
+      if (k === 4) { if (!left) out.push(w); return; }
+      for (var x = 0; x <= (used[k] ? left : 0); x++) add(k + 1, left - x, w.concat(x));
+    })(0, 20, []);
+    return out;
+  }
+
+  /**
+   * Urutkan pekerjaan untuk satu orang. q: { interests: 'IC' (urut, maks. 3), major: id, edu: 'B', priority: 'bal' atau '50-20-20-10' }.
    * Tiap faktor adalah peringkat pekerjaan itu di antara seluruh katalog, jadi satuannya sama.
    * Hasil: main (di dalam jurusan; tanpa jurusan: semua pekerjaan dengan minat 25% teratas) dan other (di luar jurusan,
    * minat 25% teratas, dari jurusan yang berdekatan dan paling tinggi S1; bila tidak ada, pekerjaan yang
@@ -169,21 +188,26 @@
     function score(r, w) {
       var t = 0, n = 0;
       w.forEach(function (x, k) { if (used[k]) { t += x * (r.f[k] == null ? 0.5 : r.f[k]); n += x; } });
-      return t / n;
+      return n ? t / n : 0.5;   // bobot hanya pada faktor yang datanya kosong: semua setara
     }
+    var grid = weightGrid(used);
     function top(pool, w) { return pool.slice().sort(function (a, b) { return score(b, w) - score(a, w) || a.o.id.localeCompare(b.o.id); }); }
     function pick(pool, wide) {
-      var w = PRIORITY[q.priority] || PRIORITY.bal, out = top(pool, w), seen = {};
+      var w = weights(q.priority), out = top(pool, w), seen = {};
       if (wide) out = pool = out.filter(function (r) {
         var first = seen[r.o.isco];
         if (first) { first.alike.push(r.o); return false; }
         seen[r.o.isco] = r; r.alike = []; return true;
       });
       out.forEach(function (r) { r.score = score(r, w); });
-      // Tahan uji: tetap di 10 besar untuk keempat susunan bobot. Tidak bermakna bila pilihannya memang hanya sedikit.
-      if (pool.length > 20) {
-        var tops = Object.keys(PRIORITY).map(function (k) { return top(pool, PRIORITY[k]).slice(0, 10); });
-        out.forEach(function (r) { r.steady = tops.every(function (t) { return t.indexOf(r) >= 0; }); });
+      // Kestabilan: seberapa sering pekerjaan ini masuk `within` besar bila bobotnya diganti. Tidak bermakna bila pilihannya hanya sedikit.
+      out.within = pool.length > 20 ? 10 : 3;
+      if (pool.length > 2 * 3) {
+        out.forEach(function (r) { r.stable = 0; });
+        grid.forEach(function (g) {
+          var s = pool.map(function (r) { return score(r, g); }), cut = s.slice().sort(function (a, b) { return b - a; })[out.within - 1];
+          pool.forEach(function (r, i) { if (s[i] >= cut) r.stable += 1 / grid.length; });
+        });
       }
       return out;
     }
@@ -194,7 +218,7 @@
       a.near = a.length > 0;
       return a.near ? a : pick(fit.filter(function (r) { return edu(r) <= EDU_RANK.S; }), true);
     }
-    return { used: used, major: major,
+    return { used: used, major: major, tries: grid.length,
       main: pick(list.filter(function (r) { return r.inMajor && (major || !some || r.f[0] >= 0.75); }), !major),
       other: major && some ? beyond() : [] };
   }
@@ -258,5 +282,5 @@
     }, function (err) { cb(null, err && err.code === 1 ? 'denied' : 'error'); }, { timeout: 12000, maximumAge: 600000 });
   }
 
-  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, whereToWork: whereToWork, samePower: samePower, detectIso: detectIso, locateIso: locateIso };
+  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, weights: weights, whereToWork: whereToWork, samePower: samePower, detectIso: detectIso, locateIso: locateIso };
 })();

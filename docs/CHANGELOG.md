@@ -8,7 +8,11 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-22: Compare countries for one job on the globe](#2026-12-22-compare-countries-for-one-job-on-the-globe)
+- [2026-12-22: Let visitors set their own ranking weights](#2026-12-22-let-visitors-set-their-own-ranking-weights)
+- [2026-12-22: Load the pages faster and stop the layout from jumping](#2026-12-22-load-the-pages-faster-and-stop-the-layout-from-jumping)
+- [2026-12-22: Raise only the selected country on the globe](#2026-12-22-raise-only-the-selected-country-on-the-globe)
+- [2026-12-22: Show how stable each career recommendation is](#2026-12-22-show-how-stable-each-career-recommendation-is)
+- [`f061144` (2026-12-22): Compare countries for one job on the globe](#f061144-2026-12-22-compare-countries-for-one-job-on-the-globe)
 - [`1c38b4c` (2026-12-22): Recommend careers from interests, major and country](#1c38b4c-2026-12-22-recommend-careers-from-interests-major-and-country)
 - [`78c2260` (2026-12-22): Chart employment history next to the 2029 outlook](#78c2260-2026-12-22-chart-employment-history-next-to-the-2029-outlook)
 - [`4f3b314` (2026-12-22): Add a link preview and automatic checks](#4f3b314-2026-12-22-add-a-link-preview-and-automatic-checks)
@@ -30,7 +34,117 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-22: Compare countries for one job on the globe
+## 2026-12-22: Let visitors set their own ranking weights
+
+Four presets could not express "mostly pay, a little AI". Visitors can now set the weights of the career ranking themselves.
+
+### What changed
+
+- **Four sliders:** Interests, pay, 2029 outlook and AI resilience. The four presets remain as starting points and move the sliders. Percentages always add up to 100.
+- **Visible movement:** Jobs slide to their new place as the weights change. Each job shows how far it moved from the Balanced order.
+- **Shareable:** The weights are part of the link. Unreadable or all-zero weights fall back to Balanced.
+- **Accessible:** The sliders work with arrow keys. Screen readers hear the new top three after a pause, where they used to get the whole list on every change. Reduced-motion settings turn the sliding off.
+
+### Changed files (8)
+
+- `M` `README.md` — explains the sliders
+- `M` `assets/css/style.css` — slider styles
+- `M` `assets/js/app.js` — four sliders, rows that slide to their new place, change from the Balanced order
+- `M` `assets/js/model.js` — `weights()` reads a preset or the visitor's own weights
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
+- `M` `docs/README.id.md` — same in Indonesian
+- `M` `scripts/check_data.py` — tests own weights and broken links
+
+---
+
+## 2026-12-22: Load the pages faster and stop the layout from jumping
+
+The home page downloaded everything the dashboard needs, and both pages moved while loading.
+
+### What changed
+
+- **Smaller home page:** The page data is split in two. The home page downloads 470 KB in total instead of 627 KB (compressed).
+- **Answer first:** Pay and exposure appear before the map files arrive. The globe follows.
+- **No more jumping:** Space for the globe and for the dashboard tab is reserved. Layout shift falls from 0.087 to 0.004 on the home page and from 0.66 to 0.04 on the dashboard, where 0.1 or less counts as good.
+- **Assistant greeting:** It waits for the first scroll. It used to cover the answer after 2.4 seconds, and it was the largest element Lighthouse measured.
+- **Measured:** Lighthouse mobile simulation, median of three runs: home page 51 to 58, dashboard 38 to 63, largest element on the home page from 4.9 to 3.9 seconds. The test machine has no graphics card and draws the globe in software, so scores on real phones will differ.
+
+<details>
+<summary>Changed files (16)</summary>
+
+- `M` `assets/css/landing.css` — reserves space for the globe
+- `M` `assets/css/style.css` — reserves space for the tab
+- `M` `assets/js/app.js` — the job panel adds its chart when the history arrives late
+- `M` `assets/js/bot.js` — greeting appears after the first scroll; US pay read from the core data
+- `M` `assets/js/landing.js` — draws the globe once its files have arrived
+- `M` `dashboard/index.html` — loads the details; the employment history comes last
+- `M` `data/data.js` — keeps what both pages need, 1.0 MB instead of 1.6 MB
+- `A` `data/detail.js` — details that only the dashboard uses
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
+- `M` `docs/CONTRIBUTING.id.md` — same in Indonesian
+- `M` `docs/CONTRIBUTING.md` — names all generated data files
+- `M` `index.html` — data and the answer load before the globe
+- `M` `scripts/build_data.py` — splits the page data into two files
+- `M` `scripts/check_data.py` — both files together must equal `dataset.json`
+- `M` `scripts/make_standalone.py` — expects eleven scripts and accepts attributes
+
+</details>
+
+---
+
+## 2026-12-22: Raise only the selected country on the globe
+
+Selecting a country used to raise its whole continent, which hid the choice. Now only that country rises, and the home page globe can be flattened.
+
+### What changed
+
+- **One country at a time:** Clicking a country raises it alone and outlines it, on the home page and on the Overview tab. The rest stay flat and keep their colour. The view tilts so the sides of the block are visible.
+- **3D button on the home page:** The home page globe gets the zoom and **3D** buttons of the dashboard. **3D** raises every country or flattens them all, and the choice is remembered in the browser. A country clicked on a flat globe still rises.
+- **Country comparison:** Only the countries being compared rise.
+- **Height of a single country:** A country on its own gets a minimum height so that low values stay visible. Its value is on the label. Heights are proportional when several or all countries are raised.
+- **Shared code:** Both pages use the same buttons from `globe.js`.
+
+### Changed files (8)
+
+- `M` `README.md` — explains the behaviour
+- `M` `assets/css/landing.css` — places the buttons
+- `M` `assets/js/app.js` — raises only the selected or compared countries and views them at an angle
+- `M` `assets/js/globe.js` — raises one, several, all or no countries; the zoom and 3D buttons now live here
+- `M` `assets/js/landing.js` — buttons on the home page globe, new caption
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
+- `M` `docs/README.id.md` — same in Indonesian
+
+---
+
+## 2026-12-22: Show how stable each career recommendation is
+
+The ranking weights are an editorial choice, so readers should see how much that choice matters. Every recommended job now shows how often it stays near the top when the weights change.
+
+### What changed
+
+- **Fixed:** The job panel did not open in the 109 countries on a regional reference. The employment chart added in `78c2260` tried to insert an empty element there.
+- **Stability:** Each list is re-ranked under every weighting in steps of 5%, which gives 1,771 for four factors and 231 when a country has no pay data. A job shows the share in which it lands in the top 3, or the top 10 in lists of more than 20 jobs.
+- **Labels:** Stable from 70%, fairly stable from 40%, otherwise "depends on weights". The number is always next to the label.
+- **Replaced:** The "Strong on every priority" badge, which tested only four weightings.
+- **Same answer every time:** The weightings are a fixed grid and use no random numbers. Lists of six jobs or fewer show no stability, because almost everything would reach the top 3.
+
+### Changed files (8)
+
+- `M` `README.md` — explains stability
+- `M` `assets/css/style.css` — badge spacing
+- `M` `assets/js/app.js` — shows stability in place of the old badge; Method tab text; job panel fix
+- `M` `assets/js/model.js` — `weightGrid()` and a stability share for every ranked job
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+- `M` `docs/README.id.md` — same in Indonesian
+- `M` `scripts/check_data.py` — tests the shares for every country and priority
+
+---
+
+## `f061144` (2026-12-22): Compare countries for one job on the globe
 
 The Careers tab said which job fits. It now also answers where that job pays best once local prices are counted.
 
