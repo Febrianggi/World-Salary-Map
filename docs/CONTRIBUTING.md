@@ -44,6 +44,7 @@ python scripts/verify_checksums.py   # the last line should read: SEMUA COCOK
 python scripts/check_data.py
 ```
 
+- GitHub runs the same checks on every pull request (`.github/workflows/check-data.yml`). A red mark means a committed data file no longer matches the raw files or a check failed.
 - Report rolling test metrics by target and ISCO level. Separate exposure from employment and check missing-data fallbacks.
 
 ## Changing the interface

@@ -1,0 +1,32 @@
+# Rebuild the site data on every pull request and check it against the raw files.
+name: Check data
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Raw files match their checksums
+        run: python scripts/verify_checksums.py
+      - name: Committed data match a fresh build
+        run: |
+          python scripts/build_data.py
+          git diff --exit-code --stat -- data
+      - name: Exports, dashboard data and forecasts agree
+        run: python scripts/check_data.py
+      - name: Scripts parse
+        run: for f in assets/js/*.js worker/worker.js; do node --check "$f"; done

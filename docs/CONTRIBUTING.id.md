@@ -44,6 +44,7 @@ python scripts/verify_checksums.py   # baris terakhir harus berbunyi: SEMUA COCO
 python scripts/check_data.py
 ```
 
+- GitHub menjalankan pemeriksaan yang sama di setiap pull request (`.github/workflows/check-data.yml`). Tanda merah berarti ada berkas data yang tidak lagi cocok dengan berkas mentah atau ada pemeriksaan yang gagal.
 - Laporkan hasil uji menurut target dan tingkat ISCO. Pisahkan paparan dari tren tenaga kerja dan cek perilaku saat data kosong.
 
 ## Mengubah tampilan

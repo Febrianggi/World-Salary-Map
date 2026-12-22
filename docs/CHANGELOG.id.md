@@ -8,9 +8,10 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-22: Tampilkan gaji sebagai tinggi negara di globe 3D](#2026-12-22-tampilkan-gaji-sebagai-tinggi-negara-di-globe-3d)
-- [2026-12-22: Beri setiap negara prospek 2029 yang konsisten](#2026-12-22-beri-setiap-negara-prospek-2029-yang-konsisten)
-- [2026-12-22: Satukan fungsi pembantu dan perbaiki label yang menyesatkan](#2026-12-22-satukan-fungsi-pembantu-dan-perbaiki-label-yang-menyesatkan)
+- [2026-12-22: Tambah pratinjau tautan dan pemeriksaan otomatis](#2026-12-22-tambah-pratinjau-tautan-dan-pemeriksaan-otomatis)
+- [`61ff989` (2026-12-22): Tampilkan gaji sebagai tinggi negara di globe 3D](#61ff989-2026-12-22-tampilkan-gaji-sebagai-tinggi-negara-di-globe-3d)
+- [`f76e9d5` (2026-12-22): Beri setiap negara prospek 2029 yang konsisten](#f76e9d5-2026-12-22-beri-setiap-negara-prospek-2029-yang-konsisten)
+- [`d80c282` (2026-12-22): Satukan fungsi pembantu dan perbaiki label yang menyesatkan](#d80c282-2026-12-22-satukan-fungsi-pembantu-dan-perbaiki-label-yang-menyesatkan)
 - [`b45b02d` (2026-12-21): Memperbaiki nama field UMP dan gaji AS pada pembentuk konteks Asisten Gaji](#b45b02d-2026-12-21-memperbaiki-nama-field-ump-dan-gaji-as-pada-pembentuk-konteks-asisten-gaji)
 - [`3dddb8e` (2026-12-21): Menghubungkan URL Cloudflare Worker pada asisten](#3dddb8e-2026-12-21-menghubungkan-url-cloudflare-worker-pada-asisten)
 - [`79c1111` (2026-12-21): Menambahkan Asisten Gaji hybrid dan Cloudflare Worker proxy](#79c1111-2026-12-21-menambahkan-asisten-gaji-hybrid-dan-cloudflare-worker-proxy)
@@ -26,7 +27,29 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-22: Tampilkan gaji sebagai tinggi negara di globe 3D
+## 2026-12-22: Tambah pratinjau tautan dan pemeriksaan otomatis
+
+Tautan ke situs kini menampilkan gambar saat dibagikan, dan GitHub memeriksa data di setiap pull request.
+
+### Ringkasan perubahan
+
+- **Pratinjau tautan:** Kedua halaman memuat tag Open Graph dan Twitter card yang menunjuk ke satu gambar globe. Sebelumnya aplikasi chat hanya menampilkan teks.
+- **Pemeriksaan otomatis:** Alur kerja GitHub Actions mencocokkan berkas mentah dengan checksumnya, membangun ulang data, berhenti bila berkas yang disimpan berbeda dari hasil build, lalu menjalankan `check_data.py` dan memeriksa sintaks skrip.
+
+### Berkas berubah (8)
+
+- `A` `.github/workflows/check-data.yml` — membangun ulang data dan menjalankan tiga pemeriksaan di setiap pull request dan di main
+- `A` `assets/social-preview.jpg` — gambar globe halaman depan berukuran 1200 × 630
+- `M` `dashboard/index.html` — tag pratinjau tautan
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit untuk tiga entri terakhir
+- `M` `docs/CONTRIBUTING.id.md` — catatan yang sama dalam bahasa Indonesia
+- `M` `docs/CONTRIBUTING.md` — mencatat bahwa pemeriksaan berjalan di setiap pull request
+- `M` `index.html` — tag pratinjau tautan
+
+---
+
+## `61ff989` (2026-12-22): Tampilkan gaji sebagai tinggi negara di globe 3D
 
 Globe berwarna datar diganti dengan globe 3D sungguhan. Setiap negara menjadi balok yang tingginya sebanding dengan nilainya, di halaman depan maupun dashboard.
 
@@ -63,7 +86,7 @@ Globe berwarna datar diganti dengan globe 3D sungguhan. Setiap negara menjadi ba
 
 ---
 
-## 2026-12-22: Beri setiap negara prospek 2029 yang konsisten
+## `f76e9d5` (2026-12-22): Beri setiap negara prospek 2029 yang konsisten
 
 Prospek 2029 kini mencakup semua negara dan tidak lagi saling bertentangan. Data gaji bertambah dari 163 menjadi 168 negara, dan katalog memuat semua 193 anggota PBB beserta alasan bila gajinya kosong.
 
@@ -116,7 +139,7 @@ Prospek 2029 kini mencakup semua negara dan tidak lagi saling bertentangan. Data
 
 ---
 
-## 2026-12-22: Satukan fungsi pembantu dan perbaiki label yang menyesatkan
+## `d80c282` (2026-12-22): Satukan fungsi pembantu dan perbaiki label yang menyesatkan
 
 Satu set fungsi pembantu kini dipakai dashboard, halaman depan, dan asisten. Kode dan data yang tidak terpakai dihapus, ekspor memakai bahasa Inggris, dan beberapa label yang bisa menyesatkan diperbaiki.
 
