@@ -463,7 +463,8 @@
     if (!flat) canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
     if (!flat) canvas.addEventListener('webglcontextrestored', function () { draw = glRenderer(canvas, buildMesh(items), n); update(update.last); });
 
-    return { el: el, flat: flat, update: update, focus: focus, controls: controls };
+    return { el: el, flat: flat, update: update, focus: focus, controls: controls,
+      forget: function () { asked = ''; } };   // supaya negara terpilih naik lagi walau tombol 3D sempat ditekan
   }
 
   /** Daftar isi globe: semua daratan di peta 1:110m, ditambah titik untuk negara yang terlalu kecil untuk peta itu. */

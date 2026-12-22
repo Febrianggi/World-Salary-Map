@@ -102,13 +102,13 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 .wsm-bot-launch {
   position: fixed; z-index: 45; right: ${HAS_RAIL ? "104px" : "18px"}; bottom: 18px;
   display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 7px 15px;
-  border-radius: 999px; border: 1px solid rgba(34, 211, 238, 0.45);
-  background: rgba(11, 16, 38, 0.92); color: #F0FDFF; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-radius: 999px; border: 1px solid var(--data);
+  background: var(--glass-strong); color: var(--ink); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   font: 600 14px/1 "Space Grotesk", "Open Sans", system-ui, sans-serif; cursor: pointer;
   box-shadow: 0 10px 26px rgba(11, 16, 38, 0.34); touch-action: manipulation;
   transition: transform 200ms ease, border-color 200ms ease;
 }
-.wsm-bot-launch:hover { border-color: #A3E635; transform: translateY(-1px); }
+.wsm-bot-launch:hover { border-color: var(--ink); transform: translateY(-1px); }
 .wsm-bot-launch[aria-expanded="true"] { display: none; }
 /* the job drawer is modal: keep the assistant from covering it */
 .drawer:not([hidden]) ~ #wsm-bot-root { display: none; }
@@ -122,13 +122,10 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   position: fixed; z-index: 45; right: ${HAS_RAIL ? "104px" : "18px"}; bottom: 74px;
   width: min(312px, calc(100vw - 32px)); display: flex; align-items: flex-start; gap: 6px;
   padding: 10px 8px 10px 12px; border-radius: 14px;
-  background: rgba(255, 255, 255, 0.92); color: #0B1026; border: 1px solid rgba(14, 116, 144, 0.25);
+  background: var(--sheet-a); color: var(--ink); border: 1px solid var(--hair-strong);
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 12px 30px rgba(11, 16, 38, 0.18); font: 500 13.5px/1.45 "Open Sans", system-ui, sans-serif;
   opacity: 0; transform: translateY(8px); transition: opacity 220ms ease, transform 220ms ease;
-}
-[data-theme="dark"] .wsm-nudge {
-  background: rgba(20, 26, 58, 0.92); color: #F0FDFF; border-color: rgba(34, 211, 238, 0.3);
 }
 .wsm-nudge.is-open { opacity: 1; transform: translateY(0); }
 .wsm-nudge[hidden] { display: none !important; }
@@ -146,54 +143,45 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   position: fixed; z-index: 60; right: ${HAS_RAIL ? "104px" : "18px"}; bottom: 18px;
   width: min(415px, calc(100vw - 24px)); height: min(565px, calc(100vh - 36px));
   display: flex; flex-direction: column; overflow: hidden; border-radius: 16px;
-  background: rgba(248, 251, 255, 0.95); color: #0B1026; border: 1px solid rgba(14, 116, 144, 0.28);
+  background: var(--sheet-b); color: var(--ink); border: 1px solid var(--hair-strong);
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 20px 48px rgba(11, 16, 38, 0.28); font: 400 14px/1.5 "Open Sans", system-ui, sans-serif;
-}
-[data-theme="dark"] .wsm-panel {
-  background: rgba(16, 22, 49, 0.96); color: #F0FDFF; border-color: rgba(34, 211, 238, 0.32);
 }
 .wsm-panel[hidden] { display: none !important; }
 .wsm-head {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 12px 14px; background: #0B1026; color: #F0FDFF; border-bottom: 1px solid rgba(34, 211, 238, 0.25);
+  padding: 12px 14px; background: var(--sheet-a); color: var(--ink); border-bottom: 1px solid var(--hair);
 }
 .wsm-head-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .wsm-head-left .wsm-bot-ico { width: 26px; height: 26px; flex: 0 0 auto; }
-.wsm-head h2 { margin: 0; font: 600 15px/1.2 "Space Grotesk", system-ui, sans-serif; color: #F0FDFF; }
+.wsm-head h2 { margin: 0; font: 600 15px/1.2 "Space Grotesk", system-ui, sans-serif; color: var(--ink); }
 .wsm-close {
-  min-width: 34px; min-height: 34px; border: 1px solid rgba(34, 211, 238, 0.3); border-radius: 8px;
-  background: transparent; color: #F0FDFF; font: 600 18px/1 system-ui, sans-serif; cursor: pointer;
+  min-width: 34px; min-height: 34px; border: 1px solid var(--hair-strong); border-radius: 8px;
+  background: transparent; color: var(--ink); font: 600 18px/1 system-ui, sans-serif; cursor: pointer;
 }
-.wsm-close:hover { background: rgba(34, 211, 238, 0.14); }
+.wsm-close:hover { background: var(--inset-2); }
 .wsm-log {
   flex: 1 1 auto; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
 }
 .wsm-msg { max-width: 92%; padding: 9px 12px; border-radius: 12px; white-space: pre-wrap; word-break: break-word; }
 .wsm-msg.bot {
-  align-self: flex-start; background: rgba(255, 255, 255, 0.88); color: #0B1026;
-  border: 1px solid rgba(14, 116, 144, 0.2);
-}
-[data-theme="dark"] .wsm-msg.bot {
-  background: rgba(27, 35, 74, 0.88); color: #F0FDFF; border-color: rgba(34, 211, 238, 0.24);
+  align-self: flex-start; background: var(--inset-2); color: var(--ink);
+  border: 1px solid var(--hair);
 }
 .wsm-msg.user { align-self: flex-end; background: #0E7490; color: #FFFFFF; }
-[data-theme="dark"] .wsm-msg.user { background: #155E75; color: #F0FDFF; }
 .wsm-msg-who { display: block; font-size: 11px; font-weight: 700; opacity: 0.72; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.03em; }
-.wsm-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 14px; border-top: 1px solid rgba(14, 116, 144, 0.16); }
+.wsm-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 14px; border-top: 1px solid var(--hair); }
 .wsm-chip {
-  padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(14, 116, 144, 0.3);
-  background: rgba(14, 116, 144, 0.08); color: inherit; font: 500 12px/1.25 "Open Sans", system-ui, sans-serif; cursor: pointer;
+  padding: 5px 10px; border-radius: 999px; border: 1px solid var(--hair-strong);
+  background: var(--data-soft); color: inherit; font: 500 12px/1.25 "Open Sans", system-ui, sans-serif; cursor: pointer;
 }
-.wsm-chip:hover { border-color: #0E7490; background: rgba(14, 116, 144, 0.18); }
-[data-theme="dark"] .wsm-chip { border-color: rgba(34, 211, 238, 0.32); background: rgba(34, 211, 238, 0.1); }
-.wsm-form { display: flex; gap: 6px; padding: 10px 12px; border-top: 1px solid rgba(14, 116, 144, 0.18); }
+.wsm-chip:hover { border-color: var(--data); }
+.wsm-form { display: flex; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--hair); }
 .wsm-input {
   flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 10px; border-radius: 10px;
-  border: 1px solid rgba(14, 116, 144, 0.3); background: rgba(255, 255, 255, 0.9); color: #0B1026;
+  border: 1px solid var(--hair-strong); background: var(--sheet-a); color: var(--ink);
   font: 400 13.5px/1.3 "Open Sans", system-ui, sans-serif;
 }
-[data-theme="dark"] .wsm-input { background: rgba(11, 16, 38, 0.85); color: #F0FDFF; border-color: rgba(34, 211, 238, 0.35); }
 .wsm-input:focus { outline: 2px solid #22D3EE; outline-offset: 1px; }
 .wsm-send {
   min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: #0E7490; color: #FFFFFF;

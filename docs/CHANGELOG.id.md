@@ -8,10 +8,11 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-22: Biarkan pengunjung menentukan bobot peringkat sendiri](#2026-12-22-biarkan-pengunjung-menentukan-bobot-peringkat-sendiri)
-- [2026-12-22: Percepat halaman dan hentikan tata letak yang melompat](#2026-12-22-percepat-halaman-dan-hentikan-tata-letak-yang-melompat)
-- [2026-12-22: Naikkan hanya negara yang dipilih di globe](#2026-12-22-naikkan-hanya-negara-yang-dipilih-di-globe)
-- [2026-12-22: Tampilkan kestabilan setiap rekomendasi karier](#2026-12-22-tampilkan-kestabilan-setiap-rekomendasi-karier)
+- [2026-12-22: Perbaiki tema terang dan gelap serta tambah tombol atur ulang](#2026-12-22-perbaiki-tema-terang-dan-gelap-serta-tambah-tombol-atur-ulang)
+- [`679bcd7` (2026-12-22): Biarkan pengunjung menentukan bobot peringkat sendiri](#679bcd7-2026-12-22-biarkan-pengunjung-menentukan-bobot-peringkat-sendiri)
+- [`679bcd7` (2026-12-22): Percepat halaman dan hentikan tata letak yang melompat](#679bcd7-2026-12-22-percepat-halaman-dan-hentikan-tata-letak-yang-melompat)
+- [`679bcd7` (2026-12-22): Naikkan hanya negara yang dipilih di globe](#679bcd7-2026-12-22-naikkan-hanya-negara-yang-dipilih-di-globe)
+- [`679bcd7` (2026-12-22): Tampilkan kestabilan setiap rekomendasi karier](#679bcd7-2026-12-22-tampilkan-kestabilan-setiap-rekomendasi-karier)
 - [`f061144` (2026-12-22): Bandingkan negara untuk satu pekerjaan di globe](#f061144-2026-12-22-bandingkan-negara-untuk-satu-pekerjaan-di-globe)
 - [`1c38b4c` (2026-12-22): Rekomendasikan karier dari minat, jurusan, dan negara](#1c38b4c-2026-12-22-rekomendasikan-karier-dari-minat-jurusan-dan-negara)
 - [`78c2260` (2026-12-22): Tampilkan grafik riwayat tenaga kerja di samping prospek 2029](#78c2260-2026-12-22-tampilkan-grafik-riwayat-tenaga-kerja-di-samping-prospek-2029)
@@ -34,7 +35,41 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-22: Biarkan pengunjung menentukan bobot peringkat sendiri
+## 2026-12-22: Perbaiki tema terang dan gelap serta tambah tombol atur ulang
+
+Sebagian situs tidak mengikuti tema yang aktif, dan perbandingan negara tidak bisa dikosongkan dalam satu langkah.
+
+### Ringkasan perubahan
+
+- **Asisten:** Tetap terang di halaman gelap bila temanya berasal dari perangkat, sedangkan tombol dan kepalanya tetap gelap di halaman terang. Kini asisten memakai warna halaman.
+- **Panel pekerjaan:** Sebelumnya tembus pandang di atas halaman yang digelapkan, sehingga tampak abu-abu di tema terang. Kini pekat.
+- **Tombol tema:** Matahari atau bulan menunjukkan tema berikutnya, begitu juga labelnya. Sebelumnya selalu bulan di kedua tema.
+- **Mengikuti perangkat:** Perubahan tema perangkat kini juga menggambar ulang globe di dashboard. Tab lain yang terbuka ikut berganti. Bilah browser di ponsel memakai warna tema.
+- **Tidak ada yang hilang saat berganti:** Dashboard hanya menggambar ulang peta, jadi posisi gulir, bagian yang terbuka, dan gaji yang diketik tetap ada.
+- **Atur ulang:** Tombol di **Di negara mana?** mengosongkan pekerjaan, area, negara pilihan, dan gaji yang diketik, lalu kembali ke negara tebakan dari zona waktu.
+- **Kode lebih ringkas:** Satu palet gelap menggantikan dua salinan yang sama, dan satu fungsi menjalankan tombolnya di kedua halaman.
+
+<details>
+<summary>Berkas berubah (12)</summary>
+
+- `M` `README.md` — menyebut tombol atur ulang
+- `M` `assets/css/style.css` — satu palet gelap, sebelumnya dua salinan; panel pekerjaan pekat; ikon matahari dan bulan
+- `M` `assets/js/app.js` — hanya menggambar ulang peta saat tema berganti; tombol atur ulang
+- `M` `assets/js/bot.js` — mengambil warna dari halaman
+- `M` `assets/js/globe.js` — membuat negara yang dibandingkan naik lagi setelah diatur ulang
+- `M` `assets/js/landing.js` — memakai tombol tema bersama
+- `M` `assets/js/model.js` — `bindTheme()` menjalankan tombol tema di kedua halaman
+- `M` `dashboard/index.html` — sama
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit empat entri terakhir
+- `M` `docs/README.id.md` — sama dalam bahasa Indonesia
+- `M` `index.html` — memasang tema sebelum tampilan pertama; dua ikon
+
+</details>
+
+---
+
+## `679bcd7` (2026-12-22): Biarkan pengunjung menentukan bobot peringkat sendiri
 
 Empat pilihan siap pakai tidak bisa mewakili "terutama gaji, sedikit AI". Pengunjung kini bisa menentukan sendiri bobot peringkat karier.
 
@@ -58,7 +93,7 @@ Empat pilihan siap pakai tidak bisa mewakili "terutama gaji, sedikit AI". Pengun
 
 ---
 
-## 2026-12-22: Percepat halaman dan hentikan tata letak yang melompat
+## `679bcd7` (2026-12-22): Percepat halaman dan hentikan tata letak yang melompat
 
 Halaman depan mengunduh semua yang diperlukan dashboard, dan kedua halaman bergeser saat dimuat.
 
@@ -94,7 +129,7 @@ Halaman depan mengunduh semua yang diperlukan dashboard, dan kedua halaman berge
 
 ---
 
-## 2026-12-22: Naikkan hanya negara yang dipilih di globe
+## `679bcd7` (2026-12-22): Naikkan hanya negara yang dipilih di globe
 
 Memilih negara sebelumnya menaikkan satu benua, sehingga pilihannya tersamar. Kini hanya negara itu yang naik, dan globe di halaman depan bisa diratakan.
 
@@ -119,7 +154,7 @@ Memilih negara sebelumnya menaikkan satu benua, sehingga pilihannya tersamar. Ki
 
 ---
 
-## 2026-12-22: Tampilkan kestabilan setiap rekomendasi karier
+## `679bcd7` (2026-12-22): Tampilkan kestabilan setiap rekomendasi karier
 
 Bobot peringkat adalah pilihan redaksi, jadi pembaca perlu melihat seberapa besar pengaruhnya. Setiap pekerjaan yang direkomendasikan kini menunjukkan seberapa sering ia tetap di atas saat bobotnya diganti.
 
