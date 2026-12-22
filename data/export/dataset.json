@@ -133092,6 +133092,10 @@
  ],
  "limitations": [
   {
+   "id": "Perbandingan negara memakai harga rata-rata nasional dan tahun gaji yang berbeda-beda. Pajak, sewa di kota besar, dan visa belum dihitung, dan pendatang bisa dibayar berbeda dari rata-rata.",
+   "en": "The country comparison uses national average prices and different pay years. Taxes, big-city rents and visas are left out, and people who move may be paid differently from the average."
+  },
+  {
    "id": "Cari Karier memakai profil minat, padanan jurusan, dan pendidikan dari Amerika Serikat. Padanan jurusan disusun dari kecocokan isi program, bukan dari pekerjaan lulusan yang sebenarnya. Hasilnya bukan tes kepribadian atau peluang diterima kerja.",
    "en": "Find a Career uses interest profiles, major links and education levels from the United States. Major links rest on matching program content, not on where graduates actually work. The result is neither a personality test nor a chance of being hired."
   },

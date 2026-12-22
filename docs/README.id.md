@@ -37,13 +37,13 @@ Setiap negara punya prospek 2029 dari salah satu dari dua sumber. **Riwayat nega
 
 ## Cara memakai website
 
-Di halaman depan, ganti profesi dan negara pada kalimat **Sebagai**. Globe menunjukkan perkiraan gaji profesi itu di tiap negara, dan mengklik negara akan memilihnya. **Profil pekerjaan ini** membuka bukti untuk pilihan itu. Filter atas mengatur periode dan mata uang. Pilih negara untuk melihat proyeksi lokal.
+Di halaman depan, ganti profesi dan negara pada kalimat **Sebagai**. Globe menunjukkan perkiraan gaji profesi itu di tiap negara, dan mengklik negara akan memilihnya. Garis menuju lima negara dengan daya beli tertinggi untuk profesi itu. **Profil pekerjaan ini** membuka bukti untuk pilihan itu. Filter atas mengatur periode dan mata uang. Pilih negara untuk melihat proyeksi lokal.
 
 | Tab (label di rel) | Isi | Cara memakai |
 |---|---|---|
 | **Ringkasan** | Gaji, cakupan, dan globe 3D | Tinggi dan warna negara menunjukkan ukuran yang dipilih. Seret untuk memutar, pakai **+** dan **−** untuk memperbesar, **3D** untuk mematikan ketinggian, dan klik negara untuk memilihnya. Dengan papan ketik: panah, tambah, kurang, dan Enter. |
 | **Pekerjaan** | Gaji, P25–P75, proyeksi AS, dan skor GenAI | Buka baris lalu **Tugas mana yang bisa diambil alih AI?** atau **Cara angka ini dihitung**. Bila negara dipilih, grafik menampilkan jumlah pekerja kelompok profesi itu menurut survei dan rentang 2029-nya. |
-| **Cari Karier** | Pekerjaan yang cocok dengan minat, jurusan, dan negara | Pilih sampai tiga minat, satu jurusan, atau keduanya. Ubah **Yang paling penting** untuk memberi bobot lebih pada gaji, prospek, atau paparan AI. Buka pekerjaan untuk profil lengkapnya. |
+| **Cari Karier** | Pekerjaan yang cocok dengan minat, jurusan, dan negara | Pilih sampai tiga minat, satu jurusan, atau keduanya. Ubah **Yang paling penting** untuk memberi bobot lebih pada gaji, prospek, atau paparan AI. Buka pekerjaan untuk profil lengkapnya. **Di negara mana?** mengurutkan negara untuk satu pekerjaan menurut daya beli, menggambarnya di globe, dan menghitung gaji yang setara dengan gajimu di sana. |
 | **AI & Masa Depan 2029** | Paparan, jumlah, dan pangsa | Bandingkan **Dua sinyal**, **20 teratas**, dan **Tabel**. Buka uji kepekaan ambang. |
 | **Negara** | Tahun gaji, upah minimum, dan selisih gender | Urutkan kolom atau pilih negara. Rasio upah minimum memakai tahun yang sama dan mengecualikan acuan DKI. |
 | **Sektor** | Gaji menurut sektor | Pilih sektor untuk membandingkan profesi. |
@@ -145,6 +145,7 @@ Tahun, cakupan pekerja, dan pelaporan bruto atau neto berbeda. Tujuh rincian ISC
 - Ukuran tingkat pekerjaan cenderung melebih-lebihkan risiko karena tugas di dalam satu pekerjaan beragam (Arntz dkk. 2017).
 - LLM exposure bisa berarti membantu, bukan menggantikan. Angka tinggi menandai tugas yang berubah paling banyak.
 - Padanan kode SOC 2018 ke daftar Frey & Osborne kadang memakai kode gabungan; misalnya semua dokter spesialis memakai satu nilai "Physicians and Surgeons". Tiga pekerjaan (asisten perawat, pemasang panel surya, teknisi turbin angin) tidak punya padanan, sehingga peluangnya tidak ditampilkan.
+- **Di negara mana?** memakai harga rata-rata nasional dan tahun gaji yang berbeda-beda. Pajak, sewa di kota besar, dan visa belum dihitung, dan pendatang bisa dibayar berbeda dari rata-rata. Gaji dari sebelum 2018 tidak ikut peringkat.
 - Acuan kawasan menggambarkan kelompok yang sama di negara serupa. Acuan ini tidak bisa melihat lonjakan ekonomi, perang, atau perubahan kebijakan setempat.
 - **Cari Karier** memakai profil minat, padanan jurusan, dan tingkat pendidikan dari Amerika Serikat. Padanan jurusan mencocokkan isi program dengan pekerjaan, bukan mencatat tempat kerja lulusan. Bobotnya pilihan redaksi: berpindah dari **Seimbang** ke prioritas lain rata-rata mempertahankan 6,0 dari 10 besar. Hasilnya bukan tes kepribadian atau peluang diterima kerja.
 - Tebakan negara dari zona waktu bisa meleset untuk zona waktu yang dipakai beberapa negara dan bagi orang yang sedang bepergian; negaranya selalu bisa diganti manual.

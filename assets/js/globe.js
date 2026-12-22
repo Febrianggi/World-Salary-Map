@@ -11,7 +11,7 @@
   var FIT = 0.82;        // jari-jari globe terhadap setengah sisi terpendek; sisanya untuk balok yang menjulang
   var MAX_H = 0.2;       // tinggi balok tertinggi, dalam jari-jari globe
   var EDGE = 5;          // panjang sisi segitiga terpanjang (derajat) supaya permukaan mengikuti lengkung bola
-  var MORPH = 700, TURN = 900;
+  var MORPH = 700, TURN = 900, FLY = 1300;
   var reduce = function () { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
   function clamp(x, a, b) { return Math.min(Math.max(x, a), b); }
   function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
@@ -81,6 +81,37 @@
     return { land: new Float32Array(tri), line: new Float32Array(line), sphere: new Float32Array(sphere) };
   }
 
+  /** Titik di antara a dan b mengikuti lingkaran besar; t dari 0 sampai 1. */
+  function between(a, b, t) {
+    var w = Math.acos(clamp(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1)), s = Math.sin(w);
+    if (s < 1e-4) return a;
+    var x = Math.sin((1 - t) * w) / s, y = Math.sin(t * w) / s;
+    return [a[0] * x + b[0] * y, a[1] * x + b[1] * y, a[2] * x + b[2] * y];
+  }
+  /** Garis antarnegara sebagai tabung tipis yang melengkung di atas balok. links: [{ a, b, ha, hb }], arah satuan dan tinggi ujungnya. */
+  function buildArcs(links) {
+    var out = [], N = 56, SIDES = 6, R = 0.0055;
+    links.forEach(function (l) {
+      var w = Math.acos(clamp(l.a[0] * l.b[0] + l.a[1] * l.b[1] + l.a[2] * l.b[2], -1, 1));
+      if (w < 0.01) return;
+      var peak = Math.min(0.19, 0.05 + 0.13 * w), pts = d3.range(N + 1).map(function (i) {
+        var t = i / N, r = 1.004 + l.ha + (l.hb - l.ha) * t + peak * Math.sin(Math.PI * t), p = between(l.a, l.b, t);
+        return [p[0] * r, p[1] * r, p[2] * r];
+      });
+      var side = norm(cross(l.a, l.b));   // tegak lurus bidang lengkungan, tetap sepanjang garis
+      var ring = pts.map(function (p, i) {
+        var q = pts[Math.min(N, i + 1)], o = pts[Math.max(0, i - 1)], up = norm(cross(side, [q[0] - o[0], q[1] - o[1], q[2] - o[2]]));
+        return d3.range(SIDES).map(function (k) {
+          var c = Math.cos(k * 2 * Math.PI / SIDES), s = Math.sin(k * 2 * Math.PI / SIDES);
+          return [0, 1, 2].map(function (j) { return side[j] * c + up[j] * s; });
+        });
+      });
+      function put(i, k) { var n = ring[i][k % SIDES], p = pts[i]; out.push(p[0] + n[0] * R, p[1] + n[1] * R, p[2] + n[2] * R, i / N, n[0], n[1], n[2], -1); }
+      for (var i = 0; i < N; i++) for (var k = 0; k < SIDES; k++) { put(i, k); put(i + 1, k); put(i + 1, k + 1); put(i, k); put(i + 1, k + 1); put(i, k + 1); }
+    });
+    return new Float32Array(out);
+  }
+
   // ------------------------------------------------------------------ WebGL2
   var VS = '#version 300 es\n' +
     'in vec3 pos; in float up; in vec3 nrm; in float idx;\n' +
@@ -98,12 +129,13 @@
   var FS = '#version 300 es\n' +
     'precision highp float;\n' +
     'in vec3 vN; in vec3 vP; in vec3 vDir; flat in int vI; in vec3 vCol; in float vUp;\n' +
-    'uniform int mode; uniform int hot; uniform vec3 hi; uniform vec3 lo; uniform vec3 rim; uniform vec4 grat; uniform vec4 stroke; uniform vec3 ink;\n' +
+    'uniform float grow; uniform int mode; uniform int hot; uniform vec3 hi; uniform vec3 lo; uniform vec3 rim; uniform vec4 grat; uniform vec4 stroke; uniform vec3 ink;\n' +
     'out vec4 o;\n' +
     'float ruler(float v,float s,float w){ float g=abs(fract(v/s-.5)-.5)*s; return w>s*.5 ? 0. : 1.-smoothstep(0.,w*1.2,g); }\n' +
     'void main(){\n' +
     '  if(mode==2){ int k=vI+1; o=vec4(float(k&255)/255., float(k>>8)/255., 0., 1.); return; }\n' +
     '  if(mode==3){ o = vI==hot ? vec4(ink,1.) : stroke; o.rgb*=o.a; return; }\n' +
+    '  if(mode==4 && vUp>grow) discard;\n' +
     '  vec3 n=normalize(vN); if(n.z<0.) n=-n;\n' +
     '  float light=max(dot(n,normalize(vec3(-.45,.6,.75))),0.);\n' +
     '  if(mode==0){\n' +
@@ -115,6 +147,7 @@
     '    float e=1.-dot(normalize(vP), normalize(vec3(0.,0.,' + CAM.toFixed(1) + ')-vP));\n' +
     '    c=mix(c,rim,smoothstep(.72,1.,e)*.55); o=vec4(c,1.); return;\n' +
     '  }\n' +
+    '  if(mode==4){ o=vec4(ink*(.8+.2*light),1.); return; }\n' +
     '  vec3 c=vCol*(.74+.36*light);\n' +
     '  if(vUp<.999) c*=mix(.7,.9,vUp);\n' +            // dinding lebih gelap ke arah dasar
     '  if(vI==hot) c=mix(c,ink,.28);\n' +
@@ -135,11 +168,12 @@
     if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(P));
     gl.useProgram(P);
     var U = {};
-    ['rot', 'view', 'pick', 'data', 'lift', 'mode', 'hot', 'hi', 'lo', 'rim', 'grat', 'stroke', 'ink'].forEach(function (k) { U[k] = gl.getUniformLocation(P, k); });
-    var vao = {}, size = {};
-    ['sphere', 'land', 'line'].forEach(function (k) {
+    ['rot', 'view', 'pick', 'data', 'lift', 'grow', 'mode', 'hot', 'hi', 'lo', 'rim', 'grat', 'stroke', 'ink'].forEach(function (k) { U[k] = gl.getUniformLocation(P, k); });
+    var vao = {}, size = {}, buf = {};
+    mesh.arc = new Float32Array(0);
+    ['sphere', 'land', 'line', 'arc'].forEach(function (k) {
       vao[k] = gl.createVertexArray(); gl.bindVertexArray(vao[k]);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, mesh[k], gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf[k] = gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, mesh[k], gl.STATIC_DRAW);
       [['pos', 3, 0], ['up', 1, 12], ['nrm', 3, 16], ['idx', 1, 28]].forEach(function (a) {
         var l = gl.getAttribLocation(P, a[0]); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, a[1], gl.FLOAT, false, 32, a[2]);
       });
@@ -163,6 +197,10 @@
     }
     return {
       paint: function (values) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, count, 1, 0, gl.RGBA, gl.FLOAT, values); },
+      arcs: function (links) {
+        var a = buildArcs(links);
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf.arc); gl.bufferData(gl.ARRAY_BUFFER, a, gl.DYNAMIC_DRAW); size.arc = a.length / 8;
+      },
       theme: function (t) {
         gl.uniform3fv(U.hi, t.hi); gl.uniform3fv(U.lo, t.lo); gl.uniform3fv(U.rim, t.rim); gl.uniform3fv(U.ink, t.ink);
         gl.uniform4fv(U.grat, t.grat); gl.uniform4fv(U.stroke, t.stroke);
@@ -172,6 +210,7 @@
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         common(v); gl.uniform4f(U.pick, 0, 0, 1, 1);
         pass(0, 'sphere', gl.TRIANGLES); pass(1, 'land', gl.TRIANGLES);
+        if (size.arc) { gl.uniform1f(U.grow, v.grow); pass(4, 'arc', gl.TRIANGLES); }
         gl.enable(gl.BLEND); gl.uniform1f(U.lift, 0.0012); pass(3, 'line', gl.LINES); gl.disable(gl.BLEND);
       },
       pick: function (v, x, y) {
@@ -191,10 +230,11 @@
     var proj = d3.geoOrthographic().clipAngle(90).precision(0.4), path = d3.geoPath(proj);
     var sea = svg.append('path'), grat = svg.append('path').attr('fill', 'none');
     var shapes = svg.append('g').selectAll('path').data(items).join('path').attr('data-i', function (d, i) { return i; });
-    var dot = d3.geoCircle().radius(0.95), theme;
+    var arcs = svg.append('g').attr('fill', 'none'), dot = d3.geoCircle().radius(0.95), theme;
     return {
       paint: function (values) { shapes.attr('fill', function (d, i) { return d3.rgb(values[4 * i] * 255, values[4 * i + 1] * 255, values[4 * i + 2] * 255); }); },
       theme: function (t) { theme = t; },
+      arcs: function (links) { arcs.selectAll('path').data(links).join('path').attr('stroke-width', 2); },
       draw: function (v) {
         svg.attr('viewBox', '0 0 ' + v.w + ' ' + v.h);
         proj.translate([v.w / 2, v.h / 2]).scale(v.radius).rotate([-v.lon, -v.lat]);
@@ -202,6 +242,7 @@
         grat.attr('d', path(d3.geoGraticule10())).attr('stroke', theme.css.grat);
         shapes.attr('d', function (d) { return path(d.feature || dot.center(d.lonlat)()); })
           .attr('stroke', function (d, i) { return i === v.hot ? theme.css.ink : theme.css.stroke; }).attr('stroke-width', function (d, i) { return i === v.hot ? 2 : 0.6; });
+        arcs.selectAll('path').attr('d', function (l) { return path({ type: 'LineString', coordinates: [l.from, l.to] }); }).attr('stroke', theme.css.ink);
       },
       pick: function (v, x, y) {
         var b = host.getBoundingClientRect(), el = document.elementFromPoint(b.left + x, b.top + y);
@@ -213,22 +254,22 @@
   // ------------------------------------------------------------------ globe
   /**
    * items: [{ key, feature | lonlat }], tetap selama globe hidup. key dipakai pemanggil untuk mengenali negara.
-   * opts: label (aria), center [lon, lat], onSelect(item), onHover(item, event), onLeave().
+   * opts: label (aria), center [lon, lat], inset (lebar tombol di kanan atas, px), onSelect(item), onHover(item, event), onLeave().
    * Pemanggil memindahkan `el` ke mana pun lalu memanggil update(); balok dan warna bergerak halus ke nilai baru.
    */
   function create(items, opts) {
-    var h = window.WSM.h, n = items.length;
+    var h = window.WSM.h, n = items.length, at = new Map(items.map(function (it, i) { return [it.key, i]; }));
     var live = h('span', { class: 'sr-only', 'aria-live': 'polite' });
-    var tag = h('div', { class: 'g-tag', hidden: true }), aim = h('i', { class: 'g-aim', 'aria-hidden': 'true' });
+    var aim = h('i', { class: 'g-aim', 'aria-hidden': 'true' });
     var el = h('div', { class: 'globe', tabindex: '0', role: 'application' }, live);
     var canvas = h('canvas', { 'aria-hidden': 'true' }), draw = null;
     try { draw = window.earcut && glRenderer(canvas, buildMesh(items), n); } catch (e) { if (window.console) console.warn('WebGL2 tidak dipakai:', e.message); }
     var flat = !draw;
     if (flat) draw = svgRenderer(el, items); else el.appendChild(canvas);
-    el.appendChild(aim); el.appendChild(tag);
+    el.appendChild(aim);
 
     var now = new Float32Array(4 * n), from = now, to = now;   // r g b tinggi, per negara
-    var info = [], relief = true, tagged = -1, hot = -1;
+    var info = [], relief = true, tags = [], fly = null, grow = 1, route = '', hot = -1;
     var lon = (opts.center || [100, 8])[0], lat = (opts.center || [100, 8])[1], zoom = 1, W = 0, H = 0;
     var spin = null, morph = null, turn = null, queued = false, seen = true;
 
@@ -237,7 +278,7 @@
       var k = FIT * Math.sqrt(CAM * CAM - 1), m = Math.min(W, H);
       // kolom demi kolom: putar terhadap sumbu kutub, lalu miringkan ke lintang tengah
       return { rot: [ca, sb * sa, -cb * sa, 0, cb, sb, sa, -sb * ca, cb * ca], sx: k * m / W, sy: k * m / H, zoom: zoom,
-        w: W, h: H, hot: hot, lon: lon, lat: lat, radius: FIT * m / 2 * zoom };
+        w: W, h: H, hot: hot, grow: grow, lon: lon, lat: lat, radius: FIT * m / 2 * zoom };
     }
     /** Posisi layar sebuah titik di ketinggian r, atau null bila berada di balik bola. */
     function place(p, r) {
@@ -256,6 +297,10 @@
         if (k >= 1) { morph = null; now = to; } else busy = true;
         draw.paint(now);
       }
+      if (fly) {
+        var f = Math.min(1, (t - fly) / FLY); grow = d3.easeCubicInOut(f);
+        if (f >= 1) fly = null; else busy = true;
+      }
       if (turn) {
         var u = Math.min(1, (t - turn.t0) / TURN), e = d3.easeCubicInOut(u);
         lon = turn.a[0] + turn.d[0] * e; lat = turn.a[1] + turn.d[1] * e; zoom = turn.a[2] + turn.d[2] * e;
@@ -273,12 +318,19 @@
     function queue() { if (!queued && seen) { queued = true; requestAnimationFrame(frame); } }
     function move(dx, dy) { lon = ((lon + dx + 540) % 360) - 180; lat = clamp(lat + dy, -80, 80); }
     function label() {
-      var it = items[tagged], p = it && it.lonlat && place(it.lonlat, 1.003 + (flat ? 0 : now[4 * tagged + 3]));
-      tag.hidden = !p;
-      if (!p) return;
-      var back = Math.max(0, p[0] - 6 + tag.offsetWidth - W);   // geser ke kiri bila menyentuh tepi, garisnya tetap di negara
-      tag.style.setProperty('--back', back + 'px');
-      tag.style.transform = 'translate(' + (p[0] - back).toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)';
+      var taken = [];
+      tags.forEach(function (tag) {
+        var it = items[tag.i], p = it && it.lonlat && place(it.lonlat, 1.003 + (flat ? 0 : now[4 * tag.i + 3]));
+        tag.el.hidden = !p;
+        if (!p) return;
+        var w = tag.el.offsetWidth, back = Math.max(0, p[0] - 6 + w - (p[1] < 200 ? W - (opts.inset || 0) : W));   // geser ke kiri bila menyentuh tepi, garisnya tetap di negara
+        var x = p[0] - back - 14, y = p[1] - 46;
+        // label yang menimpa label lebih penting disembunyikan; namanya tetap ada di daftar di samping globe
+        if (taken.some(function (b) { return x < b[0] + b[2] + 4 && b[0] < x + w + 4 && Math.abs(y - b[1]) < 30; })) { tag.el.hidden = true; return; }
+        taken.push([x, y, w]);
+        tag.el.style.setProperty('--back', back + 'px');
+        tag.el.style.transform = 'translate(' + (p[0] - back).toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)';
+      });
     }
     function resize() {
       var w = el.clientWidth, hh = el.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -356,7 +408,8 @@
       queue();
     }
     /**
-     * paint(item) -> { color, height 0..1, text } ; tag: { key, text } untuk label negara terpilih.
+     * paint(item) -> { color, height 0..1, text } ; tags: [{ key, text }] untuk label, yang terpenting dulu;
+     * links: { from: key, to: [key] } untuk garis antarnegara (boleh kosong).
      */
     function update(o) {
       el.setAttribute('aria-label', o.label);
@@ -370,8 +423,16 @@
       from = update.last ? now : next.map(function (x, i) { return i % 4 === 3 ? 0 : x; }); to = next;
       if (reduce()) { now = next; morph = null; } else { now = from; morph = performance.now(); }
       draw.paint(now);
-      tagged = o.tag ? items.findIndex(function (it) { return it.key === o.tag.key; }) : -1;
-      tag.textContent = o.tag ? o.tag.text : '';
+      tags.forEach(function (x) { x.el.remove(); });
+      tags = (o.tags || []).map(function (x, i) {
+        var e = h('div', { class: 'g-tag' + (i ? ' minor' : ''), hidden: true, text: x.text }); el.appendChild(e); return { i: at.get(x.key), el: e };
+      });
+      var end = function (k) { return items[at.get(k)]; }, a = o.links && end(o.links.from);
+      draw.arcs(a && a.lonlat ? o.links.to.map(end).filter(function (b) { return b && b.lonlat; }).map(function (b) {
+        return { from: a.lonlat, to: b.lonlat, a: unit(a.lonlat[0], a.lonlat[1]), b: unit(b.lonlat[0], b.lonlat[1]), ha: next[4 * items.indexOf(a) + 3], hb: next[4 * items.indexOf(b) + 3] };
+      }) : []);
+      var way = o.links ? o.links.from + o.links.to.join() : '';
+      if (way !== route) { route = way; if (way && !reduce()) { grow = 0; fly = performance.now(); } else { grow = 1; fly = null; } }
       update.last = o; resize(); queue();
     }
 
@@ -395,5 +456,15 @@
     return land.concat(D.countries.filter(function (c) { return c.pt && !drawn.has(c.iso3); }).map(function (c) { return { key: c.iso3, lonlat: c.pt }; }));
   }
 
-  window.WSMGlobe = { create: create, itemsFor: itemsFor };
+  /** Titik pandang untuk garis dari `home` ke `pts`: bergeser ke arah tujuan, tetapi paling jauh `reach` derajat supaya negara asal tetap terlihat. */
+  function frameFor(home, pts, reach) {
+    var a = unit(home[0], home[1]), m = [0, 0, 0];
+    pts.forEach(function (p) { var q = unit(p[0], p[1]); m = [m[0] + q[0], m[1] + q[1], m[2] + q[2]]; });
+    if (!pts.length || Math.hypot(m[0], m[1], m[2]) < 0.01) return home;
+    m = norm(m);
+    var w = Math.acos(clamp(a[0] * m[0] + a[1] * m[1] + a[2] * m[2], -1, 1)) / RAD, c = between(a, m, w > 1 ? Math.min(0.6, reach / w) : 0);
+    return [Math.atan2(c[0], c[2]) / RAD, clamp(Math.asin(clamp(c[1], -1, 1)) / RAD, -30, 38)];
+  }
+
+  window.WSMGlobe = { create: create, itemsFor: itemsFor, frameFor: frameFor };
 })();
