@@ -406,7 +406,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
     if (js.length === 1) {
       const o = js[0];
       const gen = Math.round(o.genAI.score * 100);
-      const usMo = o.us && o.us.mean != null ? o.us.mean / 12 : null;
+      const us = o.direct && o.direct.USA, usMo = us ? us.v : null;
       return lang === "id"
         ? `${jName(o, lang)} (ISCO ${o.isco}): skor paparan tugas GenAI ${gen}/100${o.fo != null ? `, probabilitas komputerisasi Frey & Osborne ${Math.round(o.fo * 100)}%` : ""}${usMo != null ? `, rata-rata AS ${fmtUSD(usMo, lang)}/bulan` : ""}. Sebutkan negara untuk melihat estimasi gajinya di negara tersebut.`
         : `${jName(o, lang)} (ISCO ${o.isco}): GenAI task exposure ${gen}/100${o.fo != null ? `, Frey & Osborne computerisation probability ${Math.round(o.fo * 100)}%` : ""}${usMo != null ? `, US mean ${fmtUSD(usMo, lang)}/month` : ""}. Add a country name to see its local pay estimate.`;
@@ -596,12 +596,13 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 
   try {
     if (!sessionStorage.getItem("wsm-bot-nudge")) {
-      setTimeout(() => {
+      // Muncul setelah pengunjung mulai menggulir, bukan menutupi jawaban pertama.
+      window.addEventListener("scroll", () => setTimeout(() => {
         if (panel.hidden && !sessionStorage.getItem("wsm-bot-nudge")) {
           nudge.hidden = false;
           requestAnimationFrame(() => nudge.classList.add("is-open"));
         }
-      }, 2400);
+      }, 900), { once: true, passive: true });
     } else {
       launch.classList.remove("has-nudge");
     }

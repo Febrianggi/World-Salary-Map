@@ -5,7 +5,8 @@ World Salary Map: membangun dataset dashboard dari data mentah.
 
 Input  : data/raw/*            (data resmi ILOSTAT, BLS, ONS, BPS/Pemprov + metadata negara)
          scripts/catalog_*.py  (katalog 322 pekerjaan: nama, sektor, kode ISCO/SOC, deskripsi)
-Output : data/data.js          (window.DASHBOARD_DATA, dipakai index.html)
+Output : data/data.js          (window.DASHBOARD_DATA, dipakai kedua halaman)
+         data/detail.js        (rincian yang hanya dimuat dashboard)
          data/export/*.csv|json (salinan rapi untuk diunduh / dianalisis ulang)
 
 Hanya memakai library standar Python 3.8+.
@@ -869,12 +870,34 @@ write_csv("data_quality.csv",
             "|".join(c.get("flags",[])),c.get("src"),c["payBasis"],c["coverage"],
             c.get("payGap"),"local" if c.get("employment") else "regional",
             "|".join(k for k in ["avg","gap","gMed","mw","sec","ppp","employment","realPay"] if not c.get(k))] for c in clist])
+# Halaman depan hanya memuat inti; yang tidak dipakainya dipisah ke detail.js (lebih dari sepertiga ukuran unduhan).
+DETAIL = {
+    "top": ("sources", "references", "glossary", "limitations", "majors", "payCheck", "isco2"),
+    "occupations": ("soc", "desc", "descEn", "us", "uk", "ep", "skills", "wef", "ai", "foSoc", "foTitle", "ri", "aiEvUp", "aiEvDown", "usChange", "usShareDown"),
+    "countries": ("emp", "sec", "gMed", "ses", "realPay"),
+}
+core = {k: v for k, v in data.items() if k not in DETAIL["top"]}
+core["occupations"] = [dict({k: v for k, v in o.items() if k not in DETAIL["occupations"]},
+                            genAI={k: v for k, v in o["genAI"].items() if k != "examples"}) for o in occupations]
+core["countries"] = [{k: v for k, v in c.items() if k not in DETAIL["countries"]} for c in clist]
+detail = {
+    "top": {k: data[k] for k in DETAIL["top"]},
+    "occupations": [dict({k: o[k] for k in DETAIL["occupations"] if k in o}, genAI={"examples": o["genAI"]["examples"]}) for o in occupations],
+    "countries": [{k: c[k] for k in DETAIL["countries"] if k in c} for c in clist],
+}
 with open(os.path.join(OUT, "data.js"), "w", encoding="utf-8") as f:
     f.write("/* Dibangun otomatis oleh scripts/build_data.py pada %s, jangan diedit manual. */\n" % BUILD_DATE)
     f.write("window.DASHBOARD_DATA=")
-    json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    json.dump(core, f, ensure_ascii=False, separators=(",", ":"))
     f.write(";\n")
-# Riwayat hanya dipakai panel pekerjaan di dashboard, jadi dipisah agar halaman depan tidak ikut mengunduhnya.
+# Sisanya digabungkan kembali ke DASHBOARD_DATA begitu berkas ini dimuat oleh dashboard.
+with open(os.path.join(OUT, "detail.js"), "w", encoding="utf-8") as f:
+    f.write("/* Dibangun otomatis oleh scripts/build_data.py, jangan diedit manual. Rincian yang hanya dipakai dashboard. */\n")
+    f.write("(function(d,x){Object.assign(d,x.top);x.occupations.forEach(function(o,i){Object.assign(d.occupations[i].genAI,o.genAI);delete o.genAI;"
+            "Object.assign(d.occupations[i],o);});x.countries.forEach(function(c,i){Object.assign(d.countries[i],c);});})(window.DASHBOARD_DATA,")
+    json.dump(detail, f, ensure_ascii=False, separators=(",", ":"))
+    f.write(");\n")
+# Riwayat hanya dipakai panel pekerjaan di dashboard, jadi dimuat belakangan.
 with open(os.path.join(OUT, "history.js"), "w", encoding="utf-8") as f:
     f.write("/* Dibangun otomatis oleh scripts/build_data.py dari data/raw/*employment_panel.csv, jangan diedit manual. Satuan: ribu pekerja. */\n")
     f.write("window.EMPLOYMENT_HISTORY=")

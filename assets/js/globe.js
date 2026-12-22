@@ -211,7 +211,7 @@
         common(v); gl.uniform4f(U.pick, 0, 0, 1, 1);
         pass(0, 'sphere', gl.TRIANGLES); pass(1, 'land', gl.TRIANGLES);
         if (size.arc) { gl.uniform1f(U.grow, v.grow); pass(4, 'arc', gl.TRIANGLES); }
-        gl.enable(gl.BLEND); gl.uniform1f(U.lift, 0.0012); pass(3, 'line', gl.LINES); gl.disable(gl.BLEND);
+        gl.enable(gl.BLEND); gl.uniform1f(U.lift, 0.0012); gl.uniform1i(U.hot, v.mark); pass(3, 'line', gl.LINES); gl.disable(gl.BLEND);
       },
       pick: function (v, x, y) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, 1, 1); gl.clearColor(0, 0, 0, 1);
@@ -241,7 +241,7 @@
         sea.attr('d', path({ type: 'Sphere' })).attr('fill', theme.css.ocean).attr('stroke', theme.css.rim);
         grat.attr('d', path(d3.geoGraticule10())).attr('stroke', theme.css.grat);
         shapes.attr('d', function (d) { return path(d.feature || dot.center(d.lonlat)()); })
-          .attr('stroke', function (d, i) { return i === v.hot ? theme.css.ink : theme.css.stroke; }).attr('stroke-width', function (d, i) { return i === v.hot ? 2 : 0.6; });
+          .attr('stroke', function (d, i) { return i === v.mark ? theme.css.ink : theme.css.stroke; }).attr('stroke-width', function (d, i) { return i === v.mark ? 2 : 0.6; });
         arcs.selectAll('path').attr('d', function (l) { return path({ type: 'LineString', coordinates: [l.from, l.to] }); }).attr('stroke', theme.css.ink);
       },
       pick: function (v, x, y) {
@@ -269,7 +269,9 @@
     el.appendChild(aim);
 
     var now = new Float32Array(4 * n), from = now, to = now;   // r g b tinggi, per negara
-    var info = [], relief = true, tags = [], fly = null, grow = 1, route = '', hot = -1;
+    var info = [], tags = [], fly = null, grow = 1, route = '', hot = -1;
+    // Yang menonjol: semua negara (all), atau hanya kunci di `only`. Pilihan tombol 3D diingat di browser ini.
+    var store = window.WSM.store, all = store('pgd-3d') !== '0', only = null, asked = '', btn3d = null;
     var lon = (opts.center || [100, 8])[0], lat = (opts.center || [100, 8])[1], zoom = 1, W = 0, H = 0;
     var spin = null, morph = null, turn = null, queued = false, seen = true;
 
@@ -278,7 +280,7 @@
       var k = FIT * Math.sqrt(CAM * CAM - 1), m = Math.min(W, H);
       // kolom demi kolom: putar terhadap sumbu kutub, lalu miringkan ke lintang tengah
       return { rot: [ca, sb * sa, -cb * sa, 0, cb, sb, sa, -sb * ca, cb * ca], sx: k * m / W, sy: k * m / H, zoom: zoom,
-        w: W, h: H, hot: hot, grow: grow, lon: lon, lat: lat, radius: FIT * m / 2 * zoom };
+        w: W, h: H, hot: hot, mark: hot < 0 && only && only.length === 1 ? at.get(only[0]) : hot, grow: grow, lon: lon, lat: lat, radius: FIT * m / 2 * zoom };
     }
     /** Posisi layar sebuah titik di ketinggian r, atau null bila berada di balik bola. */
     function place(p, r) {
@@ -370,12 +372,14 @@
       last = { t: e.timeStamp, x: 0.6 * last.x - 0.4 * dx * k / dt, y: 0.6 * last.y + 0.4 * dy * k / dt };
       queue();
     });
+    /** Memilih negara selalu menaikkannya, juga bila negara itu sudah terpilih dan globe sedang rata. */
+    function choose(i) { asked = ''; opts.onSelect(items[i]); }
     function release(e) {
       if (!ptr.delete(e.pointerId)) return;
       if (ptr.size) return;
       el.classList.remove('dragging');
       if (e.type === 'pointercancel') return;
-      if (moved < 5) { var p = xy(e), i = draw.pick(view(), p[0], p[1]); if (i >= 0 && items[i].key) { if (opts.onLeave) opts.onLeave(); opts.onSelect(items[i]); } return; }
+      if (moved < 5) { var p = xy(e), i = draw.pick(view(), p[0], p[1]); if (i >= 0 && items[i].key) { if (opts.onLeave) opts.onLeave(); choose(i); } return; }
       if (e.timeStamp - last.t < 60 && !reduce()) { spin = { x: last.x, y: last.y, t: performance.now() }; queue(); }
     }
     el.addEventListener('pointerup', release); el.addEventListener('pointercancel', release);
@@ -392,7 +396,7 @@
       if (m) move(m[0], m[1]);
       else if (e.key === '+' || e.key === '=') zoomBy(1.3);
       else if (e.key === '-') zoomBy(1 / 1.3);
-      else if (e.key === 'Enter') { var i = draw.pick(view(), W / 2, H / 2); if (i >= 0 && items[i].key) opts.onSelect(items[i]); }
+      else if (e.key === 'Enter') { var i = draw.pick(view(), W / 2, H / 2); if (i >= 0 && items[i].key) choose(i); }
       else return;
       e.preventDefault(); spin = turn = null; hot = draw.pick(view(), W / 2, H / 2); queue();
       clearTimeout(speak); speak = setTimeout(function () { live.textContent = hot >= 0 && info[hot] ? info[hot].text || '' : ''; }, 250);
@@ -407,9 +411,24 @@
       if (instant || reduce()) { lon += d[0]; lat += d[1]; zoom += d[2]; turn = null; } else turn = { a: a, d: d, t0: performance.now() };
       queue();
     }
+    /** Satu negara yang naik sendirian diberi tinggi minimal, supaya negara bernilai kecil tetap terlihat menonjol. */
+    function rise(key, v) {
+      if (flat) return 0;
+      if (!only) return all ? v : 0;
+      return only.indexOf(key) < 0 ? 0 : only.length === 1 ? 0.75 + 0.25 * v : v;
+    }
+    /** Tombol perbesar, perkecil, dan 3D. L(id, en) memilih bahasa. */
+    function controls(L) {
+      function btn(text, label, fn) { return h('button', { type: 'button', class: 'btn small', 'aria-label': label, title: label, onclick: fn }, text); }
+      btn3d = flat ? null : btn('3D', L('3D: naikkan semua negara', '3D: raise every country'), function () {
+        all = !(all && !only); only = null; store('pgd-3d', all ? '1' : '0'); update(update.last);
+      });
+      if (btn3d) btn3d.setAttribute('aria-pressed', String(all && !only));
+      return h('div', { class: 'globe-ctl' }, btn('+', L('Perbesar globe', 'Zoom in'), function () { zoomBy(1.3); }), btn('−', L('Perkecil globe', 'Zoom out'), function () { zoomBy(1 / 1.3); }), btn3d);
+    }
     /**
      * paint(item) -> { color, height 0..1, text } ; tags: [{ key, text }] untuk label, yang terpenting dulu;
-     * links: { from: key, to: [key] } untuk garis antarnegara (boleh kosong).
+     * links: { from: key, to: [key] } untuk garis antarnegara (boleh kosong); only: [key] bila hanya negara itu yang naik.
      */
     function update(o) {
       el.setAttribute('aria-label', o.label);
@@ -417,8 +436,11 @@
       draw.theme({ hi: rgb(css('--ocean-hi')), lo: rgb(css('--ocean-lo')), rim: rgb(css('--data')), ink: rgb(css('--ink')),
         grat: rgb(css('--ink')).concat(0.09), stroke: rgb(css('--map-stroke')).concat(0.75),
         css: { ocean: css('--ocean-lo'), rim: css('--rim'), grat: css('--grat'), ink: css('--ink'), stroke: css('--map-stroke') } });
+      var wish = (o.only || []).join();
+      if (wish !== asked) { asked = wish; only = o.only || null; }   // tombol 3D menang sampai negara lain dipilih
+      if (btn3d) btn3d.setAttribute('aria-pressed', String(all && !only));
       var next = new Float32Array(4 * n);
-      info.forEach(function (x, i) { next.set(rgb(x.color).concat(relief && !flat ? MAX_H * clamp(x.height || 0, 0, 1) : 0), 4 * i); });
+      info.forEach(function (x, i) { next.set(rgb(x.color).concat(MAX_H * rise(items[i].key, clamp(x.height || 0, 0, 1))), 4 * i); });
       // saat pertama tampil, balok tumbuh dari permukaan; sesudahnya bergerak dari nilai lama
       from = update.last ? now : next.map(function (x, i) { return i % 4 === 3 ? 0 : x; }); to = next;
       if (reduce()) { now = next; morph = null; } else { now = from; morph = performance.now(); }
@@ -441,8 +463,7 @@
     if (!flat) canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
     if (!flat) canvas.addEventListener('webglcontextrestored', function () { draw = glRenderer(canvas, buildMesh(items), n); update(update.last); });
 
-    return { el: el, flat: flat, update: update, focus: focus, zoomBy: zoomBy,
-      setRelief: function (on) { relief = on; update(update.last); }, relief: function () { return relief; } };
+    return { el: el, flat: flat, update: update, focus: focus, controls: controls };
   }
 
   /** Daftar isi globe: semua daratan di peta 1:110m, ditambah titik untuk negara yang terlalu kecil untuk peta itu. */

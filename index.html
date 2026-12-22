@@ -132,14 +132,15 @@
 
   <noscript><p class="noscript">Halaman ini butuh JavaScript. <a href="dashboard/">Buka dashboard</a>. This page needs JavaScript.</p></noscript>
 
-  <script src="assets/vendor/d3.v7.min.js"></script>
-  <script src="assets/vendor/topojson-client.min.js"></script>
-  <script src="assets/vendor/world-110m.js"></script>
-  <script src="assets/vendor/earcut.min.js"></script>
+  <!-- Data dan kalimat jawaban dulu; globe menyusul supaya angka pertama tidak menunggu peta. -->
   <script src="data/data.js"></script>
   <script src="assets/js/model.js"></script>
-  <script src="assets/js/globe.js"></script>
   <script src="assets/js/landing.js"></script>
-  <script src="assets/js/bot.js"></script>
+  <script src="assets/vendor/d3.v7.min.js" fetchpriority="low"></script>
+  <script src="assets/vendor/topojson-client.min.js" fetchpriority="low"></script>
+  <script src="assets/vendor/world-110m.js" fetchpriority="low"></script>
+  <script src="assets/vendor/earcut.min.js" fetchpriority="low"></script>
+  <script src="assets/js/globe.js" fetchpriority="low"></script>
+  <script src="assets/js/bot.js" fetchpriority="low"></script>
 </body>
 </html>
