@@ -8,6 +8,7 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
+- [2026-12-22: Recommend careers from interests, major and country](#2026-12-22-recommend-careers-from-interests-major-and-country)
 - [2026-12-22: Chart employment history next to the 2029 outlook](#2026-12-22-chart-employment-history-next-to-the-2029-outlook)
 - [2026-12-22: Add a link preview and automatic checks](#2026-12-22-add-a-link-preview-and-automatic-checks)
 - [`61ff989` (2026-12-22): Show pay as country height on a 3D globe](#61ff989-2026-12-22-show-pay-as-country-height-on-a-3d-globe)
@@ -25,6 +26,49 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-22: Recommend careers from interests, major and country
+
+A new **Careers** tab answers "what job could I take?" from three things: what a person likes, what they study and where they want to work.
+
+### What changed
+
+- **Inputs:** Up to three interests in order of preference, one of 77 majors (vocational schools included), a country, the highest level of education, and what matters most.
+- **Ranking:** Interest match, pay in that country, the 2029 outlook and GenAI exposure each become a rank among all 322 jobs. The weights are 40/20/20/20 by default and are listed on the Method tab.
+- **Explained results:** Every job shows its four ranks with the actual figures beside them. A badge marks jobs that stay in the top 10 under all four priorities.
+- **Outside your major:** A second list shows jobs that fit the interests and come from neighbouring majors. Without a major, each job names the majors that lead to it.
+- **Missing data:** Countries without pay are ranked without that factor, and the page says so. Regional outlooks are labelled.
+- **Home page:** A new section leads into the tab with one interest and the current country filled in.
+- **Limits:** The weights are an editorial choice. Moving from Balanced to another priority keeps 6.0 of the top 10 on average. Interest profiles, major links and education levels come from US data.
+
+<details>
+<summary>Changed files (21)</summary>
+
+- `M` `README.md` — tab, sources, limitation, glossary, references
+- `M` `assets/css/landing.css` — styles for the home page section
+- `M` `assets/css/style.css` — styles for the tab; the phone tab bar shows that it scrolls
+- `M` `assets/js/app.js` — the Careers tab, one method step
+- `M` `assets/js/landing.js` — six links into the Careers tab
+- `M` `assets/js/model.js` — `recommend()` and the published weights
+- `M` `dashboard/index.html` — tab button
+- `M` `data/data.js` — rebuilt
+- `M` `data/export/dataset.json` — rebuilt
+- `M` `data/export/sources.json` — two sources added
+- `A` `data/raw/cip_soc.csv` — extract of the NCES/BLS crosswalk for the majors on the list
+- `A` `data/raw/onet_interests.csv` — interest scores of 923 occupations from O*NET 30.2
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
+- `M` `docs/README.id.md` — same in Indonesian
+- `M` `docs/data-credits.md` — O*NET attribution and crosswalk credit
+- `M` `index.html` — new section on the home page
+- `M` `scripts/build_data.py` — adds profiles, majors and two sources
+- `A` `scripts/careers.py` — list of 77 majors, and the link from interests and majors to the catalogue
+- `M` `scripts/check_data.py` — tests the ranking for every country and priority
+- `M` `scripts/method_content.py` — limitation, glossary terms and two references
+
+</details>
 
 ---
 

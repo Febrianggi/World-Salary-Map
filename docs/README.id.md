@@ -43,6 +43,7 @@ Di halaman depan, ganti profesi dan negara pada kalimat **Sebagai**. Globe menun
 |---|---|---|
 | **Ringkasan** | Gaji, cakupan, dan globe 3D | Tinggi dan warna negara menunjukkan ukuran yang dipilih. Seret untuk memutar, pakai **+** dan **−** untuk memperbesar, **3D** untuk mematikan ketinggian, dan klik negara untuk memilihnya. Dengan papan ketik: panah, tambah, kurang, dan Enter. |
 | **Pekerjaan** | Gaji, P25–P75, proyeksi AS, dan skor GenAI | Buka baris lalu **Tugas mana yang bisa diambil alih AI?** atau **Cara angka ini dihitung**. Bila negara dipilih, grafik menampilkan jumlah pekerja kelompok profesi itu menurut survei dan rentang 2029-nya. |
+| **Cari Karier** | Pekerjaan yang cocok dengan minat, jurusan, dan negara | Pilih sampai tiga minat, satu jurusan, atau keduanya. Ubah **Yang paling penting** untuk memberi bobot lebih pada gaji, prospek, atau paparan AI. Buka pekerjaan untuk profil lengkapnya. |
 | **AI & Masa Depan 2029** | Paparan, jumlah, dan pangsa | Bandingkan **Dua sinyal**, **20 teratas**, dan **Tabel**. Buka uji kepekaan ambang. |
 | **Negara** | Tahun gaji, upah minimum, dan selisih gender | Urutkan kolom atau pilih negara. Rasio upah minimum memakai tahun yang sama dan mengecualikan acuan DKI. |
 | **Sektor** | Gaji menurut sektor | Pilih sektor untuk membandingkan profesi. |
@@ -98,6 +99,8 @@ Pertanian menggabungkan paparan LLM yang rendah dengan paparan mekanisasi yang t
 | AI | [Eloundou dkk. (2024), data GPTs-are-GPTs](https://github.com/openai/GPTs-are-GPTs) | LLM exposure per pekerjaan (beta, penilai manusia) | MIT |
 | AI | [Proyeksi Lapangan Kerja BLS 2025-35](https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm) dan [kategori AI exposure BLS](https://www.bls.gov/emp/publications/ai-exposure-categories.htm) | Pertumbuhan, lowongan, pendidikan tipikal di AS; AI exposure relatif; uji eksternal ramalan | Domain publik |
 | AI | [WEF Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/) | Pekerjaan yang tumbuh dan menurun tercepat, 2025-2030 | Dikutip |
+| Karier | [O*NET 30.2 Database](https://www.onetcenter.org/database.html) (USDOL/ETA) | Profil minat RIASEC per pekerjaan | CC BY 4.0 |
+| Karier | [NCES/BLS CIP 2020 to SOC 2018 crosswalk](https://nces.ed.gov/ipeds/cipcode/post3.aspx?y=56) | Menghubungkan jurusan dengan pekerjaan | Domain publik |
 | Publik | [Pew Research Center (2025)](https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/) | Publik AS (n = 5.410) dan pakar AI (n = 1.013) tentang pekerjaan yang akan berkurang karena AI | Dikutip |
 | Publik | [Ipsos AI Monitor 2026](https://www.ipsos.com/en/ipsos-ai-monitor) | Pekerja di 32 negara (n = 23.532) tentang AI mengganti atau mengubah pekerjaan | Dikutip |
 | Publik | [`data/raw/public_claims_media_id.csv`](../data/raw/public_claims_media_id.csv) | 25 judul media daring Indonesia tentang pekerjaan dan AI, beserta kode sikap | Judul dan tautan saja |
@@ -143,6 +146,7 @@ Tahun, cakupan pekerja, dan pelaporan bruto atau neto berbeda. Tujuh rincian ISC
 - LLM exposure bisa berarti membantu, bukan menggantikan. Angka tinggi menandai tugas yang berubah paling banyak.
 - Padanan kode SOC 2018 ke daftar Frey & Osborne kadang memakai kode gabungan; misalnya semua dokter spesialis memakai satu nilai "Physicians and Surgeons". Tiga pekerjaan (asisten perawat, pemasang panel surya, teknisi turbin angin) tidak punya padanan, sehingga peluangnya tidak ditampilkan.
 - Acuan kawasan menggambarkan kelompok yang sama di negara serupa. Acuan ini tidak bisa melihat lonjakan ekonomi, perang, atau perubahan kebijakan setempat.
+- **Cari Karier** memakai profil minat, padanan jurusan, dan tingkat pendidikan dari Amerika Serikat. Padanan jurusan mencocokkan isi program dengan pekerjaan, bukan mencatat tempat kerja lulusan. Bobotnya pilihan redaksi: berpindah dari **Seimbang** ke prioritas lain rata-rata mempertahankan 6,0 dari 10 besar. Hasilnya bukan tes kepribadian atau peluang diterima kerja.
 - Tebakan negara dari zona waktu bisa meleset untuk zona waktu yang dipakai beberapa negara dan bagi orang yang sedang bepergian; negaranya selalu bisa diganti manual.
 - Persepsi publik berasal dari survei AS (Pew) dan panel daring 32 negara (Ipsos; sampel Indonesia lebih urban dan berpendidikan). Korpus media hanya 25 judul, dikumpulkan lewat mesin pencari, dan tidak mewakili seluruh opini publik.
 
@@ -177,6 +181,8 @@ Tahun, cakupan pekerja, dan pelaporan bruto atau neto berbeda. Tujuh rincian ISC
 | Proyeksi BLS 2025-35 | Perkiraan resmi perubahan jumlah lapangan kerja di AS dari 2025 ke 2035. |
 | Future proof | Sebutan untuk sektor atau pekerjaan yang diperkirakan tetap dibutuhkan; di sini diuji dengan data, bukan diasumsikan. |
 | Analisis sikap (stance) | Mengelompokkan pernyataan publik menjadi aman, berubah, campuran, atau terancam; dilakukan manual lalu dicek dengan aturan kata kunci di Python. |
+| RIASEC | Enam tipe minat dari teori Holland: Realistic, Investigative, Artistic, Social, Enterprising, dan Conventional. |
+| CIP | Classification of Instructional Programs, kode program studi di Amerika Serikat. |
 
 ## Daftar rujukan
 
@@ -192,6 +198,8 @@ Tahun, cakupan pekerja, dan pelaporan bruto atau neto berbeda. Tujuh rincian ISC
 10. Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. *Annals of Statistics, 29*(5), 1189-1232. https://doi.org/10.1214/aos/1013203451
 11. Gmyrek et al. (2025). *Generative AI and Jobs*. ILO Working Paper 140. https://doi.org/10.54394/HETP0387
 12. Bates, J. M., & Granger, C. W. J. (1969). The combination of forecasts. *Operational Research Quarterly, 20*(4), 451-468. https://doi.org/10.1057/jors.1969.103
+13. Nye, C. D., Su, R., Rounds, J., & Drasgow, F. (2012). Vocational interests and performance: A quantitative summary of over 60 years of research. *Perspectives on Psychological Science, 7*(4), 384-403. https://doi.org/10.1177/1745691612449021
+14. Hoff, K. A., Song, Q. C., Wee, C. J. M., Phan, W. M. J., & Rounds, J. (2020). Interest fit and job satisfaction: A systematic review and meta-analysis. *Journal of Vocational Behavior, 123*, 103503. https://doi.org/10.1016/j.jvb.2020.103503
 
 ## Cara mereproduksi dan menjalankan secara lokal
 

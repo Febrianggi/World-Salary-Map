@@ -8,6 +8,7 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
+- [2026-12-22: Rekomendasikan karier dari minat, jurusan, dan negara](#2026-12-22-rekomendasikan-karier-dari-minat-jurusan-dan-negara)
 - [2026-12-22: Tampilkan grafik riwayat tenaga kerja di samping prospek 2029](#2026-12-22-tampilkan-grafik-riwayat-tenaga-kerja-di-samping-prospek-2029)
 - [2026-12-22: Tambah pratinjau tautan dan pemeriksaan otomatis](#2026-12-22-tambah-pratinjau-tautan-dan-pemeriksaan-otomatis)
 - [`61ff989` (2026-12-22): Tampilkan gaji sebagai tinggi negara di globe 3D](#61ff989-2026-12-22-tampilkan-gaji-sebagai-tinggi-negara-di-globe-3d)
@@ -25,6 +26,49 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
 - [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
 - [`84c0832` (2026-12-15): Unggahan awal World-Salary-Map](#84c0832-2026-12-15-unggahan-awal-world-salary-map)
+
+---
+
+## 2026-12-22: Rekomendasikan karier dari minat, jurusan, dan negara
+
+Tab baru **Cari Karier** menjawab "aku bisa kerja apa?" dari tiga hal: apa yang disukai seseorang, apa jurusannya, dan di negara mana ia ingin bekerja.
+
+### Ringkasan perubahan
+
+- **Masukan:** Sampai tiga minat menurut urutan kesukaan, satu dari 77 jurusan (termasuk SMK), negara, pendidikan paling tinggi, dan hal yang paling penting.
+- **Peringkat:** Kecocokan minat, gaji di negara itu, prospek 2029, dan paparan GenAI masing-masing diubah menjadi peringkat di antara 322 pekerjaan. Bobot bawaannya 40/20/20/20 dan tercantum di tab Metode.
+- **Hasil yang dijelaskan:** Setiap pekerjaan menampilkan empat peringkatnya beserta angka aslinya. Lencana menandai pekerjaan yang tetap masuk 10 besar pada keempat prioritas.
+- **Di luar jurusanmu:** Daftar kedua menampilkan pekerjaan yang cocok dengan minat dan berasal dari jurusan yang berdekatan. Tanpa jurusan, setiap pekerjaan menyebut jurusan yang mengarah ke sana.
+- **Data kosong:** Negara tanpa data gaji diurutkan tanpa faktor itu, dan halamannya menyebutkannya. Prospek dari acuan kawasan diberi keterangan.
+- **Halaman depan:** Bagian baru membuka tab ini dengan satu minat dan negara yang sedang dipilih.
+- **Batasan:** Bobot adalah pilihan redaksi. Berpindah dari Seimbang ke prioritas lain rata-rata mempertahankan 6,0 dari 10 besar. Profil minat, padanan jurusan, dan tingkat pendidikan berasal dari data AS.
+
+<details>
+<summary>Berkas berubah (21)</summary>
+
+- `M` `README.md` — tab, sumber, batasan, glosarium, rujukan
+- `M` `assets/css/landing.css` — gaya bagian di halaman depan
+- `M` `assets/css/style.css` — gaya tab; bilah tab di ponsel terlihat bisa digeser
+- `M` `assets/js/app.js` — tab Cari Karier, satu langkah metode
+- `M` `assets/js/landing.js` — enam tautan ke tab Cari Karier
+- `M` `assets/js/model.js` — `recommend()` dan bobot yang dipublikasikan
+- `M` `dashboard/index.html` — tombol tab
+- `M` `data/data.js` — dibangun ulang
+- `M` `data/export/dataset.json` — dibangun ulang
+- `M` `data/export/sources.json` — dua sumber ditambahkan
+- `A` `data/raw/cip_soc.csv` — kutipan padanan NCES/BLS untuk jurusan di daftar
+- `A` `data/raw/onet_interests.csv` — skor minat 923 pekerjaan dari O*NET 30.2
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
+- `M` `docs/README.id.md` — sama dalam bahasa Indonesia
+- `M` `docs/data-credits.md` — atribusi O*NET dan kredit padanan jurusan
+- `M` `index.html` — bagian baru di halaman depan
+- `M` `scripts/build_data.py` — menambah profil, jurusan, dan dua sumber
+- `A` `scripts/careers.py` — daftar 77 jurusan, dan penghubung minat serta jurusan ke katalog
+- `M` `scripts/check_data.py` — menguji peringkat untuk setiap negara dan prioritas
+- `M` `scripts/method_content.py` — batasan, istilah glosarium, dan dua rujukan
+
+</details>
 
 ---
 
