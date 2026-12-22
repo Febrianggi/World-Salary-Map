@@ -111,6 +111,19 @@ def check():
     for(const [i,m,id] of [['IC','statistika','statistikawan'],['A','dkv','desainer-grafis'],['S','keperawatan','perawat'],['R','otomotif','montir-mobil']])
       if(!best(i,m).includes(id)) throw Error('job finder: '+m+' '+best(i,m));
     if(W.recommend(D,idn,{interests:'R',edu:'H'}).main.some(r=>r.o.ep && 'PSABMD'.includes(r.o.ep.edu))) throw Error('education limit');
+    // Country comparison: sorted by purchasing power, no old data in the ranking, and matching pay that agrees with it.
+    for(const home of D.countries) for(const o of D.occupations.filter((_,i)=>i%40===0)){
+      const r=W.whereToWork(D,home,o,{picks:['JPN','HKG']});
+      if(r.list.length<5 || r.list.some((x,i)=>x.c===home || !(x.ppp>0) || i && x.ppp>r.list[i-1].ppp)) throw Error('comparison '+home.iso3);
+      if(r.list.some(x=>x.old && x.rank || !x.pick && x.old)) throw Error('old data ranked');
+      const one=W.whereToWork(D,home,o,{n:0,picks:['BRA']}).list;
+      if(home.iso3!=='BRA' && (one.length!==1 || one[0].c.iso3!=='BRA')) throw Error('single country lookup');
+      if(!!r.home !== !!(home.g && home.ppp)) throw Error('home row '+home.iso3);
+      if(r.home) for(const x of r.list){
+        const need=W.samePower(home,x.c,r.home.usd*home.fx);
+        if(need!=null && Math.abs(x.usd*x.c.fx/need/x.times-1)>1e-9) throw Error('matching pay '+home.iso3+x.c.iso3);
+      }
+    }
     process.stdout.write(JSON.stringify(rows));
     """
     browser=json.loads(subprocess.check_output(['node','-e',code],cwd=ROOT))

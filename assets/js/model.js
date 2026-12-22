@@ -199,6 +199,34 @@
       other: major && some ? beyond() : [] };
   }
 
+  var OLD_YEAR = 2018;   // data gaji sebelum tahun ini ditandai lama dan tidak ikut peringkat negara
+
+  /**
+   * Bandingkan satu pekerjaan antarnegara menurut daya beli (PPP$ per bulan). q: { area: 'AS' atau '', picks: [iso3], n: 5 }.
+   * Hasil: home, lalu list berisi n negara teratas di area itu dan negara pilihan. times = daya beli dibanding negara asal.
+   */
+  function whereToWork(D, home, o, q) {
+    function row(c) {
+      var e = estUSD(D, c, o);
+      return e && c.ppp ? { c: c, usd: e.v, ppp: e.v * c.ppp, year: e.year, old: e.year < OLD_YEAR } : null;
+    }
+    var all = D.countries.map(row).filter(function (r) { return r && !r.old; }).sort(function (a, b) { return b.ppp - a.ppp; });
+    all.forEach(function (r, i) { r.rank = i + 1; });
+    var find = function (c) { return all.find(function (r) { return r.c === c; }) || row(c); };
+    var me = home && find(home), list = all.filter(function (r) { return r.c !== home && (!q.area || r.c.cont === q.area); }).slice(0, q.n == null ? 5 : q.n);
+    (q.picks || []).forEach(function (iso) {
+      var c = D.countries.find(function (x) { return x.iso3 === iso; }), r = c && c !== home && find(c);
+      if (r) { r.pick = true; if (list.indexOf(r) < 0) list.push(r); }
+    });
+    list.sort(function (a, b) { return b.ppp - a.ppp; });
+    list.forEach(function (r) { r.times = me ? r.ppp / me.ppp : null; });
+    return { home: me, list: list, n: all.length };
+  }
+  /** Gaji dalam mata uang negara tujuan yang daya belinya sama dengan `amount` di negara asal. */
+  function samePower(from, to, amount) {
+    return from && to && from.fx && from.ppp && to.fx && to.ppp ? amount / from.fx * from.ppp / to.ppp * to.fx : null;
+  }
+
   /** Tebak ISO3 negara dari zona waktu browser (tanpa jaringan). */
   function detectIso(D) {
     try {
@@ -230,5 +258,5 @@
     }, function (err) { cb(null, err && err.code === 1 ? 'denied' : 'error'); }, { timeout: 12000, maximumAge: 600000 });
   }
 
-  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, detectIso: detectIso, locateIso: locateIso };
+  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, whereToWork: whereToWork, samePower: samePower, detectIso: detectIso, locateIso: locateIso };
 })();

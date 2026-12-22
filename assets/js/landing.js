@@ -160,16 +160,19 @@
     var pay = new Map(D.countries.map(function (c) { var e = W.estUSD(D, c, o); return [c.iso3, e && e.v]; }));
     var vals = Array.from(pay.values()).filter(Boolean), top = d3.max(vals), none = cssVar('--g-nodata');
     var color = d3.scaleQuantile().domain(vals).range(W.ramp());
+    var work = W.whereToWork(D, c0, o, {}), goals = work.list.filter(function (r) { return r.c.pt; });
     globe.update({
       label: L('Globe perkiraan gaji ', 'Globe of estimated pay for ') + jobName(o) + L(' per negara. Tombol panah memutar, tambah dan kurang memperbesar, Enter memilih negara di tengah.', ' by country. Arrow keys rotate, plus and minus zoom, Enter picks the country in the centre.'),
       paint: function (it) {
         var v = pay.get(it.key), c = byIso.get(it.key);
         return { color: v ? color(v) : none, height: v ? v / top : 0, text: c ? cName(c) + ', ' + (v ? usd(v) : L('tanpa data gaji', 'no pay data')) : it.name };
       },
-      tag: { key: state.iso, text: cName(c0) + (pay.get(state.iso) ? ' · ' + usd(pay.get(state.iso)) : '') }
+      tags: [{ key: state.iso, text: cName(c0) + (pay.get(state.iso) ? ' · ' + usd(pay.get(state.iso)) : '') }].concat(goals.map(function (r) { return { key: r.c.iso3, text: cName(r.c) + ' · ' + usd(pay.get(r.c.iso3)) }; })),
+      links: { from: state.iso, to: goals.map(function (r) { return r.c.iso3; }) }
     });
-    if (c0.pt) globe.focus(c0.pt, 1);
-    $('#map-cap').textContent = (globe.flat ? L('Warna', 'Colour') : L('Tinggi dan warna', 'Height and colour')) + L(' menunjukkan perkiraan gaji ', ' show estimated pay for ') + jobName(o) + L(' di tiap negara. Putar globe, lalu klik negara untuk memilihnya.', ' in each country. Turn the globe and click a country to pick it.');
+    if (c0.pt) globe.focus(WSMGlobe.frameFor(c0.pt, goals.map(function (r) { return r.c.pt; }), 42), 0.95);
+    $('#map-cap').textContent = (globe.flat ? L('Warna', 'Colour') : L('Tinggi dan warna', 'Height and colour')) + L(' menunjukkan perkiraan gaji ', ' show estimated pay for ') + jobName(o) + L(' di tiap negara. Garis menuju lima negara dengan daya beli tertinggi untuk pekerjaan ini. ', ' in each country. The lines lead to the five countries where pay for this job buys the most. ');
+    $('#map-cap').appendChild(el('a', { href: 'dashboard/#t=karier&cr=mana&n=' + state.iso + '&pj=' + encodeURIComponent(o.id), text: L('Bandingkan negara', 'Compare countries') }));
   }
 
   // ------------------------------------------------------------------ temuan

@@ -37,13 +37,13 @@ Every country has a 2029 outlook, from one of two sources. **This country's hist
 
 ## How to use the website
 
-On the home page, change the job and country in **As a**. The globe shows estimated pay for that job in each country, and clicking a country selects it. **This job's profile** opens the evidence for the selection. Use the top filters to change the period and currency. Choose a country for local projections.
+On the home page, change the job and country in **As a**. The globe shows estimated pay for that job in each country, and clicking a country selects it. Lines lead to the five countries where that pay buys the most. **This job's profile** opens the evidence for the selection. Use the top filters to change the period and currency. Choose a country for local projections.
 
 | Tab (rail label) | What it shows | How to use it |
 |---|---|---|
 | **Overview** | Pay, coverage and the 3D globe | Country height and colour show the chosen measure. Drag to rotate, use **+** and **−** to zoom, **3D** to switch heights off, and click a country to select it. With a keyboard: arrows, plus, minus and Enter. |
 | **Occupations** | Pay, P25–P75, US growth and GenAI score | Open a row, then **Which tasks could AI take over?** or **How this number is computed**. With a country selected, a chart shows survey headcounts for the job's group and its 2029 range. |
-| **Careers** | Jobs that fit your interests, major and country | Pick up to three interests, a major or both. Change **What matters most** to weigh pay, outlook or AI exposure more. Open a job for its full profile. |
+| **Careers** | Jobs that fit your interests, major and country | Pick up to three interests, a major or both. Change **What matters most** to weigh pay, outlook or AI exposure more. Open a job for its full profile. **Which country?** ranks countries for one job by purchasing power, draws them on the globe and works out what would match your current pay there. |
 | **AI & the Future 2029** | Exposure, headcount and share | Compare **Both signals**, **Top 20** and **Table**. Expand the cutoff sensitivity check. |
 | **Countries** | Pay years, minimum wages and gender gaps | Sort columns or select a country. Minimum-to-mean ratios require matching years and exclude the Jakarta proxy. |
 | **Sectors** | Pay by sector | Select a sector to compare jobs. |
@@ -145,6 +145,7 @@ Years, worker coverage and gross/net reporting vary. Seven legacy ISCO-88 breakd
 - Occupation-level measures tend to overstate risk because tasks vary within an occupation (Arntz et al. 2017).
 - LLM exposure can mean help rather than replacement. A high value marks the tasks that change most.
 - The SOC 2018 to Frey & Osborne crosswalk sometimes uses combined codes; for example all medical specialists share one "Physicians and Surgeons" value. Three jobs (nursing assistant, solar PV installer, wind turbine technician) have no match, so no probability is shown for them.
+- **Which country?** uses national average prices and pay years that differ between countries. Taxes, big-city rents and visas are left out, and people who move may be paid differently from the average. Pay from before 2018 is not ranked.
 - The regional reference describes a group in similar countries. It cannot see a local boom, war or policy change.
 - **Careers** relies on US interest profiles, major links and education levels. The crosswalk matches program content to jobs and does not record where graduates work. The weights are an editorial choice: switching from **Balanced** to another priority keeps 6.0 of the top 10 on average. It is neither a personality test nor a chance of being hired.
 - Guessing the country from the time zone fails for time zones shared by several countries and for travellers; the country can always be changed by hand.

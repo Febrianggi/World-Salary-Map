@@ -8,9 +8,10 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-22: Recommend careers from interests, major and country](#2026-12-22-recommend-careers-from-interests-major-and-country)
-- [2026-12-22: Chart employment history next to the 2029 outlook](#2026-12-22-chart-employment-history-next-to-the-2029-outlook)
-- [2026-12-22: Add a link preview and automatic checks](#2026-12-22-add-a-link-preview-and-automatic-checks)
+- [2026-12-22: Compare countries for one job on the globe](#2026-12-22-compare-countries-for-one-job-on-the-globe)
+- [`1c38b4c` (2026-12-22): Recommend careers from interests, major and country](#1c38b4c-2026-12-22-recommend-careers-from-interests-major-and-country)
+- [`78c2260` (2026-12-22): Chart employment history next to the 2029 outlook](#78c2260-2026-12-22-chart-employment-history-next-to-the-2029-outlook)
+- [`4f3b314` (2026-12-22): Add a link preview and automatic checks](#4f3b314-2026-12-22-add-a-link-preview-and-automatic-checks)
 - [`61ff989` (2026-12-22): Show pay as country height on a 3D globe](#61ff989-2026-12-22-show-pay-as-country-height-on-a-3d-globe)
 - [`f76e9d5` (2026-12-22): Give every country a consistent 2029 outlook](#f76e9d5-2026-12-22-give-every-country-a-consistent-2029-outlook)
 - [`d80c282` (2026-12-22): Share helpers and correct misleading labels](#d80c282-2026-12-22-share-helpers-and-correct-misleading-labels)
@@ -29,7 +30,43 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-22: Recommend careers from interests, major and country
+## 2026-12-22: Compare countries for one job on the globe
+
+The Careers tab said which job fits. It now also answers where that job pays best once local prices are counted.
+
+### What changed
+
+- **Which country?:** A second view in the Careers tab ranks countries for one job by purchasing power (PPP$). It shows the top five in the world or on one continent, plus up to four countries of the visitor's choice.
+- **Lines on the 3D globe:** Lines grow from the starting country to each destination, above the country blocks. Clicking a country adds or removes it. The home page globe shows the same lines.
+- **Matching pay:** Visitors can type their current pay to see the amount that buys as much in each country, next to the estimated pay there. The number stays in the page: it is not sent, stored or added to the link.
+- **Ways in:** A **Compare countries** link sits on every recommended job, in the job panel and under the home page globe.
+- **Limits on display:** Pay from before 2018 is not ranked. The page states that taxes, big-city rents and visas are left out.
+- **Without WebGL2:** The flat globe draws the same lines.
+
+<details>
+<summary>Changed files (15)</summary>
+
+- `M` `README.md` — describes the view and its limits
+- `M` `assets/css/style.css` — styles for the view
+- `M` `assets/js/app.js` — the **Which country?** view; `renderMap()` now serves both maps
+- `M` `assets/js/globe.js` — lines between countries, several labels that hide when they collide, a view that keeps both ends in sight
+- `M` `assets/js/landing.js` — lines on the home page globe and a link to the comparison
+- `M` `assets/js/model.js` — `whereToWork()` and `samePower()`
+- `M` `data/data.js` — rebuilt
+- `M` `data/export/dataset.json` — rebuilt
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hashes
+- `M` `docs/CHANGELOG.md` — this entry, and commit hashes for the last three
+- `M` `docs/README.id.md` — same in Indonesian
+- `M` `docs/screenshot-en.png` — retaken with the Careers tab
+- `M` `docs/screenshot.png` — retaken with the Careers tab
+- `M` `scripts/check_data.py` — tests the comparison for every country
+- `M` `scripts/method_content.py` — one limitation
+
+</details>
+
+---
+
+## `1c38b4c` (2026-12-22): Recommend careers from interests, major and country
 
 A new **Careers** tab answers "what job could I take?" from three things: what a person likes, what they study and where they want to work.
 
@@ -72,7 +109,7 @@ A new **Careers** tab answers "what job could I take?" from three things: what a
 
 ---
 
-## 2026-12-22: Chart employment history next to the 2029 outlook
+## `78c2260` (2026-12-22): Chart employment history next to the 2029 outlook
 
 The 2029 outlook was a table of percentages. The job panel now also draws the survey headcounts it starts from, so readers can see whether the outlook continues or breaks the past trend.
 
@@ -104,7 +141,7 @@ The 2029 outlook was a table of percentages. The job panel now also draws the su
 
 ---
 
-## 2026-12-22: Add a link preview and automatic checks
+## `4f3b314` (2026-12-22): Add a link preview and automatic checks
 
 Links to the site now show a picture when shared, and GitHub checks the data on every pull request.
 

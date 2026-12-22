@@ -8,9 +8,10 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-22: Rekomendasikan karier dari minat, jurusan, dan negara](#2026-12-22-rekomendasikan-karier-dari-minat-jurusan-dan-negara)
-- [2026-12-22: Tampilkan grafik riwayat tenaga kerja di samping prospek 2029](#2026-12-22-tampilkan-grafik-riwayat-tenaga-kerja-di-samping-prospek-2029)
-- [2026-12-22: Tambah pratinjau tautan dan pemeriksaan otomatis](#2026-12-22-tambah-pratinjau-tautan-dan-pemeriksaan-otomatis)
+- [2026-12-22: Bandingkan negara untuk satu pekerjaan di globe](#2026-12-22-bandingkan-negara-untuk-satu-pekerjaan-di-globe)
+- [`1c38b4c` (2026-12-22): Rekomendasikan karier dari minat, jurusan, dan negara](#1c38b4c-2026-12-22-rekomendasikan-karier-dari-minat-jurusan-dan-negara)
+- [`78c2260` (2026-12-22): Tampilkan grafik riwayat tenaga kerja di samping prospek 2029](#78c2260-2026-12-22-tampilkan-grafik-riwayat-tenaga-kerja-di-samping-prospek-2029)
+- [`4f3b314` (2026-12-22): Tambah pratinjau tautan dan pemeriksaan otomatis](#4f3b314-2026-12-22-tambah-pratinjau-tautan-dan-pemeriksaan-otomatis)
 - [`61ff989` (2026-12-22): Tampilkan gaji sebagai tinggi negara di globe 3D](#61ff989-2026-12-22-tampilkan-gaji-sebagai-tinggi-negara-di-globe-3d)
 - [`f76e9d5` (2026-12-22): Beri setiap negara prospek 2029 yang konsisten](#f76e9d5-2026-12-22-beri-setiap-negara-prospek-2029-yang-konsisten)
 - [`d80c282` (2026-12-22): Satukan fungsi pembantu dan perbaiki label yang menyesatkan](#d80c282-2026-12-22-satukan-fungsi-pembantu-dan-perbaiki-label-yang-menyesatkan)
@@ -29,7 +30,43 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-22: Rekomendasikan karier dari minat, jurusan, dan negara
+## 2026-12-22: Bandingkan negara untuk satu pekerjaan di globe
+
+Tab Cari Karier sudah menjawab pekerjaan apa yang cocok. Kini tab itu juga menjawab di negara mana pekerjaan itu dibayar paling baik setelah harga setempat dihitung.
+
+### Ringkasan perubahan
+
+- **Di negara mana?:** Tampilan kedua di tab Cari Karier mengurutkan negara untuk satu pekerjaan menurut daya beli (PPP$). Isinya lima teratas di dunia atau di satu benua, ditambah sampai empat negara pilihan pengunjung.
+- **Garis di globe 3D:** Garis tumbuh dari negara asal ke setiap tujuan, di atas balok negara. Klik negara untuk menambah atau melepasnya. Globe di halaman depan menampilkan garis yang sama.
+- **Gaji yang setara:** Pengunjung bisa mengetik gajinya sekarang untuk melihat jumlah yang daya belinya sama di tiap negara, di samping perkiraan gaji di sana. Angka itu tetap di halaman: tidak dikirim, tidak disimpan, dan tidak masuk tautan.
+- **Pintu masuk:** Tautan **Bandingkan negara** ada di setiap pekerjaan yang direkomendasikan, di panel pekerjaan, dan di bawah globe halaman depan.
+- **Batasan yang ditampilkan:** Gaji dari sebelum 2018 tidak ikut peringkat. Halamannya menyebut bahwa pajak, sewa di kota besar, dan visa belum dihitung.
+- **Tanpa WebGL2:** Globe datar menggambar garis yang sama.
+
+<details>
+<summary>Berkas berubah (15)</summary>
+
+- `M` `README.md` — menjelaskan tampilan dan batasannya
+- `M` `assets/css/style.css` — gaya tampilan
+- `M` `assets/js/app.js` — tampilan **Di negara mana?**; `renderMap()` kini melayani kedua peta
+- `M` `assets/js/globe.js` — garis antarnegara, beberapa label yang bersembunyi saat bertabrakan, dan sudut pandang yang memuat kedua ujung
+- `M` `assets/js/landing.js` — garis di globe halaman depan dan tautan ke perbandingan
+- `M` `assets/js/model.js` — `whereToWork()` dan `samePower()`
+- `M` `data/data.js` — dibangun ulang
+- `M` `data/export/dataset.json` — dibangun ulang
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit untuk tiga entri terakhir
+- `M` `docs/README.id.md` — sama dalam bahasa Indonesia
+- `M` `docs/screenshot-en.png` — diambil ulang dengan tab Cari Karier
+- `M` `docs/screenshot.png` — diambil ulang dengan tab Cari Karier
+- `M` `scripts/check_data.py` — menguji perbandingan untuk setiap negara
+- `M` `scripts/method_content.py` — satu batasan
+
+</details>
+
+---
+
+## `1c38b4c` (2026-12-22): Rekomendasikan karier dari minat, jurusan, dan negara
 
 Tab baru **Cari Karier** menjawab "aku bisa kerja apa?" dari tiga hal: apa yang disukai seseorang, apa jurusannya, dan di negara mana ia ingin bekerja.
 
@@ -72,7 +109,7 @@ Tab baru **Cari Karier** menjawab "aku bisa kerja apa?" dari tiga hal: apa yang 
 
 ---
 
-## 2026-12-22: Tampilkan grafik riwayat tenaga kerja di samping prospek 2029
+## `78c2260` (2026-12-22): Tampilkan grafik riwayat tenaga kerja di samping prospek 2029
 
 Prospek 2029 sebelumnya hanya tabel persentase. Panel pekerjaan kini juga menggambar jumlah pekerja menurut survei yang menjadi titik awalnya, jadi pembaca bisa melihat apakah prospek itu meneruskan atau mematahkan tren lama.
 
@@ -104,7 +141,7 @@ Prospek 2029 sebelumnya hanya tabel persentase. Panel pekerjaan kini juga mengga
 
 ---
 
-## 2026-12-22: Tambah pratinjau tautan dan pemeriksaan otomatis
+## `4f3b314` (2026-12-22): Tambah pratinjau tautan dan pemeriksaan otomatis
 
 Tautan ke situs kini menampilkan gambar saat dibagikan, dan GitHub memeriksa data di setiap pull request.
 

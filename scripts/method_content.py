@@ -165,6 +165,8 @@ GLOSSARY = [
 ]
 
 LIMITATIONS = [
+    ("Perbandingan negara memakai harga rata-rata nasional dan tahun gaji yang berbeda-beda. Pajak, sewa di kota besar, dan visa belum dihitung, dan pendatang bisa dibayar berbeda dari rata-rata.",
+     "The country comparison uses national average prices and different pay years. Taxes, big-city rents and visas are left out, and people who move may be paid differently from the average."),
     ("Cari Karier memakai profil minat, padanan jurusan, dan pendidikan dari Amerika Serikat. Padanan jurusan disusun dari kecocokan isi program, bukan dari pekerjaan lulusan yang sebenarnya. Hasilnya bukan tes kepribadian atau peluang diterima kerja.",
      "Find a Career uses interest profiles, major links and education levels from the United States. Major links rest on matching program content, not on where graduates actually work. The result is neither a personality test nor a chance of being hired."),
     ("Cakupan pekerja bergantung pada survei. Rata-rata nasional dapat berbeda dari tawaran kerja di kota besar.", "Worker coverage varies by survey. National averages may differ from urban job offers."),
