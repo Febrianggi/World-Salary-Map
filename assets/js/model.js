@@ -51,6 +51,13 @@
     continent: function (D, lang, k) { return (lang === 'en' ? D.en.continents : D.continents)[k]; }
   };
 
+  /** 7 warna berurutan dari variabel CSS (gelap ke terang di mode gelap, terang ke gelap di mode terang). */
+  function ramp() {
+    var cs = getComputedStyle(document.documentElement);
+    var f = d3.interpolateLab(cs.getPropertyValue('--ramp-lo').trim(), cs.getPropertyValue('--ramp-hi').trim());
+    return [0, 1, 2, 3, 4, 5, 6].map(function (i) { return f(0.06 + i * 0.94 / 6); });
+  }
+
   var CONT_ORDER = ['AS', 'EU', 'AF', 'NA', 'SA', 'OC'];
   var AGG_MIN_YEAR = 2015;  // angka wilayah hanya memakai data dari tahun ini ke atas
 
@@ -138,5 +145,5 @@
     }, function (err) { cb(null, err && err.code === 1 ? 'denied' : 'error'); }, { timeout: 12000, maximumAge: 600000 });
   }
 
-  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, detectIso: detectIso, locateIso: locateIso };
+  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, detectIso: detectIso, locateIso: locateIso };
 })();

@@ -40,7 +40,6 @@
   var occ = D.occupations.filter(function (o) { return o.genAI != null; });
   var byId = new Map(D.occupations.map(function (o) { return [o.id, o]; }));
   var byIso = new Map(D.countries.map(function (c) { return [c.iso3, c]; }));
-  var byNum = new Map(D.countries.map(function (c) { return [String(c.num), c]; }));
 
   var state = { job: 'kasir', iso: 'USA', how: 'default' };
   if (!byId.has(state.job)) state.job = occ[0].id;
@@ -119,7 +118,7 @@
     $('#cta-job').href = 'dashboard/#t=pekerjaan&n=' + c.iso3 + curPart + '&kerja=' + encodeURIComponent(o.id);
     $('#cta-job').textContent = L('Profil pekerjaan ini', 'This job\'s profile');
     $('#f2-link').href = 'dashboard/#t=ai&n=' + c.iso3 + (R.some(function(x){return W.pressure(c,x.o);}) ? '&ai=both' : '&ai=top');
-    markMap(true);
+    drawMap();
     renderRisky(c, R);
   }
 
@@ -132,43 +131,33 @@
   }
 
   // ------------------------------------------------------------------ globe
-  var globe = null, globeRot = null;
+  var globe = null;
   function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  /** Tinggi dan warna tiap negara = perkiraan gaji pekerjaan yang sedang dipilih. */
   function drawMap() {
     var host = $('#hero-map');
     if (!window.d3 || !window.topojson || !window.WORLD_110M || !window.WSMGlobe || !host) return;
-    host.textContent = '';
-    var w = Math.round(host.clientWidth || 520);
-    var feats = topojson.feature(window.WORLD_110M, window.WORLD_110M.objects.countries).features
-      .filter(function (f) { return String(f.id) !== '010'; });
-    var vals = D.countries.filter(function (c) { return c.avg && c.year >= AGG_MIN_YEAR; }).map(function (c) { return c.avg; });
-    var lo = cssVar('--ramp-lo') || '#A5E3EF', hi = cssVar('--ramp-hi') || '#0B4A5E';
-    var steps = d3.range(7).map(function (i) { return d3.interpolateLab(lo, hi)(0.06 + i * 0.94 / 6); });
-    var q = d3.scaleQuantile().domain(vals).range(steps);
-    var c0 = byIso.get(state.iso);
-    globe = WSMGlobe.create(host, {
-      width: w, height: w, features: feats, cls: 'hero-globe',
-      rotate: globeRot || (c0.pt ? [-c0.pt[0], -Math.max(-60, Math.min(60, c0.pt[1])), 0] : [-100, -8, 0]), zoom: 1,
-      label: L('Globe rata-rata gaji per negara. Seret untuk memutar, klik negara untuk memilihnya.', 'Globe of average pay by country. Drag to rotate, click a country to pick it.'),
-      fill: function (f) { var c = byNum.get(String(f.id)); return c && c.avg ? q(c.avg) : null; },
-      landCls: landCls,
-      onLand: function (node, f) {
-        var c = byNum.get(String(f.id));
-        if (!c) return;
-        node.addEventListener('click', function () { pickCountry(c.iso3, 'user'); });
-        var t = document.createElementNS('http://www.w3.org/2000/svg', 'title'); t.textContent = cName(c); node.appendChild(t);
+    var c0 = byIso.get(state.iso), o = byId.get(state.job);
+    if (!globe) {
+      globe = WSMGlobe.create(WSMGlobe.itemsFor(D), {
+        center: c0.pt ? [c0.pt[0] - 70, c0.pt[1]] : [40, 8],
+        onSelect: function (it) { pickCountry(it.key, 'user'); }
+      });
+      host.insertBefore(globe.el, host.firstChild);
+    }
+    var pay = new Map(D.countries.map(function (c) { var e = W.estUSD(D, c, o); return [c.iso3, e && e.v]; }));
+    var vals = Array.from(pay.values()).filter(Boolean), top = d3.max(vals), none = cssVar('--g-nodata');
+    var color = d3.scaleQuantile().domain(vals).range(W.ramp());
+    globe.update({
+      label: L('Globe perkiraan gaji ', 'Globe of estimated pay for ') + jobName(o) + L(' per negara. Tombol panah memutar, tambah dan kurang memperbesar, Enter memilih negara di tengah.', ' by country. Arrow keys rotate, plus and minus zoom, Enter picks the country in the centre.'),
+      paint: function (it) {
+        var v = pay.get(it.key), c = byIso.get(it.key);
+        return { color: v ? color(v) : none, height: v ? v / top : 0, text: c ? cName(c) + ', ' + (v ? usd(v) : L('tanpa data gaji', 'no pay data')) : it.name };
       },
-      onRotate: function (r) { globeRot = r; }
+      tag: { key: state.iso, text: cName(c0) + (pay.get(state.iso) ? ' · ' + usd(pay.get(state.iso)) : '') }
     });
-    markMap(false);
-  }
-  function landCls(f) { var c = byNum.get(String(f.id)); return (c && c.avg ? '' : 'nodata') + (c && c.iso3 === state.iso ? ' sel' : ''); }
-  function markMap(animate) {
-    if (!globe) return;
-    var c = byIso.get(state.iso);
-    globe.setLandClass(landCls);
-    globe.setPin(c.pt || null);
-    if (c.pt && animate) globe.focus(c.pt, 1, true);
+    if (c0.pt) globe.focus(c0.pt, 1);
+    $('#map-cap').textContent = (globe.flat ? L('Warna', 'Colour') : L('Tinggi dan warna', 'Height and colour')) + L(' menunjukkan perkiraan gaji ', ' show estimated pay for ') + jobName(o) + L(' di tiap negara. Putar globe, lalu klik negara untuk memilihnya.', ' in each country. Turn the globe and click a country to pick it.');
   }
 
   // ------------------------------------------------------------------ temuan
@@ -207,8 +196,8 @@
     if (joint.length) R = joint;
     $('#f2-h').textContent = joint.length ? L('Paparan AI dan penurunan lapangan kerja di ', 'AI exposure and declining employment in ') + cName(c) : L('Pekerjaan paling terpapar GenAI', 'Occupations most exposed to GenAI');
     $('#f2-sub').textContent = joint.length ?
-      L('Ada ' + joint.length + ' profesi dengan skor GenAI minimal 50 dan peluang jumlah pekerja kelompoknya turun minimal 50%. Batang menunjukkan skor tugas.',
-        joint.length + ' occupations score at least 50 for GenAI with at least a 50% chance of a group employment decline. Bars show task scores.') :
+      L(joint.length + ' profesi mendapat skor GenAI minimal 50 dan peluang jumlah pekerja kelompoknya turun minimal 50%. Batang menunjukkan skor tugas.',
+        joint.length + (joint.length === 1 ? ' occupation scores' : ' occupations score') + ' at least 50 for GenAI with at least a 50% chance of a group employment decline. Bars show task scores.') :
       L('Skor global ILO–NASK per 100. Belum ada dua sinyal bersamaan yang dapat ditampilkan di sini.', 'Global ILO–NASK scores out of 100. No overlapping signals are available here.');
     var ol = $('#f2-list'); ol.textContent = '';
     R.slice(0, 10).forEach(function (x) {
@@ -286,7 +275,7 @@
   $('#sel-job').addEventListener('change', function (e) { state.job = e.target.value; renderAnswer(); });
   $('#sel-country').addEventListener('change', function (e) { pickCountry(e.target.value, 'user'); });
   document.querySelectorAll('#l-lang button').forEach(function (b) {
-    b.addEventListener('click', function () { LANG = b.dataset.v; store('pgd-lang', LANG); renderAll(); drawMap(); });
+    b.addEventListener('click', function () { LANG = b.dataset.v; store('pgd-lang', LANG); renderAll(); });
   });
   $('#l-theme').addEventListener('click', function () {
     var cur = document.documentElement.getAttribute('data-theme');
@@ -313,10 +302,7 @@
       $('#detect-note').textContent = msg;
     });
   });
-  var rt = null;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawMap, 200); });
 
   renderAll();
-  drawMap();
   document.body.classList.add('ready');
 })();

@@ -8,6 +8,7 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
+- [2026-12-22: Show pay as country height on a 3D globe](#2026-12-22-show-pay-as-country-height-on-a-3d-globe)
 - [2026-12-22: Give every country a consistent 2029 outlook](#2026-12-22-give-every-country-a-consistent-2029-outlook)
 - [2026-12-22: Share helpers and correct misleading labels](#2026-12-22-share-helpers-and-correct-misleading-labels)
 - [`b45b02d` (2026-12-21): Fix UMP and US pay field names in Salary Assistant context builder](#b45b02d-2026-12-21-fix-ump-and-us-pay-field-names-in-salary-assistant-context-builder)
@@ -22,6 +23,43 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-22: Show pay as country height on a 3D globe
+
+The flat-shaded globe is replaced by a real 3D one. Every country is a block whose height is proportional to its value, on both the home page and the dashboard.
+
+### What changed
+
+- **3D globe (`assets/js/globe.js`):** Drawn with WebGL2 and no 3D library. The only new dependency is earcut (10 KB). Blocks rise when the globe first appears and move smoothly to new values when the measure, job, currency or theme changes.
+- **Home page:** The globe shows estimated pay for the chosen job, so changing the job reshapes the map. A label marks the selected country and its pay.
+- **Controls:** Dragging keeps some momentum. Two fingers rotate and zoom. Vertical swipes on a phone scroll the page instead of getting stuck on the globe. Ctrl + scroll zooms, and the **3D** button turns heights off.
+- **Keyboard and screen readers:** Arrows rotate, plus and minus zoom, and Enter selects the country under the aim. Its name and value are read out. The map could not be operated by keyboard before.
+- **Performance and fallback:** The globe draws only when something changes and it is on screen. Browsers without WebGL2 get a flat SVG globe with the same controls, and reduced-motion settings are respected.
+
+<details>
+<summary>Changed files (17)</summary>
+
+- `M` `README.md` — How to use the globe
+- `M` `assets/css/landing.css` — Globe size and caption
+- `M` `assets/css/style.css` — Globe, country label and aim styles, unused map styles removed
+- `M` `assets/js/app.js` — One globe per session, 3D button, hover through the globe
+- `M` `assets/js/globe.js` — WebGL2 renderer, SVG fallback and shared controls
+- `M` `assets/js/landing.js` — Globe follows the chosen job
+- `M` `assets/js/model.js` — Hold the shared colour ramp
+- `A` `assets/vendor/LICENSE-earcut.txt` — ISC licence
+- `A` `assets/vendor/earcut.min.js` — earcut 3.2.5, splits country shapes into triangles (10 KB)
+- `M` `dashboard/index.html` — Load earcut
+- `M` `docs/CHANGELOG.id.md` — Record this change in Indonesian
+- `M` `docs/CHANGELOG.md` — Record this change
+- `M` `docs/README.id.md` — How to use the globe in Indonesian
+- `M` `docs/screenshot-en.png` — New English screenshot
+- `M` `docs/screenshot.png` — New Indonesian screenshot
+- `M` `index.html` — Figure and caption for the globe, load earcut
+- `M` `scripts/make_standalone.py` — Expect nine scripts
+
+</details>
 
 ---
 

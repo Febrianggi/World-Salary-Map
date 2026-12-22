@@ -33,15 +33,15 @@ Setiap negara punya prospek 2029 dari salah satu dari dua sumber. **Riwayat nega
 - **25 dari 97 pekerjaan itu didukung minimal dua bukti terkini** (proyeksi BLS 2025-35 turun, tag "menurun" WEF 2025, atau AI exposure tinggi). Sebagian besar adalah pekerjaan kantor, administrasi, dan penjualan. Daftar lengkapnya ada di [`data/export/automation_risk.csv`](../data/export/automation_risk.csv).
 - **20 pekerjaan lolos keempat uji ketahanan AI** (peluang < 30%, LLM exposure < 30%, AI exposure BLS rendah atau sedang, dan proyeksi lapangan kerja AS tidak turun): dokter spesialis bedah, dokter spesialis anestesi, dokter gigi, asisten dokter, perawat vokasi, optometris, radiografer, paramedis, mandor konstruksi, teknisi listrik bangunan, teknisi jaringan listrik, pilot, nakhoda, kepala koki, petugas pemadam kebakaran, pelatih olahraga, instruktur kebugaran, penata rambut, ahli perawatan kulit, dan teknisi elektromedis. Kesamaannya: kerja fisik di tempat yang tidak teratur, keputusan cepat dengan risiko keselamatan, atau sentuhan langsung dengan orang.
 
-![Dashboard World Salary Map dalam bahasa Indonesia: panel kaca, tab rail di kanan, dan peta dunia rata-rata gaji bulanan](screenshot.png)
+![Dashboard World Salary Map dalam bahasa Indonesia: panel kaca, tab rail di kanan, dan globe 3D yang tinggi negaranya menunjukkan rata-rata gaji bulanan](screenshot.png)
 
 ## Cara memakai website
 
-Di halaman depan, ganti profesi dan negara pada kalimat **Sebagai**. **Profil pekerjaan ini** membuka bukti untuk pilihan itu. Filter atas mengatur periode dan mata uang. Pilih negara untuk melihat proyeksi lokal.
+Di halaman depan, ganti profesi dan negara pada kalimat **Sebagai**. Globe menunjukkan perkiraan gaji profesi itu di tiap negara, dan mengklik negara akan memilihnya. **Profil pekerjaan ini** membuka bukti untuk pilihan itu. Filter atas mengatur periode dan mata uang. Pilih negara untuk melihat proyeksi lokal.
 
 | Tab (label di rel) | Isi | Cara memakai |
 |---|---|---|
-| **Ringkasan** | Gaji, cakupan, dan globe | Pilih negara atau ganti indikator peta. |
+| **Ringkasan** | Gaji, cakupan, dan globe 3D | Tinggi dan warna negara menunjukkan ukuran yang dipilih. Seret untuk memutar, pakai **+** dan **−** untuk memperbesar, **3D** untuk mematikan ketinggian, dan klik negara untuk memilihnya. Dengan papan ketik: panah, tambah, kurang, dan Enter. |
 | **Pekerjaan** | Gaji, P25–P75, proyeksi AS, dan skor GenAI | Buka baris lalu **Tugas mana yang bisa diambil alih AI?** atau **Cara angka ini dihitung**. |
 | **AI & Masa Depan 2029** | Paparan, jumlah, dan pangsa | Bandingkan **Dua sinyal**, **20 teratas**, dan **Tabel**. Buka uji kepekaan ambang. |
 | **Negara** | Tahun gaji, upah minimum, dan selisih gender | Urutkan kolom atau pilih negara. Rasio upah minimum memakai tahun yang sama dan mengecualikan acuan DKI. |
