@@ -8,6 +8,7 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
+- [2026-12-22: Give every country a consistent 2029 outlook](#2026-12-22-give-every-country-a-consistent-2029-outlook)
 - [2026-12-22: Share helpers and correct misleading labels](#2026-12-22-share-helpers-and-correct-misleading-labels)
 - [`b45b02d` (2026-12-21): Fix UMP and US pay field names in Salary Assistant context builder](#b45b02d-2026-12-21-fix-ump-and-us-pay-field-names-in-salary-assistant-context-builder)
 - [`3dddb8e` (2026-12-21): Configure Cloudflare Worker URL for assistant](#3dddb8e-2026-12-21-configure-cloudflare-worker-url-for-assistant)
@@ -21,6 +22,59 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-22: Give every country a consistent 2029 outlook
+
+The 2029 outlook now covers every country and no longer contradicts itself. Pay data grow from 163 to 168 countries, and the catalogue lists all 193 UN members, with a reason wherever pay is missing.
+
+### What changed
+
+- **One forecast per group (`scripts/train_models.py`):** The expected change and the chance of a decline came from two unrelated models, and 291 of 3,010 rows disagreed about the direction. Both now come from one distribution that averages Ridge and logistic regression. No row disagrees, and error and Brier score are slightly better than before.
+- **Regional reference:** 109 countries without a usable survey history get an outlook from the same group in similar countries. It was tested on countries hidden from the model (AUC 0.625, Brier 0.232) and is labelled wherever it appears. The both-signals filter ignores it.
+- **Error ranges:** Ranges vary by group and are widened until they hold 90% of the test cases. Ranges set from training data alone held 86.4%.
+- **More pay data (`data/raw/pay_additions.csv`):** Added Palestine, Sierra Leone, Zimbabwe, the United Arab Emirates, Taiwan and Belarus.
+- **Faulty records:** Annual pay is compared with GDP per capita. Liberia, shown at 23 times GDP per capita, is withdrawn, and Madagascar stays out for the same reason.
+- **Occupation pay test:** Predicting UK pay from the US factor, and the reverse, gives a median error of about 13%. This is the first accuracy figure for single occupations.
+- **Dashboard and home page:** Every country can be selected on the map and in the lists. Jobs that fall back to a wider ISCO group say so.
+
+<details>
+<summary>Changed files (31)</summary>
+
+- `M` `README.md` — New coverage, results and test table
+- `M` `assets/css/style.css` — Space around tables in the Method tab
+- `M` `assets/js/app.js` — Every country selectable, outlook source labels, new diagnostics
+- `M` `assets/js/bot.js` — Counts from the data, label regional references, read country codes only in capitals
+- `M` `assets/js/landing.js` — Explain missing pay and regional references
+- `M` `assets/js/model.js` — Fall back to the regional reference, explain missing pay
+- `M` `dashboard/index.html` — Country count in the page description
+- `M` `data/data.js` — Rebuilt
+- `M` `data/export/calibration.csv` — Combined forecast and regional reference
+- `M` `data/export/countries.csv` — 19 more countries
+- `M` `data/export/country_exposure.csv` — Exposure for the added countries
+- `M` `data/export/country_sectors.csv` — Without Liberia, shorter English names
+- `M` `data/export/data_quality.csv` — Reason for missing pay and outlook source
+- `M` `data/export/dataset.json` — Rebuilt
+- `M` `data/export/group_model.json` — Refit without two faulty records, rounded
+- `M` `data/export/imputation_errors.csv` — Refit
+- `M` `data/export/monthly_pay_usd.csv` — Pay for the added countries
+- `M` `data/export/outlook_2029.csv` — Combined forecasts and the regional reference
+- `M` `data/export/sources.json` — Two national sources
+- `M` `data/export/validation.json` — New metrics with ranges
+- `A` `data/raw/pay_additions.csv` — Official pay for six countries, with rates and links
+- `M` `docs/CHANGELOG.id.md` — Record this change in Indonesian
+- `M` `docs/CHANGELOG.md` — Record this change
+- `M` `docs/README.id.md` — The same changes in Indonesian
+- `M` `docs/data-credits.md` — Credit the added pay sources
+- `M` `index.html` — Country count in the page description
+- `M` `scripts/build_data.py` — Added pay, plausibility check, full country list, pay transfer test
+- `M` `scripts/check_data.py` — Check coverage, consistency and the outlook source
+- `M` `scripts/forecast_model.py` — Attach the regional reference where no history exists
+- `M` `scripts/method_content.py` — Reference, glossary and limitation for the new method
+- `M` `scripts/train_models.py` — One combined distribution and the regional reference
+
+</details>
 
 ---
 

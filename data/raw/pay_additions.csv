@@ -1,0 +1,12 @@
+# Official pay for countries that the ILOSTAT wage extract in ilo_occ_mean.csv does not list. Added 22 December 2026.
+# groups = panel: ILOSTAT EAR_EMTA_SEX_OCU_CUR_NB_A by ISCO-08 group, read from monthly_pay_panel.csv (CC BY 4.0).
+# groups = model: national mean only; the nine groups are modelled like other countries without a breakdown.
+# fx: World Bank PA.NUS.FCRF, period average (Israel for the shekel; Federal Reserve G.5A for Taiwan). ppp: fx divided by PA.NUS.PRVT.PP.
+# divisor: 1000 converts old leones to the 2022 leone used by the World Bank series.
+iso3,year,currency,groups,mean_lcu,divisor,fx,ppp,source,url
+PSE,2025,ILS,panel,,1,3.451892,1.1031,LFS - ILOSTAT source BA:592,https://ilostat.ilo.org/data/
+SLE,2018,SLE,panel,,1000,7.931632,3.2964,HS - ILOSTAT source BX:15953,https://ilostat.ilo.org/data/
+ZWE,2014,USD,panel,,1,1,,LFS - ILOSTAT source BA:1823,https://ilostat.ilo.org/data/
+ARE,2009,AED,panel,,1,3.6725,1.4872,LFS - ILOSTAT source BA:716,https://ilostat.ilo.org/data/
+TWN,2025,TWD,model,63386,1,31.1663,,"DGBAS total monthly earnings, industry and services (Central Bank Annual Report 2025)",https://www.cbc.gov.tw/dl-225835-da0bec44ff0f495693da7a6a72a3849e.html
+BLR,2025,BYN,model,2679.7,1,3.069175,3.6167,"Belstat annual labour report 2025, nominal accrued monthly wage",https://www.belstat.gov.by/upload/iblock/2d2/iotagk0izrm0ml29ar75z7rf8seyrgv1.pdf

@@ -590,7 +590,7 @@ details.how .note { margin-top: var(--s2); }
 .method .toc { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--s3); border-bottom: 1px solid var(--hair); padding-bottom: var(--s3); }
 .method .toc ul { border-bottom: 0; padding-bottom: 0; }
 .msec-all { flex: none; }
-.method .table-wrap { max-height: none; margin-top: var(--s3); }
+.method .table-wrap { max-height: none; margin: var(--s3) 0 var(--s4); }
 .method table.data td { vertical-align: top; }
 .steps li strong { color: var(--ink); }
 .refs .ref-why { color: var(--ink-2); font-size: var(--fs-14); margin-top: 2px; }

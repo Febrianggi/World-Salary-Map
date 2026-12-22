@@ -21,7 +21,10 @@ def check():
     assert json.loads(js.removesuffix(';')) == data
     countries = {c['iso3']: c for c in data['countries']}
     jobs = {j['id']: j for j in data['occupations']}
-    assert len(jobs) == 322 and len(countries) == 182
+    assert len(jobs) == 322 and len(countries) == 201
+    status = Counter(c['status'] for c in data['countries'])
+    assert status == dict(reported=137, scaled=10, partial=5, modelled_groups=16, minimum_only=20, no_pay=13), status
+    assert all(bool(c.get('g')) != bool(c.get('payGap')) for c in data['countries'])
     assert len(read('genai_tasks.csv',RAW))==3265
     assert all(0<=o['genAI']['score']<=1 and o['genAI']['n'] for o in jobs.values())
     assert data['forecast']['us']==dict(n=321,fell=173,grew=85)
@@ -30,27 +33,30 @@ def check():
     stats = data['forecast']['validation']
     for k in ('employment','major_employment','monthly_pay'):
         assert sum(int(r['test_n']) for r in read('rolling_validation.csv') if r['series']==k)==stats[k]['n']
+    for k in ('employment','major_employment','regional'):
         assert sum(int(r['n']) for r in read('calibration.csv') if r['series']==k and r['target']=='decline')==stats[k]['n']
     scores = read('outlook_2029.csv')
     assert len({(r['series'],r['iso3'],r['isco08']) for r in scores})==len(scores)
-    visible = [r for r in scores if r['iso3'] in countries]
-    assert Counter(r['series'] for r in visible) == dict(employment=2227, major_employment=783, monthly_pay=597)
-    assert {r['iso3'] for r in scores if r['iso3'] not in countries} == {'IRN','ARE','ZWE'}
-    assert len(scores)-len(visible) == 79
-    assert sum(bool(c.get('employment')) for c in countries.values()) == 89
+    local = {r['iso3'] for r in scores if r['series'].endswith('employment')}
+    assert len(local) == 92 and local <= set(countries)
+    # Every country has exactly one kind of outlook: its own history or the regional reference.
+    assert all(bool(c.get('employment')) == (i in local) and bool(c.get('regional')) != (i in local) for i,c in countries.items())
     assert sum(bool(c.get('realPay')) for c in countries.values()) == 67
     assert sum(o['genAI']['score'] >= .5 for o in jobs.values()) == 50
     for r in scores:
         assert int(r['base_year']) in (2024,2025)
-        assert float(r['lower90_pct'])<=float(r['growth_pct'])<=float(r['upper90_pct'])
-        assert 0<=float(r['decline_probability'])<=1
+        growth = float(r['growth_pct'])
+        assert float(r['lower90_pct'])<=growth<=float(r['upper90_pct'])
         if r['series']!='monthly_pay':
-            assert 0<=float(r['share_decline_probability'])<=1
+            chance = float(r['decline_probability'])
+            assert 0<=chance<=1 and 0<=float(r['share_decline_probability'])<=1
+            # The expected change and the chance of a decline describe one distribution.
+            assert abs(growth)<.2 or (growth<0)==(chance>.5), r
     assert not countries['LIE'].get('ppp')
     assert countries['LBN']['mwLcu']==18000000
     values=read('monthly_pay_usd.csv')
-    assert len(values)==len({(r['iso3'],r['id']) for r in values})==52486
-    assert Counter(r['method'] for r in values)==dict(bls=321,ons=273,ons_imputed=5,model=47311,imputed_group=4576)
+    assert len(values)==len({(r['iso3'],r['id']) for r in values})==54096
+    assert Counter(r['method'] for r in values)==dict(bls=321,ons=273,ons_imputed=5,model=48277,imputed_group=5220)
     oews={r['soc']:r for r in read('bls_oews_2025.csv',RAW)}
     ashe={r['code']:r for r in read('ons_ashe_2026p_ft.csv',RAW)}
     for r in values:
@@ -78,7 +84,9 @@ def check():
       for(const o of D.occupations){
         const v=W.estUSD(D,c,o);
         if(v) rows.push([c.iso3,o.id,v.kind,v.year,v.v,v.lo,v.hi]);
-        if(!c.employment && W.outlook(c,o)) throw Error('missing forecast');
+        const f=W.outlook(c,o);
+        if(!c.employment && !(f && f.regional)) throw Error('missing regional outlook '+c.iso3);
+        if(f && f.regional && W.pressure(c,o)) throw Error('regional outlook used as local evidence');
       }
     }
     process.stdout.write(JSON.stringify(rows));

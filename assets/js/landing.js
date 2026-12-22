@@ -93,7 +93,7 @@
       $('#pay-s').textContent = L('per bulan', 'per month') + (hasLocal ? ', ' + L('setara ', 'about ') + usd(est.v) : '') + '; ' + basis + (est.year ? ' (' + est.year + ')' : '');
     } else {
       $('#pay-v').textContent = L('Belum ada', 'Not yet');
-      $('#pay-s').textContent = L('ILOSTAT belum punya data upah negara ini. Pilih negara lain atau lihat dashboard.', 'ILOSTAT has no wage data for this country yet. Pick another country or open the dashboard.');
+      $('#pay-s').textContent = W.payGapText(c, LANG);
     }
 
     var R = ranked(c);
@@ -109,7 +109,8 @@
     $('#outlook-text').textContent = group ?
       L('Peluang jumlah pekerja kelompok ISCO ' + group.code + ' di ' + cName(c) + ' turun pada ' + group.year + '–2029 sebesar ',
         'Chance of fewer workers in ISCO group ' + group.code + ' in ' + cName(c) + ' over ' + group.year + '–2029 is ') +
-      (group.decline < .5 && group.decline >= .4995 ? '<50%' : pp(group.decline)) + L(' dari semua penyebab.', ' across all causes.') :
+      (group.decline < .5 && group.decline >= .4995 ? '<50%' : pp(group.decline)) + L(' dari semua penyebab.', ' across all causes.') +
+      (group.regional ? L(' Angka ini acuan kawasan karena negara ini tidak punya riwayat survei yang cukup.', ' This is a regional reference, because the country has no usable survey history.') : '') :
       L('Data lokal belum cukup untuk meramalkan jumlah pekerja kelompok ini hingga 2029.', 'Local data are insufficient for a 2029 employment forecast for this group.');
 
     var curPart = c.fx && c.cur && c.cur !== 'USD' ? '&m=LCU' : '';

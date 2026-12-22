@@ -325,15 +325,41 @@
     "licenseEn": "Eurostat reuse policy"
   },
   {
+    "id": "dgbas",
+    "name": "DGBAS total monthly earnings 2025 (Central Bank Annual Report 2025)",
+    "org": "DGBAS, Taiwan",
+    "url": "https://www.cbc.gov.tw/dl-225835-da0bec44ff0f495693da7a6a72a3849e.html",
+    "license": "Cited",
+    "use": "Rata-rata gaji nasional Taiwan",
+    "useEn": "National average pay in Taiwan",
+    "group": "pay",
+    "nameEn": "DGBAS total monthly earnings 2025 (Central Bank Annual Report 2025)",
+    "orgEn": "DGBAS, Taiwan",
+    "licenseEn": "Cited"
+  },
+  {
+    "id": "belstat",
+    "name": "Belstat annual labour report 2025",
+    "org": "National Statistical Committee of Belarus",
+    "url": "https://www.belstat.gov.by/upload/iblock/2d2/iotagk0izrm0ml29ar75z7rf8seyrgv1.pdf",
+    "license": "Cited",
+    "use": "Rata-rata gaji nasional Belarus",
+    "useEn": "National average pay in Belarus",
+    "group": "pay",
+    "nameEn": "Belstat annual labour report 2025",
+    "orgEn": "National Statistical Committee of Belarus",
+    "licenseEn": "Cited"
+  },
+  {
     "id": "wdi",
-    "name": "World Development Indicators · CPI, GDP per capita PPP, unemployment",
+    "name": "World Development Indicators · CPI, GDP per capita PPP, unemployment, exchange rates",
     "org": "World Bank",
     "url": "https://databank.worldbank.org/source/world-development-indicators",
     "license": "CC BY 4.0",
-    "use": "Deflator dan kondisi ekonomi tahun sebelumnya",
-    "useEn": "Deflator and lagged macroeconomic controls",
+    "use": "Deflator, kurs, dan kondisi ekonomi tahun sebelumnya",
+    "useEn": "Deflator, exchange rates and lagged macroeconomic controls",
     "group": "pay",
-    "nameEn": "World Development Indicators · CPI, GDP per capita PPP, unemployment",
+    "nameEn": "World Development Indicators · CPI, GDP per capita PPP, unemployment, exchange rates",
     "orgEn": "World Bank",
     "licenseEn": "CC BY 4.0"
   }

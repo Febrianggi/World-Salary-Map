@@ -56,6 +56,7 @@ IND,India,2025,2,24.29,66.2
 IDN,Indonesia,2024,2,26.15,79.3
 GBR,United Kingdom,2025,2,33.57,98.8
 IRQ,Iraq,2021,2,25.51,84.4
+IRN,Iran,2024,2,27.03,87.4
 IRL,Ireland,2024,2,33.66,96.1
 ISR,Israel,2024,2,33.78,91.6
 ITA,Italy,2024,2,32.01,96.6
@@ -83,6 +84,7 @@ LSO,Lesotho,2024,2,20.87,63.0
 LBR,Liberia,2017,2,,41.5
 LTU,Lithuania,2024,2,31.73,97.1
 LUX,Luxembourg,2024,2,37.16,95.9
+MDG,Madagascar,2022,2,17.14,65.0
 MKD,The Republic of North Macedonia,2025,2,29.45,93.5
 MWI,Malawi,2024,2,25.69,71.5
 MYS,Malaysia,2014,1,28.47,100.0
@@ -92,6 +94,7 @@ MLT,Malta,2025,1,33.08,99.3
 MUS,Mauritius,2024,2,29.89,96.4
 MEX,Mexico,2025,2,27.63,90.0
 EGY,Egypt,2024,2,27.2,75.5
+FSM,Micronesia,2014,2,27.68,53.1
 MDA,"Moldova, Republic of",2025,1,20.28,99.9
 MNG,Mongolia,2025,2,28.67,76.1
 MNE,Montenegro,2024,2,32.29,96.0
@@ -99,12 +102,14 @@ MAR,Morocco,2014,1,21.51,98.1
 MOZ,Mozambique,2022,2,,28.6
 MMR,Myanmar,2020,2,25.42,65.2
 NAM,Namibia,2023,1,25.95,96.7
+NRU,Nauru,2024,2,29.47,100
 NPL,Nepal,2022,2,25.13,96.7
 NER,Niger,2017,2,28.04,69.2
 NGA,Nigeria,2025,2,27.46,66.8
 NOR,Norway,2024,2,32.53,96.5
 PAK,Pakistan,2025,2,25.12,70.2
 PLW,Palau,2020,2,30.38,96.8
+PSE,Palestine,2025,2,26.26,91.1
 PAN,Panama,2025,2,26.12,89.4
 CIV,Cote d'Ivoire,2019,2,27.94,53.3
 PNG,Papua New Guinea,2022,2,28.32,57.2
@@ -121,6 +126,7 @@ RUS,Russian Federation,2025,2,30.46,98.1
 RWA,Rwanda,2025,2,19.88,69.4
 LCA,Saint Lucia,2025,1,28.38,97.2
 WSM,Samoa,2022,2,28.22,72.1
+STP,Sao Tome and Principe,2017,2,25.94,70.7
 SEN,Senegal,2025,2,,30.7
 SRB,Serbia,2025,2,31.27,83.2
 SYC,Seychelles,2025,2,29.45,95.2
@@ -128,6 +134,7 @@ SLE,Sierra Leone,2018,2,,39.7
 SGP,Singapore,2025,2,37.27,95.3
 CYP,Cyprus,2024,2,32.7,97.1
 SVN,Slovenia,2024,2,31.12,96.0
+SOM,Somalia,2019,2,26.4,90.5
 ESP,Spain,2024,2,30.81,97.7
 LKA,Sri Lanka,2025,2,25.35,85.9
 SDN,Sudan,2022,2,24.6,55.8
@@ -143,10 +150,13 @@ TGO,Togo,2022,2,28.7,59.8
 TON,Tonga,2025,2,26.18,80.9
 TUN,Tunisia,2021,2,24.58,94.5
 TUR,Türkiye,2025,2,28.29,89.1
+TUV,Tuvalu,2022,2,30.8,93.3
 UGA,Uganda,2021,2,,40.6
+ARE,United Arab Emirates,2025,2,28.9,98.1
 URY,Uruguay,2025,2,28.87,95.1
 VUT,Vanuatu,2025,2,25.72,51.8
 VNM,Vietnam,2024,2,23.78,82.7
 JOR,Jordan,2023,2,26.03,98.0
 GRC,Greece,2025,2,32.42,90.4
 ZMB,Zambia,2024,2,,45.2
+ZWE,Zimbabwe,2025,2,,44.2

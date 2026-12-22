@@ -2,7 +2,7 @@
 
 [English](../README.md) · **Bahasa Indonesia**
 
-Bandingkan 322 profesi dalam 19 sektor di 163 negara dengan data gaji. Ada 19 negara lain yang hanya melaporkan upah minimum. Pilih satu profesi untuk melihat gaji, tugas yang dapat dikerjakan GenAI, dan prospek tenaga kerja kelompoknya.
+Bandingkan 322 profesi dalam 19 sektor di 168 negara dengan data gaji. Katalog memuat semua 193 anggota PBB dan delapan wilayah lain: 20 negara hanya melaporkan upah minimum dan 13 tidak melaporkan keduanya, dan halaman tiap negara itu menjelaskan alasannya. Pilih satu profesi untuk melihat gaji, tugas yang dapat dikerjakan GenAI, dan prospek tenaga kerja kelompoknya.
 
 - **Website (ID/EN):** https://gregopradana-ship-it.github.io/World-Salary-Map/
 - **Dashboard:** https://gregopradana-ship-it.github.io/World-Salary-Map/dashboard/
@@ -15,14 +15,16 @@ Di Kanada, 6,3% perusahaan pengguna AI melaporkan pengurangan pekerja dan 89,4% 
 
 **Cara membaca hasil 2029**
 
-Filter **Dua sinyal** memilih profesi dengan skor tugas global minimal 50/100 dan peluang jumlah pekerja kelompoknya di negara terpilih turun minimal 50% hingga 2029. Ambang ini dibuat untuk eksplorasi. Di Indonesia, bila batas peluang diubah dari 40% ke 50% lalu 60%, dengan batas paparan tetap, hasilnya 4, 0, lalu 0 profesi. Hasil nol belum membuktikan pekerjaan aman.
+Filter **Dua sinyal** memilih profesi dengan skor tugas global minimal 50/100 dan peluang jumlah pekerja kelompoknya di negara terpilih turun minimal 50% hingga 2029. Ambang ini dibuat untuk eksplorasi. Di Indonesia, bila batas peluang diubah dari 40% ke 50% lalu 60%, dengan batas paparan tetap, hasilnya 4, 1, lalu 0 profesi. Hasil nol belum membuktikan pekerjaan aman.
+
+Setiap negara punya prospek 2029 dari salah satu dari dua sumber. **Riwayat negara ini** menandai 92 negara yang punya seri survei terbaru sendiri. **Acuan kawasan** menandai 109 negara lain. Di sana angkanya menggambarkan kelompok pekerjaan yang sama di negara dengan kawasan, pendapatan, dan pengangguran yang mirip. Filter dua sinyal hanya memakai riwayat negara.
 
 ### Gaji
 
-- Di 153 negara yang punya data tahun 2015 ke atas, median **rata-rata gaji bulanan karyawan adalah US$ 638**.
-- Median per benua berkisar dari **US$ 206 di Afrika** sampai **US$ 2.629 di Eropa**, hampir 13 kali lipat. Amerika Utara dan Tengah US$ 896, Oseania US$ 731, Amerika Selatan US$ 563, dan Asia US$ 501.
-- Dokter spesialis berada di puncak median estimasi antarnegara: dokter spesialis jantung (US$ 3.294 per bulan), radiologi (US$ 3.016), dan bedah (US$ 2.986). Tukang roti (US$ 338), petugas laundry (US$ 339), dan petugas housekeeping (US$ 354) berada di urutan terbawah.
-- Median **kesenjangan gaji gender yang belum disesuaikan** antarnegara adalah **16,7%**.
+- Di 156 negara yang punya data tahun 2015 ke atas, median **rata-rata gaji bulanan karyawan adalah US$ 643**.
+- Median per benua berkisar dari **US$ 206 di Afrika** sampai **US$ 2.624 di Eropa**, hampir 13 kali lipat. Amerika Utara dan Tengah US$ 896, Oseania US$ 731, Amerika Selatan US$ 563, dan Asia US$ 534.
+- Dokter spesialis berada di puncak median estimasi antarnegara: dokter spesialis jantung (US$ 3.302 per bulan), radiologi (US$ 3.024), dan bedah (US$ 2.993). Tukang roti (US$ 339), petugas laundry (US$ 340), dan petugas housekeeping (US$ 354) berada di urutan terbawah.
+- Median **kesenjangan gaji gender yang belum disesuaikan** antarnegara adalah **16,8%**.
 - **Indonesia:** rata-rata gaji karyawan Rp 2,86 juta per bulan pada 2024 (ILO, dari Sakernas); pria Rp 3,09 juta, wanita Rp 2,42 juta, selisih 21,7%. BPS mencatat Rp 3,42 juta untuk Agustus 2026. **UMP 2027** berkisar dari Rp 2.602.441 (Nusa Tenggara Timur) sampai Rp 6.136.941 (DKI Jakarta), dan di 26 dari 38 provinsi UMP 2027 lebih tinggi dari rata-rata upah buruh nasional Agustus 2026.
 
 ### Risiko teknis otomatisasi
@@ -86,6 +88,7 @@ Pertanian menggabungkan paparan LLM yang rendah dengan paparan mekanisasi yang t
 | Gaji | [BLS OEWS, Mei 2025](https://www.bls.gov/oes/) | Rata-rata, median, persentil, dan jumlah pekerja per pekerjaan di AS | Domain publik |
 | Gaji | [ONS ASHE 2026 sementara, Tabel 14.7a](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14) | Gaji tahunan pekerja penuh waktu per pekerjaan (SOC 2020) di Inggris | Open Government Licence v3.0 |
 | Gaji | [BPS, Sakernas](https://www.bps.go.id/) dan [UMP 2027](https://katadata.co.id/berita/industri/6b18ec5e7995c/dki-jakarta-pimpin-ump-2027-ini-daftar-upah-minimum-di-38-provinsi) | Rata-rata upah buruh Indonesia (Agu 2025, Mei 2026, Agu 2026); SK Gubernur 38 provinsi, dihimpun Katadata (9 Des 2026) | Dikutip |
+| Gaji | [DGBAS lewat Bank Sentral Taiwan (2025)](https://www.cbc.gov.tw/dl-225835-da0bec44ff0f495693da7a6a72a3849e.html) dan [Belstat (2025)](https://www.belstat.gov.by/upload/iblock/2d2/iotagk0izrm0ml29ar75z7rf8seyrgv1.pdf) | Rata-rata gaji nasional Taiwan dan Belarus | Dikutip |
 | Riwayat | [BLS OEWS 2021](https://www.bls.gov/oes/) | Pembanding jumlah pekerja | Domain publik |
 | Panel | [ILOSTAT](https://ilostat.ilo.org/data/bulk/) dan [Bank Dunia](https://databank.worldbank.org/source/world-development-indicators) | Upah dan pekerja ISCO-08, CPI, PDB per kapita PPP dan pengangguran | CC BY 4.0 |
 | Gaji | [Eurostat SES 2022](https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_21/default/table) | Bruto per bulan dalam EUR, 10+ pekerja, sektor B–S kecuali O | Eurostat |
@@ -102,19 +105,34 @@ Pertanian menggabungkan paparan LLM yang rendah dengan paparan mekanisasi yang t
 
 ### Ringkasan alur analisis
 
-Dari 52.486 pasangan negara dan profesi, 321 memakai rata-rata BLS dan 273 memakai rata-rata Inggris yang dilaporkan. Lima rata-rata Inggris lain memakai rasio mean terhadap median kelompok. ASHE 2026 sementara untuk pekerja penuh waktu memakai kurs 2025. Sebanyak 51.887 nilai lain memakai gaji kelompok × rata-rata geometrik faktor relatif AS/Inggris yang tersedia × penyesuaian sektor (akar kuadrat, dibatasi 0,75–1,35). Tahun survei, acuan, dan kurs dicatat terpisah. Jika data sektor kosong, faktornya satu.
+Dari 54.096 pasangan negara dan profesi, 321 memakai rata-rata BLS dan 273 memakai rata-rata Inggris yang dilaporkan. Lima rata-rata Inggris lain memakai rasio mean terhadap median kelompok. ASHE 2026 sementara untuk pekerja penuh waktu memakai kurs 2025. Sebanyak 53.497 nilai lain memakai gaji kelompok × rata-rata geometrik faktor relatif AS/Inggris yang tersedia × penyesuaian sektor (akar kuadrat, dibatasi 0,75–1,35). Tahun survei, acuan, dan kurs dicatat terpisah. Jika data sektor kosong, faktornya satu.
 
-Penyesuaian tahun gaji kelompok dibatasi pada pertumbuhan nasional −20% sampai +30% per tahun. Ridge mengestimasi log rasio kelompok terhadap nasional dari wilayah dan suku kuadrat log gaji nasional. Uji dengan menyembunyikan seluruh kelompok satu negara bergiliran menghasilkan median galat absolut relatif 29,57% untuk rata-rata nasional, 12,18% untuk median regional, 12,08% untuk sepuluh tetangga, 11,77% untuk Ridge, dan 11,86% untuk regresi Bayesian berantai (1.335 nilai). Persentil ke-90 galat Ridge mencapai 39,23%. Uji ini hanya mencakup kelompok. Akurasi tiap profesi di luar survei acuan masih belum diketahui.
+Penyesuaian tahun gaji kelompok dibatasi pada pertumbuhan nasional −20% sampai +30% per tahun. Ridge mengestimasi log rasio kelompok terhadap nasional dari wilayah dan suku kuadrat log gaji nasional. Uji dengan menyembunyikan seluruh kelompok satu negara bergiliran menghasilkan median galat absolut relatif 29,8% untuk rata-rata nasional, 12,2% untuk median regional, 12,0% untuk sepuluh tetangga, 11,5% untuk Ridge, dan 11,7% untuk regresi Bayesian berantai (1.326 nilai). Persentil ke-90 galat Ridge mencapai 38,9%.
+
+Posisi sebuah profesi di dalam kelompoknya diuji dengan menebak gaji Inggris dari faktor AS dan sebaliknya, untuk 277 profesi yang ada di keduanya. Median galatnya 12,9% dari AS ke Inggris dan 12,4% untuk arah sebaliknya, dibandingkan 16,0% tanpa faktor profesi; persentil ke-90 adalah 39,3% dan 31,2%. Galat di negara lain belum bisa diukur dan mungkin lebih besar.
+
+Gaji setahun harus berada di antara 0,1 dan 10 kali PDB per kapita (PPP). Dua catatan ILOSTAT gagal dan tidak dipakai: Madagaskar 0,1 dolar per bulan dan Liberia 23 kali PDB per kapita. Seri ILOSTAT untuk Palestina, Sierra Leone, Zimbabwe, dan Uni Emirat Arab, serta statistik nasional untuk Taiwan dan Belarus, mengisi kekosongan ekstrak utama ([`pay_additions.csv`](../data/raw/pay_additions.csv)).
 
 Skor global memakai rata-rata resmi tiap kode ISCO empat digit dikalikan 100. Rata-rata negara menggunakan bobot tenaga kerja ILO dan proporsi katalog AS di dalam kelompok. Rata-rata disembunyikan jika cakupan di bawah 50%. Paparan AI tidak digunakan sebagai prediktor historis tenaga kerja.
 
 ### Kinerja model
 
-Panel mencakup 2009–2025. Dashboard menampilkan proyeksi tenaga kerja 2029 untuk 2.227 kelompok dua digit dan 783 kelompok utama di 89 negara, disertai 597 acuan upah riil di 67 negara. Unduhan memuat 79 proyeksi tenaga kerja tambahan untuk Iran, Uni Emirat Arab, dan Zimbabwe yang berada di luar katalog gaji. Riwayat kurang dibiarkan kosong. Model empat dan lima tahun memakai seri berurutan dari survei sama tanpa penanda masalah. Seri XA dikecualikan. Untuk ketenagakerjaan, batas awal minimal 5.000 pekerja dan pangsa 0,5%. Prediktor meliputi pertumbuhan sebelumnya, ukuran kelompok relatif terhadap total, horizon, indikator makro tahun sebelumnya, wilayah, dan kelompok profesi. Imputasi indikator makro dan standardisasi hanya memakai data latih.
+Panel mencakup 2009–2025. Proyeksi dari riwayat negara membutuhkan catatan berurutan tanpa penanda masalah dari satu survei, tahun dasar 2024 atau 2025, serta minimal 5.000 pekerja dan 0,5% tenaga kerja di kelompok itu: 2.279 seri dua digit dan 810 kelompok utama di 92 negara, ditambah 597 acuan upah riil di 67 negara. Prediktor meliputi pertumbuhan sebelumnya, ukuran kelompok relatif terhadap total, horizon, indikator makro tahun sebelumnya, wilayah, dan kelompok profesi. Acuan kawasan membuang semua prediktor yang butuh riwayat lokal dan mencakup 109 negara lain. Imputasi indikator makro dan standardisasi hanya memakai data latih.
 
-Lima tahun awal uji 2017–2021 menggunakan hasil latih yang sudah berakhir sebelum tiap tahun awal. Jendela tumpang tindih dan revisi data membatasi interpretasi retrospektif. Untuk penurunan jumlah pekerja dua digit, regresi logistik Ridge mencapai AUC 0,649 dan Brier 0,230 pada 11.373 kasus. Boosting mencapai 0,630 dan 0,234. Hasil kelompok utama tersedia terpisah. Target jumlah dan pangsa berbeda. Model kelompok belum mengidentifikasi pengaruh adopsi AI.
+Ridge memperkirakan perubahan log jumlah pekerja dan logistic regression memperkirakan peluang perubahan itu negatif. Peluang logistic dibaca sebagai perkiraan kedua atas perubahan, lalu keduanya dirata-ratakan dengan bobot sama (Bates & Granger 1969). Galat pada negara yang disembunyikan menentukan bentuk dan lebar sebaran tiap baris. Perubahan dan peluang turun berasal dari satu sebaran ini, sehingga tidak bisa bertentangan. Pangsa dihitung dengan cara yang sama.
 
-Rata-rata galat absolut log jumlah pekerja mencapai 0,1653 untuk Ridge, 0,1656 untuk Bayesian Ridge dan 0,1754 untuk asumsi tetap. Untuk upah setelah koreksi CPI, asumsi tetap (0,1266) mengungguli Ridge (0,1286) dan Bayesian Ridge (0,1299). Karena itu acuan daya beli dianggap tetap. Rentang berasal dari persentil ke-90 galat absolut log terdahulu per jenis seri. Cakupan aktual dapat berbeda. [Diagnostik](../data/export/validation.json) · [Kalibrasi](../data/export/calibration.csv) · [Periode uji](../data/export/rolling_validation.csv)
+Lima tahun awal uji 2017–2021 menggunakan hasil latih yang sudah berakhir sebelum tiap tahun awal. Jendela tumpang tindih dan revisi data membuat hasil ini retrospektif. Acuan kawasan diuji pada negara yang belum pernah dilihat model. Model kelompok belum mengidentifikasi pengaruh adopsi AI.
+
+| Uji, tahun awal 2017–2021 | Kasus | AUC | Brier (angka dasar) | Galat terhadap asumsi tetap |
+|---|---:|---:|---:|---:|
+| Riwayat negara, kelompok dua digit | 11.373 | 0,643 | 0,229 (0,244) | −6,2% (−8,9% sampai −4,1%) |
+| Riwayat negara, kelompok utama | 4.237 | 0,651 | 0,220 (0,240) | −9,0% (−12,1% sampai −5,6%) |
+| Acuan kawasan, kelompok dua digit | 11.373 | 0,625 | 0,232 (0,245) | −5,7% (−8,3% sampai −3,7%) |
+| Upah riil | 2.676 | – | – | −0,8% (−10,9% sampai +9,1%) |
+
+Rentangnya berasal dari pengambilan ulang seluruh negara. Perbaikannya nyata tetapi kecil, dan riwayat sebuah negara hanya sedikit menambah informasi dari kawasan, pendapatan, dan kelompok pekerjaan.
+
+Untuk upah setelah koreksi CPI, tidak ada model yang jelas mengalahkan asumsi tetap, sehingga acuan daya beli dianggap tetap. Rentang galat yang dihitung hanya dari data latih memuat 86,4% hasil dari target 90%, jadi rentang yang diterbitkan dilebarkan sampai memuat 90% kasus uji. Peluang di atas 80% jarang muncul (8 kasus uji) dan sebagian besar meleset. [Diagnostik](../data/export/validation.json) · [Kalibrasi](../data/export/calibration.csv) · [Periode uji](../data/export/rolling_validation.csv)
 
 ## Batasan
 
@@ -124,6 +142,7 @@ Tahun, cakupan pekerja, dan pelaporan bruto atau neto berbeda. Tujuh rincian ISC
 - Ukuran tingkat pekerjaan cenderung melebih-lebihkan risiko karena tugas di dalam satu pekerjaan beragam (Arntz dkk. 2017).
 - LLM exposure bisa berarti membantu, bukan menggantikan. Angka tinggi menandai tugas yang berubah paling banyak.
 - Padanan kode SOC 2018 ke daftar Frey & Osborne kadang memakai kode gabungan; misalnya semua dokter spesialis memakai satu nilai "Physicians and Surgeons". Tiga pekerjaan (asisten perawat, pemasang panel surya, teknisi turbin angin) tidak punya padanan, sehingga peluangnya tidak ditampilkan.
+- Acuan kawasan menggambarkan kelompok yang sama di negara serupa. Acuan ini tidak bisa melihat lonjakan ekonomi, perang, atau perubahan kebijakan setempat.
 - Tebakan negara dari zona waktu bisa meleset untuk zona waktu yang dipakai beberapa negara dan bagi orang yang sedang bepergian; negaranya selalu bisa diganti manual.
 - Persepsi publik berasal dari survei AS (Pew) dan panel daring 32 negara (Ipsos; sampel Indonesia lebih urban dan berpendidikan). Korpus media hanya 25 judul, dikumpulkan lewat mesin pencari, dan tidak mewakili seluruh opini publik.
 
@@ -146,6 +165,7 @@ Tahun, cakupan pekerja, dan pelaporan bruto atau neto berbeda. Tujuh rincian ISC
 | Dotted fill | Pola titik pada batang grafik yang menandai angka estimasi model; batang penuh berarti data resmi. |
 | Logistic regression | Model yang mengubah gabungan berbobot beberapa fitur menjadi peluang antara 0 dan 1. |
 | Ridge | Penalti yang mengecilkan koefisien agar model tidak terlalu menyesuaikan diri dengan fitur yang saling berkorelasi. |
+| Acuan kawasan | Prospek 2029 untuk negara tanpa riwayat survei yang cukup, diambil dari kelompok pekerjaan yang sama di negara serupa. |
 | Gradient boosting | Banyak decision tree kecil yang dijumlahkan satu per satu; di sini dipakai sebagai model pembanding. |
 | Cross-validation | Melatih model pada sebagian data dan mengujinya pada bagian yang disisihkan, diulang beberapa kali. |
 | Brier score | Rata-rata kuadrat selisih peluang ramalan dan kejadian sebenarnya; makin kecil makin baik. |
@@ -171,6 +191,7 @@ Tahun, cakupan pekerja, dan pelaporan bruto atau neto berbeda. Tujuh rincian ISC
 9. Hoerl, A. E., & Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. *Technometrics, 12*(1), 55-67. https://doi.org/10.1080/00401706.1970.10488634
 10. Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. *Annals of Statistics, 29*(5), 1189-1232. https://doi.org/10.1214/aos/1013203451
 11. Gmyrek et al. (2025). *Generative AI and Jobs*. ILO Working Paper 140. https://doi.org/10.54394/HETP0387
+12. Bates, J. M., & Granger, C. W. J. (1969). The combination of forecasts. *Operational Research Quarterly, 20*(4), 451-468. https://doi.org/10.1057/jors.1969.103
 
 ## Cara mereproduksi dan menjalankan secara lokal
 

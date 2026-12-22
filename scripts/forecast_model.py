@@ -43,10 +43,15 @@ def run(occupations, countries):
         c = by_id.get(r['iso3'])
         if c is None:
             continue
-        key = 'realPay' if r['series']=='monthly_pay' else 'employment'
-        c.setdefault(key,{})[r['isco08']] = dict(year=int(r['base_year']),source=r['source'],
-            growth=float(r['growth_pct']),lo=float(r['lower90_pct']),hi=float(r['upper90_pct']),
-            decline=float(r['decline_probability']), share=float(r['share_decline_probability'] or 0) if key=='employment' else None)
+        band = dict(year=int(r['base_year']),growth=float(r['growth_pct']),lo=float(r['lower90_pct']),hi=float(r['upper90_pct']))
+        if r['series']=='monthly_pay':
+            c.setdefault('realPay',{})[r['isco08']] = band
+        else:
+            # Rows are sorted by series, so local employment is complete before the regional reference starts.
+            if r['series']=='regional' and c.get('employment'):
+                continue
+            key = 'regional' if r['series']=='regional' else 'employment'
+            c.setdefault(key,{})[r['isco08']] = dict(band,decline=float(r['decline_probability']),share=float(r['share_decline_probability']))
     for r in rows('eurostat_monthly_2022.csv'):
         if r['iso3'] in by_id and not r['flag']:
             by_id[r['iso3']].setdefault('ses',{})[r['group']] = float(r['gross_eur'])

@@ -1,6 +1,6 @@
 {
   "employment": {
-    "method": "ridge",
+    "method": "combined",
     "n": 11373,
     "origins": [
       2017,
@@ -9,44 +9,52 @@
       2020,
       2021
     ],
-    "trainable": 24641,
-    "countries": 66,
-    "flatMae": 0.1754,
-    "flatRmse": 0.2649,
-    "driftMae": 0.4126,
-    "driftRmse": 0.6869,
-    "bayesMae": 0.1656,
-    "bayesRmse": 0.2524,
-    "ridgeMae": 0.1653,
-    "ridgeRmse": 0.253,
+    "countries": 56,
+    "mae": {
+      "flat": 0.1754,
+      "drift": 0.4126,
+      "ridge": 0.1653,
+      "combined": 0.1646
+    },
+    "maeSkill": [
+      0.062,
+      0.041,
+      0.089
+    ],
+    "coverage": 0.864,
+    "brierSkill": [
+      0.06,
+      0.044,
+      0.077
+    ],
     "base": {
       "auc": 0.5169,
       "brier": 0.2437,
       "logloss": 0.6809
     },
     "boost": {
-      "auc": 0.6297,
-      "brier": 0.2341,
-      "logloss": 0.6596
+      "auc": 0.6234,
+      "brier": 0.2349,
+      "logloss": 0.6617
     },
-    "decline": {
+    "logistic": {
       "auc": 0.6491,
       "brier": 0.23,
       "logloss": 0.6514
     },
-    "share": {
-      "auc": 0.6626,
-      "brier": 0.2303,
-      "logloss": 0.6526
+    "decline": {
+      "auc": 0.6426,
+      "brier": 0.229,
+      "logloss": 0.6492
     },
-    "shareBase": {
-      "auc": 0.4987,
-      "brier": 0.2502,
-      "logloss": 0.6935
+    "share": {
+      "auc": 0.6535,
+      "brier": 0.2318,
+      "logloss": 0.6556
     }
   },
   "major_employment": {
-    "method": "ridge",
+    "method": "combined",
     "n": 4237,
     "origins": [
       2017,
@@ -55,40 +63,48 @@
       2020,
       2021
     ],
-    "trainable": 8235,
-    "countries": 79,
-    "flatMae": 0.1317,
-    "flatRmse": 0.1946,
-    "driftMae": 0.2748,
-    "driftRmse": 0.4427,
-    "bayesMae": 0.1208,
-    "bayesRmse": 0.1819,
-    "ridgeMae": 0.1204,
-    "ridgeRmse": 0.1821,
+    "countries": 64,
+    "mae": {
+      "flat": 0.1317,
+      "drift": 0.2748,
+      "ridge": 0.1204,
+      "combined": 0.1199
+    },
+    "maeSkill": [
+      0.09,
+      0.056,
+      0.121
+    ],
+    "coverage": 0.867,
+    "brierSkill": [
+      0.085,
+      0.05,
+      0.117
+    ],
     "base": {
       "auc": 0.5251,
       "brier": 0.2398,
       "logloss": 0.6733
     },
     "boost": {
-      "auc": 0.6632,
-      "brier": 0.2222,
-      "logloss": 0.6337
+      "auc": 0.6565,
+      "brier": 0.2272,
+      "logloss": 0.6457
     },
-    "decline": {
+    "logistic": {
       "auc": 0.6489,
       "brier": 0.2218,
       "logloss": 0.6341
     },
-    "share": {
-      "auc": 0.6908,
-      "brier": 0.2204,
-      "logloss": 0.6312
+    "decline": {
+      "auc": 0.6508,
+      "brier": 0.2195,
+      "logloss": 0.6289
     },
-    "shareBase": {
-      "auc": 0.4852,
-      "brier": 0.2498,
-      "logloss": 0.6927
+    "share": {
+      "auc": 0.6855,
+      "brier": 0.2204,
+      "logloss": 0.6303
     }
   },
   "monthly_pay": {
@@ -101,47 +117,89 @@
       2020,
       2021
     ],
-    "trainable": 5944,
-    "countries": 62,
-    "flatMae": 0.1266,
-    "flatRmse": 0.1789,
-    "driftMae": 0.2899,
-    "driftRmse": 0.4559,
-    "bayesMae": 0.1299,
-    "bayesRmse": 0.1813,
-    "ridgeMae": 0.1286,
-    "ridgeRmse": 0.1806,
+    "countries": 44,
+    "mae": {
+      "flat": 0.1266,
+      "drift": 0.2899,
+      "ridge": 0.1286,
+      "combined": 0.1256
+    },
+    "maeSkill": [
+      0.008,
+      -0.091,
+      0.109
+    ],
+    "coverage": 0.876
+  },
+  "regional": {
+    "method": "combined",
+    "n": 11373,
+    "origins": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "countries": 56,
+    "mae": {
+      "flat": 0.1754,
+      "drift": 0.4126,
+      "ridge": 0.1671,
+      "combined": 0.1653
+    },
+    "maeSkill": [
+      0.057,
+      0.037,
+      0.083
+    ],
+    "coverage": 0.875,
+    "brierSkill": [
+      0.054,
+      0.037,
+      0.071
+    ],
     "base": {
-      "auc": 0.4694,
-      "brier": 0.2902,
-      "logloss": 0.7907
+      "auc": 0.4808,
+      "brier": 0.245,
+      "logloss": 0.6838
     },
     "boost": {
-      "auc": 0.5735,
-      "brier": 0.2864,
-      "logloss": 0.7993
+      "auc": 0.6135,
+      "brier": 0.2349,
+      "logloss": 0.662
+    },
+    "logistic": {
+      "auc": 0.6278,
+      "brier": 0.2322,
+      "logloss": 0.6568
     },
     "decline": {
-      "auc": 0.6219,
-      "brier": 0.2816,
-      "logloss": 0.785
+      "auc": 0.6252,
+      "brier": 0.2317,
+      "logloss": 0.6557
+    },
+    "share": {
+      "auc": 0.6279,
+      "brier": 0.2361,
+      "logloss": 0.6642
     }
   },
   "missing": {
-    "n": 1335,
+    "n": 1326,
     "median": [
-      29.57,
-      12.18,
-      12.08,
-      11.77,
-      11.86
+      29.76,
+      12.16,
+      11.98,
+      11.49,
+      11.74
     ],
     "p90": [
-      73.24,
-      39.6,
-      40.08,
-      39.23,
-      40.69
+      73.22,
+      39.39,
+      38.93,
+      38.85,
+      39.66
     ]
   }
 }
