@@ -54,6 +54,15 @@ def check():
             assert abs(growth)<.2 or (growth<0)==(chance>.5), r
     assert not countries['LIE'].get('ppp')
     assert countries['LBN']['mwLcu']==18000000
+    # The chart's last observation must be the survey value each forecast starts from.
+    history = json.loads((ROOT/'data/history.js').read_text(encoding='utf8').split('window.EMPLOYMENT_HISTORY=',1)[1].strip().removesuffix(';'))
+    panel = {(r['iso3'],r['source'],r['year'],k): v for name in ('employment_panel.csv','major_employment_panel.csv') for r in read(name,RAW) for k,v in r.items() if k.isdigit()}
+    assert {(i,k) for i,x in history.items() for k in x} == {(i,k) for i,c in countries.items() for k in c.get('employment',{})}
+    for r in scores:
+        if r['series'].endswith('employment'):
+            first, *line = history[r['iso3']][r['isco08']]
+            assert first+len(line)-1==int(r['base_year']) and len(line)>1
+            assert abs(line[-1]-float(panel[r['iso3'],r['source'],r['base_year'],r['isco08']]))<=.0501
     values=read('monthly_pay_usd.csv')
     assert len(values)==len({(r['iso3'],r['id']) for r in values})==54096
     assert Counter(r['method'] for r in values)==dict(bls=321,ons=273,ons_imputed=5,model=48277,imputed_group=5220)

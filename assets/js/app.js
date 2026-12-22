@@ -114,6 +114,53 @@
     return h('p',{class:'note',text:items.join('. ') + (items.length ? '.' : '')});
   }
 
+  /** Jumlah pekerja kelompok menurut survei, lalu satu titik ramalan 2029 dengan rentang galatnya. */
+  function historyChart(c, f) {
+    var raw = window.EMPLOYMENT_HISTORY && EMPLOYMENT_HISTORY[c.iso3] && EMPLOYMENT_HISTORY[c.iso3][f.code];
+    if (!raw) return null;
+    var pts = raw.slice(1).map(function (v, i) { return { y: raw[0] + i, v: v }; }).filter(function (p) { return p.v != null; });
+    var last = pts[pts.length - 1], at = function (g) { return last.v * (1 + g / 100); };
+    var end = { y: 2029, v: at(f.growth), lo: at(f.lo), hi: at(f.hi) };
+    var many = function (v) { return new Intl.NumberFormat(LANG === 'en' ? 'en' : 'id', { notation: 'compact', maximumSignificantDigits: 3 }).format(v * 1000); };
+    var host = h('div', { class: 'scatter-wrap' });
+    function draw() {
+      var W = Math.max(260, host.clientWidth || 520), H = 200, m = { l: 46, r: 58, t: 14, b: 26 };
+      var x = d3.scaleLinear().domain([pts[0].y, 2029]).range([m.l, W - m.r]);
+      var y = d3.scaleLinear().domain([0, Math.max(end.hi, d3.max(pts, function (p) { return p.v; }))]).nice(4).range([H - m.b, m.t]);
+      var svg = s('svg', { class: 'scatter hist', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label':
+        L('Jumlah pekerja ', 'Workers, ') + isoGroupName(f.code) + ', ' + cName(c) + ': ' + many(pts[0].v) + L(' pada ', ' in ') + pts[0].y + ', ' + many(last.v) + L(' pada ', ' in ') + last.y + L('. Ramalan 2029 ', '. Outlook for 2029 ') + many(end.v) + L(', rentang ', ', range ') + many(end.lo) + L(' sampai ', ' to ') + many(end.hi) + '.' });
+      y.ticks(4).forEach(function (t) {
+        svg.appendChild(s('line', { class: 'grid-l', x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }));
+        svg.appendChild(s('text', { class: 'ax', x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: many(t) }));
+      });
+      [pts[0].y, last.y, 2029].forEach(function (t, i) {
+        if (i === 0 && x(last.y) - x(t) < 40) return;
+        svg.appendChild(s('text', { class: 'ax' + (t === 2029 ? ' y29' : ''), x: x(t), y: H - 8, 'text-anchor': 'middle', text: t }));
+      });
+      svg.appendChild(s('path', { class: 'obs', d: d3.line(function (p) { return x(p.y); }, function (p) { return y(p.v); })(pts) }));
+      svg.appendChild(s('path', { class: 'proj', d: 'M' + x(last.y) + ',' + y(last.v) + 'L' + x(2029) + ',' + y(end.v) }));
+      svg.appendChild(s('path', { class: 'err', d: 'M' + x(2029) + ',' + y(end.lo) + 'V' + y(end.hi) + 'm-5,0h10M' + (x(2029) - 5) + ',' + y(end.lo) + 'h10' }));
+      svg.appendChild(s('circle', { class: 'dot', cx: x(last.y), cy: y(last.v), r: 4 }));
+      svg.appendChild(s('circle', { class: 'dot y29', cx: x(2029), cy: y(end.v), r: 5 }));
+      svg.appendChild(s('text', { class: 'ax val', x: x(2029) + 10, y: y(end.v) + 4, text: many(end.v) }));
+      var mark = s('line', { class: 'cross', y1: m.t, y2: H - m.b, visibility: 'hidden' });
+      svg.appendChild(mark);
+      svg.addEventListener('pointermove', function (e) {
+        var px = (e.clientX - svg.getBoundingClientRect().left) * W / svg.getBoundingClientRect().width;
+        var p = pts.concat(end).reduce(function (a, b) { return Math.abs(x(b.y) - px) < Math.abs(x(a.y) - px) ? b : a; });
+        mark.setAttribute('x1', x(p.y)); mark.setAttribute('x2', x(p.y)); mark.setAttribute('visibility', 'visible');
+        showTip(e, function (el) { tipLines(el, many(p.v) + L(' pekerja', ' workers'), p.y + (p === end ? L(' · ramalan', ' · outlook') : L(' · survei', ' · survey')), p === end ? [[L('Rentang 90%', '90% range'), many(p.lo) + ' – ' + many(p.hi)]] : null); });
+      });
+      svg.addEventListener('pointerleave', function () { mark.setAttribute('visibility', 'hidden'); hideTip(); });
+      host.textContent = ''; host.appendChild(svg);
+    }
+    requestAnimationFrame(draw);
+    var wt = withTable(host, [L('Tahun', 'Year'), L('Pekerja', 'Workers')], pts.map(function (p) { return [p.y + '', many(p.v)]; }).concat([['2029 · ' + L('ramalan', 'outlook'), many(end.v) + ' (' + many(end.lo) + ' – ' + many(end.hi) + ')']]));
+    return h('figure', { class: 'hist-fig' },
+      h('figcaption', null, h('span', null, L('Jumlah pekerja kelompok ini, ', 'Workers in this group, ') + pts[0].y + '–2029'), wt.tool), wt.body,
+      h('p', { class: 'note', text: L('Garis penuh adalah hasil survei. Garis putus-putus menuju satu ramalan untuk 2029; tahun di antaranya tidak diramalkan. Garis tegak menunjukkan rentang galat 90%.', 'The solid line is survey data. The dashed line leads to a single outlook for 2029; the years between are not forecast. The upright bar is the 90% error range.') }));
+  }
+
   function groupOutlook(c, o) {
     var box = h('div', {class:'stack-s outlook'});
     var f = WSM.outlook(c,o), pay = c && c.realPay && c.realPay[o.g];
@@ -126,6 +173,7 @@
       box.appendChild(h('p',{class:'outlook-basis'},h('span',{class:'badge '+(f.regional?'est':'ok')},swatch(f.regional),f.regional?L('Acuan kawasan','Regional reference'):L('Riwayat negara ini','This country\'s history')),' ISCO '+f.code+' · '+isoGroupName(f.code)+' · '+f.year+'–2029'));
       if (f.regional) box.appendChild(h('p',{class:'note',text:L('Negara ini tidak punya riwayat survei yang cukup. Angka di bawah menggambarkan kelompok yang sama di negara lain dengan kawasan, pendapatan, dan pengangguran yang mirip.','This country has no usable survey history. The figures below describe the same group in countries with a similar region, income and unemployment rate.')}));
       else if (f.code.length===1) box.appendChild(h('p',{class:'note',text:L('Survei negara ini tidak memuat subkelompok profesi ini, jadi angka di bawah memakai kelompok besarnya.','This country\'s survey does not cover the occupation\'s own subgroup, so the figures below use the wider major group.')}));
+      box.appendChild(f.regional ? null : historyChart(c, f));
       box.appendChild(tableEl([L('Jumlah pekerja','Employment'),L('Proyeksi','Outlook')],[
         [L('Perubahan total','Total change'),signed(f.growth)],
         [L('Rentang galat historis 90%','90% historical error range'),signed(f.lo)+' / '+signed(f.hi)],

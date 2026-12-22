@@ -89,6 +89,26 @@ def run(occupations, countries):
                 validation=json.loads((OUT/'validation.json').read_text(encoding='utf8')))
 
 
+def history():
+    """Observed headcounts (thousands) behind each local forecast: {iso3: {isco: [first year, value, ...]}}.
+
+    Only the survey that the forecast starts from is kept, because surveys cannot be joined into one line.
+    """
+    panels = defaultdict(dict)
+    for name in ('employment','major_employment'):
+        for r in rows(name+'_panel.csv'):
+            panels[name,r['iso3'],r['source']][int(r['year'])] = r
+    out = defaultdict(dict)
+    for r in rows('outlook_2029.csv', OUT):
+        series = panels.get((r['series'],r['iso3'],r['source']))
+        if not series:
+            continue
+        code, last = r['isco08'], int(r['base_year'])
+        years = [y for y in series if y<=last and series[y][code]]
+        out[r['iso3']][code] = [min(years)] + [round(float(series[y][code]),1) if y in years else None for y in range(min(years),last+1)]
+    return out
+
+
 def read_ilo():
     """Kembalikan {iso: {"L", "y0", "sL", "s0", "level": 2|1, "v": {kode: (vL, v0)}}}."""
     out = {}

@@ -8,6 +8,7 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
+- [2026-12-22: Chart employment history next to the 2029 outlook](#2026-12-22-chart-employment-history-next-to-the-2029-outlook)
 - [2026-12-22: Add a link preview and automatic checks](#2026-12-22-add-a-link-preview-and-automatic-checks)
 - [`61ff989` (2026-12-22): Show pay as country height on a 3D globe](#61ff989-2026-12-22-show-pay-as-country-height-on-a-3d-globe)
 - [`f76e9d5` (2026-12-22): Give every country a consistent 2029 outlook](#f76e9d5-2026-12-22-give-every-country-a-consistent-2029-outlook)
@@ -24,6 +25,38 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-22: Chart employment history next to the 2029 outlook
+
+The 2029 outlook was a table of percentages. The job panel now also draws the survey headcounts it starts from, so readers can see whether the outlook continues or breaks the past trend.
+
+### What changed
+
+- **Chart:** A solid line shows workers in the job's ISCO group according to the country's survey. A dashed line leads to one outlook for 2029 with its 90% error range. The years in between are not forecast, and the caption says so.
+- **Coverage:** All 92 countries with their own history. Countries on a regional reference get no line, because they have no usable survey history.
+- **One survey per line:** Only the survey the forecast starts from is drawn. Surveys with different methods are not joined.
+- **Access:** Hover or touch for exact values, a **Table** button for the same numbers, and a text summary for screen readers.
+- **Page weight:** The history sits in its own 250 KB file that only the dashboard loads.
+
+<details>
+<summary>Changed files (12)</summary>
+
+- `M` `README.md` — mentions the chart
+- `M` `assets/css/style.css` — chart styles
+- `M` `assets/js/app.js` — `historyChart()` in the job panel
+- `M` `dashboard/index.html` — loads the history file; the home page does not
+- `A` `data/history.js` — survey headcounts behind each local forecast, built from the two employment panels
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
+- `M` `docs/README.id.md` — same in Indonesian
+- `M` `scripts/build_data.py` — writes `data/history.js`
+- `M` `scripts/check_data.py` — the last point of every line must equal the survey value the forecast starts from
+- `M` `scripts/forecast_model.py` — `history()` picks the survey each forecast starts from
+- `M` `scripts/make_standalone.py` — expects ten scripts
+
+</details>
 
 ---
 

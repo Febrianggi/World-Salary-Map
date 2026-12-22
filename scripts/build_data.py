@@ -863,6 +863,12 @@ with open(os.path.join(OUT, "data.js"), "w", encoding="utf-8") as f:
     f.write("window.DASHBOARD_DATA=")
     json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     f.write(";\n")
+# Riwayat hanya dipakai panel pekerjaan di dashboard, jadi dipisah agar halaman depan tidak ikut mengunduhnya.
+with open(os.path.join(OUT, "history.js"), "w", encoding="utf-8") as f:
+    f.write("/* Dibangun otomatis oleh scripts/build_data.py dari data/raw/*employment_panel.csv, jangan diedit manual. Satuan: ribu pekerja. */\n")
+    f.write("window.EMPLOYMENT_HISTORY=")
+    json.dump(forecast_model.history(), f, separators=(",", ":"))
+    f.write(";\n")
 with open(os.path.join(EXP, "dataset.json"), "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False, indent=1)
 STANCE_EN = {"aman": "safe", "berubah": "changing", "campuran": "mixed", "terancam": "at_risk"}

@@ -42,7 +42,7 @@ On the home page, change the job and country in **As a**. The globe shows estima
 | Tab (rail label) | What it shows | How to use it |
 |---|---|---|
 | **Overview** | Pay, coverage and the 3D globe | Country height and colour show the chosen measure. Drag to rotate, use **+** and **−** to zoom, **3D** to switch heights off, and click a country to select it. With a keyboard: arrows, plus, minus and Enter. |
-| **Occupations** | Pay, P25–P75, US growth and GenAI score | Open a row, then **Which tasks could AI take over?** or **How this number is computed**. |
+| **Occupations** | Pay, P25–P75, US growth and GenAI score | Open a row, then **Which tasks could AI take over?** or **How this number is computed**. With a country selected, a chart shows survey headcounts for the job's group and its 2029 range. |
 | **AI & the Future 2029** | Exposure, headcount and share | Compare **Both signals**, **Top 20** and **Table**. Expand the cutoff sensitivity check. |
 | **Countries** | Pay years, minimum wages and gender gaps | Sort columns or select a country. Minimum-to-mean ratios require matching years and exclude the Jakarta proxy. |
 | **Sectors** | Pay by sector | Select a sector to compare jobs. |

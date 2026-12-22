@@ -42,7 +42,7 @@ Di halaman depan, ganti profesi dan negara pada kalimat **Sebagai**. Globe menun
 | Tab (label di rel) | Isi | Cara memakai |
 |---|---|---|
 | **Ringkasan** | Gaji, cakupan, dan globe 3D | Tinggi dan warna negara menunjukkan ukuran yang dipilih. Seret untuk memutar, pakai **+** dan **−** untuk memperbesar, **3D** untuk mematikan ketinggian, dan klik negara untuk memilihnya. Dengan papan ketik: panah, tambah, kurang, dan Enter. |
-| **Pekerjaan** | Gaji, P25–P75, proyeksi AS, dan skor GenAI | Buka baris lalu **Tugas mana yang bisa diambil alih AI?** atau **Cara angka ini dihitung**. |
+| **Pekerjaan** | Gaji, P25–P75, proyeksi AS, dan skor GenAI | Buka baris lalu **Tugas mana yang bisa diambil alih AI?** atau **Cara angka ini dihitung**. Bila negara dipilih, grafik menampilkan jumlah pekerja kelompok profesi itu menurut survei dan rentang 2029-nya. |
 | **AI & Masa Depan 2029** | Paparan, jumlah, dan pangsa | Bandingkan **Dua sinyal**, **20 teratas**, dan **Tabel**. Buka uji kepekaan ambang. |
 | **Negara** | Tahun gaji, upah minimum, dan selisih gender | Urutkan kolom atau pilih negara. Rasio upah minimum memakai tahun yang sama dan mengecualikan acuan DKI. |
 | **Sektor** | Gaji menurut sektor | Pilih sektor untuk membandingkan profesi. |
