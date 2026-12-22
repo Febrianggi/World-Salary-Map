@@ -249,6 +249,7 @@
   }
 
   // ------------------------------------------------------------------ teks statis
+  var themeLabel = null;
   function renderStatic() {
     document.documentElement.lang = LANG;
     document.title = L('World Salary Map | Gaji, risiko AI dan pekerjaan 2029','World Salary Map | Pay, AI risk and jobs in 2029');
@@ -262,8 +263,7 @@
     };
     Object.keys(T).forEach(function (k) { var n = document.querySelector('[data-i="' + k + '"]'); if (n) n.textContent = T[k]; });
     $('.l-top .brand').setAttribute('aria-label', T.brand);
-    $('#l-theme').setAttribute('aria-label', L('Ganti tema terang/gelap', 'Switch light/dark theme'));
-    $('#l-theme').title = L('Tema terang/gelap', 'Light/dark theme');
+    if (themeLabel) themeLabel();
     $('#lbl-locate').textContent = L('Pakai lokasi saya', 'Use my location');
     $('#foot-sources').textContent = L('Sumber: ILO–NASK 2025, ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 dan 2025, Proyeksi 2025-35; ONS ASHE 2026; Frey & Osborne (2017); Eloundou dkk. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Estimasi gaji dan ramalan 2029 adalah hasil model.',
       'Sources: ILO–NASK 2025, ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 and 2025, Projections 2025-35; ONS ASHE 2026; Frey & Osborne (2017); Eloundou et al. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Pay estimates and the 2029 forecast are model results.');
@@ -295,15 +295,7 @@
   document.querySelectorAll('#l-lang button').forEach(function (b) {
     b.addEventListener('click', function () { LANG = b.dataset.v; store('pgd-lang', LANG); renderAll(); });
   });
-  $('#l-theme').addEventListener('click', function () {
-    var cur = document.documentElement.getAttribute('data-theme');
-    var dark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var next = dark ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    store('pgd-theme', next);
-    drawMap();
-  });
-  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawMap); } catch (e) { /* browser lama */ }
+  themeLabel = W.bindTheme($('#l-theme'), L, drawMap);
   $('#btn-locate').addEventListener('click', function () {
     var btn = this, lbl = $('#lbl-locate');
     btn.disabled = true; btn.setAttribute('aria-busy', 'true');

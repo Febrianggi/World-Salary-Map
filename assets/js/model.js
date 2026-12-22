@@ -223,6 +223,30 @@
       other: major && some ? beyond() : [] };
   }
 
+  /**
+   * Tombol tema. Mengikuti perangkat sampai pengunjung memilih sendiri, dan ikut berubah bila tema diganti di tab lain.
+   * onChange dipanggil sesudahnya untuk bagian yang warnanya digambar lewat skrip (globe). Hasil: fungsi untuk memperbarui label.
+   */
+  function bindTheme(btn, L, onChange) {
+    var root = document.documentElement, device = window.matchMedia('(prefers-color-scheme: dark)');
+    function chosen() { var t = store('pgd-theme'); return t === 'dark' || t === 'light' ? t : null; }
+    function label() {
+      var t = root.getAttribute('data-theme') === 'dark' ? L('Ganti ke tema terang', 'Switch to light theme') : L('Ganti ke tema gelap', 'Switch to dark theme');
+      btn.setAttribute('aria-label', t); btn.title = t;
+    }
+    function apply(t) {
+      if (t === root.getAttribute('data-theme')) return;
+      root.setAttribute('data-theme', t);
+      document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0B1026' : '#EEF2FF';
+      label(); onChange();
+    }
+    btn.addEventListener('click', function () { var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; store('pgd-theme', t); apply(t); });
+    function follow() { apply(chosen() || (device.matches ? 'dark' : 'light')); }
+    if (device.addEventListener) device.addEventListener('change', follow);
+    window.addEventListener('storage', function (e) { if (e.key === 'pgd-theme') follow(); });
+    label(); return label;
+  }
+
   var OLD_YEAR = 2018;   // data gaji sebelum tahun ini ditandai lama dan tidak ikut peringkat negara
 
   /**
@@ -282,5 +306,5 @@
     }, function (err) { cb(null, err && err.code === 1 ? 'denied' : 'error'); }, { timeout: 12000, maximumAge: 600000 });
   }
 
-  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, weights: weights, whereToWork: whereToWork, samePower: samePower, detectIso: detectIso, locateIso: locateIso };
+  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, bindTheme: bindTheme, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, weights: weights, whereToWork: whereToWork, samePower: samePower, detectIso: detectIso, locateIso: locateIso };
 })();

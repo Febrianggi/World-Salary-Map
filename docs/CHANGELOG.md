@@ -8,10 +8,11 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-22: Let visitors set their own ranking weights](#2026-12-22-let-visitors-set-their-own-ranking-weights)
-- [2026-12-22: Load the pages faster and stop the layout from jumping](#2026-12-22-load-the-pages-faster-and-stop-the-layout-from-jumping)
-- [2026-12-22: Raise only the selected country on the globe](#2026-12-22-raise-only-the-selected-country-on-the-globe)
-- [2026-12-22: Show how stable each career recommendation is](#2026-12-22-show-how-stable-each-career-recommendation-is)
+- [2026-12-22: Fix the light and dark themes and add a reset](#2026-12-22-fix-the-light-and-dark-themes-and-add-a-reset)
+- [`679bcd7` (2026-12-22): Let visitors set their own ranking weights](#679bcd7-2026-12-22-let-visitors-set-their-own-ranking-weights)
+- [`679bcd7` (2026-12-22): Load the pages faster and stop the layout from jumping](#679bcd7-2026-12-22-load-the-pages-faster-and-stop-the-layout-from-jumping)
+- [`679bcd7` (2026-12-22): Raise only the selected country on the globe](#679bcd7-2026-12-22-raise-only-the-selected-country-on-the-globe)
+- [`679bcd7` (2026-12-22): Show how stable each career recommendation is](#679bcd7-2026-12-22-show-how-stable-each-career-recommendation-is)
 - [`f061144` (2026-12-22): Compare countries for one job on the globe](#f061144-2026-12-22-compare-countries-for-one-job-on-the-globe)
 - [`1c38b4c` (2026-12-22): Recommend careers from interests, major and country](#1c38b4c-2026-12-22-recommend-careers-from-interests-major-and-country)
 - [`78c2260` (2026-12-22): Chart employment history next to the 2029 outlook](#78c2260-2026-12-22-chart-employment-history-next-to-the-2029-outlook)
@@ -34,7 +35,41 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-22: Let visitors set their own ranking weights
+## 2026-12-22: Fix the light and dark themes and add a reset
+
+Parts of the site ignored the active theme, and the country comparison could not be cleared in one step.
+
+### What changed
+
+- **Assistant:** It stayed light on a dark page when the theme came from the device, and its button and header stayed dark on a light page. It now uses the page colours.
+- **Job panel:** It was translucent over a dimmed page, so it looked grey in the light theme. It is solid now.
+- **Theme button:** A sun or a moon shows which theme comes next, and the label says so. It used to show a moon in both themes.
+- **Follows the device:** A change of the device theme now also repaints the dashboard globe. Other open tabs switch along. The browser bar on phones takes the theme colour.
+- **Nothing lost on switching:** The dashboard repaints only the map, so scroll position, opened sections and typed pay stay.
+- **Reset:** A button in **Which country?** clears the occupation, area, chosen countries and typed pay, and returns to the country guessed from the time zone.
+- **Less code:** One dark palette replaces two identical copies, and one function runs the button on both pages.
+
+<details>
+<summary>Changed files (12)</summary>
+
+- `M` `README.md` — mentions the reset
+- `M` `assets/css/style.css` — one dark palette instead of two copies; solid job panel; sun and moon icons
+- `M` `assets/js/app.js` — repaints only the map on a theme change; reset button
+- `M` `assets/js/bot.js` — takes its colours from the page
+- `M` `assets/js/globe.js` — lets a reset raise the compared countries again
+- `M` `assets/js/landing.js` — uses the shared theme button
+- `M` `assets/js/model.js` — `bindTheme()` runs the theme button on both pages
+- `M` `dashboard/index.html` — same
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the commit hash of the last four
+- `M` `docs/README.id.md` — same in Indonesian
+- `M` `index.html` — sets the theme before the first paint; two icons
+
+</details>
+
+---
+
+## `679bcd7` (2026-12-22): Let visitors set their own ranking weights
 
 Four presets could not express "mostly pay, a little AI". Visitors can now set the weights of the career ranking themselves.
 
@@ -58,7 +93,7 @@ Four presets could not express "mostly pay, a little AI". Visitors can now set t
 
 ---
 
-## 2026-12-22: Load the pages faster and stop the layout from jumping
+## `679bcd7` (2026-12-22): Load the pages faster and stop the layout from jumping
 
 The home page downloaded everything the dashboard needs, and both pages moved while loading.
 
@@ -94,7 +129,7 @@ The home page downloaded everything the dashboard needs, and both pages moved wh
 
 ---
 
-## 2026-12-22: Raise only the selected country on the globe
+## `679bcd7` (2026-12-22): Raise only the selected country on the globe
 
 Selecting a country used to raise its whole continent, which hid the choice. Now only that country rises, and the home page globe can be flattened.
 
@@ -119,7 +154,7 @@ Selecting a country used to raise its whole continent, which hid the choice. Now
 
 ---
 
-## 2026-12-22: Show how stable each career recommendation is
+## `679bcd7` (2026-12-22): Show how stable each career recommendation is
 
 The ranking weights are an editorial choice, so readers should see how much that choice matters. Every recommended job now shows how often it stays near the top when the weights change.
 

@@ -28,7 +28,7 @@
   }
   var PATHS = {
     chev: 'M6 9l6 6 6-6', check: 'M5 12l5 5L20 7', cross: 'M6 6l12 12M18 6L6 18', half: 'M5 12h14', clock: 'M12 7v5l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z',
-    up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M5 12l7 7 7-7', close: 'M6 6l12 12M18 6L6 18', download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+    up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M5 12l7 7 7-7', close: 'M6 6l12 12M18 6L6 18', reset: 'M4 5v5h5M4.6 14.5A8 8 0 1 0 6 7.2L4 10', download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
     table: 'M4 5h16v14H4zM4 10h16M10 5v14', arrow: 'M5 12h14M13 6l6 6-6 6', pin: 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'
   };
   function icon(name) {
@@ -513,6 +513,7 @@
   // ------------------------------------------------------------------ static text & filters
   var TABS = { ringkasan: ['Ringkasan', 'Overview'], pekerjaan: ['Pekerjaan', 'Occupations'], karier: ['Cari Karier', 'Find a Career'], ai: ['AI & Masa Depan 2029', 'AI & the Future 2029'], negara: ['Negara', 'Countries'], sektor: ['Sektor', 'Sectors'], negaraku: ['Negara Anda', 'Your Country'], metodologi: ['Metodologi & Sumber', 'Method & Sources'] };
   var TABS_SHORT = { ringkasan: ['Ringkasan', 'Overview'], pekerjaan: ['Pekerjaan', 'Jobs'], karier: ['Cari Karier', 'Careers'], ai: ['AI 2029', 'AI 2029'], negara: ['Negara', 'Countries'], sektor: ['Sektor', 'Sectors'], negaraku: ['Negara Anda', 'Your Country'], metodologi: ['Metode', 'Method'] };
+  var themeLabel = null;
   function applyStatic() {
     document.documentElement.lang = LANG;
     document.title = L('World Salary Map | Gaji dan risiko AI','World Salary Map | Pay and AI risk');
@@ -521,8 +522,7 @@
     $('.skip').textContent = L('Lewati ke konten', 'Skip to content');
     $('#lbl-share').textContent = L('Salin tautan', 'Copy link');
     $('#btn-share').setAttribute('aria-label', L('Salin tautan tampilan ini', 'Copy a link to this view'));
-    $('#btn-theme').setAttribute('aria-label', L('Ganti tema terang/gelap', 'Switch light/dark theme'));
-    $('#btn-theme').title = L('Tema terang/gelap', 'Light/dark theme');
+    if (themeLabel) themeLabel();
     $('#tabs').setAttribute('aria-label', L('Bagian dashboard', 'Dashboard sections'));
     $('#filters').setAttribute('aria-label', L('Filter global', 'Global filters'));
     $$('#tabs button').forEach(function (b) {
@@ -558,14 +558,7 @@
       b.addEventListener('click', function () { setLang(b.dataset.v, true); });
     });
     $$('#tabs button').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.tab); }); });
-    $('#btn-theme').addEventListener('click', function () {
-      var cur = document.documentElement.getAttribute('data-theme');
-      var dark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var next = dark ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      store('pgd-theme', next);
-      render();
-    });
+    themeLabel = WSM.bindTheme($('#btn-theme'), L, repaintMap);
     $('#btn-share').addEventListener('click', function () {
       state.lang = LANG; writeHash();
       var url = location.href;
@@ -628,7 +621,12 @@
     return short ? L('rata-rata gaji', 'average pay') : L('Rata-rata gaji karyawan', 'Average pay of employees');
   }
   // Satu globe untuk seluruh sesi: tiap render hanya memindahkannya dan mengganti nilainya, sehingga perubahan ukuran bergerak halus.
-  var globe = null, globeKey = null, globeFocus = false;
+  var globe = null, globeKey = null, globeFocus = false, lastMap = null;
+  /** Warna globe dan legendanya digambar skrip, jadi hanya bagian itu yang diulang saat tema berganti. */
+  function repaintMap() {
+    if (!lastMap || !lastMap.host.isConnected) return;
+    var old = lastMap.leg; old.replaceWith(renderMap(lastMap.host, lastMap.o));
+  }
   var CONT_ZOOM = { AF: 1.55, AS: 1.35, EU: 2.6, NA: 1.45, SA: 1.75, OC: 1.8 };
   function mapCur() { return state.cur === 'PPP' ? 'PPP' : 'USD'; }
   /** Pilihan `o` dipakai tampilan "Di negara mana?": { val(c), title, links: [iso3], tags, focus }. Tanpa itu, peta Ringkasan. */
@@ -686,6 +684,7 @@
     leg.appendChild(h('span', { class: 'legend-note', text: (globe.flat ? '' : o.links ? L('Hanya negara yang dibandingkan yang naik, setinggi nilainya. Tombol 3D menaikkan semuanya. ', 'Only the compared countries rise, in proportion to their value. The 3D button raises every country. ') :
       state.iso ? L('Negara yang dipilih dinaikkan. Tombol 3D menaikkan semuanya. ', 'The selected country is raised. The 3D button raises the others. ') :
       L('Tinggi negara sebanding dengan nilainya. Tombol 3D meratakannya. ', 'Country height is proportional to its value. The 3D button flattens it. ')) + L('Warna membagi negara di area ini ke 7 kelompok berjumlah sama. Seret untuk memutar, cubit atau Ctrl + roda untuk memperbesar. ', 'Colour splits the countries shown into 7 equal-sized groups. Drag to rotate, pinch or Ctrl + scroll to zoom. ') + (cur === 'PPP' ? 'PPP$' : 'US$') + ' ' + perLabel() + (state.cur === 'LCU' && !o.val ? L('; peta memakai US$ agar antarnegara sebanding.', '; the map uses US$ so countries are comparable.') : '.') }));
+    lastMap = { host: host, o: o, leg: leg };
     return leg;
   }
   function mapTip(it, e) {
@@ -1517,6 +1516,14 @@
     });
   }
   function times(x) { return NF1.format(x) + '×'; }
+  /** Kembalikan "Di negara mana?" ke keadaan awal: pekerjaan bawaan, negara dari zona waktu, tanpa pilihan lain. */
+  function resetMana() {
+    state.mapJob = DEFAULTS.mapJob; state.area = ''; state.pilih = ''; ownPay = null;
+    state.iso = ''; state.cont = 'ALL'; if (state.cur === 'LCU') state.cur = 'USD';
+    guessCountry(); if (globe) globe.forget(); globeKey = '';
+    render(); toast(L('Perbandingan diatur ulang', 'Comparison reset'));
+    var b = $('.career-switch [aria-checked="true"]'); if (b) b.focus();
+  }
   function viewMana() {
     guessCountry();
     if (state.area && !D.continents[state.area]) state.area = '';
@@ -1537,7 +1544,8 @@
     var add = h('select', { onchange: function () { togglePick(add.value); } }, opt('', picks().length ? L('Tambah lagi…', 'Add another…') : L('Pilih sampai 4…', 'Pick up to 4…')),
       byName.filter(function (x) { return x.g && x.ppp && x.iso3 !== state.iso && picks().indexOf(x.iso3) < 0; }).map(function (x) { return opt(x.iso3, cName(x)); }));
     root.appendChild(card(L('Cari karier', 'Find a career'), L('Bandingkan satu pekerjaan di banyak negara setelah disesuaikan dengan harga setempat.', 'Compare one job across countries after adjusting for local prices.'),
-      h('div', { class: 'toolbar career-form' }, field(L('Pekerjaan', 'Occupation'), job), field(L('Dari negara', 'Starting from'), from), field(L('Cari di', 'Look in'), area), field(L('Negara yang kamu incar', 'Countries you have in mind'), add)), [careerSwitch()]));
+      h('div', { class: 'toolbar career-form' }, field(L('Pekerjaan', 'Occupation'), job), field(L('Dari negara', 'Starting from'), from), field(L('Cari di', 'Look in'), area), field(L('Negara yang kamu incar', 'Countries you have in mind'), add)),
+      [h('button', { type: 'button', class: 'btn ghost', title: L('Kosongkan semua pilihan di halaman ini', 'Clear every choice on this page'), onclick: resetMana }, icon('reset'), h('span', { text: L('Atur ulang', 'Reset') })), careerSwitch()]));
     if (!c) { root.appendChild(h('p', { class: 'empty', text: L('Pilih negara asalmu untuk melihat perbandingan.', 'Pick your starting country to see the comparison.') })); return root; }
 
     var R = WSM.whereToWork(D, c, o, { area: state.area, picks: picks() }), max = R.list.concat(R.home || []).reduce(function (m, r) { return Math.max(m, r.ppp); }, 0);
