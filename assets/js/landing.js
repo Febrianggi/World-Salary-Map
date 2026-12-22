@@ -10,47 +10,23 @@
   if (!D || !W) return;
 
   var $ = function (s) { return document.querySelector(s); };
-  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; }
-  function el(tag, attrs, kids) {
-    var n = document.createElement(tag);
-    if (attrs) Object.keys(attrs).forEach(function (k) {
-      var v = attrs[k];
-      if (v == null) return;
-      if (k === 'text') n.textContent = v;
-      else if (k === 'class') n.className = v;
-      else if (k === 'style') Object.keys(v).forEach(function (s) { n.style[s] = v[s]; });
-      else n.setAttribute(k, v);
-    });
-    (kids || []).forEach(function (c) { if (c != null) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
-    return n;
-  }
+  var el = W.h, median = W.median, store = W.store;
 
   // ------------------------------------------------------------------ bahasa
-  var LANG = (function () {
-    var s = store('pgd-lang');
-    if (s === 'id' || s === 'en') return s;
-    return /^id\b|^in\b|^ms\b/i.test(navigator.language || '') ? 'id' : 'en';
-  })();
+  var LANG = W.savedLang();
   function L(id, en) { return LANG === 'en' ? en : id; }
-  var NF0, NF1, NF2;
+  var NF0, NF1;
   function setFormats() {
     var loc = LANG === 'en' ? 'en-US' : 'id-ID';
     NF0 = new Intl.NumberFormat(loc, { maximumFractionDigits: 0 });
     NF1 = new Intl.NumberFormat(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    NF2 = new Intl.NumberFormat(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   function pp(p) { if (p == null) return '–'; return NF1.format(p * 100) + '%'; }
-  function cName(c) { return LANG === 'en' ? (c.nameEn || c.name) : c.name; }
-  function jobName(o) { return LANG === 'en' ? o.en : o.name; }
-  function secName(k) { return LANG === 'en' ? D.en.sectors[k] : sectorBy.get(k).name; }
-  function contName(k) { return LANG === 'en' ? D.en.continents[k] : D.continents[k]; }
-  function median(a) {
-    var x = a.filter(function (v) { return v != null && isFinite(v); }).sort(function (p, q) { return p - q; });
-    if (!x.length) return null;
-    var m = Math.floor(x.length / 2);
-    return x.length % 2 ? x[m] : (x[m - 1] + x[m]) / 2;
-  }
+  function cName(c) { return W.NAMES.country(D, LANG, c); }
+  function jobName(o) { return W.NAMES.job(D, LANG, o); }
+  function secName(k) { return W.NAMES.sector(D, LANG, k); }
+  function contName(k) { return W.NAMES.continent(D, LANG, k); }
   function usd(v) { return 'US$ ' + NF0.format(v); }
   function local(v, cur) {
     var big = Math.abs(v) >= 100000;
@@ -60,13 +36,11 @@
   }
 
   // ------------------------------------------------------------------ data
-  var CONT_ORDER = ['AS', 'EU', 'AF', 'NA', 'SA', 'OC'];
-  var AGG_MIN_YEAR = 2015;
+  var CONT_ORDER = W.CONT_ORDER, AGG_MIN_YEAR = W.AGG_MIN_YEAR;
   var occ = D.occupations.filter(function (o) { return o.genAI != null; });
   var byId = new Map(D.occupations.map(function (o) { return [o.id, o]; }));
   var byIso = new Map(D.countries.map(function (c) { return [c.iso3, c]; }));
   var byNum = new Map(D.countries.map(function (c) { return [String(c.num), c]; }));
-  var sectorBy = new Map(D.sectors.map(function (s) { return [s.key, s]; }));
 
   var state = { job: 'kasir', iso: 'USA', how: 'default' };
   if (!byId.has(state.job)) state.job = occ[0].id;
@@ -115,7 +89,7 @@
     if (est) {
       var hasLocal = c.fx && c.cur && c.cur !== 'USD';
       $('#pay-v').textContent = hasLocal ? local(est.v * c.fx, c.cur) : usd(est.v);
-      var basis = est.kind === 'bls' ? L('data resmi BLS', 'official BLS data') : est.kind === 'ons' ? L('data resmi ONS', 'official ONS data') : est.kind === 'ons_imputed' ? L('imputasi ONS','imputed ONS mean') : est.kind === 'struktur' ? L('kelompok diimputasi','imputed group') : L('estimasi model','model estimate');
+      var basis = est.kind === 'bls' ? L('data resmi BLS', 'official BLS data') : est.kind === 'ons' ? L('data resmi ONS', 'official ONS data') : est.kind === 'ons_imputed' ? L('imputasi ONS','imputed ONS mean') : est.kind === 'imputed_group' ? L('kelompok diimputasi','imputed group') : L('estimasi model','model estimate');
       $('#pay-s').textContent = L('per bulan', 'per month') + (hasLocal ? ', ' + L('setara ', 'about ') + usd(est.v) : '') + '; ' + basis + (est.year ? ' (' + est.year + ')' : '');
     } else {
       $('#pay-v').textContent = L('Belum ada', 'Not yet');
@@ -132,7 +106,7 @@
     var fill = $('#meter-fill');
     fill.style.width = score + '%';
     fill.className = score >= 50 ? 'hi' : '';
-    $('#meter-legend').textContent = group ?
+    $('#outlook-text').textContent = group ?
       L('Peluang jumlah pekerja kelompok ISCO ' + group.code + ' di ' + cName(c) + ' turun pada ' + group.year + '–2029 sebesar ',
         'Chance of fewer workers in ISCO group ' + group.code + ' in ' + cName(c) + ' over ' + group.year + '–2029 is ') +
       (group.decline < .5 && group.decline >= .4995 ? '<50%' : pp(group.decline)) + L(' dari semua penyebab.', ' across all causes.') :
@@ -230,7 +204,7 @@
   function renderRisky(c, R) {
     var joint = R.filter(function(x) { return W.pressure(c,x.o); });
     if (joint.length) R = joint;
-    $('#f2-h').textContent = joint.length ? L('Paparan AI dan penurunan lapangan kerja di ', 'AI exposure and declining employment in ') + cName(c) : L('Tugas paling terpapar GenAI', 'Tasks most exposed to GenAI');
+    $('#f2-h').textContent = joint.length ? L('Paparan AI dan penurunan lapangan kerja di ', 'AI exposure and declining employment in ') + cName(c) : L('Pekerjaan paling terpapar GenAI', 'Occupations most exposed to GenAI');
     $('#f2-sub').textContent = joint.length ?
       L('Ada ' + joint.length + ' profesi dengan skor GenAI minimal 50 dan peluang jumlah pekerja kelompoknya turun minimal 50%. Batang menunjukkan skor tugas.',
         joint.length + ' occupations score at least 50 for GenAI with at least a 50% chance of a group employment decline. Bars show task scores.') :
@@ -283,8 +257,8 @@
     $('#l-theme').setAttribute('aria-label', L('Ganti tema terang/gelap', 'Switch light/dark theme'));
     $('#l-theme').title = L('Tema terang/gelap', 'Light/dark theme');
     $('#lbl-locate').textContent = L('Pakai lokasi saya', 'Use my location');
-    $('#foot-sources').textContent = L('Sumber: ILO–NASK 2025, ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 dan 2025, Proyeksi 2025-35; ONS ASHE 2026; O*NET; Frey & Osborne (2017); Eloundou dkk. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Estimasi gaji dan ramalan 2029 adalah hasil model.',
-      'Sources: ILO–NASK 2025, ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 and 2025, Projections 2025-35; ONS ASHE 2026; O*NET; Frey & Osborne (2017); Eloundou et al. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Pay estimates and the 2029 forecast are model results.');
+    $('#foot-sources').textContent = L('Sumber: ILO–NASK 2025, ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 dan 2025, Proyeksi 2025-35; ONS ASHE 2026; Frey & Osborne (2017); Eloundou dkk. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Estimasi gaji dan ramalan 2029 adalah hasil model.',
+      'Sources: ILO–NASK 2025, ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 and 2025, Projections 2025-35; ONS ASHE 2026; Frey & Osborne (2017); Eloundou et al. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Pay estimates and the 2029 forecast are model results.');
     $('#foot-repo').textContent = L('Kode dan data di GitHub', 'Code and data on GitHub');
     $('#foot-log').textContent = L('Catatan perubahan', 'Changelog');
     $('#foot-log').href = 'https://github.com/gregopradana-ship-it/World-Salary-Map/blob/main/docs/' + (LANG === 'en' ? 'CHANGELOG.md' : 'CHANGELOG.id.md');

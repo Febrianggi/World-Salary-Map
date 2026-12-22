@@ -1,20 +1,20 @@
-﻿sektor,jumlah_pekerjaan,median_peluang_fo,porsi_fo_di_atas_0_70,median_paparan_llm,pertumbuhan_as_2025_35_pct,pekerjaan_tumbuh_wef,pekerjaan_turun_wef,jumlah_tahan_ai,jumlah_risiko_tinggi,klaim_aman_di_media,kesimpulan
-it,19,0.21,0.0,0.561,7.9,6,0,0,0,1,partly
-kesehatan,35,0.009,0.059,0.304,11.4,2,0,8,2,11,supported
-pendidikan,15,0.01,0.0,0.371,1.4,3,0,0,0,8,supported
-keuangan,19,0.94,0.684,0.519,0.5,0,1,0,13,0,not_supported
-bisnis,20,0.39,0.35,0.5,0.8,2,4,0,7,1,not_supported
-pemasaran,14,0.265,0.286,0.544,-1.3,1,1,0,4,0,partly
-teknik,21,0.029,0.095,0.455,6.6,1,0,0,2,3,partly
-konstruksi,16,0.78,0.688,0.075,5.7,2,0,2,11,0,partly
-manufaktur,20,0.89,0.75,0.103,0.8,1,1,0,15,0,partly
-pertanian,8,0.87,0.75,0.074,-2.3,2,0,0,6,2,partly
-energi,12,0.575,0.2,0.101,4.6,0,0,1,2,0,supported
-transportasi,21,0.79,0.524,0.227,4.2,2,0,2,11,0,partly
-pariwisata,12,0.77,0.583,0.243,5.0,0,0,1,7,0,partly
-hukum,14,0.255,0.286,0.364,1.7,0,1,1,4,3,partly
-kreatif,19,0.042,0.053,0.431,1.4,0,1,1,1,11,partly
-sains,22,0.068,0.0,0.52,8.7,0,0,0,0,1,partly
-sosial,8,0.023,0.0,0.361,9.1,2,0,0,0,3,supported
-jasa,14,0.675,0.429,0.089,3.5,0,2,3,6,1,supported
-perbaikan,13,0.67,0.462,0.079,6.4,0,0,1,6,0,supported
+﻿sector,occupations,median_fo,share_fo_above_0_70,median_llm_exposure,us_growth_2025_35_pct,wef_growing,wef_declining,ai_resilient,high_risk,media_safe_claims,verdict
+Information Technology & Digital,19,0.21,0.0,0.561,7.9,6,0,0,0,1,partly
+Health & Medicine,35,0.009,0.059,0.304,11.4,2,0,8,2,11,supported
+Education,15,0.01,0.0,0.371,1.4,3,0,0,0,8,supported
+"Finance, Banking & Insurance",19,0.94,0.684,0.519,0.5,0,1,0,13,0,not_supported
+"Business, Management & Administration",20,0.39,0.35,0.5,0.8,2,4,0,7,1,not_supported
+"Marketing, Sales & Retail",14,0.265,0.286,0.544,-1.3,1,1,0,4,0,partly
+Engineering,21,0.029,0.095,0.455,6.6,1,0,0,2,3,partly
+Construction & Property,16,0.78,0.688,0.075,5.7,2,0,2,11,0,partly
+Manufacturing & Industry,20,0.89,0.75,0.103,0.8,1,1,0,15,0,partly
+"Agriculture, Forestry & Fishing",8,0.87,0.75,0.074,-2.3,2,0,0,6,2,partly
+"Energy, Mining & Utilities",12,0.575,0.2,0.101,4.6,0,0,1,2,0,supported
+Transport & Logistics,21,0.79,0.524,0.227,4.2,2,0,2,11,0,partly
+"Tourism, Hospitality & Food",12,0.77,0.583,0.243,5.0,0,0,1,7,0,partly
+"Law, Government & Security",14,0.255,0.286,0.364,1.7,0,1,1,4,3,partly
+"Media, Arts & Creative Industries",19,0.042,0.053,0.431,1.4,0,1,1,1,11,partly
+Science & Research,22,0.068,0.0,0.52,8.7,0,0,0,0,1,partly
+Social & Religious Services,8,0.023,0.0,0.361,9.1,2,0,0,0,3,supported
+Personal Services & Cleaning,14,0.675,0.429,0.089,3.5,0,2,3,6,1,supported
+"Technicians, Maintenance & Repair",13,0.67,0.462,0.079,6.4,0,0,1,6,0,supported

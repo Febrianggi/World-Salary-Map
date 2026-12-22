@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-21: Memperbaiki nama field UMP dan gaji AS pada pembentuk konteks Asisten Gaji](#2026-12-21-memperbaiki-nama-field-ump-dan-gaji-as-pada-pembentuk-konteks-asisten-gaji)
+- [2026-12-22: Satukan fungsi pembantu dan perbaiki label yang menyesatkan](#2026-12-22-satukan-fungsi-pembantu-dan-perbaiki-label-yang-menyesatkan)
+- [`b45b02d` (2026-12-21): Memperbaiki nama field UMP dan gaji AS pada pembentuk konteks Asisten Gaji](#b45b02d-2026-12-21-memperbaiki-nama-field-ump-dan-gaji-as-pada-pembentuk-konteks-asisten-gaji)
 - [`3dddb8e` (2026-12-21): Menghubungkan URL Cloudflare Worker pada asisten](#3dddb8e-2026-12-21-menghubungkan-url-cloudflare-worker-pada-asisten)
 - [`79c1111` (2026-12-21): Menambahkan Asisten Gaji hybrid dan Cloudflare Worker proxy](#79c1111-2026-12-21-menambahkan-asisten-gaji-hybrid-dan-cloudflare-worker-proxy)
 - [`9739719` (2026-12-16): Merapikan lokasi berkas](#9739719-2026-12-16-merapikan-lokasi-berkas)
@@ -23,7 +24,57 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-21: Memperbaiki nama field UMP dan gaji AS pada pembentuk konteks Asisten Gaji
+## 2026-12-22: Satukan fungsi pembantu dan perbaiki label yang menyesatkan
+
+Satu set fungsi pembantu kini dipakai dashboard, halaman depan, dan asisten. Kode dan data yang tidak terpakai dihapus, ekspor memakai bahasa Inggris, dan beberapa label yang bisa menyesatkan diperbaiki.
+
+### Ringkasan perubahan
+
+- **Fungsi bersama (`assets/js/model.js`):** Pembuat elemen, median, normalisasi teks, bahasa tersimpan, serta nama negara, pekerjaan, sektor, dan benua sebelumnya ditulis dua atau tiga kali. Sekarang semuanya ada di `window.WSM`.
+- **Kode dan data tidak terpakai:** Dua fungsi grafik beserta gayanya, dua token warna, 1.496 baris agregat kawasan ILO yang selalu dilewati model, dan berkas O*NET yang tidak dibaca skrip mana pun dihapus. Hasil latih ulang sama dengan sebelumnya.
+- **Halaman depan:** Lencana 2029 kini menandai prospek tenaga kerja. Sebelumnya lencana itu menempel di skor GenAI yang menggambarkan tugas saat ini. Judul daftar paparan menyebut pekerjaan.
+- **Dashboard:** Warna scatter plot mengikuti kelas risiko teknis di tabelnya. Baris sumber bahasa Indonesia menyebut ILOSTAT, sama seperti versi Inggris. Pekerjaan di AS menjelaskan mengapa prospek kelompok ILO berbeda dari proyeksi BLS.
+- **Ekspor (`data/export/*.csv`):** Nama kolom dan isi memakai bahasa Inggris, nama Indonesia tetap ada di `name_id`. Unduhan CSV pekerjaan memakai kepala kolom Inggris yang sama di kedua bahasa.
+- **Asisten (`assets/js/bot.js`, `worker/worker.js`):** Panel memberi tahu bahwa pertanyaan dikirim ke layanan AI sebelum pertanyaan pertama. Jawaban bahasa Inggris tidak lagi memuat kata Indonesia, asisten tidak lagi menutupi panel pekerjaan, dan Worker menolak permintaan tanpa header `Origin`.
+
+<details>
+<summary>Berkas berubah (29)</summary>
+
+- `M` `README.md` — Perbaiki catatan tiga pekerjaan tanpa padanan
+- `M` `assets/css/landing.css` — Tata letak meter GenAI dan baris 2029
+- `M` `assets/css/style.css` — Hapus gaya dan token warna yang tidak dipakai
+- `M` `assets/js/app.js` — Pakai fungsi bersama, perbaiki label, kepala CSV bahasa Inggris
+- `M` `assets/js/bot.js` — Fungsi bersama, pemberitahuan data, teks Inggris, tersembunyi saat panel pekerjaan terbuka
+- `M` `assets/js/landing.js` — Pakai fungsi bersama dan baris prospek baru
+- `M` `assets/js/model.js` — Memuat fungsi yang dipakai ketiga skrip
+- `M` `data/data.js` — Dibangun ulang
+- `M` `data/export/automation_risk.csv` — Kolom dan isi bahasa Inggris
+- `M` `data/export/countries.csv` — Kolom dan isi bahasa Inggris
+- `M` `data/export/country_sectors.csv` — Kolom dan isi bahasa Inggris
+- `M` `data/export/data_quality.csv` — Penanda bahasa Inggris
+- `M` `data/export/dataset.json` — Dibangun ulang
+- `M` `data/export/media_claims.csv` — Kolom dan kode sikap bahasa Inggris
+- `M` `data/export/monthly_pay_usd.csv` — Kode `imputed_group` dan `US+UK`
+- `M` `data/export/occupations.csv` — Kolom dan isi bahasa Inggris
+- `M` `data/export/sector_evidence.csv` — Kolom dan isi bahasa Inggris
+- `M` `data/export/sources.json` — Tanpa entri O*NET yang tidak dipakai
+- `M` `data/raw/major_employment_panel.csv` — Hanya negara
+- `D` `data/raw/onet_work_context.csv` — Tidak dibaca skrip mana pun
+- `M` `docs/CHANGELOG.id.md` — Isi hash `b45b02d` dan catat perubahan ini
+- `M` `docs/CHANGELOG.md` — Isi hash `b45b02d` dan catat perubahan ini dalam bahasa Inggris
+- `M` `docs/README.id.md` — Perbaiki catatan tiga pekerjaan tanpa padanan
+- `M` `index.html` — Pindahkan lencana 2029 ke baris prospek
+- `M` `scripts/build_data.py` — Ekspor bahasa Inggris, sumber ditulis sekali
+- `M` `scripts/check_data.py` — Ikuti nama kode metode yang baru
+- `M` `scripts/import_evidence.py` — Lewati agregat kawasan ILO saat impor
+- `M` `scripts/train_models.py` — Hapus penyaring agregat yang tidak perlu lagi
+- `M` `worker/worker.js` — Wajibkan header `Origin` dan keluarkan angka cakupan dari prompt
+
+</details>
+
+---
+
+## `b45b02d` (2026-12-21): Memperbaiki nama field UMP dan gaji AS pada pembentuk konteks Asisten Gaji
 
 Memperbaiki ketidakcocokan nama properti di `assets/js/bot.js` di mana entri `D.indonesia.ump` dibaca sebagai `.p`/`.v` alih-alih `.prov`/`.ump` (yang menyebabkan `buildContext` melempar galat dan jatuh ke mode lokal sebelum menghubungi Cloudflare Worker) serta membaca `o.us.mean / 12` untuk rata-rata gaji bulanan AS.
 

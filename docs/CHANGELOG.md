@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-21: Fix UMP and US pay field names in Salary Assistant context builder](#2026-12-21-fix-ump-and-us-pay-field-names-in-salary-assistant-context-builder)
+- [2026-12-22: Share helpers and correct misleading labels](#2026-12-22-share-helpers-and-correct-misleading-labels)
+- [`b45b02d` (2026-12-21): Fix UMP and US pay field names in Salary Assistant context builder](#b45b02d-2026-12-21-fix-ump-and-us-pay-field-names-in-salary-assistant-context-builder)
 - [`3dddb8e` (2026-12-21): Configure Cloudflare Worker URL for assistant](#3dddb8e-2026-12-21-configure-cloudflare-worker-url-for-assistant)
 - [`79c1111` (2026-12-21): Add hybrid Salary Assistant and Cloudflare Worker proxy](#79c1111-2026-12-21-add-hybrid-salary-assistant-and-cloudflare-worker-proxy)
 - [`9739719` (2026-12-16): Manage files location](#9739719-2026-12-16-manage-files-location)
@@ -23,7 +24,57 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-21: Fix UMP and US pay field names in Salary Assistant context builder
+## 2026-12-22: Share helpers and correct misleading labels
+
+One set of helper functions now serves the dashboard, the home page and the assistant. Unused code and data are gone, exports are in English, and several labels that could mislead readers are corrected.
+
+### What changed
+
+- **Shared helpers (`assets/js/model.js`):** The element builder, median, text normalisation, saved language, and country, job, sector and continent names were written two or three times. They now live in `window.WSM`.
+- **Unused code and data:** Removed two chart functions, their styles, two unused colour tokens, 1,496 ILO regional aggregate rows that every model skipped, and the O*NET file that no script read. The refit gives the same results as before.
+- **Home page:** The 2029 badge now marks the employment outlook. It used to sit on the GenAI score, which describes tasks today. The exposure list is titled as a list of occupations.
+- **Dashboard:** Scatter plot colours follow the technical risk class shown in its table. The Indonesian source line names ILOSTAT, as the English one does. US jobs explain why the ILO group outlook differs from the BLS projection.
+- **Exports (`data/export/*.csv`):** Column names and values are in English, with Indonesian names kept in `name_id`. The jobs CSV download uses the same English header in both languages.
+- **Assistant (`assets/js/bot.js`, `worker/worker.js`):** The panel says that questions go to an AI service before the first question. English answers no longer contain Indonesian words, the assistant no longer covers the job panel, and the Worker rejects requests without an `Origin` header.
+
+<details>
+<summary>Changed files (29)</summary>
+
+- `M` `README.md` — Correct the note on three unmatched jobs
+- `M` `assets/css/landing.css` — Layout for the GenAI meter and the 2029 line
+- `M` `assets/css/style.css` — Drop styles and colour tokens nothing uses
+- `M` `assets/js/app.js` — Use the shared helpers, correct labels, English CSV header
+- `M` `assets/js/bot.js` — Shared helpers, data notice, English wording, hidden behind the job panel
+- `M` `assets/js/landing.js` — Use the shared helpers and the new outlook line
+- `M` `assets/js/model.js` — Hold the helpers all three scripts share
+- `M` `data/data.js` — Rebuilt
+- `M` `data/export/automation_risk.csv` — English columns and values
+- `M` `data/export/countries.csv` — English columns and values
+- `M` `data/export/country_sectors.csv` — English columns and values
+- `M` `data/export/data_quality.csv` — English flags
+- `M` `data/export/dataset.json` — Rebuilt
+- `M` `data/export/media_claims.csv` — English columns and stance codes
+- `M` `data/export/monthly_pay_usd.csv` — `imputed_group` and `US+UK` codes
+- `M` `data/export/occupations.csv` — English columns and values
+- `M` `data/export/sector_evidence.csv` — English columns and values
+- `M` `data/export/sources.json` — Without the unused O*NET entry
+- `M` `data/raw/major_employment_panel.csv` — Countries only
+- `D` `data/raw/onet_work_context.csv` — Not read by any script
+- `M` `docs/CHANGELOG.id.md` — Backfill `b45b02d` and record this change in Indonesian
+- `M` `docs/CHANGELOG.md` — Backfill `b45b02d` and record this change
+- `M` `docs/README.id.md` — Correct the note on three unmatched jobs
+- `M` `index.html` — Move the 2029 badge to the outlook line
+- `M` `scripts/build_data.py` — English exports, sources defined once
+- `M` `scripts/check_data.py` — Follow the renamed method code
+- `M` `scripts/import_evidence.py` — Skip ILO regional aggregates on import
+- `M` `scripts/train_models.py` — Drop the aggregate filter it no longer needs
+- `M` `worker/worker.js` — Require an `Origin` header and keep coverage counts out of the prompt
+
+</details>
+
+---
+
+## `b45b02d` (2026-12-21): Fix UMP and US pay field names in Salary Assistant context builder
 
 Fixed a property-name mismatch in `assets/js/bot.js` where `D.indonesia.ump` entries were read with `.p`/`.v` instead of `.prov`/`.ump` (causing `buildContext` to throw and fall back to local mode before reaching the Cloudflare Worker) and `o.us.m` was read instead of `o.us.mean / 12`.
 

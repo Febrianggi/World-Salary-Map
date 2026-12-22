@@ -48,6 +48,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
         "UMP 2027 tertinggi dan terendah?",
         "Profesi yang AI-resilient?"
       ],
+      footReady: "Pertanyaan dikirim ke layanan AI (Gemini atau Groq). Jangan tulis data pribadi.",
       footLocal: "Mode lokal: Tidak ada AI yang terlibat.",
       footAi: (prov) => `Dijawab AI (${prov === "groq" ? "Groq" : "Gemini"}) berdasarkan data World Salary Map.`,
       help: "Coba sebut profesi dan negara (misalnya \"gaji dokter di Indonesia\", \"software developer di Jepang\"), bandingkan dua negara, tanya \"UMP 2027\", \"paling terpapar GenAI\", \"AI-resilient\", atau \"metode 2029\"."
@@ -72,6 +73,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
         "Highest and lowest Indonesia UMP?",
         "Which jobs are AI-resilient?"
       ],
+      footReady: "Questions are sent to an AI service (Gemini or Groq). Do not include personal data.",
       footLocal: "Local mode: No AI involved.",
       footAi: (prov) => `Answered by AI (${prov === "groq" ? "Groq" : "Gemini"}) from World Salary Map data.`,
       help: "Try naming an occupation and country (e.g. \"cashier in Indonesia\", \"software developer in Japan\"), comparing two countries, or asking about \"most exposed to GenAI\", \"AI-resilient\", \"Indonesia UMP\", or \"2029 forecast method\"."
@@ -108,6 +110,8 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 }
 .wsm-bot-launch:hover { border-color: #A3E635; transform: translateY(-1px); }
 .wsm-bot-launch[aria-expanded="true"] { display: none; }
+/* the job drawer is modal: keep the assistant from covering it */
+.drawer:not([hidden]) ~ #wsm-bot-root { display: none; }
 .wsm-bot-launch .wsm-bot-ico { width: 26px; height: 26px; margin-left: -4px; flex: 0 0 auto; }
 .wsm-bot-dot {
   position: absolute; top: 2px; right: 4px; width: 9px; height: 9px; border-radius: 999px;
@@ -212,15 +216,11 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
     const htmlLang = document.documentElement.lang || "";
     if (htmlLang.toLowerCase().startsWith("en")) return "en";
     if (htmlLang.toLowerCase().startsWith("id")) return "id";
-    try {
-      const s = localStorage.getItem("pgd-lang");
-      if (s === "en" || s === "id") return s;
-    } catch (_) {}
-    return "id";
+    return W.savedLang();
   }
 
   function norm(s) {
-    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
+    return W.norm(s).replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
   }
 
   function nf(v, d, lang) {
@@ -231,8 +231,13 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
     return v == null ? "–" : "US$ " + nf(v, 0, lang);
   }
 
-  function cName(c, lang) { return lang === "en" ? (c.nameEn || c.name) : c.name; }
-  function jName(o, lang) { return lang === "en" ? o.en : o.name; }
+  function cName(c, lang) { return W.NAMES.country(D, lang, c); }
+  function jName(o, lang) { return W.NAMES.job(D, lang, o); }
+  // Readable names for the pay basis codes used in the data.
+  const BASIS = {
+    id: { bls: "data resmi BLS", ons: "data resmi ONS", ons_imputed: "imputasi ONS", model: "estimasi model", imputed_group: "estimasi dengan kelompok diimputasi" },
+    en: { bls: "official BLS data", ons: "official ONS data", ons_imputed: "imputed ONS mean", model: "model estimate", imputed_group: "estimate with an imputed group" }
+  };
 
   const byIso = new Map(D.countries.map((c) => [c.iso3, c]));
   const history = [];
@@ -308,7 +313,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
     const umpSorted = [...ump].sort((a, b) => b.ump - a.ump);
 
     const lines = [
-      `Dataset: World Salary Map (${D.meta.nCountries} countries with pay data, ${D.meta.nOccupations} occupations; 50 jobs have GenAI task exposure >= 50/100).`,
+      `Dataset: World Salary Map (${D.meta.nCountries} countries with pay data, ${D.meta.nOccupations} occupations; ${D.occupations.filter((o) => o.genAI.score >= 0.5).length} jobs have GenAI task exposure >= 50/100).`,
       `Top GenAI exposure (0-100): ` + topGenAI.map((o) => `${o.en}/${o.name} ${Math.round(o.genAI.score * 100)}`).join("; "),
       `AI-resilient examples: ` + resilient.map((o) => `${o.en}/${o.name}`).join(", "),
       umpSorted.length ? `Indonesia UMP ${D.indonesia.umpYear}: highest ${umpSorted[0].prov} Rp ${Number(umpSorted[0].ump).toLocaleString("en-US")}, lowest ${umpSorted[umpSorted.length - 1].prov} Rp ${Number(umpSorted[umpSorted.length - 1].ump).toLocaleString("en-US")}.` : "",
@@ -358,8 +363,8 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
           : ` 2029 contraction probability for occupation group ISCO ${ol.code}: ${nf(ol.decline * 100, 1, lang)}%.`)
         : "";
       return lang === "id"
-        ? `Perkiraan gaji ${jName(o, lang)} di ${cName(c, lang)} (${c.iso3}): ${payStr}/bulan${localStr} (sumber: ${e ? e.kind : "tidak tersedia"}). Skor paparan tugas GenAI: ${gen}/100.${olStr}`
-        : `Estimated monthly pay for ${jName(o, lang)} in ${cName(c, lang)} (${c.iso3}): ${payStr}/month${localStr} (basis: ${e ? e.kind : "unavailable"}). GenAI task exposure score: ${gen}/100.${olStr}`;
+        ? `Perkiraan gaji ${jName(o, lang)} di ${cName(c, lang)} (${c.iso3}): ${payStr}/bulan${localStr} (${e ? BASIS.id[e.kind] : "tidak tersedia"}). Skor paparan tugas GenAI: ${gen}/100.${olStr}`
+        : `Estimated monthly pay for ${jName(o, lang)} in ${cName(c, lang)} (${c.iso3}): ${payStr}/month${localStr} (${e ? BASIS.en[e.kind] : "unavailable"}). GenAI task exposure score: ${gen}/100.${olStr}`;
     }
 
     // 2. Indonesia UMP 2027
@@ -376,7 +381,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
       const list = cs.slice(0, 3);
       const head = lang === "id" ? "Perbandingan rata-rata gaji bulanan (USD):\n" : "Monthly average pay comparison (USD):\n";
       return head + list.map((c) =>
-        `${cName(c, lang)} (${c.iso3}): ${fmtUSD(c.avg, lang)}/bln${c.gap != null ? `, gender pay gap ${nf(c.gap, 1, lang)}%` : ""}${c.mw != null ? `, upah minimum ${fmtUSD(c.mw, lang)}` : ""}`
+        `${cName(c, lang)} (${c.iso3}): ${fmtUSD(c.avg, lang)}${lang === "id" ? "/bulan" : "/month"}${c.gap != null ? `, gender pay gap ${nf(c.gap, 1, lang)}%` : ""}${c.mw != null ? `, ${lang === "id" ? "upah minimum" : "minimum wage"} ${fmtUSD(c.mw, lang)}` : ""}`
       ).join("\n");
     }
 
@@ -497,7 +502,8 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   const foot = document.getElementById("wsm-bot-foot");
 
   let introAdded = false;
-  let lastFootMode = { mode: "local" };
+  let lastFootMode = { mode: WORKER_URL ? "ready" : "local" };
+  const footText = (t) => lastFootMode.mode === "ai" ? t.footAi(lastFootMode.provider) : lastFootMode.mode === "ready" ? t.footReady : t.footLocal;
 
   function renderStrings() {
     const t = UI[getLang()];
@@ -509,7 +515,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
     input.setAttribute("aria-label", t.label);
     input.placeholder = t.placeholder;
     sendBtn.textContent = t.send;
-    foot.textContent = lastFootMode.mode === "ai" ? t.footAi(lastFootMode.provider) : t.footLocal;
+    foot.textContent = footText(t);
     chips.innerHTML = "";
     t.suggestions.forEach((q) => {
       const b = document.createElement("button");
@@ -574,7 +580,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
       const res = await ask(q);
       replyEl.textContent = res.text;
       lastFootMode = res;
-      foot.textContent = res.mode === "ai" ? UI[getLang()].footAi(res.provider) : UI[getLang()].footLocal;
+      foot.textContent = footText(UI[getLang()]);
       history.push({ role: "user", text: q }, { role: "assistant", text: res.text });
     } finally {
       sendBtn.disabled = false;

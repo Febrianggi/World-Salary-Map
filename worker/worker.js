@@ -59,7 +59,7 @@ function checkRate(ip) {
 function buildSystemPrompt(lang, context, selected) {
   const isEn = lang === "en";
   return [
-    "You are the Salary Assistant for World Salary Map (322 occupations across 182 countries: 163 with official pay data + 19 minimum-wage only, GenAI task exposure from ILO-NASK 2025, and 2029 employment group forecasts).",
+    "You are the Salary Assistant for World Salary Map (pay for 322 occupations by country, GenAI task exposure from ILO-NASK 2025, and 2029 employment group outlooks; the DATA block states the coverage).",
     isEn
       ? "Reply in clear, natural English."
       : "Jawab dalam bahasa Indonesia yang natural, ramah, dan jelas (pertahankan nama proyek 'World Salary Map' dan istilah teknis seperti GenAI exposure, AI-resilient, PPP, atau ISCO bila sesuai).",
@@ -162,7 +162,8 @@ export default {
       return json({ error: "method_not_allowed" }, 405, cors);
     }
 
-    if (origin && !allowed.includes(origin)) {
+    // Browsers always send Origin on this cross-site POST, so a missing one is not the website.
+    if (!allowed.includes(origin)) {
       return json({ error: "origin_not_allowed" }, 403, cors);
     }
 

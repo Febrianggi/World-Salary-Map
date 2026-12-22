@@ -50,7 +50,7 @@ def check():
     assert countries['LBN']['mwLcu']==18000000
     values=read('monthly_pay_usd.csv')
     assert len(values)==len({(r['iso3'],r['id']) for r in values})==52486
-    assert Counter(r['method'] for r in values)==dict(bls=321,ons=273,ons_imputed=5,model=47311,struktur=4576)
+    assert Counter(r['method'] for r in values)==dict(bls=321,ons=273,ons_imputed=5,model=47311,imputed_group=4576)
     oews={r['soc']:r for r in read('bls_oews_2025.csv',RAW)}
     ashe={r['code']:r for r in read('ons_ashe_2026p_ft.csv',RAW)}
     for r in values:

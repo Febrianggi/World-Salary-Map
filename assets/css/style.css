@@ -40,7 +40,6 @@
   --glass: rgba(255, 255, 255, 0.58);
   --glass-strong: rgba(255, 255, 255, 0.86);
   --glass-border: rgba(255, 255, 255, 0.8);
-  --glass-edge: rgba(11, 16, 38, 0.08);
   --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 10px 30px rgba(30, 41, 99, 0.08);
   --blur: 16px;
   --inset: rgba(11, 16, 38, 0.04);
@@ -51,7 +50,7 @@
   --data: #0E7490; --data-soft: rgba(14, 116, 144, 0.14);
   --link: #0E6A85; --link-strong: #0B4F63;
   --lime: #65A30D; --lime-ink: #3F6212; --lime-soft: rgba(132, 204, 22, 0.16); --lime-line: rgba(101, 163, 13, 0.55);
-  --risk: #DC2626; --risk-ink: #B91C1C; --risk-soft: rgba(220, 38, 38, 0.1);
+  --risk: #DC2626; --risk-ink: #B91C1C;
   --warn-ink: #A1580A;
   --deemph: #94A3B8;
   --ramp-lo: #A5E3EF; --ramp-hi: #0B4A5E;
@@ -71,7 +70,7 @@
     --page-a: #0B1026; --page-b: #1B1F4A;
     --blob-1: rgba(34, 211, 238, 0.12); --blob-2: rgba(99, 102, 241, 0.22);
     --glass: rgba(20, 26, 58, 0.62); --glass-strong: rgba(20, 26, 58, 0.92);
-    --glass-border: rgba(255, 255, 255, 0.10); --glass-edge: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.10);
     --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 10px 30px rgba(0, 0, 0, 0.3);
     --inset: rgba(255, 255, 255, 0.04); --inset-2: rgba(255, 255, 255, 0.08);
     --ink: #EEF2FF; --ink-2: #BCC4E6; --ink-3: #98A2CB;
@@ -79,7 +78,7 @@
     --data: #22D3EE; --data-soft: rgba(34, 211, 238, 0.16);
     --link: #67E8F9; --link-strong: #A5F3FC;
     --lime: #A3E635; --lime-ink: #BEF264; --lime-soft: rgba(163, 230, 53, 0.14); --lime-line: rgba(163, 230, 53, 0.5);
-    --risk: #F87171; --risk-ink: #FCA5A5; --risk-soft: rgba(248, 113, 113, 0.14);
+    --risk: #F87171; --risk-ink: #FCA5A5;
     --warn-ink: #FBBF24;
     --deemph: #5B6490;
     --ramp-lo: #17506E; --ramp-hi: #7DEAFB;
@@ -97,7 +96,7 @@
   --page-a: #0B1026; --page-b: #1B1F4A;
   --blob-1: rgba(34, 211, 238, 0.12); --blob-2: rgba(99, 102, 241, 0.22);
   --glass: rgba(20, 26, 58, 0.62); --glass-strong: rgba(20, 26, 58, 0.92);
-  --glass-border: rgba(255, 255, 255, 0.10); --glass-edge: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.10);
   --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 10px 30px rgba(0, 0, 0, 0.3);
   --inset: rgba(255, 255, 255, 0.04); --inset-2: rgba(255, 255, 255, 0.08);
   --ink: #EEF2FF; --ink-2: #BCC4E6; --ink-3: #98A2CB;
@@ -105,7 +104,7 @@
   --data: #22D3EE; --data-soft: rgba(34, 211, 238, 0.16);
   --link: #67E8F9; --link-strong: #A5F3FC;
   --lime: #A3E635; --lime-ink: #BEF264; --lime-soft: rgba(163, 230, 53, 0.14); --lime-line: rgba(163, 230, 53, 0.5);
-  --risk: #F87171; --risk-ink: #FCA5A5; --risk-soft: rgba(248, 113, 113, 0.14);
+  --risk: #F87171; --risk-ink: #FCA5A5;
   --warn-ink: #FBBF24;
   --deemph: #5B6490;
   --ramp-lo: #17506E; --ramp-hi: #7DEAFB;
@@ -517,18 +516,6 @@ table.data tr.grp-row td { background: var(--inset-2); font-weight: 600; color: 
 
 /* ---------- grafik pengaruh fitur (divergen) ---------- */
 .mini-h { font-size: var(--fs-14); font-weight: 600; margin-bottom: var(--s3); color: var(--ink-2); font-family: var(--font-body); }
-.div-bars { display: grid; gap: var(--s1); }
-.db-head, .db-row { display: grid; grid-template-columns: minmax(120px, 42%) minmax(0, 1fr) 48px; column-gap: var(--s3); align-items: center; }
-.db-head { font-size: var(--fs-12); color: var(--ink-3); }
-.db-scale { display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }
-.db-scale span:last-child { margin-left: auto; text-align: right; }
-.db-label { font-size: var(--fs-14); text-align: right; line-height: 1.3; }
-.db-track { position: relative; height: 26px; }
-.db-axis { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--hair-strong); }
-.db-bar { position: absolute; top: 7px; height: 12px; border-radius: 3px; }
-.db-bar.pos { background: var(--risk); }
-.db-bar.neg { background: var(--data); }
-.db-val { font-size: 13px; font-weight: 600; text-align: right; }
 
 /* ---------- negara anda ---------- */
 .country-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s4); }
@@ -583,7 +570,6 @@ details.how .note { margin-top: var(--s2); }
 .prose p + p { margin-top: var(--s3); }
 .prose ul, .prose ol { padding-left: 1.4em; margin: var(--s3) 0; }
 .prose li + li { margin-top: var(--s2); }
-.formula { font-family: var(--font-code); font-size: var(--fs-14); white-space: pre-wrap; background: var(--inset); border: 1px solid var(--hair); border-radius: var(--r-ctl); padding: var(--s4); margin: var(--s3) 0; overflow-x: auto; line-height: 1.6; }
 .src-list li { margin-bottom: var(--s2); }
 .toc ul { list-style: none; margin: 0; padding: 0 0 var(--s4); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); border-bottom: 1px solid var(--hair); max-width: none; }
 .toc li + li { margin-top: 0; }

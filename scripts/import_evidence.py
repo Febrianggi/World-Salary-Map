@@ -68,6 +68,8 @@ def panel(folder, indicator, prefix, groups):
             g = r['classif1'][len(prefix):]
             if g not in groups or not 2009 <= int(r['time']) <= 2025:
                 continue
+            if r['ref_area'].startswith('X'):
+                continue  # ILO regional aggregates; the models use countries only
             key = r['ref_area'], r['source'], r['time']
             if g in series[key]:
                 raise ValueError((key, g))

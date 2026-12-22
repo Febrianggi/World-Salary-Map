@@ -56,11 +56,12 @@
 .ans-v { display: block; font: 600 clamp(30px, 3.6vw, 44px)/1.1 var(--font-display); margin: var(--s2) 0 var(--s1); letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .ans-pay .ans-v { color: var(--data); }
 .ans-s { display: block; font-size: var(--fs-14); color: var(--ink-2); line-height: 1.5; }
-.meter { position: relative; height: 12px; border-radius: 999px; background: var(--inset-2); margin-top: var(--s5); }
+.meter { position: relative; height: 12px; border-radius: 999px; background: var(--inset-2); margin: var(--s2) 0 var(--s3); }
 .meter i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--data); transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.2s; }
 .meter i.hi { background: var(--risk); }
-.meter-70 { position: absolute; left: 50%; top: -6px; bottom: -6px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--lime); }
-.meter-legend { margin-top: var(--s3); font-size: var(--fs-14); color: var(--ink-2); }
+.meter-mid { position: absolute; left: 50%; top: -6px; bottom: -6px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--lime); }
+.outlook-line { margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--hair); font-size: var(--fs-14); color: var(--ink-2); line-height: 1.6; }
+.outlook-line .y29 { margin-right: var(--s1); }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
 .btn.big { min-height: 48px; padding: 0 var(--s5); font-size: var(--fs-16); border-radius: 12px; }
