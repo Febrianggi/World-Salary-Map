@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-22: Fix the light and dark themes and add a reset](#2026-12-22-fix-the-light-and-dark-themes-and-add-a-reset)
+- [2026-12-22: Refine dashboard hierarchy, quick search, motion, and obsidian dark mode](#2026-12-22-refine-dashboard-hierarchy-quick-search-motion-and-obsidian-dark-mode)
+- [`81dfba2` (2026-12-22): Fix the light and dark themes and add a reset](#81dfba2-2026-12-22-fix-the-light-and-dark-themes-and-add-a-reset)
 - [`679bcd7` (2026-12-22): Let visitors set their own ranking weights](#679bcd7-2026-12-22-let-visitors-set-their-own-ranking-weights)
 - [`679bcd7` (2026-12-22): Load the pages faster and stop the layout from jumping](#679bcd7-2026-12-22-load-the-pages-faster-and-stop-the-layout-from-jumping)
 - [`679bcd7` (2026-12-22): Raise only the selected country on the globe](#679bcd7-2026-12-22-raise-only-the-selected-country-on-the-globe)
@@ -35,7 +36,32 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-22: Fix the light and dark themes and add a reset
+## 2026-12-22: Refine dashboard hierarchy, quick search, motion, and obsidian dark mode
+
+The dashboard showed many boxes of equal weight, and finding one occupation meant opening the right tab first. Key figures now stand out, one search box reaches every occupation, country and sector, and the dark theme moves from indigo to near-black. The home page shares the stylesheet, so its look changes as well.
+
+### What changed
+
+- **Quick search (`assets/js/app.js`, `dashboard/index.html`):** A search box in the top bar finds occupations, countries and sectors from any tab. `/` or `Ctrl+K` (`Cmd+K` on a Mac) opens it, the arrow keys move through the results, Enter opens the selected or first one, and Escape closes the list. Screen readers hear the selected result.
+- **Filters (`assets/js/app.js`):** **Reset** in the top bar returns to the whole world. In **Jobs**, ISCO group and education move under **More filters**, and each active filter is a chip that can be removed.
+- **Shorter paths through long tabs (`assets/js/app.js`):** **AI 2029** gets five buttons that jump to its sections and stay in view while scrolling. In **Careers**, the four weight sliders open under **Customize factor weights**. The quick guide on **Overview** can be closed, and the browser remembers it.
+- **Hierarchy (`assets/css/style.css`):** The main figure on **Overview** sits in one panel with its four supporting facts, and the row of key figures on other tabs becomes one band. Bar charts put the name and value above the bar, so long names have room. Headings are lighter, corners are tighter, and the globe buttons move to the left.
+- **Dark theme (`assets/css/style.css`, `assets/js/model.js`, `index.html`):** The background runs from `#070B12` to `#0D1420` with translucent panels. The browser bar on phones takes the same colour on both pages.
+- **Motion (`assets/js/app.js`, `assets/css/style.css`):** Sections and bars appear when a tab opens, and the main figure counts up. Changing the period or currency does not replay it. Reduced-motion settings turn it off, and printed pages show every section and full bars.
+
+### Changed files (7)
+
+- `M` `assets/css/style.css` — new hierarchy, bar chart layout, dark palette, search list, motion and print rules
+- `M` `assets/js/app.js` — quick search, area reset, extra filters and chips, AI 2029 section buttons, collapsible weights and guide, motion on tab changes
+- `M` `assets/js/model.js` — new dark colour for the browser bar
+- `M` `dashboard/index.html` — search box, **Reset** button and dividers in the tab rail; new dark colour for the browser bar
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the commit hash of the previous one
+- `M` `index.html` — new dark colour for the browser bar
+
+---
+
+## `81dfba2` (2026-12-22): Fix the light and dark themes and add a reset
 
 Parts of the site ignored the active theme, and the country comparison could not be cleared in one step.
 

@@ -237,7 +237,7 @@
     function apply(t) {
       if (t === root.getAttribute('data-theme')) return;
       root.setAttribute('data-theme', t);
-      document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0B1026' : '#EEF2FF';
+      document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#070B12' : '#EEF2FF';
       label(); onChange();
     }
     btn.addEventListener('click', function () { var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; store('pgd-theme', t); apply(t); });

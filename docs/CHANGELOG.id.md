@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-22: Perbaiki tema terang dan gelap serta tambah tombol atur ulang](#2026-12-22-perbaiki-tema-terang-dan-gelap-serta-tambah-tombol-atur-ulang)
+- [2026-12-22: Rapikan hierarki dashboard, cari cepat, animasi, dan tema gelap obsidian](#2026-12-22-rapikan-hierarki-dashboard-cari-cepat-animasi-dan-tema-gelap-obsidian)
+- [`81dfba2` (2026-12-22): Perbaiki tema terang dan gelap serta tambah tombol atur ulang](#81dfba2-2026-12-22-perbaiki-tema-terang-dan-gelap-serta-tambah-tombol-atur-ulang)
 - [`679bcd7` (2026-12-22): Biarkan pengunjung menentukan bobot peringkat sendiri](#679bcd7-2026-12-22-biarkan-pengunjung-menentukan-bobot-peringkat-sendiri)
 - [`679bcd7` (2026-12-22): Percepat halaman dan hentikan tata letak yang melompat](#679bcd7-2026-12-22-percepat-halaman-dan-hentikan-tata-letak-yang-melompat)
 - [`679bcd7` (2026-12-22): Naikkan hanya negara yang dipilih di globe](#679bcd7-2026-12-22-naikkan-hanya-negara-yang-dipilih-di-globe)
@@ -35,7 +36,32 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-22: Perbaiki tema terang dan gelap serta tambah tombol atur ulang
+## 2026-12-22: Rapikan hierarki dashboard, cari cepat, animasi, dan tema gelap obsidian
+
+Dashboard menampilkan banyak kotak dengan bobot yang sama, dan mencari satu pekerjaan berarti harus membuka tab yang tepat dulu. Kini angka utama lebih menonjol, satu kotak pencarian menjangkau semua pekerjaan, negara, dan sektor, dan tema gelap berganti dari nila ke nyaris hitam. Halaman depan memakai berkas gaya yang sama, jadi tampilannya ikut berubah.
+
+### Ringkasan perubahan
+
+- **Cari cepat (`assets/js/app.js`, `dashboard/index.html`):** Kotak pencarian di bilah atas menemukan pekerjaan, negara, dan sektor dari tab mana pun. `/` atau `Ctrl+K` (`Cmd+K` di Mac) membukanya, tombol panah menelusuri hasil, Enter membuka hasil yang dipilih atau yang pertama, dan Escape menutup daftarnya. Pembaca layar menyebutkan hasil yang dipilih.
+- **Filter (`assets/js/app.js`):** **Reset** di bilah atas mengembalikan wilayah ke seluruh dunia. Di **Pekerjaan**, kelompok ISCO dan pendidikan pindah ke **Filter lanjutan**, dan setiap filter aktif tampil sebagai chip yang bisa dihapus.
+- **Tab panjang lebih cepat ditelusuri (`assets/js/app.js`):** **AI 2029** punya lima tombol yang melompat ke bagiannya dan tetap terlihat saat digulir. Di **Cari Karier**, empat penggeser bobot dibuka lewat **Atur bobot prioritas secara manual**. Panduan singkat di **Ringkasan** bisa ditutup, dan browser mengingatnya.
+- **Hierarki (`assets/css/style.css`):** Angka utama di **Ringkasan** berada dalam satu panel dengan empat fakta pendukungnya, dan deretan angka kunci di tab lain menjadi satu pita. Grafik batang menaruh nama dan nilai di atas batang, sehingga nama panjang punya ruang. Judul lebih tipis, sudut lebih rapat, dan tombol globe pindah ke kiri.
+- **Tema gelap (`assets/css/style.css`, `assets/js/model.js`, `index.html`):** Latarnya bergerak dari `#070B12` ke `#0D1420` dengan panel tembus pandang. Bilah browser di ponsel memakai warna yang sama di kedua halaman.
+- **Animasi (`assets/js/app.js`, `assets/css/style.css`):** Bagian dan batang muncul saat tab dibuka, dan angka utama menghitung naik. Mengganti periode atau mata uang tidak memutarnya lagi. Setelan gerak minimal mematikannya, dan hasil cetak menampilkan semua bagian dan batang secara penuh.
+
+### Berkas berubah (7)
+
+- `M` `assets/css/style.css` — hierarki baru, tata letak grafik batang, palet gelap, daftar pencarian, aturan animasi dan cetak
+- `M` `assets/js/app.js` — cari cepat, reset wilayah, filter tambahan dan chip, tombol bagian AI 2029, bobot dan panduan yang bisa dilipat, animasi saat pindah tab
+- `M` `assets/js/model.js` — warna gelap baru untuk bilah browser
+- `M` `dashboard/index.html` — kotak pencarian, tombol **Reset**, dan pemisah di rel tab; warna gelap baru untuk bilah browser
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit entri sebelumnya
+- `M` `index.html` — warna gelap baru untuk bilah browser
+
+---
+
+## `81dfba2` (2026-12-22): Perbaiki tema terang dan gelap serta tambah tombol atur ulang
 
 Sebagian situs tidak mengikuti tema yang aktif, dan perbandingan negara tidak bisa dikosongkan dalam satu langkah.
 
