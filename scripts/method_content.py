@@ -45,6 +45,14 @@ REFERENCES = [
      "why":"Skor tugas GenAI per kode ISCO.", "whyEn":"Task exposure by ISCO code."},
     {"cite": "Bates, J. M., & Granger, C. W. J. (1969). The combination of forecasts. Operational Research Quarterly, 20(4), 451-468.", "doi": "10.1057/jors.1969.103",
      "why": "Dasar merata-ratakan ramalan Ridge dan logistic regression.", "whyEn": "Basis for averaging the Ridge and logistic forecasts."},
+    {"cite": "Nye, C. D., Su, R., Rounds, J., & Drasgow, F. (2012). Vocational interests and performance: A quantitative summary of over 60 years of research. Perspectives on Psychological Science, 7(4), 384-403.",
+     "doi": "10.1177/1745691612449021",
+     "why": "Kecocokan minat dengan pekerjaan berkaitan dengan kinerja, alasan minat mendapat bobot terbesar di Cari Karier.",
+     "whyEn": "The match between interests and a job relates to performance, which is why interests carry the largest default weight in Find a Career."},
+    {"cite": "Hoff, K. A., Song, Q. C., Wee, C. J. M., Phan, W. M. J., & Rounds, J. (2020). Interest fit and job satisfaction: A systematic review and meta-analysis. Journal of Vocational Behavior, 123, 103503.",
+     "doi": "10.1016/j.jvb.2020.103503",
+     "why": "Kecocokan minat hanya sedikit berkaitan dengan kepuasan kerja, alasan gaji dan prospek ikut dihitung.",
+     "whyEn": "Interest match relates only modestly to job satisfaction, which is why pay and outlook also count."}
 ]
 
 # Kelompok jabatan ISCO-08 2 digit (sub-major groups): (kode, label ID, label EN)
@@ -150,10 +158,15 @@ GLOSSARY = [
     ("AUC", "AUC", "Kemampuan mengurutkan kelompok yang mengalami penurunan di atas yang tidak. Nilai 0,5 setara tebakan acak.", "How well a model ranks declining groups above others. A value of 0.5 represents chance."),
     ("Brier score", "Brier score", "Rata-rata kuadrat selisih antara peluang ramalan dan kejadian sebenarnya (0 atau 1); makin kecil makin baik.",
      "The mean squared difference between forecast probabilities and what happened (0 or 1); lower is better."),
+    ("RIASEC", "RIASEC", "Enam tipe minat dari teori Holland: Realistic (praktis), Investigative (analitis), Artistic (kreatif), Social (membantu), Enterprising (memimpin), dan Conventional (teratur).",
+     "The six interest types from Holland's theory: Realistic (hands-on), Investigative (analytical), Artistic (creative), Social (helping), Enterprising (leading) and Conventional (organised)."),
+    ("CIP", "CIP", "Classification of Instructional Programs, kode program studi di Amerika Serikat.", "Classification of Instructional Programs, the US codes for fields of study."),
     ("Pangsa pekerjaan","Employment share","Proporsi pekerja suatu kelompok dalam seluruh tenaga kerja.","The fraction of all workers in an occupation group."),
 ]
 
 LIMITATIONS = [
+    ("Cari Karier memakai profil minat, padanan jurusan, dan pendidikan dari Amerika Serikat. Padanan jurusan disusun dari kecocokan isi program, bukan dari pekerjaan lulusan yang sebenarnya. Hasilnya bukan tes kepribadian atau peluang diterima kerja.",
+     "Find a Career uses interest profiles, major links and education levels from the United States. Major links rest on matching program content, not on where graduates actually work. The result is neither a personality test nor a chance of being hired."),
     ("Cakupan pekerja bergantung pada survei. Rata-rata nasional dapat berbeda dari tawaran kerja di kota besar.", "Worker coverage varies by survey. National averages may differ from urban job offers."),
     ("Profesi berpasar global (pilot, dokter spesialis) cenderung ter-estimasi rendah di negara berpenghasilan rendah dan menengah.",
      "Globally priced professions (pilots, medical specialists) tend to be underestimated in low- and middle-income countries."),

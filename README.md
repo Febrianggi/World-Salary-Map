@@ -43,6 +43,7 @@ On the home page, change the job and country in **As a**. The globe shows estima
 |---|---|---|
 | **Overview** | Pay, coverage and the 3D globe | Country height and colour show the chosen measure. Drag to rotate, use **+** and **−** to zoom, **3D** to switch heights off, and click a country to select it. With a keyboard: arrows, plus, minus and Enter. |
 | **Occupations** | Pay, P25–P75, US growth and GenAI score | Open a row, then **Which tasks could AI take over?** or **How this number is computed**. With a country selected, a chart shows survey headcounts for the job's group and its 2029 range. |
+| **Careers** | Jobs that fit your interests, major and country | Pick up to three interests, a major or both. Change **What matters most** to weigh pay, outlook or AI exposure more. Open a job for its full profile. |
 | **AI & the Future 2029** | Exposure, headcount and share | Compare **Both signals**, **Top 20** and **Table**. Expand the cutoff sensitivity check. |
 | **Countries** | Pay years, minimum wages and gender gaps | Sort columns or select a country. Minimum-to-mean ratios require matching years and exclude the Jakarta proxy. |
 | **Sectors** | Pay by sector | Select a sector to compare jobs. |
@@ -98,6 +99,8 @@ Agriculture combines low LLM exposure with high exposure to machinery. The secto
 | AI | [Eloundou et al. (2024), GPTs-are-GPTs data](https://github.com/openai/GPTs-are-GPTs) | LLM exposure per occupation (beta, human raters) | MIT |
 | AI | [BLS Employment Projections 2025-35](https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm) and [BLS AI exposure categories](https://www.bls.gov/emp/publications/ai-exposure-categories.htm) | US growth, openings, typical education; relative AI exposure; the external check of the forecast | Public domain |
 | AI | [WEF Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/) | Fastest growing and declining roles, 2025-2030 | Cited |
+| Careers | [O*NET 30.2 Database](https://www.onetcenter.org/database.html) (USDOL/ETA) | RIASEC interest profile per job | CC BY 4.0 |
+| Careers | [NCES/BLS CIP 2020 to SOC 2018 crosswalk](https://nces.ed.gov/ipeds/cipcode/post3.aspx?y=56) | Links majors to jobs | Public domain |
 | Public | [Pew Research Center (2025)](https://www.pewresearch.org/internet/2025/04/03/public-and-expert-predictions-for-ais-next-20-years/) | US public (n = 5,410) and AI experts (n = 1,013) on which jobs AI will reduce | Cited |
 | Public | [Ipsos AI Monitor 2026](https://www.ipsos.com/en/ipsos-ai-monitor) | Workers in 32 countries (n = 23,532) on AI replacing or changing their job | Cited |
 | Public | [`data/raw/public_claims_media_id.csv`](data/raw/public_claims_media_id.csv) | 25 Indonesian online headlines about jobs and AI, with stance codes | Headlines and links only |
@@ -143,6 +146,7 @@ Years, worker coverage and gross/net reporting vary. Seven legacy ISCO-88 breakd
 - LLM exposure can mean help rather than replacement. A high value marks the tasks that change most.
 - The SOC 2018 to Frey & Osborne crosswalk sometimes uses combined codes; for example all medical specialists share one "Physicians and Surgeons" value. Three jobs (nursing assistant, solar PV installer, wind turbine technician) have no match, so no probability is shown for them.
 - The regional reference describes a group in similar countries. It cannot see a local boom, war or policy change.
+- **Careers** relies on US interest profiles, major links and education levels. The crosswalk matches program content to jobs and does not record where graduates work. The weights are an editorial choice: switching from **Balanced** to another priority keeps 6.0 of the top 10 on average. It is neither a personality test nor a chance of being hired.
 - Guessing the country from the time zone fails for time zones shared by several countries and for travellers; the country can always be changed by hand.
 - Public views come from a US survey (Pew) and a 32-country online panel (Ipsos; the Indonesian sample is more urban and educated). The media corpus has only 25 headlines collected through a search engine and does not represent all public opinion.
 
@@ -177,6 +181,8 @@ Years, worker coverage and gross/net reporting vary. Seven legacy ISCO-88 breakd
 | BLS projections 2025-35 | The official forecast of US job counts from 2025 to 2035. |
 | Future proof | A label for a sector or job expected to stay in demand; here it is tested with data, not assumed. |
 | Stance analysis | Grouping public statements as safe, changing, mixed or at risk; coded by hand and checked with keyword rules in Python. |
+| RIASEC | The six interest types from Holland's theory: Realistic, Investigative, Artistic, Social, Enterprising and Conventional. |
+| CIP | Classification of Instructional Programs, the US codes for fields of study. |
 
 ## References
 
@@ -192,6 +198,8 @@ Years, worker coverage and gross/net reporting vary. Seven legacy ISCO-88 breakd
 10. Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. *Annals of Statistics, 29*(5), 1189-1232. https://doi.org/10.1214/aos/1013203451
 11. Gmyrek et al. (2025). *Generative AI and Jobs*. ILO Working Paper 140. https://doi.org/10.54394/HETP0387
 12. Bates, J. M., & Granger, C. W. J. (1969). The combination of forecasts. *Operational Research Quarterly, 20*(4), 451-468. https://doi.org/10.1057/jors.1969.103
+13. Nye, C. D., Su, R., Rounds, J., & Drasgow, F. (2012). Vocational interests and performance: A quantitative summary of over 60 years of research. *Perspectives on Psychological Science, 7*(4), 384-403. https://doi.org/10.1177/1745691612449021
+14. Hoff, K. A., Song, Q. C., Wee, C. J. M., Phan, W. M. J., & Rounds, J. (2020). Interest fit and job satisfaction: A systematic review and meta-analysis. *Journal of Vocational Behavior, 123*, 103503. https://doi.org/10.1016/j.jvb.2020.103503
 
 ## How to reproduce and run locally
 

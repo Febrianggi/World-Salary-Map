@@ -114,6 +114,91 @@
     return f && !f.regional && o.genAI.score >= .5 && f.decline >= .5;
   }
 
+  var EDU_RANK = { N: 0, H: 1, P: 2, S: 2, A: 3, B: 4, M: 5, D: 6 };
+  // Bobot redaksi, bukan hasil model: minat, gaji, prospek, ketahanan AI.
+  var PRIORITY = { bal: [40, 20, 20, 20], pay: [30, 50, 10, 10], out: [30, 10, 50, 10], ai: [30, 10, 10, 50] };
+
+  function corr(a, b) {
+    var ma = a.reduce(function (p, q) { return p + q; }) / a.length, mb = b.reduce(function (p, q) { return p + q; }) / b.length, x = 0, u = 0, v = 0;
+    a.forEach(function (_, i) { x += (a[i] - ma) * (b[i] - mb); u += Math.pow(a[i] - ma, 2); v += Math.pow(b[i] - mb, 2); });
+    return x / Math.sqrt(u * v);
+  }
+  /** Peringkat persentil 0-1 di antara semua pekerjaan; nilai kosong tetap null. */
+  function ranks(vals) {
+    var s = vals.filter(function (v) { return v != null; });
+    return vals.map(function (v) {
+      if (v == null) return null;
+      var below = 0, same = 0;
+      s.forEach(function (w) { if (w < v) below++; else if (w === v) same++; });
+      return (below + same / 2) / s.length;
+    });
+  }
+
+  /** Pekerjaan dari jurusan lain yang berbagi minimal dua pekerjaan khas (satu, bila tidak ada). Yang ada di lebih dari 6 jurusan (dosen, guru SMA) tidak dihitung khas. */
+  function nearJobs(D, major) {
+    var n = {}, out = {};
+    D.majors.forEach(function (m) { m.jobs.forEach(function (j) { n[j] = (n[j] || 0) + 1; }); });
+    var own = major.jobs.filter(function (j) { return n[j] <= 6; });
+    var shared = D.majors.map(function (m) { return m === major ? 0 : m.jobs.filter(function (j) { return own.indexOf(j) >= 0; }).length; });
+    var need = Math.min(2, Math.max.apply(null, shared)) || 1;
+    D.majors.forEach(function (m, i) { if (shared[i] >= need) m.jobs.forEach(function (j) { out[j] = true; }); });
+    return out;
+  }
+
+  /**
+   * Urutkan pekerjaan untuk satu orang. q: { interests: 'IC' (urut, maks. 3), major: id, edu: 'B', priority: 'bal' }.
+   * Tiap faktor adalah peringkat pekerjaan itu di antara seluruh katalog, jadi satuannya sama.
+   * Hasil: main (di dalam jurusan; tanpa jurusan: semua pekerjaan dengan minat 25% teratas) dan other (di luar jurusan,
+   * minat 25% teratas, dari jurusan yang berdekatan dan paling tinggi S1; bila tidak ada, pekerjaan yang
+   * tidak menuntut gelar). Di dua daftar yang luas itu, satu kode ISCO empat digit hanya tampil sekali; sisanya disebut di `alike`.
+   */
+  function recommend(D, c, q) {
+    var jobs = D.occupations, want = 'RIASEC'.split('').map(function (k) { var i = (q.interests || '').indexOf(k); return i < 0 ? 0 : 3 - i; });
+    var some = want.some(Boolean), major = q.major && D.majors.find(function (m) { return m.id === q.major; });
+    var f = [
+      ranks(jobs.map(function (o) { return some ? corr(want, o.ri) : null; })),
+      ranks(jobs.map(function (o) { var e = estUSD(D, c, o); return e && e.v; })),
+      ranks(jobs.map(function (o) { var x = outlook(c, o); return x && -x.decline; })),
+      ranks(jobs.map(function (o) { return -o.genAI.score; }))
+    ];
+    var used = f.map(function (x) { return x.some(function (v) { return v != null; }); });
+    var cap = q.edu ? EDU_RANK[q.edu] : 9;
+    var list = jobs.map(function (o, i) { return { o: o, f: f.map(function (x) { return x[i]; }), inMajor: !major || major.jobs.indexOf(o.id) >= 0 }; })
+      .filter(function (r) { return !(r.o.ep && EDU_RANK[r.o.ep.edu] > cap); });
+    // Faktor tanpa data dianggap di tengah (0,5) untuk satu pekerjaan, atau dilepas bila kosong untuk semua.
+    function score(r, w) {
+      var t = 0, n = 0;
+      w.forEach(function (x, k) { if (used[k]) { t += x * (r.f[k] == null ? 0.5 : r.f[k]); n += x; } });
+      return t / n;
+    }
+    function top(pool, w) { return pool.slice().sort(function (a, b) { return score(b, w) - score(a, w) || a.o.id.localeCompare(b.o.id); }); }
+    function pick(pool, wide) {
+      var w = PRIORITY[q.priority] || PRIORITY.bal, out = top(pool, w), seen = {};
+      if (wide) out = pool = out.filter(function (r) {
+        var first = seen[r.o.isco];
+        if (first) { first.alike.push(r.o); return false; }
+        seen[r.o.isco] = r; r.alike = []; return true;
+      });
+      out.forEach(function (r) { r.score = score(r, w); });
+      // Tahan uji: tetap di 10 besar untuk keempat susunan bobot. Tidak bermakna bila pilihannya memang hanya sedikit.
+      if (pool.length > 20) {
+        var tops = Object.keys(PRIORITY).map(function (k) { return top(pool, PRIORITY[k]).slice(0, 10); });
+        out.forEach(function (r) { r.steady = tops.every(function (t) { return t.indexOf(r) >= 0; }); });
+      }
+      return out;
+    }
+    function beyond() {
+      var near = nearJobs(D, major), edu = function (r) { return r.o.ep ? EDU_RANK[r.o.ep.edu] : 9; };
+      var fit = list.filter(function (r) { return !r.inMajor && r.f[0] >= 0.75; });
+      var a = pick(fit.filter(function (r) { return near[r.o.id] && edu(r) <= EDU_RANK.B; }), true);
+      a.near = a.length > 0;
+      return a.near ? a : pick(fit.filter(function (r) { return edu(r) <= EDU_RANK.S; }), true);
+    }
+    return { used: used, major: major,
+      main: pick(list.filter(function (r) { return r.inMajor && (major || !some || r.f[0] >= 0.75); }), !major),
+      other: major && some ? beyond() : [] };
+  }
+
   /** Tebak ISO3 negara dari zona waktu browser (tanpa jaringan). */
   function detectIso(D) {
     try {
@@ -145,5 +230,5 @@
     }, function (err) { cb(null, err && err.code === 1 ? 'denied' : 'error'); }, { timeout: 12000, maximumAge: 600000 });
   }
 
-  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, detectIso: detectIso, locateIso: locateIso };
+  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, detectIso: detectIso, locateIso: locateIso };
 })();

@@ -260,6 +260,32 @@
     "licenseEn": "CC BY 4.0"
   },
   {
+    "id": "onet",
+    "group": "career",
+    "name": "O*NET 30.2 Database, Interests",
+    "org": "U.S. Department of Labor, Employment and Training Administration (USDOL/ETA)",
+    "url": "https://www.onetcenter.org/database.html",
+    "license": "CC BY 4.0",
+    "use": "Profil minat RIASEC per pekerjaan di Cari Karier. Kami merata-ratakan kode rinci dan mengubahnya menjadi peringkat; USDOL/ETA tidak menyetujui atau menguji perubahan ini",
+    "useEn": "RIASEC interest profile per job in Find a Career. We averaged detailed codes and turned them into ranks; USDOL/ETA has not approved, endorsed or tested these modifications",
+    "nameEn": "O*NET 30.2 Database, Interests",
+    "orgEn": "U.S. Department of Labor, Employment and Training Administration (USDOL/ETA)",
+    "licenseEn": "CC BY 4.0"
+  },
+  {
+    "id": "cipsoc",
+    "group": "career",
+    "name": "CIP 2020 to SOC 2018 Crosswalk",
+    "org": "National Center for Education Statistics (NCES), Bureau of Labor Statistics (BLS)",
+    "url": "https://nces.ed.gov/ipeds/cipcode/post3.aspx?y=56",
+    "license": "Domain publik (Pemerintah AS)",
+    "use": "Menghubungkan jurusan dengan pekerjaan. Disusun dari kecocokan isi, bukan dari data lulusan",
+    "useEn": "Links majors to jobs. Built from matching content, not from graduate outcomes",
+    "nameEn": "CIP 2020 to SOC 2018 Crosswalk",
+    "orgEn": "National Center for Education Statistics (NCES), Bureau of Labor Statistics (BLS)",
+    "licenseEn": "Public domain (US Government)"
+  },
+  {
     "id": "tz",
     "group": "map",
     "name": "IANA tz database (zone.tab)",

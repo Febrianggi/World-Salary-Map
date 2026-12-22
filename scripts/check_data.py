@@ -63,6 +63,9 @@ def check():
             first, *line = history[r['iso3']][r['isco08']]
             assert first+len(line)-1==int(r['base_year']) and len(line)>1
             assert abs(line[-1]-float(panel[r['iso3'],r['source'],r['base_year'],r['isco08']]))<=.0501
+    # Job finder: complete profiles, usable majors, and the same scale for every job.
+    assert all(len(j['ri'])==6 and all(1<=x<=7 for x in j['ri']) and max(j['ri'])>min(j['ri']) for j in jobs.values())
+    assert len({m['id'] for m in data['majors']})==len(data['majors']) and all(m['jobs'] and set(m['jobs'])<=set(jobs) for m in data['majors'])
     values=read('monthly_pay_usd.csv')
     assert len(values)==len({(r['iso3'],r['id']) for r in values})==54096
     assert Counter(r['method'] for r in values)==dict(bls=321,ons=273,ons_imputed=5,model=48277,imputed_group=5220)
@@ -98,6 +101,16 @@ def check():
         if(f && f.regional && W.pressure(c,o)) throw Error('regional outlook used as local evidence');
       }
     }
+    // The job finder must work for every country and priority, and obvious profiles must find obvious jobs.
+    for(const c of D.countries) for(const p in W.PRIORITY){
+      const r=W.recommend(D,c,{interests:'IC',priority:p});
+      if(r.main.length<20 || r.main.some((x,i)=>!(x.score>=0 && x.score<=1) || i && x.score>r.main[i-1].score)) throw Error('ranking '+c.iso3);
+      if(r.used[1]!==!!c.g) throw Error('pay factor '+c.iso3);
+    }
+    const idn=D.countries.find(c=>c.iso3==='IDN'), best=(i,m)=>W.recommend(D,idn,{interests:i,major:m}).main.slice(0,5).map(r=>r.o.id);
+    for(const [i,m,id] of [['IC','statistika','statistikawan'],['A','dkv','desainer-grafis'],['S','keperawatan','perawat'],['R','otomotif','montir-mobil']])
+      if(!best(i,m).includes(id)) throw Error('job finder: '+m+' '+best(i,m));
+    if(W.recommend(D,idn,{interests:'R',edu:'H'}).main.some(r=>r.o.ep && 'PSABMD'.includes(r.o.ep.edu))) throw Error('education limit');
     process.stdout.write(JSON.stringify(rows));
     """
     browser=json.loads(subprocess.check_output(['node','-e',code],cwd=ROOT))

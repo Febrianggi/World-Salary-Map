@@ -119,7 +119,19 @@
     $('#cta-job').textContent = L('Profil pekerjaan ini', 'This job\'s profile');
     $('#f2-link').href = 'dashboard/#t=ai&n=' + c.iso3 + (R.some(function(x){return W.pressure(c,x.o);}) ? '&ai=both' : '&ai=top');
     drawMap();
+    renderCareer(c);
     renderRisky(c, R);
+  }
+
+  /** Enam pintu masuk ke Cari Karier, dengan negara yang sedang dipilih. */
+  function renderCareer(c) {
+    $('#career-h').textContent = L('Belum tahu mau kerja apa?', 'Not sure what job to go for?');
+    $('#career-sub').textContent = L('Mulai dari hal yang kamu suka. Di halaman berikutnya kamu bisa menambah jurusan dan melihat pekerjaan yang cocok di ', 'Start with something you like. On the next page you can add your major and see matching jobs in ') + cName(c) + '.';
+    var list = $('#career-list'); list.textContent = '';
+    [['R', 'Memakai alat dan mesin', 'Working with tools and machines'], ['I', 'Memecahkan soal sulit', 'Solving hard problems'], ['A', 'Merancang dan berkarya', 'Designing and creating'],
+      ['S', 'Mengajar dan merawat orang', 'Teaching and caring for people'], ['E', 'Memimpin dan menjual', 'Leading and selling'], ['C', 'Merapikan data dan angka', 'Keeping data and numbers in order']].forEach(function (x) {
+      list.appendChild(el('a', { class: 'btn big', href: 'dashboard/#t=karier&n=' + c.iso3 + '&mi=' + x[0], text: L(x[1], x[2]) }));
+    });
   }
 
   function setNote() {

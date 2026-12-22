@@ -107,6 +107,12 @@
 .duo-v.risk-ink { color: var(--risk-ink); }
 .duo-k { display: block; margin-top: var(--s1); font-size: var(--fs-14); color: var(--ink-2); }
 
+/* ---------- pintu ke Cari Karier ---------- */
+.career-strip { max-width: var(--wrap); margin: 0 auto; padding: var(--s7) var(--s5) 0; }
+.career-strip > h2 { font-size: var(--fs-32); margin-bottom: var(--s2); }
+.career-strip > p { color: var(--ink-2); max-width: 70ch; }
+.cs-list { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+
 /* ---------- langkah ---------- */
 .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
 .steps li { counter-increment: step; border-top: 2px solid var(--hair-strong); padding-top: var(--s4); }
@@ -149,8 +155,9 @@
   .hero-map { max-width: 340px; }
   .hero-sentence { font-size: clamp(30px, 8.4vw, 40px); }
   .answer { padding: var(--s4); }
-  .finds, .how { padding: var(--s6) var(--s4) 0; }
-  .finds > h2, .how > h2 { font-size: var(--fs-24); }
+  .finds, .how, .career-strip { padding: var(--s6) var(--s4) 0; }
+  .cs-list .btn { flex: 1 1 100%; }
+  .finds > h2, .how > h2, .career-strip > h2 { font-size: var(--fs-24); }
   .find { padding: var(--s4); }
   .find h3 { font-size: var(--fs-18); }
   .jlist a { grid-template-columns: minmax(0, 1fr) 64px 56px; font-size: var(--fs-14); }

@@ -45,6 +45,7 @@ import catalog_text  # noqa: E402
 import catalog_text_en  # noqa: E402
 import ai_analysis  # noqa: E402
 import method_content  # noqa: E402
+import careers  # noqa: E402
 import forecast_model  # noqa: E402
 
 BUILD_DATE = "2026-12-22"
@@ -663,6 +664,13 @@ SOURCES += [
     {"id": "ilo-emp", "group": "ai", "name": "ILOSTAT: Employment by sex and occupation (EMP_TEMP_SEX_OC2_NB_A, EMP_TEMP_SEX_OCU_NB_A)",
      "org": "ILO", "url": "https://ilostat.ilo.org/data/", "license": "CC BY 4.0",
      "use": "Panel historis ISCO-08 dan proyeksi kelompok", "useEn": "ISCO-08 panel and occupation group projections"},
+    {"id": "onet", "group": "career", "name": "O*NET 30.2 Database, Interests",
+     "org": "U.S. Department of Labor, Employment and Training Administration (USDOL/ETA)", "url": "https://www.onetcenter.org/database.html", "license": "CC BY 4.0",
+     "use": "Profil minat RIASEC per pekerjaan di Cari Karier. Kami merata-ratakan kode rinci dan mengubahnya menjadi peringkat; USDOL/ETA tidak menyetujui atau menguji perubahan ini",
+     "useEn": "RIASEC interest profile per job in Find a Career. We averaged detailed codes and turned them into ranks; USDOL/ETA has not approved, endorsed or tested these modifications"},
+    {"id": "cipsoc", "group": "career", "name": "CIP 2020 to SOC 2018 Crosswalk",
+     "org": "National Center for Education Statistics (NCES), Bureau of Labor Statistics (BLS)", "url": "https://nces.ed.gov/ipeds/cipcode/post3.aspx?y=56", "license": "Domain publik (Pemerintah AS)",
+     "use": "Menghubungkan jurusan dengan pekerjaan. Disusun dari kecocokan isi, bukan dari data lulusan", "useEn": "Links majors to jobs. Built from matching content, not from graduate outcomes"},
     {"id": "tz", "group": "map", "name": "IANA tz database (zone.tab)",
      "org": "IANA", "url": "https://www.iana.org/time-zones", "license": "Domain publik",
      "use": "Menebak negara pengunjung dari zona waktu browser (tanpa mengirim data ke mana pun)",
@@ -731,6 +739,9 @@ for c in clist:
     c['coverage'] = 'survey_specific' if c.get('avg') else None
     c['payBasis'] = 'not_harmonised'
 FORECAST = forecast_model.run(occupations, clist)
+PROFILES = careers.interests(occupations)
+for o in occupations:
+    o["ri"] = PROFILES[o["id"]]
 TZ = {r["zone"]: r["iso2"] for r in read_csv("tz_zone_country.csv")}
 ukfx = countries.get("GBR", {}).get("fx")
 data = {
@@ -749,7 +760,7 @@ data = {
            "train": catalog_text_en.TRAIN_EN, "ai": catalog_text_en.AI_EN, "wef": catalog_text_en.WEF_EN,
            "continents": catalog_text_en.CONT_EN, "regions": catalog_text_en.REGION_EN},
     "aiStudy": AI_STUDY,
-    "forecast": FORECAST, "payCheck": PAY_CHECK,
+    "forecast": FORECAST, "payCheck": PAY_CHECK, "majors": careers.majors(occupations),
     "isco2": {k: [a, b] for k, a, b in method_content.ISCO2},
     "tz": TZ,
     "references": method_content.REFERENCES,
