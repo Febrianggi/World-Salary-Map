@@ -8,6 +8,7 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
+- [2026-12-22: Tampilkan gaji sebagai tinggi negara di globe 3D](#2026-12-22-tampilkan-gaji-sebagai-tinggi-negara-di-globe-3d)
 - [2026-12-22: Beri setiap negara prospek 2029 yang konsisten](#2026-12-22-beri-setiap-negara-prospek-2029-yang-konsisten)
 - [2026-12-22: Satukan fungsi pembantu dan perbaiki label yang menyesatkan](#2026-12-22-satukan-fungsi-pembantu-dan-perbaiki-label-yang-menyesatkan)
 - [`b45b02d` (2026-12-21): Memperbaiki nama field UMP dan gaji AS pada pembentuk konteks Asisten Gaji](#b45b02d-2026-12-21-memperbaiki-nama-field-ump-dan-gaji-as-pada-pembentuk-konteks-asisten-gaji)
@@ -22,6 +23,43 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
 - [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
 - [`84c0832` (2026-12-15): Unggahan awal World-Salary-Map](#84c0832-2026-12-15-unggahan-awal-world-salary-map)
+
+---
+
+## 2026-12-22: Tampilkan gaji sebagai tinggi negara di globe 3D
+
+Globe berwarna datar diganti dengan globe 3D sungguhan. Setiap negara menjadi balok yang tingginya sebanding dengan nilainya, di halaman depan maupun dashboard.
+
+### Ringkasan perubahan
+
+- **Globe 3D (`assets/js/globe.js`):** Digambar dengan WebGL2 tanpa pustaka 3D. Dependensi barunya hanya earcut (10 KB). Balok tumbuh saat globe pertama tampil dan bergerak halus ke nilai baru saat ukuran, pekerjaan, mata uang, atau tema berubah.
+- **Halaman depan:** Globe menunjukkan perkiraan gaji pekerjaan yang dipilih, sehingga mengganti pekerjaan mengubah bentuk peta. Sebuah label menandai negara terpilih dan gajinya.
+- **Kontrol:** Putaran masih meluncur sebentar setelah dilepas. Dua jari memutar dan memperbesar. Usapan vertikal di ponsel menggulir halaman dan tidak lagi tersangkut di globe. Ctrl + roda memperbesar, dan tombol **3D** mematikan ketinggian.
+- **Papan ketik dan pembaca layar:** Panah memutar, tambah dan kurang memperbesar, dan Enter memilih negara di titik bidik. Nama dan nilainya dibacakan. Sebelumnya peta tidak bisa dioperasikan lewat papan ketik.
+- **Kinerja dan cadangan:** Globe hanya digambar saat ada perubahan dan terlihat di layar. Browser tanpa WebGL2 mendapat globe SVG datar dengan kontrol yang sama, dan pengaturan pengurangan gerak dihormati.
+
+<details>
+<summary>Berkas berubah (17)</summary>
+
+- `M` `README.md` — Cara memakai globe (versi Inggris)
+- `M` `assets/css/landing.css` — Ukuran globe dan keterangannya
+- `M` `assets/css/style.css` — Gaya globe, label negara, dan titik bidik; gaya peta lama dihapus
+- `M` `assets/js/app.js` — Satu globe per sesi, tombol 3D, keterangan lewat globe
+- `M` `assets/js/globe.js` — Penggambar WebGL2, cadangan SVG, dan kontrol bersama
+- `M` `assets/js/landing.js` — Globe mengikuti pekerjaan yang dipilih
+- `M` `assets/js/model.js` — Memuat urutan warna bersama
+- `A` `assets/vendor/LICENSE-earcut.txt` — Lisensi ISC
+- `A` `assets/vendor/earcut.min.js` — earcut 3.2.5, membagi bentuk negara menjadi segitiga (10 KB)
+- `M` `dashboard/index.html` — Muat earcut
+- `M` `docs/CHANGELOG.id.md` — Catat perubahan ini
+- `M` `docs/CHANGELOG.md` — Catat perubahan ini dalam bahasa Inggris
+- `M` `docs/README.id.md` — Cara memakai globe
+- `M` `docs/screenshot-en.png` — Tangkapan layar bahasa Inggris baru
+- `M` `docs/screenshot.png` — Tangkapan layar bahasa Indonesia baru
+- `M` `index.html` — Figure dan keterangan globe, muat earcut
+- `M` `scripts/make_standalone.py` — Menunggu sembilan skrip
+
+</details>
 
 ---
 

@@ -61,7 +61,6 @@
   var byId = new Map(occ.map(function (o) { return [o.id, o]; }));
   var sectors = D.sectors;
   var sectorBy = new Map(sectors.map(function (x) { return [x.key, x]; }));
-  var numToIso = new Map(countries.filter(function (c) { return c.num; }).map(function (c) { return [String(c.num), c.iso3]; }));
   var CONT_ORDER = WSM.CONT_ORDER, AGG_MIN_YEAR = WSM.AGG_MIN_YEAR;
   var SC = D.meta.sectorClamp || [0.75, 1.35], SE = D.meta.sectorElasticity || 0.5;
   var AI_LEVEL = { L: 1, M: 2, H: 3, V: 4 };
@@ -565,15 +564,7 @@
   }
 
   // ------------------------------------------------------------------ MAP
-  var world = topojson.feature(window.WORLD_110M, window.WORLD_110M.objects.countries);
   var CONT_BOX = { AF: [[-20, -36], [55, 38]], AS: [[26, -12], [150, 56]], EU: [[-25, 34], [45, 71]], NA: [[-170, 6], [-52, 74]], SA: [[-85, -56], [-33, 13]], OC: [[110, -48], [180, 2]] };
-  /** 7 warna berurutan (terang ke gelap di mode terang, gelap ke terang di mode gelap) dari variabel CSS. */
-  function rampColors() {
-    var cs = getComputedStyle(document.documentElement);
-    var lo = cs.getPropertyValue('--ramp-lo').trim() || '#D6F6FB', hi = cs.getPropertyValue('--ramp-hi').trim() || '#0B4A5E';
-    var f = d3.interpolateLab(lo, hi);
-    return [0, 1, 2, 3, 4, 5, 6].map(function (i) { return f(0.06 + i * 0.94 / 6); });
-  }
   function mapValue(c, cur) {
     if (!c) return null;
     if (state.metric === 'mw') return minimum(c,cur);
@@ -585,52 +576,53 @@
     if (state.metric === 'job') { var o = byId.get(state.mapJob); return short ? jobName(o) : L('Estimasi gaji: ', 'Estimated pay: ') + jobName(o); }
     return short ? L('rata-rata gaji', 'average pay') : L('Rata-rata gaji karyawan', 'Average pay of employees');
   }
-  // rotasi dan zoom globe diingat antar-render; berubah otomatis saat negara/benua yang difokuskan berubah
-  var GLOBE = { rot: [-100, -8, 0], zoom: 1, key: null };
+  // Satu globe untuk seluruh sesi: tiap render hanya memindahkannya dan mengganti nilainya, sehingga perubahan ukuran bergerak halus.
+  var globe = null, globeKey = null, globeFocus = false;
   var CONT_ZOOM = { AF: 1.55, AS: 1.35, EU: 2.6, NA: 1.45, SA: 1.75, OC: 1.8 };
+  function mapCur() { return state.cur === 'PPP' ? 'PPP' : 'USD'; }
   function renderMap(host) {
-    var Wd = Math.max(320, host.clientWidth || 900);
-    var W = Wd, H = Wd < 560 ? Wd : Math.round(Math.min(Wd * 0.6, 620));
-    var cur = state.cur === 'PPP' ? 'PPP' : 'USD';
+    var cur = mapCur();
     var focusCont = state.iso ? byIso.get(state.iso).cont : state.cont;
     var inView = function (c) { return focusCont === 'ALL' || !focusCont || c.cont === focusCont; };
     var vals = [];
     countries.forEach(function (c) { if (!inView(c)) return; var v = mapValue(c, cur); if (v != null) vals.push(v); });
-    var idx = [0, 1, 2, 3, 4, 5, 6];
-    var scale = vals.length >= 7 ? d3.scaleQuantile().domain(vals).range(idx) : d3.scaleQuantize().domain([d3.min(vals) || 0, d3.max(vals) || 1]).range(idx);
-    var RAMP = rampColors();
-    var cOf = function (f) { var iso = numToIso.get(String(f.id)); return iso && byIso.get(iso); };
-    var pts = [];
-    countries.forEach(function (c) {
-      if (c.in110 || !c.pt || !inView(c)) return;
-      var v = mapValue(c, cur); if (v == null) return;
-      pts.push({ lonlat: c.pt, fill: RAMP[scale(v)], cls: c.iso3 === state.iso ? 'sel' : '', c: c, v: v });
+    var RAMP = WSM.ramp();
+    var scale = (vals.length >= 7 ? d3.scaleQuantile().domain(vals) : d3.scaleQuantize().domain([d3.min(vals) || 0, d3.max(vals) || 1])).range(RAMP);
+    var top = d3.max(vals) || 1, none = getComputedStyle(document.documentElement).getPropertyValue('--g-nodata').trim();
+    if (!globe) globe = WSMGlobe.create(WSMGlobe.itemsFor(D), {
+      center: [100, 8],
+      onSelect: function (it) { hideTip(); selectCountry(it.key); },
+      onHover: function (it, e) { mapTip(it, e); },
+      onLeave: hideTip
     });
     host.textContent = '';
-    var g = WSMGlobe.create(host, {
-      width: W, height: H, features: world.features.filter(function (f) { return String(f.id) !== '010'; }), points: pts,
-      rotate: GLOBE.rot, zoom: GLOBE.zoom, cls: 'map',
-      label: L('Globe ', 'Globe of ') + mapTitle() + L('. Seret atau pakai tombol panah untuk memutar. Tabel lengkap ada di tab Negara.', '. Drag or use the arrow keys to rotate. The full table is in the Countries tab.'),
-      fill: function (f) { var c = cOf(f); var v = c ? mapValue(c, cur) : null; return v == null ? null : RAMP[scale(v)]; },
-      landCls: function (f) { var c = cOf(f); var v = c ? mapValue(c, cur) : null; return (v == null ? 'nodata' : '') + (c && !inView(c) ? ' outside' : '') + (c && c.iso3 === state.iso ? ' sel' : ''); },
-      onLand: function (node, f) { var c = cOf(f); if (c) attachMapHover(node, c, mapValue(c, cur), cur); },
-      onPoint: function (node, p) { attachMapHover(node, p.c, p.v, cur); },
-      onRotate: function (r) { GLOBE.rot = r; GLOBE.zoom = g.scale(); }
+    host.appendChild(globe.el);
+    if (globeFocus) globe.el.focus({ preventScroll: true });  // pemilihan lewat papan ketik tidak kehilangan fokus
+    var c1 = state.iso && byIso.get(state.iso), v1 = c1 && mapValue(c1, cur);
+    globe.update({
+      label: L('Globe ', 'Globe of ') + mapTitle() + L('. Tombol panah memutar, tambah dan kurang memperbesar, Enter memilih negara di tengah. Tabel lengkap ada di tab Negara.', '. Arrow keys rotate, plus and minus zoom, Enter picks the country in the centre. The full table is in the Countries tab.'),
+      paint: function (it) {
+        var c = byIso.get(it.key), v = c ? mapValue(c, cur) : null, on = c && inView(c);
+        var color = v == null ? none : scale(v);
+        return { color: on ? color : d3.interpolateRgb(color, none)(0.7), height: v == null || !on ? 0 : v / top,
+          text: c ? cName(c) + ', ' + (v == null ? L('tidak ada data', 'no data') : money(v, { code: cur })) : it.name };
+      },
+      tag: c1 ? { key: state.iso, text: cName(c1) + (v1 == null ? '' : ' · ' + money(v1, { code: cur, compact: true })) } : null
     });
     var key = (state.iso || '') + '|' + (focusCont || 'ALL');
-    if (GLOBE.key !== key) {
-      var target = null, z = 1;
-      if (state.iso && byIso.get(state.iso).pt) { target = byIso.get(state.iso).pt; z = 1.7; }
-      else if (focusCont && focusCont !== 'ALL' && CONT_BOX[focusCont]) { var b = CONT_BOX[focusCont]; target = [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2]; z = CONT_ZOOM[focusCont] || 1.5; }
-      else if (GLOBE.key !== null) { target = [100, 8]; z = 1; }
-      if (target) g.focus(target, z, GLOBE.key !== null);
-      GLOBE.key = key;
+    if (globeKey !== key) {
+      if (c1 && c1.pt) globe.focus(c1.pt, 1.7, globeKey === null);
+      else if (CONT_BOX[focusCont]) { var b = CONT_BOX[focusCont]; globe.focus([(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2], CONT_ZOOM[focusCont], globeKey === null); }
+      else if (globeKey !== null) globe.focus([100, 8], 1);
+      globeKey = key;
     }
-    if (state.iso && byIso.get(state.iso).pt) g.setPin(byIso.get(state.iso).pt);
-    var ctl = h('div', { class: 'globe-ctl' },
-      h('button', { type: 'button', class: 'btn small', 'aria-label': L('Perbesar globe', 'Zoom in'), title: L('Perbesar', 'Zoom in'), onclick: function () { g.zoomBy(1.3); GLOBE.zoom = g.scale(); } }, '+'),
-      h('button', { type: 'button', class: 'btn small', 'aria-label': L('Perkecil globe', 'Zoom out'), title: L('Perkecil', 'Zoom out'), onclick: function () { g.zoomBy(1 / 1.3); GLOBE.zoom = g.scale(); } }, '−'));
-    host.appendChild(ctl);
+    var ctl = function (text, label, fn, pressed) { return h('button', { type: 'button', class: 'btn small', 'aria-label': label, title: label, 'aria-pressed': pressed == null ? null : String(pressed), onclick: fn }, text); };
+    host.appendChild(h('div', { class: 'globe-ctl' },
+      ctl('+', L('Perbesar globe', 'Zoom in'), function () { globe.zoomBy(1.3); }),
+      ctl('−', L('Perkecil globe', 'Zoom out'), function () { globe.zoomBy(1 / 1.3); }),
+      globe.flat ? null : ctl('3D', L('Tinggi negara mengikuti nilainya', 'Country height follows its value'), function (e) {
+        globe.setRelief(!globe.relief()); e.currentTarget.setAttribute('aria-pressed', String(globe.relief()));
+      }, globe.relief())));
     var leg = h('div', { class: 'legend' });
     var th = scale.quantiles ? scale.quantiles() : scale.thresholds();
     var lo = d3.min(vals), hi = d3.max(vals);
@@ -641,22 +633,20 @@
     });
     leg.appendChild(h('div', { class: 'ramp-wrap' }, ramp, h('div', { class: 'ramp-labels' }, h('span', { text: money(lo, { code: cur, compact: true }) }), h('span', { text: money(hi, { code: cur, compact: true }) }))));
     leg.appendChild(h('span', null, h('i', { class: 'sw nodata', 'aria-hidden': 'true' }), L('Tidak ada data', 'No data')));
-    leg.appendChild(h('span', { class: 'legend-note', text: L('Makin pekat warnanya, makin tinggi nilainya (7 kelompok berjumlah sama di area yang ditampilkan). Seret globe untuk memutarnya, atau fokuskan lalu pakai tombol panah. ', 'Stronger colour means a higher value (7 equal-sized groups within the area shown). Drag the globe to rotate it, or focus it and use the arrow keys. ') + (cur === 'PPP' ? 'PPP$' : 'US$') + ' ' + perLabel() + (state.cur === 'LCU' ? L('; peta memakai US$ agar antarnegara sebanding.', '; the map uses US$ so countries are comparable.') : '.') }));
+    leg.appendChild(h('span', { class: 'legend-note', text: L('Tinggi negara sebanding dengan nilainya. Warna membagi negara di area ini ke 7 kelompok berjumlah sama. Seret untuk memutar, cubit atau Ctrl + roda untuk memperbesar. ', 'Country height is proportional to its value. Colour splits the countries shown into 7 equal-sized groups. Drag to rotate, pinch or Ctrl + scroll to zoom. ') + (cur === 'PPP' ? 'PPP$' : 'US$') + ' ' + perLabel() + (state.cur === 'LCU' ? L('; peta memakai US$ agar antarnegara sebanding.', '; the map uses US$ so countries are comparable.') : '.') }));
     return leg;
   }
-  function attachMapHover(node, c, v, cur) {
-    var show = function (e) {
-      showTip(e, function (el) {
-        var rows = [[L('Tahun data', 'Data year'), String((state.metric==='mw' ? c.mwYear : state.metric==='job' ? (estUSD(c,byId.get(state.mapJob))||{}).year : c.year) || '–')]];
-        if (state.metric === 'avg' && c.avgM && c.avgF) rows.push([L('Pria / Wanita', 'Men / Women'), money(conv(c.avgM, c, cur), { code: cur, compact: true }) + ' / ' + money(conv(c.avgF, c, cur), { code: cur, compact: true })]);
-        if (c.method === 'estimated' && state.metric !== 'mw') rows.push([L('Metode', 'Method'), L('struktur jabatan diestimasi', 'occupation structure estimated')]);
-        if (state.metric === 'mw' && c.mwNote) rows.push([L('Catatan', 'Note'), L('UMP DKI Jakarta (provinsi tertinggi)', 'DKI Jakarta provincial minimum (highest)')]);
-        tipLines(el, v != null ? money(v, { code: cur }) : L('Tidak ada data', 'No data'), cName(c) + ' · ' + mapTitle(true), rows);
-      });
-    };
-    node.addEventListener('pointermove', show);
-    node.addEventListener('pointerleave', hideTip);
-    node.addEventListener('click', function () { hideTip(); selectCountry(c.iso3); });
+  function mapTip(it, e) {
+    var c = byIso.get(it.key), cur = mapCur(), v = c ? mapValue(c, cur) : null;
+    showTip(e, function (el) {
+      if (!c) { tipLines(el, L('Di luar katalog', 'Not in the catalogue'), it.name); return; }
+      var rows = [], year = state.metric === 'mw' ? c.mwYear : state.metric === 'job' ? (estUSD(c, byId.get(state.mapJob)) || {}).year : c.year;
+      if (year) rows.push([L('Tahun data', 'Data year'), String(year)]);
+      if (state.metric === 'avg' && c.avgM && c.avgF) rows.push([L('Pria / Wanita', 'Men / Women'), money(conv(c.avgM, c, cur), { code: cur, compact: true }) + ' / ' + money(conv(c.avgF, c, cur), { code: cur, compact: true })]);
+      if (c.method === 'estimated' && state.metric !== 'mw') rows.push([L('Metode', 'Method'), L('struktur jabatan diestimasi', 'occupation structure estimated')]);
+      if (state.metric === 'mw' && c.mwNote) rows.push([L('Catatan', 'Note'), L('UMP DKI Jakarta (provinsi tertinggi)', 'DKI Jakarta provincial minimum (highest)')]);
+      tipLines(el, v != null ? money(v, { code: cur }) : L('Tidak ada data', 'No data'), cName(c) + ' · ' + mapTitle(true), rows);
+    });
   }
 
   // ------------------------------------------------------------------ VIEW: Ringkasan
@@ -1676,6 +1666,7 @@
     hideTip();
     syncFilters();
     var focusQ = document.activeElement && document.activeElement.type === 'search';
+    globeFocus = globe && document.activeElement === globe.el;
     view.textContent = '';
     try { view.appendChild(VIEWS[state.tab]()); }
     catch (err) { view.appendChild(h('p', { class: 'empty', text: L('Terjadi kesalahan saat menampilkan bagian ini. Muat ulang halaman.', 'Something went wrong while showing this section. Reload the page.') })); if (window.console) console.error(err); }
@@ -1683,7 +1674,7 @@
     writeHash();
     if (state.job) openDrawer();
   }
-  window.addEventListener('resize', debounce(function () { if (state.tab === 'ringkasan' || state.tab === 'ai') render(); }, 250));
+  window.addEventListener('resize', debounce(function () { if (state.tab === 'ai') render(); }, 250));
   window.addEventListener('hashchange', function () {
     var before = JSON.stringify(state); readHash();
     if (state.lang && state.lang !== LANG) { setLang(state.lang, false); return; }

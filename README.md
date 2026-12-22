@@ -33,15 +33,15 @@ Every country has a 2029 outlook, from one of two sources. **This country's hist
 - **25 of those 97 are backed by at least two recent signals** (a falling BLS 2025-35 projection, a WEF 2025 "declining" tag, or high AI exposure). Most are office, clerical and sales roles. The full list is in [`data/export/automation_risk.csv`](data/export/automation_risk.csv).
 - **20 occupations pass all four AI-resilience tests** (probability < 30%, LLM exposure < 30%, BLS AI exposure low or moderate, and no projected US decline): surgeons, anesthesiologists, dentists, physician assistants, licensed practical nurses, optometrists, radiologic technologists, paramedics, construction supervisors, electricians, power-line installers, airline pilots, ship captains, chefs, firefighters, coaches, fitness instructors, hairdressers, skincare specialists and medical equipment repairers. What they share is physical work in unstructured places, quick decisions with safety stakes, or hands-on contact with people.
 
-![World Salary Map dashboard in English: glass panels, a tab rail on the right and a world map of average monthly pay](docs/screenshot-en.png)
+![World Salary Map dashboard in English: glass panels, a tab rail on the right and a 3D globe where country height shows average monthly pay](docs/screenshot-en.png)
 
 ## How to use the website
 
-On the home page, change the job and country in **As a**. **This job's profile** opens the evidence for the selection. Use the top filters to change the period and currency. Choose a country for local projections.
+On the home page, change the job and country in **As a**. The globe shows estimated pay for that job in each country, and clicking a country selects it. **This job's profile** opens the evidence for the selection. Use the top filters to change the period and currency. Choose a country for local projections.
 
 | Tab (rail label) | What it shows | How to use it |
 |---|---|---|
-| **Overview** | Pay, coverage and the globe | Select a country or change the map metric. |
+| **Overview** | Pay, coverage and the 3D globe | Country height and colour show the chosen measure. Drag to rotate, use **+** and **−** to zoom, **3D** to switch heights off, and click a country to select it. With a keyboard: arrows, plus, minus and Enter. |
 | **Occupations** | Pay, P25–P75, US growth and GenAI score | Open a row, then **Which tasks could AI take over?** or **How this number is computed**. |
 | **AI & the Future 2029** | Exposure, headcount and share | Compare **Both signals**, **Top 20** and **Table**. Expand the cutoff sensitivity check. |
 | **Countries** | Pay years, minimum wages and gender gaps | Sort columns or select a country. Minimum-to-mean ratios require matching years and exclude the Jakarta proxy. |

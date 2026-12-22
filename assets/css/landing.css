@@ -26,11 +26,9 @@
   padding: var(--s7) var(--s5);
   outline: none;
 }
-.hero-map { order: 2; width: 100%; max-width: 600px; justify-self: center; aspect-ratio: 1; }
-.hero-map .land { stroke: var(--map-stroke); stroke-width: 0.5; cursor: pointer; }
-.hero-map .land.nodata { cursor: default; }
-.hero-map .land:hover { stroke: var(--ink); stroke-width: 1; }
-.hero-map .land.sel { fill: var(--ink); stroke: var(--ink); }
+.hero-map { order: 2; width: 100%; max-width: 640px; justify-self: center; margin: 0; }
+.hero-map .globe { aspect-ratio: 1; }
+.hero-map figcaption { text-align: center; font-size: var(--fs-14); color: var(--ink-2); max-width: 46ch; margin: 0 auto; }
 
 .hero-copy { order: 1; min-width: 0; max-width: 720px; }
 
