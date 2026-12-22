@@ -8,9 +8,10 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-22: Show pay as country height on a 3D globe](#2026-12-22-show-pay-as-country-height-on-a-3d-globe)
-- [2026-12-22: Give every country a consistent 2029 outlook](#2026-12-22-give-every-country-a-consistent-2029-outlook)
-- [2026-12-22: Share helpers and correct misleading labels](#2026-12-22-share-helpers-and-correct-misleading-labels)
+- [2026-12-22: Add a link preview and automatic checks](#2026-12-22-add-a-link-preview-and-automatic-checks)
+- [`61ff989` (2026-12-22): Show pay as country height on a 3D globe](#61ff989-2026-12-22-show-pay-as-country-height-on-a-3d-globe)
+- [`f76e9d5` (2026-12-22): Give every country a consistent 2029 outlook](#f76e9d5-2026-12-22-give-every-country-a-consistent-2029-outlook)
+- [`d80c282` (2026-12-22): Share helpers and correct misleading labels](#d80c282-2026-12-22-share-helpers-and-correct-misleading-labels)
 - [`b45b02d` (2026-12-21): Fix UMP and US pay field names in Salary Assistant context builder](#b45b02d-2026-12-21-fix-ump-and-us-pay-field-names-in-salary-assistant-context-builder)
 - [`3dddb8e` (2026-12-21): Configure Cloudflare Worker URL for assistant](#3dddb8e-2026-12-21-configure-cloudflare-worker-url-for-assistant)
 - [`79c1111` (2026-12-21): Add hybrid Salary Assistant and Cloudflare Worker proxy](#79c1111-2026-12-21-add-hybrid-salary-assistant-and-cloudflare-worker-proxy)
@@ -26,7 +27,29 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-22: Show pay as country height on a 3D globe
+## 2026-12-22: Add a link preview and automatic checks
+
+Links to the site now show a picture when shared, and GitHub checks the data on every pull request.
+
+### What changed
+
+- **Link preview:** Both pages carry Open Graph and Twitter card tags that point to one image of the globe. Chat apps showed only text before.
+- **Automatic checks:** A GitHub Actions workflow compares raw files with their checksums, rebuilds the data, stops if the committed files differ from the build, then runs `check_data.py` and a syntax check of the scripts.
+
+### Changed files (8)
+
+- `A` `.github/workflows/check-data.yml` — rebuilds the data and runs the three checks on every pull request and on main
+- `A` `assets/social-preview.jpg` — 1200 × 630 image of the home page globe
+- `M` `dashboard/index.html` — link preview tags
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hashes
+- `M` `docs/CHANGELOG.md` — this entry, and commit hashes for the last three
+- `M` `docs/CONTRIBUTING.id.md` — same note in Indonesian
+- `M` `docs/CONTRIBUTING.md` — notes that the checks run on every pull request
+- `M` `index.html` — link preview tags
+
+---
+
+## `61ff989` (2026-12-22): Show pay as country height on a 3D globe
 
 The flat-shaded globe is replaced by a real 3D one. Every country is a block whose height is proportional to its value, on both the home page and the dashboard.
 
@@ -63,7 +86,7 @@ The flat-shaded globe is replaced by a real 3D one. Every country is a block who
 
 ---
 
-## 2026-12-22: Give every country a consistent 2029 outlook
+## `f76e9d5` (2026-12-22): Give every country a consistent 2029 outlook
 
 The 2029 outlook now covers every country and no longer contradicts itself. Pay data grow from 163 to 168 countries, and the catalogue lists all 193 UN members, with a reason wherever pay is missing.
 
@@ -116,7 +139,7 @@ The 2029 outlook now covers every country and no longer contradicts itself. Pay 
 
 ---
 
-## 2026-12-22: Share helpers and correct misleading labels
+## `d80c282` (2026-12-22): Share helpers and correct misleading labels
 
 One set of helper functions now serves the dashboard, the home page and the assistant. Unused code and data are gone, exports are in English, and several labels that could mislead readers are corrected.
 
