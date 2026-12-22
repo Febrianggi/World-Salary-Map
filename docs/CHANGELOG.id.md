@@ -8,6 +8,7 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
+- [2026-12-22: Tampilkan grafik riwayat tenaga kerja di samping prospek 2029](#2026-12-22-tampilkan-grafik-riwayat-tenaga-kerja-di-samping-prospek-2029)
 - [2026-12-22: Tambah pratinjau tautan dan pemeriksaan otomatis](#2026-12-22-tambah-pratinjau-tautan-dan-pemeriksaan-otomatis)
 - [`61ff989` (2026-12-22): Tampilkan gaji sebagai tinggi negara di globe 3D](#61ff989-2026-12-22-tampilkan-gaji-sebagai-tinggi-negara-di-globe-3d)
 - [`f76e9d5` (2026-12-22): Beri setiap negara prospek 2029 yang konsisten](#f76e9d5-2026-12-22-beri-setiap-negara-prospek-2029-yang-konsisten)
@@ -24,6 +25,38 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
 - [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
 - [`84c0832` (2026-12-15): Unggahan awal World-Salary-Map](#84c0832-2026-12-15-unggahan-awal-world-salary-map)
+
+---
+
+## 2026-12-22: Tampilkan grafik riwayat tenaga kerja di samping prospek 2029
+
+Prospek 2029 sebelumnya hanya tabel persentase. Panel pekerjaan kini juga menggambar jumlah pekerja menurut survei yang menjadi titik awalnya, jadi pembaca bisa melihat apakah prospek itu meneruskan atau mematahkan tren lama.
+
+### Ringkasan perubahan
+
+- **Grafik:** Garis penuh menunjukkan jumlah pekerja di kelompok ISCO profesi itu menurut survei negara. Garis putus-putus menuju satu prospek untuk 2029 dengan rentang galat 90%. Tahun di antaranya tidak diramalkan, dan keterangannya menyebutkan itu.
+- **Cakupan:** Semua 92 negara yang punya riwayat sendiri. Negara dengan acuan kawasan tidak mendapat garis karena tidak punya riwayat survei yang cukup.
+- **Satu survei per garis:** Hanya survei yang menjadi titik awal ramalan yang digambar. Survei dengan metode berbeda tidak disambung.
+- **Akses:** Arahkan kursor atau sentuh untuk angka persis, tombol **Tabel** untuk angka yang sama, dan ringkasan teks untuk pembaca layar.
+- **Bobot halaman:** Riwayat disimpan di berkas 250 KB tersendiri yang hanya dimuat dashboard.
+
+<details>
+<summary>Berkas berubah (12)</summary>
+
+- `M` `README.md` — menyebut grafik
+- `M` `assets/css/style.css` — gaya grafik
+- `M` `assets/js/app.js` — `historyChart()` di panel pekerjaan
+- `M` `dashboard/index.html` — memuat berkas riwayat; halaman depan tidak
+- `A` `data/history.js` — jumlah pekerja menurut survei di balik tiap ramalan lokal, dibangun dari dua panel tenaga kerja
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
+- `M` `docs/README.id.md` — sama dalam bahasa Indonesia
+- `M` `scripts/build_data.py` — menulis `data/history.js`
+- `M` `scripts/check_data.py` — titik terakhir tiap garis harus sama dengan angka survei awal ramalan
+- `M` `scripts/forecast_model.py` — `history()` memilih survei yang menjadi titik awal tiap ramalan
+- `M` `scripts/make_standalone.py` — mengharapkan sepuluh skrip
+
+</details>
 
 ---
 

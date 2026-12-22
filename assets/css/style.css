@@ -449,6 +449,16 @@ table.data tr.grp-row td { background: var(--inset-2); font-weight: 600; color: 
 .scatter .pt.hi { fill: var(--risk); }
 .scatter .pt.res { fill: transparent; stroke: var(--data); stroke-width: 2.5; }
 .scatter .pt.oth { fill: var(--deemph); opacity: 0.8; }
+.hist-fig { margin: var(--s3) 0; }
+.hist-fig figcaption { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); font-size: var(--fs-14); font-weight: 600; color: var(--ink-2); }
+.hist path { fill: none; }
+.hist .obs { stroke: var(--data); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.hist .proj { stroke: var(--lime); stroke-width: 2.5; stroke-dasharray: 5 5; }
+.hist .err { stroke: var(--lime); stroke-width: 2; }
+.hist .dot { fill: var(--data); stroke: var(--page-a); stroke-width: 2; }
+.hist .dot.y29 { fill: var(--lime); }
+.hist .ax.y29, .hist .ax.val { fill: var(--ink); font-weight: 700; }
+.hist .cross { stroke: var(--ink-3); stroke-width: 1; pointer-events: none; }
 .scatter .pt:hover { stroke: var(--ink); stroke-width: 2; opacity: 1; }
 .pt-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .pt-key.hi { background: var(--risk); }
