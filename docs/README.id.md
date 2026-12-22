@@ -123,7 +123,7 @@ Tahun, cakupan pekerja, dan pelaporan bruto atau neto berbeda. Tujuh rincian ISC
 - Peluang Frey & Osborne mengukur kelayakan teknis, bukan jumlah pekerjaan yang benar-benar hilang. Angkanya disusun pada 2013, sebelum generative AI, dengan cakrawala satu sampai dua dekade.
 - Ukuran tingkat pekerjaan cenderung melebih-lebihkan risiko karena tugas di dalam satu pekerjaan beragam (Arntz dkk. 2017).
 - LLM exposure bisa berarti membantu, bukan menggantikan. Angka tinggi menandai tugas yang berubah paling banyak.
-- Padanan kode SOC 2018 ke daftar Frey & Osborne kadang memakai kode gabungan; misalnya semua dokter spesialis memakai satu nilai "Physicians and Surgeons". Tiga pekerjaan (asisten perawat, pemasang panel surya, teknisi turbin angin) tidak punya padanan; ramalannya memakai rata-rata kelompok ISCO-nya.
+- Padanan kode SOC 2018 ke daftar Frey & Osborne kadang memakai kode gabungan; misalnya semua dokter spesialis memakai satu nilai "Physicians and Surgeons". Tiga pekerjaan (asisten perawat, pemasang panel surya, teknisi turbin angin) tidak punya padanan, sehingga peluangnya tidak ditampilkan.
 - Tebakan negara dari zona waktu bisa meleset untuk zona waktu yang dipakai beberapa negara dan bagi orang yang sedang bepergian; negaranya selalu bisa diganti manual.
 - Persepsi publik berasal dari survei AS (Pew) dan panel daring 32 negara (Ipsos; sampel Indonesia lebih urban dan berpendidikan). Korpus media hanya 25 judul, dikumpulkan lewat mesin pencari, dan tidak mewakili seluruh opini publik.
 

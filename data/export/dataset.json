@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "World Salary Map",
-  "built": "2026-12-16",
+  "built": "2026-12-22",
   "nCountries": 163,
   "nOccupations": 322,
   "ukFx": 0.759474,
@@ -328,7 +328,7 @@
     33.82
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2020,
@@ -432,7 +432,7 @@
     -28.97
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - National Income Dynamic Survey",
    "year": 2020,
@@ -493,7 +493,7 @@
     6.57
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 57.7,
    "mwYear": 2024,
    "mwLcu": 35000.0,
@@ -521,7 +521,7 @@
     41.13
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "ADM-IR - General Directorate of Taxation",
    "year": 2022,
@@ -1048,7 +1048,7 @@
     28.06
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 149.2,
    "mwYear": 2024,
    "mwLcu": 20000.0,
@@ -1094,7 +1094,7 @@
     44.74
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Current Population Survey",
    "year": 2025,
@@ -1756,7 +1756,7 @@
     -12.27
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Employment Survey",
    "year": 2024,
@@ -2333,9 +2333,9 @@
     17.28
    ],
    "in110": false,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2023,
    "baseYear": 2023,
    "fx": 2.7,
@@ -2358,7 +2358,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "mw": 577.3,
    "mwYear": 2024,
@@ -2395,7 +2395,7 @@
     24.09
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2022,
@@ -2492,7 +2492,7 @@
     -34.68
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Permanent Household Survey, Urban",
    "year": 2025,
@@ -3030,7 +3030,7 @@
     40.29
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Household Labour Force Survey",
    "year": 2023,
@@ -3169,7 +3169,7 @@
     12.52
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "PC - Population and Housing Census",
    "year": 2010,
@@ -3215,7 +3215,7 @@
     -12.43
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-88",
    "src": "HIES - Household, Income and Labour Dynamics Survey",
    "year": 2021,
@@ -3764,7 +3764,7 @@
     47.59
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -4418,9 +4418,9 @@
     40.29
    ],
    "in110": true,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2022,
    "baseYear": 2022,
    "fx": 1.7,
@@ -4443,7 +4443,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "sec": {
     "A": 303.0,
@@ -4541,7 +4541,7 @@
     24.28
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force & Household Survey",
    "year": 2024,
@@ -4967,9 +4967,9 @@
     26.04
    ],
    "in110": false,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2020,
    "baseYear": 2020,
    "fx": 0.376,
@@ -4992,7 +4992,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "mw": 797.9,
    "mwYear": 2024,
@@ -5029,7 +5029,7 @@
     23.86
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2024,
@@ -5531,7 +5531,7 @@
     13.18
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Survey on Living Conditions",
    "year": 2016,
@@ -5869,7 +5869,7 @@
     52.23
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -6528,7 +6528,7 @@
     53.52
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 192.8,
    "mwYear": 2024,
    "mwLcu": 626.0,
@@ -6996,7 +6996,7 @@
     50.64
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -7645,7 +7645,7 @@
     17.2
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2020,
@@ -7875,7 +7875,7 @@
     9.64
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Monitoring Survey of the Modular and Integrated Survey of Household Living Conditions",
    "year": 2022,
@@ -8030,7 +8030,7 @@
     32.31
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-88",
    "src": "LFS - Labour Force Survey",
    "year": 2013,
@@ -8076,7 +8076,7 @@
     27.41
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -8497,7 +8497,7 @@
     -16.68
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Continuous Employment Survey",
    "year": 2025,
@@ -9103,7 +9103,7 @@
     44.17
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -9761,7 +9761,7 @@
     -22.17
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HS - Multi-Topic Household Survey",
    "year": 2024,
@@ -9797,7 +9797,7 @@
     95.8
    ],
    "flags": [
-    "isi:6"
+    "imputed:6"
    ],
    "sec": {
     "A": 127.1,
@@ -10389,7 +10389,7 @@
     -10.64
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HS - Continuous National Household Sample Survey",
    "year": 2025,
@@ -11064,7 +11064,7 @@
     4.52
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2014,
@@ -11469,7 +11469,7 @@
     42.77
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -12148,7 +12148,7 @@
     12.27
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -12679,7 +12679,7 @@
     -3.36
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Living Standards Survey",
    "year": 2020,
@@ -12831,7 +12831,7 @@
     49.74
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -13488,7 +13488,7 @@
     15.28
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Modular and Integrated Household Survey on Living Conditions",
    "year": 2022,
@@ -13623,7 +13623,7 @@
     -36.07
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Supplemental Income Survey",
    "year": 2024,
@@ -13979,9 +13979,9 @@
     36.69
    ],
    "in110": true,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2022,
    "baseYear": 2022,
    "fx": 6.73716,
@@ -14004,7 +14004,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "sec": {
     "A": 526.9,
@@ -14078,7 +14078,7 @@
     55.98
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -14731,7 +14731,7 @@
     11.75
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HS - Djiboutian Household Survey",
    "year": 2017,
@@ -14806,7 +14806,7 @@
     15.44
    ],
    "in110": false,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 577.8,
    "mwYear": 2024,
    "mwLcu": 1560.0,
@@ -14834,7 +14834,7 @@
     -1.42
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - National Survey on Employment, Unemployment and Underemployment",
    "year": 2025,
@@ -15468,7 +15468,7 @@
     13.74
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HS - Multi-purpose Household Survey",
    "year": 2025,
@@ -16102,7 +16102,7 @@
     58.67
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -16753,7 +16753,7 @@
     -26.56
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -16915,7 +16915,7 @@
     8.61
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labor Force Survey",
    "year": 2021,
@@ -17070,7 +17070,7 @@
     -17.43
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Employment, Unemployment Survey",
    "year": 2024,
@@ -17217,7 +17217,7 @@
     11.73
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -17897,7 +17897,7 @@
     64.26
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -18543,7 +18543,7 @@
     -0.59
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 247.4,
    "mwYear": 2024,
    "mwLcu": 150000.0,
@@ -18622,7 +18622,7 @@
     13.45
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2018,
@@ -18777,7 +18777,7 @@
     42.17
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "ES - Wage Survey",
    "year": 2023,
@@ -19322,7 +19322,7 @@
     7.95
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -19645,7 +19645,7 @@
     12.12
    ],
    "in110": false,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 444.4,
    "mwYear": 2024,
    "mwLcu": 1200.0,
@@ -19722,7 +19722,7 @@
     15.69
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Employment and Income Survey",
    "year": 2025,
@@ -19918,7 +19918,7 @@
     10.44
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - National Survey on Employment and the Informal Sector",
    "year": 2019,
@@ -20071,7 +20071,7 @@
     1.71
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - National Household Survey",
    "year": 2023,
@@ -20227,7 +20227,7 @@
     12.05
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Harmonized Survey on Household Living Conditions",
    "year": 2022,
@@ -20382,7 +20382,7 @@
     4.79
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2024,
@@ -20557,7 +20557,7 @@
     18.93
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 135.1,
    "mwYear": 2024,
    "mwLcu": 17810.0,
@@ -20585,7 +20585,7 @@
     14.83
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HS - Continuous Multi-Purpose Household Survey",
    "year": 2025,
@@ -21228,7 +21228,7 @@
     22.4
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - General Household Survey",
    "year": 2016,
@@ -21410,7 +21410,7 @@
     47.17
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -22097,7 +22097,7 @@
     22.78
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Periodic Labour Force Survey",
    "year": 2025,
@@ -22703,7 +22703,7 @@
     -2.26
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - National Labour Force Survey",
    "year": 2024,
@@ -23299,7 +23299,7 @@
     54.01
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -23979,7 +23979,7 @@
     33.01
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 269.2,
    "mwYear": 2024,
    "mwLcu": 350000.0,
@@ -24058,7 +24058,7 @@
     53.16
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -24732,7 +24732,7 @@
     65
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2020,
@@ -24916,7 +24916,7 @@
     31.45
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Income Survey",
    "year": 2021,
@@ -25462,7 +25462,7 @@
     42.72
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -26129,7 +26129,7 @@
     18.16
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2014,
@@ -26238,9 +26238,9 @@
     37.46
    ],
    "in110": true,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2021,
    "baseYear": 2021,
    "fx": 109.754,
@@ -26263,7 +26263,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "sec": {
     "B": 2946.0,
@@ -26451,7 +26451,7 @@
     51.05
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2022,
@@ -27047,7 +27047,7 @@
     12.72
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -27202,7 +27202,7 @@
     5.68
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HS - Household Survey",
    "year": 2014,
@@ -27324,7 +27324,7 @@
     60.42
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-88",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -27376,7 +27376,7 @@
     48.36
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "ADM-EBR - Businesses and Organizations register",
    "year": 2022,
@@ -27471,7 +27471,7 @@
     0.6
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HS - Continuous household survey",
    "year": 2019,
@@ -27620,7 +27620,7 @@
     7.02
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Household Income and Expenditure Survey",
    "year": 2019,
@@ -27773,7 +27773,7 @@
     -8.92
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 196.8,
    "mwYear": 2024,
    "mwLcu": 1664.0,
@@ -27801,9 +27801,9 @@
     41.47
    ],
    "in110": true,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2022,
    "baseYear": 2022,
    "fx": 84.1162,
@@ -27826,7 +27826,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "sec": {
     "A": 240.5,
@@ -27986,7 +27986,7 @@
     0.89
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Household Income and Expenditure Survey",
    "year": 2023,
@@ -28132,7 +28132,7 @@
     3.9
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Integrated Household Survey",
    "year": 2025,
@@ -28814,7 +28814,7 @@
     -11.88
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - National Survey on Employment and the Informal Sector",
    "year": 2021,
@@ -28936,7 +28936,7 @@
     -0.84
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 197.9,
    "mwYear": 2024,
    "mwLcu": 120000.0,
@@ -28964,7 +28964,7 @@
     -2.87
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HS - Core Welfare Indicators Questionnaire",
    "year": 2016,
@@ -29111,7 +29111,7 @@
     36.37
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "ES - Survey on labor conditions by employment type",
    "year": 2022,
@@ -29136,7 +29136,7 @@
    ],
    "gMed": null,
    "flags": [
-    "isi:3"
+    "imputed:3"
    ],
    "sec": {
     "A": 2806.0,
@@ -29318,9 +29318,9 @@
     42.6
    ],
    "in110": false,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2019,
    "baseYear": 2019,
    "fx": 0.893216,
@@ -29343,7 +29343,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "mwCur": "EUR",
    "groupImputed": [
@@ -29767,7 +29767,7 @@
     9.98
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Continuous Employment Survey",
    "year": 2025,
@@ -30432,7 +30432,7 @@
     45.08
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -31091,9 +31091,9 @@
     29.33
    ],
    "in110": true,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2016,
    "baseYear": 2016,
    "fx": 0.302138,
@@ -31116,7 +31116,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "mw": 244.5,
    "mwYear": 2024,
@@ -31171,7 +31171,7 @@
     18.49
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2022,
@@ -31341,7 +31341,7 @@
     56.86
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -32005,7 +32005,7 @@
     33.92
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2019,
@@ -32164,7 +32164,7 @@
     -29.58
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Integrated Labour Force Survey",
    "year": 2024,
@@ -32345,7 +32345,7 @@
     6.45
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2017,
@@ -32488,7 +32488,7 @@
     27.02
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 206.9,
    "mwYear": 2024,
    "mwLcu": 1000.0,
@@ -32516,9 +32516,9 @@
     47.14
    ],
    "in110": false,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2018,
    "baseYear": 2018,
    "fx": 0.977892,
@@ -32541,7 +32541,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "mwCur": "CHF",
    "groupImputed": [
@@ -32574,7 +32574,7 @@
     55.32
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -33258,7 +33258,7 @@
     49.77
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -33739,7 +33739,7 @@
     22.22
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-88",
    "src": "LFS - Employment Survey",
    "year": 2018,
@@ -33764,7 +33764,7 @@
    ],
    "gMed": null,
    "flags": [
-    "isi:6"
+    "imputed:6"
    ],
    "mwCur": "MOP",
    "groupImputed": [
@@ -33789,7 +33789,7 @@
     41.6
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "ES - Structure of Earnings Survey",
    "year": 2014,
@@ -34331,7 +34331,7 @@
     -13.2
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2013,
@@ -34440,7 +34440,7 @@
     3.81
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "ES - Salaries and Wages Survey",
    "year": 2020,
@@ -34550,7 +34550,7 @@
     3.73
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -34586,7 +34586,7 @@
     464.4
    ],
    "flags": [
-    "isi:6"
+    "imputed:6"
    ],
    "sec": {
     "C": 608.4,
@@ -34707,7 +34707,7 @@
     17.32
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Continuous Household Employment Survey",
    "year": 2024,
@@ -35010,7 +35010,7 @@
     35.92
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2020,
@@ -35217,7 +35217,7 @@
     20.22
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 81.2,
    "mwYear": 2022,
    "mwLcu": 3000.0,
@@ -35245,7 +35245,7 @@
     -20.28
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Continuous Multi-Purpose Household Survey",
    "year": 2024,
@@ -35863,7 +35863,7 @@
     23.92
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - National Occupation and Employment Survey",
    "year": 2025,
@@ -36557,7 +36557,7 @@
     26.46
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Sample Survey",
    "year": 2025,
@@ -36756,7 +36756,7 @@
     47.19
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -37056,7 +37056,7 @@
     43.75
    ],
    "in110": false,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 2184.0,
    "mwYear": 2024,
    "mwLcu": 2018.0,
@@ -37084,7 +37084,7 @@
     46.96
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -37721,7 +37721,7 @@
     42.79
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "ES - Structure of Earnings Survey",
    "year": 2022,
@@ -37747,7 +37747,7 @@
    "gMed": null,
    "flags": [
     "nowcast",
-    "isi:6"
+    "imputed:6"
    ],
    "sec": {
     "A": 869.8,
@@ -38170,7 +38170,7 @@
     29.77
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 313.8,
    "mwYear": 2024,
    "mwLcu": 3120.0,
@@ -38215,7 +38215,7 @@
     -17.2
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Household Budget Survey",
    "year": 2022,
@@ -38374,7 +38374,7 @@
     21.11
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2020,
@@ -38572,7 +38572,7 @@
     -22.07
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-88",
    "src": "LFS - Labour Force Survey",
    "year": 2018,
@@ -38692,7 +38692,7 @@
     28.26
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2017,
@@ -38851,7 +38851,7 @@
     17.41
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - National Survey on Household Living Conditions",
    "year": 2022,
@@ -39002,7 +39002,7 @@
     9.59
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HS - General Household Survey",
    "year": 2024,
@@ -39153,7 +39153,7 @@
     12.85
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-88",
    "src": "HIES - National Household Survey on Measuring Living Conditions",
    "year": 2014,
@@ -39214,7 +39214,7 @@
     66.36
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -39840,7 +39840,7 @@
     20.59
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 845.3,
    "mwYear": 2024,
    "mwLcu": 325.0,
@@ -39868,7 +39868,7 @@
     29.88
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -40063,7 +40063,7 @@
     7.29
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Household Income and Expenditure Survey",
    "year": 2023,
@@ -40214,7 +40214,7 @@
     8.52
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Market Survey",
    "year": 2025,
@@ -40867,7 +40867,7 @@
     7.63
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Living Standards Measurement Survey",
    "year": 2022,
@@ -41052,7 +41052,7 @@
     -6.47
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 189.0,
    "mwYear": 2024,
    "mwLcu": 728.0,
@@ -41131,7 +41131,7 @@
     -23.21
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HS - Continuous Permanent Household Survey",
    "year": 2025,
@@ -41389,7 +41389,7 @@
     42.95
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Employment Survey",
    "year": 2025,
@@ -42083,7 +42083,7 @@
     -9.11
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Permanent Employment Survey, National",
    "year": 2025,
@@ -42728,7 +42728,7 @@
     52.11
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -43391,7 +43391,7 @@
     39.61
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Employment Survey",
    "year": 2025,
@@ -44033,7 +44033,7 @@
     18.23
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "PC - Population Census",
    "year": 2020,
@@ -44120,7 +44120,7 @@
     25.3
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labor Force Sample Survey",
    "year": 2022,
@@ -44234,7 +44234,7 @@
     18.9
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Continuous National Labour Force Survey",
    "year": 2025,
@@ -44873,7 +44873,7 @@
     45.85
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -45525,7 +45525,7 @@
     66.03
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "ES - Establishments sample Survey on employees' wages by Occupation",
    "year": 2021,
@@ -46092,7 +46092,7 @@
     -1.99
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2024,
@@ -46580,7 +46580,7 @@
     17.26
    ],
    "in110": false,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 577.8,
    "mwYear": 2024,
    "mwLcu": 1560.0,
@@ -46608,9 +46608,9 @@
     13.89
    ],
    "in110": false,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2016,
    "baseYear": 2016,
    "fx": 2.7,
@@ -46633,7 +46633,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "sec": {
     "A": 495.6,
@@ -46822,7 +46822,7 @@
     13.23
    ],
    "in110": false,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 485.2,
    "mwYear": 2024,
    "mwLcu": 1310.0,
@@ -46850,7 +46850,7 @@
     -13.75
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2022,
@@ -47009,9 +47009,9 @@
     43.94
    ],
    "in110": false,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2022,
    "baseYear": 2022,
    "fx": 0.949668,
@@ -47034,7 +47034,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "sec": {
     "A": 1132.0,
@@ -47112,9 +47112,9 @@
     -41.7
    ],
    "in110": true,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2022,
    "baseYear": 2022,
    "fx": 1.57718,
@@ -47137,7 +47137,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "sec": {
     "A": 2986.0,
@@ -47221,7 +47221,7 @@
     14.36
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - National Employment Survey",
    "year": 2025,
@@ -47717,7 +47717,7 @@
     44.21
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Survey on Income and living Conditions",
    "year": 2025,
@@ -48379,9 +48379,9 @@
     -4.66
    ],
    "in110": false,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2022,
    "baseYear": 2022,
    "fx": 14.2728,
@@ -48404,7 +48404,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "sec": {
     "A": 778.3,
@@ -48588,7 +48588,7 @@
     8.56
    ],
    "in110": true,
-   "method": "upah-minimum-saja",
+   "method": "minimum_only",
    "mw": 37.6,
    "mwYear": 2023,
    "mwLcu": 800.0,
@@ -48667,7 +48667,7 @@
     1.36
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2021,
@@ -48692,7 +48692,7 @@
    ],
    "gMed": null,
    "flags": [
-    "isi:6"
+    "imputed:6"
    ],
    "sec": {
     "C": 3644.0,
@@ -49159,7 +49159,7 @@
     34.92
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -49751,7 +49751,7 @@
     48.71
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -50021,7 +50021,7 @@
     46.12
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -50704,7 +50704,7 @@
     40.21
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -51375,7 +51375,7 @@
     7.61
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -52020,7 +52020,7 @@
     15.97
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labor Market Panel Survey",
    "year": 2022,
@@ -52173,7 +52173,7 @@
     4.13
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Survey on Living Conditions",
    "year": 2022,
@@ -52315,7 +52315,7 @@
     62.38
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -52967,7 +52967,7 @@
     46.8
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -53650,9 +53650,9 @@
     38.54
    ],
    "in110": true,
-   "method": "estimasi",
+   "method": "estimated",
    "cls": "",
-   "src": "ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding",
+   "src": "ILOSTAT (national mean) + modelled group structure",
    "year": 2019,
    "baseYear": 2019,
    "fx": 9.53037,
@@ -53675,7 +53675,7 @@
    ],
    "gMed": null,
    "flags": [
-    "struktur"
+    "group_structure"
    ],
    "sec": {
     "A": 57.1,
@@ -53806,7 +53806,7 @@
     15.96
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Continuous Multi-Objective Survey Employment and Labor Market Statistics",
    "year": 2015,
@@ -53933,7 +53933,7 @@
     -6.27
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2024,
@@ -54109,7 +54109,7 @@
     15.08
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2025,
@@ -54792,7 +54792,7 @@
     -8.83
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2021,
@@ -54944,7 +54944,7 @@
     8.52
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Living Standards Measurement Survey",
    "year": 2022,
@@ -55097,7 +55097,7 @@
     -20.42
    ],
    "in110": false,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2023,
@@ -55253,7 +55253,7 @@
     10.46
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-88",
    "src": "LFS - Continuous Sample Survey of the Population",
    "year": 2016,
@@ -55314,7 +55314,7 @@
     34.09
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - National Population and Employment Survey",
    "year": 2019,
@@ -55469,7 +55469,7 @@
     39.14
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Household Labour Force Survey",
    "year": 2025,
@@ -56156,7 +56156,7 @@
     1.27
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - National Labour Force Survey",
    "year": 2021,
@@ -56352,7 +56352,7 @@
     49.2
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "ES - Survey on wages of employees by gender, age, education and Occupational group",
    "year": 2022,
@@ -56439,7 +56439,7 @@
     -32.79
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Continuous Household Survey Implantation",
    "year": 2024,
@@ -57107,7 +57107,7 @@
     41.78
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "OE - Official Estimates",
    "year": 2022,
@@ -57202,7 +57202,7 @@
     -16.22
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - Household Income and Expenditure Survey",
    "year": 2010,
@@ -57359,7 +57359,7 @@
     16.54
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2024,
@@ -57998,7 +57998,7 @@
     15.92
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2014,
@@ -58092,7 +58092,7 @@
     31.24
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Employment and Unemployment Survey",
    "year": 2024,
@@ -58436,7 +58436,7 @@
     39.05
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "HIES - EU Statistics on Income and Living Conditions",
    "year": 2025,
@@ -59080,7 +59080,7 @@
     -13.46
    ],
    "in110": true,
-   "method": "resmi",
+   "method": "official",
    "cls": "ISCO-08",
    "src": "LFS - Labour Force Survey",
    "year": 2024,
@@ -59664,7 +59664,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 1.2965,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6687,
    "hi": 1.1748,
    "ep": {
@@ -59779,7 +59779,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 0.9405,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6503,
    "hi": 1.278,
    "ep": {
@@ -59891,7 +59891,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 1.0257,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6238,
    "hi": 1.3518,
    "ep": {
@@ -59992,7 +59992,7 @@
    "isic": "J",
    "sp": 1.794,
    "f": 1.2044,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.6756,
    "hi": 1.253,
    "ep": {
@@ -60098,7 +60098,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 1.3179,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6992,
    "hi": 1.1733,
    "ep": {
@@ -60212,7 +60212,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 1.174,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6832,
    "hi": 1.1723,
    "ep": {
@@ -60323,7 +60323,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 0.9378,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7071,
    "hi": 1.1643,
    "ep": {
@@ -60435,7 +60435,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 1.0443,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7321,
    "hi": 1.1665,
    "ep": {
@@ -60547,7 +60547,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 1.2116,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7307,
    "hi": 1.1586,
    "ep": {
@@ -60659,7 +60659,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 1.194,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.718,
    "hi": 1.1829,
    "ep": {
@@ -60772,7 +60772,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 0.9368,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7203,
    "hi": 1.1945,
    "ep": {
@@ -60883,7 +60883,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 1.0926,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6738,
    "hi": 1.2152,
    "ep": {
@@ -60994,7 +60994,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 0.892,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7433,
    "hi": 1.1588,
    "ep": {
@@ -61105,7 +61105,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 1.0268,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7139,
    "hi": 1.1726,
    "ep": {
@@ -61217,7 +61217,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 0.9753,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.684,
    "hi": 1.1564,
    "ep": {
@@ -61329,7 +61329,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 1.293,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6734,
    "hi": 1.1964,
    "ep": {
@@ -61443,7 +61443,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 1.1522,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6615,
    "hi": 1.2266,
    "ep": {
@@ -61554,7 +61554,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 1.3306,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7751,
    "hi": 1.2479,
    "ep": {
@@ -61665,7 +61665,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 1.1148,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7935,
    "hi": 1.1559,
    "ep": {
@@ -61777,7 +61777,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 1.617,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.689,
    "hi": 1.2415,
    "ep": {
@@ -61888,7 +61888,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 2.2225,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.5537,
    "hi": 1.3445,
    "ep": {
@@ -62000,7 +62000,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 1.9802,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.655,
    "hi": 1.2895,
    "ep": {
@@ -62112,7 +62112,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 2.6291,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.4872,
    "hi": 1.3276,
    "ep": {
@@ -62224,7 +62224,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 2.5817,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6146,
    "hi": 1.324,
    "ep": {
@@ -62335,7 +62335,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 2.2338,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.613,
    "hi": 1.3159,
    "ep": {
@@ -62446,7 +62446,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 2.2712,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6512,
    "hi": 1.3061,
    "ep": {
@@ -62557,7 +62557,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 2.6557,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6115,
    "hi": 1.3073,
    "ep": {
@@ -62668,7 +62668,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 2.4455,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.5336,
    "hi": 1.3424,
    "ep": {
@@ -62779,7 +62779,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 2.9,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6299,
    "hi": 1.3145,
    "ep": {
@@ -62877,7 +62877,7 @@
    "isic": "Q",
    "sp": 0.9829,
    "f": 1.8175,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.657,
    "hi": 1.1708,
    "ep": {
@@ -62980,7 +62980,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 1.1302,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8651,
    "hi": 1.1611,
    "ep": {
@@ -63092,7 +63092,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.8716,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8118,
    "hi": 1.123,
    "ep": {
@@ -63205,7 +63205,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 1.0366,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8425,
    "hi": 1.1495,
    "ep": {
@@ -63316,7 +63316,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 1.0397,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8483,
    "hi": 1.1346,
    "ep": {
@@ -63414,7 +63414,7 @@
    "isic": "Q",
    "sp": 0.9829,
    "f": 1.3419,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.8541,
    "hi": 1.1607,
    "ep": {
@@ -63504,7 +63504,7 @@
    "isic": "Q",
    "sp": 0.9829,
    "f": 0.8938,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.8799,
    "hi": 1.1339,
    "ep": {
@@ -63607,7 +63607,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.8998,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8291,
    "hi": 1.1464,
    "ep": {
@@ -63718,7 +63718,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.8545,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.843,
    "hi": 1.1478,
    "ep": {
@@ -63829,7 +63829,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.8351,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7918,
    "hi": 1.1671,
    "ep": {
@@ -63940,7 +63940,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.7207,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.788,
    "hi": 1.1855,
    "ep": {
@@ -64051,7 +64051,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 1.017,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6493,
    "hi": 1.1991,
    "ep": {
@@ -64162,7 +64162,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 1.2429,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7729,
    "hi": 1.1665,
    "ep": {
@@ -64273,7 +64273,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.105,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7111,
    "hi": 1.1643,
    "ep": {
@@ -64384,7 +64384,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 1.0179,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7299,
    "hi": 1.172,
    "ep": {
@@ -64496,7 +64496,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 1.113,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7958,
    "hi": 1.1632,
    "ep": {
@@ -64607,7 +64607,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 1.1987,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8232,
    "hi": 1.1239,
    "ep": {
@@ -64719,7 +64719,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 1.0033,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8023,
    "hi": 1.1537,
    "ep": {
@@ -64830,7 +64830,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.6762,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8244,
    "hi": 1.1131,
    "ep": {
@@ -64928,7 +64928,7 @@
    "isic": "Q",
    "sp": 0.9829,
    "f": 1.3196,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.8442,
    "hi": 1.0959,
    "ep": {
@@ -65031,7 +65031,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.7324,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7933,
    "hi": 1.136,
    "ep": {
@@ -65129,7 +65129,7 @@
    "isic": "Q",
    "sp": 0.9829,
    "f": 0.6148,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.8341,
    "hi": 1.0663,
    "ep": {
@@ -65232,7 +65232,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 1.0073,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8661,
    "hi": 1.118,
    "ep": {
@@ -65341,7 +65341,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.8989,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8582,
    "hi": 1.1312,
    "ep": {
@@ -65456,7 +65456,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.883,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6582,
    "hi": 1.1604,
    "ep": {
@@ -65567,7 +65567,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.5244,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8025,
    "hi": 1.105,
    "ep": {
@@ -65678,7 +65678,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.7491,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8163,
    "hi": 1.1233,
    "ep": {
@@ -65789,7 +65789,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.761,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8166,
    "hi": 1.1339,
    "ep": {
@@ -65902,7 +65902,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.7833,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8031,
    "hi": 1.1813,
    "ep": {
@@ -66015,7 +66015,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.7367,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8091,
    "hi": 1.142,
    "ep": {
@@ -66127,7 +66127,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.9788,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6686,
    "hi": 1.2029,
    "ep": {
@@ -66240,7 +66240,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.7179,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7628,
    "hi": 1.1474,
    "ep": {
@@ -66351,7 +66351,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.6857,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7455,
    "hi": 1.1796,
    "ep": {
@@ -66462,7 +66462,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.5495,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7418,
    "hi": 1.182,
    "ep": {
@@ -66573,7 +66573,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.8195,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8342,
    "hi": 1.1551,
    "ep": {
@@ -66685,7 +66685,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.8137,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.761,
    "hi": 1.1429,
    "ep": {
@@ -66796,7 +66796,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.7022,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6619,
    "hi": 1.1529,
    "ep": {
@@ -66907,7 +66907,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.7727,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7511,
    "hi": 1.2212,
    "ep": {
@@ -67018,7 +67018,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.7238,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7731,
    "hi": 1.1598,
    "ep": {
@@ -67129,7 +67129,7 @@
    "isic": "P",
    "sp": 0.8929,
    "f": 0.6301,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7178,
    "hi": 1.1602,
    "ep": {
@@ -67238,7 +67238,7 @@
    },
    "fUK": 0.9471,
    "f": 0.9232,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6838,
    "hi": 1.2049,
    "ep": {
@@ -67351,7 +67351,7 @@
    "isic": "K",
    "sp": 1.4747,
    "f": 1.1708,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6138,
    "hi": 1.1002,
    "ep": {
@@ -67462,7 +67462,7 @@
    "isic": "K",
    "sp": 1.4747,
    "f": 1.356,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.5066,
    "hi": 1.0939,
    "ep": {
@@ -67574,7 +67574,7 @@
    "isic": "K",
    "sp": 1.4747,
    "f": 1.3669,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.5031,
    "hi": 1.067,
    "ep": {
@@ -67685,7 +67685,7 @@
    "isic": "K",
    "sp": 1.4747,
    "f": 1.2729,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6675,
    "hi": 1.187,
    "ep": {
@@ -67783,7 +67783,7 @@
    "isic": "K",
    "sp": 1.5307,
    "f": 0.9153,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7816,
    "hi": 1.1852,
    "ep": {
@@ -67886,7 +67886,7 @@
    "isic": "K",
    "sp": 1.4747,
    "f": 1.088,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.599,
    "hi": 1.1347,
    "ep": {
@@ -67984,7 +67984,7 @@
    "isic": "K",
    "sp": 1.5307,
    "f": 1.0091,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.6651,
    "hi": 1.2199,
    "ep": {
@@ -68074,7 +68074,7 @@
    "isic": "K",
    "sp": 1.5307,
    "f": 1.455,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.518,
    "hi": 1.1906,
    "ep": {
@@ -68164,7 +68164,7 @@
    "isic": "K",
    "sp": 1.5307,
    "f": 1.1703,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.6006,
    "hi": 1.1856,
    "ep": {
@@ -68267,7 +68267,7 @@
    "isic": "K",
    "sp": 1.4747,
    "f": 1.4805,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6896,
    "hi": 1.1781,
    "ep": {
@@ -68378,7 +68378,7 @@
    "isic": "K",
    "sp": 1.4747,
    "f": 1.089,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7201,
    "hi": 1.1653,
    "ep": {
@@ -68476,7 +68476,7 @@
    "isic": "K",
    "sp": 1.5307,
    "f": 1.0861,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.5752,
    "hi": 1.1899,
    "ep": {
@@ -68566,7 +68566,7 @@
    "isic": "M",
    "sp": 1.5004,
    "f": 0.8122,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.6386,
    "hi": 1.2523,
    "ep": {
@@ -68669,7 +68669,7 @@
    "isic": "L",
    "sp": 1.1109,
    "f": 1.0567,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6775,
    "hi": 1.1682,
    "ep": {
@@ -68780,7 +68780,7 @@
    "isic": "K",
    "sp": 1.4747,
    "f": 0.9802,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8366,
    "hi": 1.1172,
    "ep": {
@@ -68889,7 +68889,7 @@
    },
    "fUK": 1.1184,
    "f": 1.1208,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7936,
    "hi": 1.1502,
    "ep": {
@@ -68998,7 +68998,7 @@
    },
    "fUK": 1.1184,
    "f": 1.1826,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7898,
    "hi": 1.16,
    "ep": {
@@ -69107,7 +69107,7 @@
    },
    "fUK": 1.0247,
    "f": 1.0267,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7951,
    "hi": 1.1565,
    "ep": {
@@ -69217,7 +69217,7 @@
    },
    "fUK": 1.8698,
    "f": 1.8452,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.3859,
    "hi": 1.1116,
    "ep": {
@@ -69326,7 +69326,7 @@
    },
    "fUK": 1.0829,
    "f": 0.9934,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.5538,
    "hi": 1.2115,
    "ep": {
@@ -69437,7 +69437,7 @@
    },
    "fUK": 0.8084,
    "f": 0.9469,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6428,
    "hi": 1.177,
    "ep": {
@@ -69533,7 +69533,7 @@
    },
    "fUS": 0.8771,
    "f": 0.8771,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.6657,
    "hi": 1.2121,
    "ep": {
@@ -69621,7 +69621,7 @@
    },
    "fUS": 0.7894,
    "f": 0.7894,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7017,
    "hi": 1.188,
    "ep": {
@@ -69722,7 +69722,7 @@
    },
    "fUK": 0.7111,
    "f": 0.8666,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6984,
    "hi": 1.1961,
    "ep": {
@@ -69832,7 +69832,7 @@
    },
    "fUK": 1.1439,
    "f": 1.1119,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6652,
    "hi": 1.1471,
    "ep": {
@@ -69942,7 +69942,7 @@
    },
    "fUK": 1.2931,
    "f": 1.1663,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6749,
    "hi": 1.1598,
    "ep": {
@@ -70053,7 +70053,7 @@
    },
    "fUK": 1.0339,
    "f": 0.9606,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7199,
    "hi": 1.1961,
    "ep": {
@@ -70162,7 +70162,7 @@
    },
    "fUK": 0.7279,
    "f": 0.7529,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7172,
    "hi": 1.1585,
    "ep": {
@@ -70271,7 +70271,7 @@
    },
    "fUK": 0.7279,
    "f": 0.7636,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7208,
    "hi": 1.1482,
    "ep": {
@@ -70380,7 +70380,7 @@
    },
    "fUK": 0.7032,
    "f": 0.7104,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7034,
    "hi": 1.2131,
    "ep": {
@@ -70490,7 +70490,7 @@
    },
    "fUK": 0.8592,
    "f": 0.8729,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7235,
    "hi": 1.1453,
    "ep": {
@@ -70599,7 +70599,7 @@
    },
    "fUK": 0.984,
    "f": 1.0483,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7336,
    "hi": 1.1634,
    "ep": {
@@ -70710,7 +70710,7 @@
    },
    "fUK": 0.9048,
    "f": 0.977,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7552,
    "hi": 1.1933,
    "ep": {
@@ -70821,7 +70821,7 @@
    },
    "fUK": 0.9749,
    "f": 1.0044,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7997,
    "hi": 1.1567,
    "ep": {
@@ -70933,7 +70933,7 @@
    },
    "fUK": 0.9749,
    "f": 0.9742,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7978,
    "hi": 1.154,
    "ep": {
@@ -71044,7 +71044,7 @@
    },
    "fUK": 0.9877,
    "f": 0.9471,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8294,
    "hi": 1.1256,
    "ep": {
@@ -71155,7 +71155,7 @@
    },
    "fUK": 0.8258,
    "f": 0.8266,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8615,
    "hi": 1.1301,
    "ep": {
@@ -71264,7 +71264,7 @@
    },
    "fUK": 0.947,
    "f": 0.9619,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.811,
    "hi": 1.1087,
    "ep": {
@@ -71374,7 +71374,7 @@
    },
    "fUK": 0.6697,
    "f": 0.8967,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6732,
    "hi": 1.1859,
    "ep": {
@@ -71483,7 +71483,7 @@
    },
    "fUK": 1.3464,
    "f": 1.2224,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.5763,
    "hi": 1.1861,
    "ep": {
@@ -71592,7 +71592,7 @@
    },
    "fUK": 1.0271,
    "f": 1.069,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6469,
    "hi": 1.2413,
    "ep": {
@@ -71701,7 +71701,7 @@
    },
    "fUK": 0.6174,
    "f": 0.802,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6459,
    "hi": 1.2477,
    "ep": {
@@ -71810,7 +71810,7 @@
    },
    "fUK": 0.7628,
    "f": 0.8052,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6547,
    "hi": 1.115,
    "ep": {
@@ -71919,7 +71919,7 @@
    },
    "fUK": 0.7491,
    "f": 0.7736,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7057,
    "hi": 1.169,
    "ep": {
@@ -72030,7 +72030,7 @@
    "isic": "G",
    "sp": 0.7311,
    "f": 0.998,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6327,
    "hi": 1.2043,
    "ep": {
@@ -72126,7 +72126,7 @@
    },
    "fUS": 1.2361,
    "f": 1.2361,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7138,
    "hi": 1.2389,
    "ep": {
@@ -72229,7 +72229,7 @@
    "isic": "G",
    "sp": 0.7311,
    "f": 1.1199,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.625,
    "hi": 1.1513,
    "ep": {
@@ -72325,7 +72325,7 @@
    },
    "fUS": 1.0753,
    "f": 1.0753,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.5829,
    "hi": 1.2395,
    "ep": {
@@ -72428,7 +72428,7 @@
    "isic": "G",
    "sp": 0.7311,
    "f": 1.1604,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7734,
    "hi": 1.1548,
    "ep": {
@@ -72539,7 +72539,7 @@
    "isic": "G",
    "sp": 0.7311,
    "f": 0.8932,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8149,
    "hi": 1.0716,
    "ep": {
@@ -72652,7 +72652,7 @@
    "isic": "G",
    "sp": 0.7311,
    "f": 0.8087,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8609,
    "hi": 1.1035,
    "ep": {
@@ -72765,7 +72765,7 @@
    "isic": "N",
    "sp": 0.8095,
    "f": 0.9673,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7931,
    "hi": 1.0765,
    "ep": {
@@ -72877,7 +72877,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.0249,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.718,
    "hi": 1.1864,
    "ep": {
@@ -72986,7 +72986,7 @@
    },
    "fUK": 0.9775,
    "f": 1.027,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7411,
    "hi": 1.157,
    "ep": {
@@ -73095,7 +73095,7 @@
    },
    "fUK": 1.1782,
    "f": 1.1832,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7209,
    "hi": 1.2276,
    "ep": {
@@ -73206,7 +73206,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 1.2223,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7407,
    "hi": 1.2214,
    "ep": {
@@ -73317,7 +73317,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 1.0532,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7552,
    "hi": 1.1773,
    "ep": {
@@ -73429,7 +73429,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.9685,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7593,
    "hi": 1.161,
    "ep": {
@@ -73540,7 +73540,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.9705,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7266,
    "hi": 1.1389,
    "ep": {
@@ -73653,7 +73653,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 1.2999,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7469,
    "hi": 1.1945,
    "ep": {
@@ -73764,7 +73764,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 1.0458,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7204,
    "hi": 1.1452,
    "ep": {
@@ -73875,7 +73875,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 1.0607,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7148,
    "hi": 1.1541,
    "ep": {
@@ -73986,7 +73986,7 @@
    "isic": "D",
    "sp": 1.3782,
    "f": 1.1462,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7348,
    "hi": 1.1436,
    "ep": {
@@ -74095,7 +74095,7 @@
    },
    "fUK": 0.8812,
    "f": 1.0012,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7592,
    "hi": 1.1938,
    "ep": {
@@ -74207,7 +74207,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.9586,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7337,
    "hi": 1.1909,
    "ep": {
@@ -74305,7 +74305,7 @@
    "isic": "M",
    "sp": 1.5004,
    "f": 0.8432,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7228,
    "hi": 1.1724,
    "ep": {
@@ -74408,7 +74408,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.8262,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7258,
    "hi": 1.2106,
    "ep": {
@@ -74519,7 +74519,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 0.8801,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6991,
    "hi": 1.2204,
    "ep": {
@@ -74628,7 +74628,7 @@
    },
    "fUK": 0.6428,
    "f": 0.8877,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7435,
    "hi": 1.1793,
    "ep": {
@@ -74739,7 +74739,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.903,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7748,
    "hi": 1.1415,
    "ep": {
@@ -74850,7 +74850,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 0.8992,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7463,
    "hi": 1.169,
    "ep": {
@@ -74959,7 +74959,7 @@
    },
    "fUK": 0.9903,
    "f": 1.032,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7636,
    "hi": 1.2103,
    "ep": {
@@ -75070,7 +75070,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 1.0559,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7514,
    "hi": 1.1702,
    "ep": {
@@ -75182,7 +75182,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 0.7012,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.712,
    "hi": 1.2194,
    "ep": {
@@ -75293,7 +75293,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 1.1121,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7618,
    "hi": 1.1661,
    "ep": {
@@ -75404,7 +75404,7 @@
    "isic": "O",
    "sp": 1.0929,
    "f": 1.0025,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7654,
    "hi": 1.1721,
    "ep": {
@@ -75515,7 +75515,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 1.1049,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7273,
    "hi": 1.1799,
    "ep": {
@@ -75626,7 +75626,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 1.0858,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7509,
    "hi": 1.1731,
    "ep": {
@@ -75737,7 +75737,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 1.0044,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7627,
    "hi": 1.1549,
    "ep": {
@@ -75850,7 +75850,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 0.9877,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7485,
    "hi": 1.1621,
    "ep": {
@@ -75961,7 +75961,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 1.0068,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.75,
    "hi": 1.1183,
    "ep": {
@@ -76059,7 +76059,7 @@
    "isic": "F",
    "sp": 0.9947,
    "f": 1.0917,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7265,
    "hi": 1.1705,
    "ep": {
@@ -76162,7 +76162,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 0.9211,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7629,
    "hi": 1.1851,
    "ep": {
@@ -76273,7 +76273,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 0.8604,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8146,
    "hi": 1.1143,
    "ep": {
@@ -76384,7 +76384,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 0.8956,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7975,
    "hi": 1.1485,
    "ep": {
@@ -76495,7 +76495,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 1.1735,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7549,
    "hi": 1.1687,
    "ep": {
@@ -76606,7 +76606,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 1.1667,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7721,
    "hi": 1.1508,
    "ep": {
@@ -76719,7 +76719,7 @@
    "isic": "L",
    "sp": 1.1109,
    "f": 0.8672,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6575,
    "hi": 1.1718,
    "ep": {
@@ -76830,7 +76830,7 @@
    "isic": "L",
    "sp": 1.1109,
    "f": 1.1842,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6217,
    "hi": 1.1645,
    "ep": {
@@ -76942,7 +76942,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.8431,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6558,
    "hi": 1.199,
    "ep": {
@@ -77053,7 +77053,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.9764,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7688,
    "hi": 1.1941,
    "ep": {
@@ -77164,7 +77164,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.9632,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7544,
    "hi": 1.2337,
    "ep": {
@@ -77275,7 +77275,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.9164,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8116,
    "hi": 1.1368,
    "ep": {
@@ -77386,7 +77386,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.9577,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7991,
    "hi": 1.139,
    "ep": {
@@ -77497,7 +77497,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.9266,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8141,
    "hi": 1.1254,
    "ep": {
@@ -77608,7 +77608,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.833,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8041,
    "hi": 1.1547,
    "ep": {
@@ -77719,7 +77719,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.7504,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7805,
    "hi": 1.1121,
    "ep": {
@@ -77830,7 +77830,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.6809,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8414,
    "hi": 1.1551,
    "ep": {
@@ -77941,7 +77941,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.7344,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8379,
    "hi": 1.1338,
    "ep": {
@@ -78039,7 +78039,7 @@
    "isic": "C",
    "sp": 1.1247,
    "f": 0.9579,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.6818,
    "hi": 1.2045,
    "ep": {
@@ -78142,7 +78142,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.8192,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7895,
    "hi": 1.1769,
    "ep": {
@@ -78255,7 +78255,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.8913,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7651,
    "hi": 1.1494,
    "ep": {
@@ -78366,7 +78366,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.8979,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8109,
    "hi": 1.1101,
    "ep": {
@@ -78477,7 +78477,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.7102,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8657,
    "hi": 1.1111,
    "ep": {
@@ -78588,7 +78588,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.8408,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8315,
    "hi": 1.1322,
    "ep": {
@@ -78701,7 +78701,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.8283,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8369,
    "hi": 1.1064,
    "ep": {
@@ -78812,7 +78812,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.8791,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8131,
    "hi": 1.0986,
    "ep": {
@@ -78923,7 +78923,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 0.8743,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8141,
    "hi": 1.1095,
    "ep": {
@@ -79034,7 +79034,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 1.0682,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8273,
    "hi": 1.1247,
    "ep": {
@@ -79145,7 +79145,7 @@
    "isic": "A",
    "sp": 0.7839,
    "f": 0.5758,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6642,
    "hi": 1.1907,
    "ep": {
@@ -79243,7 +79243,7 @@
    "isic": "A",
    "sp": 0.6947,
    "f": 0.8332,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7029,
    "hi": 1.1826,
    "ep": {
@@ -79333,7 +79333,7 @@
    "isic": "A",
    "sp": 0.6947,
    "f": 0.7177,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7606,
    "hi": 1.1818,
    "ep": {
@@ -79436,7 +79436,7 @@
    "isic": "A",
    "sp": 0.7839,
    "f": 1.0504,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8571,
    "hi": 1.0476,
    "ep": {
@@ -79625,7 +79625,7 @@
    "isic": "A",
    "sp": 0.6947,
    "f": 0.8292,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.8421,
    "hi": 1.1004,
    "ep": {
@@ -79728,7 +79728,7 @@
    "isic": "A",
    "sp": 0.7839,
    "f": 0.9971,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8562,
    "hi": 1.1091,
    "ep": {
@@ -79841,7 +79841,7 @@
    "isic": "A",
    "sp": 0.7839,
    "f": 1.0184,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7969,
    "hi": 1.1779,
    "ep": {
@@ -79941,7 +79941,7 @@
    "isic": "B",
    "sp": 1.3174,
    "f": 1.4926,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.6762,
    "hi": 1.2594,
    "ep": {
@@ -80031,7 +80031,7 @@
    "isic": "B",
    "sp": 1.3174,
    "f": 1.0962,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7389,
    "hi": 1.1835,
    "ep": {
@@ -80134,7 +80134,7 @@
    "isic": "B",
    "sp": 1.5159,
    "f": 1.0783,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6467,
    "hi": 1.2,
    "ep": {
@@ -80232,7 +80232,7 @@
    "isic": "D",
    "sp": 1.4106,
    "f": 1.3302,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7986,
    "hi": 1.1933,
    "ep": {
@@ -80335,7 +80335,7 @@
    "isic": "E",
    "sp": 1.019,
    "f": 0.8647,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7681,
    "hi": 1.1957,
    "ep": {
@@ -80433,7 +80433,7 @@
    "isic": "C",
    "sp": 1.1247,
    "f": 1.2081,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.8552,
    "hi": 1.1731,
    "ep": {
@@ -80523,7 +80523,7 @@
    "isic": "F",
    "sp": 0.9947,
    "f": 0.9569,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.8066,
    "hi": 1.0858,
    "ep": {
@@ -80611,7 +80611,7 @@
    "isic": "D",
    "sp": 1.4106,
    "f": 1.14,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.853,
    "hi": 1.1309,
    "ep": {
@@ -80712,7 +80712,7 @@
    "isic": "D",
    "sp": 1.3782,
    "f": 1.3077,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7476,
    "hi": 1.1735,
    "ep": {
@@ -80810,7 +80810,7 @@
    "isic": "B",
    "sp": 1.3174,
    "f": 1.234,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7934,
    "hi": 1.1925,
    "ep": {
@@ -80900,7 +80900,7 @@
    "isic": "B",
    "sp": 1.3174,
    "f": 1.3683,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.746,
    "hi": 1.128,
    "ep": {
@@ -80990,7 +80990,7 @@
    "isic": "B",
    "sp": 1.3174,
    "f": 1.2095,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7896,
    "hi": 1.1813,
    "ep": {
@@ -81094,7 +81094,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 3.1084,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6315,
    "hi": 1.3319,
    "ep": {
@@ -81206,7 +81206,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 2.2144,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7135,
    "hi": 1.3009,
    "ep": {
@@ -81317,7 +81317,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 1.3942,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6159,
    "hi": 1.2262,
    "ep": {
@@ -81429,7 +81429,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 1.3763,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6684,
    "hi": 1.235,
    "ep": {
@@ -81540,7 +81540,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 0.6986,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6805,
    "hi": 1.1834,
    "ep": {
@@ -81636,7 +81636,7 @@
    },
    "fUS": 0.8523,
    "f": 0.8523,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7182,
    "hi": 1.1834,
    "ep": {
@@ -81739,7 +81739,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 0.799,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7866,
    "hi": 1.1266,
    "ep": {
@@ -81837,7 +81837,7 @@
    "isic": "H",
    "sp": 0.9155,
    "f": 1.1479,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.781,
    "hi": 1.1408,
    "ep": {
@@ -81940,7 +81940,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 1.019,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.819,
    "hi": 1.0996,
    "ep": {
@@ -82051,7 +82051,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 1.1685,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8278,
    "hi": 1.1997,
    "ep": {
@@ -82162,7 +82162,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 1.8112,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8882,
    "hi": 1.0972,
    "ep": {
@@ -82273,7 +82273,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 1.133,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8161,
    "hi": 1.1613,
    "ep": {
@@ -82384,7 +82384,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 0.8846,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7938,
    "hi": 1.0958,
    "ep": {
@@ -82498,7 +82498,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 1.0746,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8069,
    "hi": 1.1844,
    "ep": {
@@ -82596,7 +82596,7 @@
    "isic": "H",
    "sp": 0.9155,
    "f": 0.9472,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7569,
    "hi": 1.2209,
    "ep": {
@@ -82701,7 +82701,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 1.3978,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7292,
    "hi": 1.1535,
    "ep": {
@@ -82810,7 +82810,7 @@
    },
    "fUK": 0.8862,
    "f": 0.9018,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8292,
    "hi": 1.1376,
    "ep": {
@@ -82921,7 +82921,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 1.1601,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.729,
    "hi": 1.1893,
    "ep": {
@@ -83032,7 +83032,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 1.0403,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8505,
    "hi": 1.1179,
    "ep": {
@@ -83143,7 +83143,7 @@
    "isic": "G",
    "sp": 0.7311,
    "f": 0.9781,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8713,
    "hi": 1.1292,
    "ep": {
@@ -83254,7 +83254,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 1.0256,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8599,
    "hi": 1.1257,
    "ep": {
@@ -83365,7 +83365,7 @@
    "isic": "I",
    "sp": 0.5086,
    "f": 0.5016,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.629,
    "hi": 1.1942,
    "ep": {
@@ -83476,7 +83476,7 @@
    "isic": "I",
    "sp": 0.5086,
    "f": 0.4552,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.767,
    "hi": 1.1432,
    "ep": {
@@ -83587,7 +83587,7 @@
    "isic": "I",
    "sp": 0.5086,
    "f": 0.834,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.757,
    "hi": 1.1679,
    "ep": {
@@ -83698,7 +83698,7 @@
    "isic": "N",
    "sp": 0.8095,
    "f": 1.0703,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7838,
    "hi": 1.1337,
    "ep": {
@@ -83809,7 +83809,7 @@
    "isic": "I",
    "sp": 0.5086,
    "f": 0.7846,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8504,
    "hi": 1.0939,
    "ep": {
@@ -83920,7 +83920,7 @@
    "isic": "N",
    "sp": 0.8095,
    "f": 0.9728,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7527,
    "hi": 1.091,
    "ep": {
@@ -84032,7 +84032,7 @@
    "isic": "I",
    "sp": 0.5086,
    "f": 0.9095,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.848,
    "hi": 1.1362,
    "ep": {
@@ -84143,7 +84143,7 @@
    "isic": "I",
    "sp": 0.5086,
    "f": 0.8667,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7525,
    "hi": 1.1869,
    "ep": {
@@ -84254,7 +84254,7 @@
    "isic": "I",
    "sp": 0.5086,
    "f": 0.874,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7276,
    "hi": 1.1827,
    "ep": {
@@ -84365,7 +84365,7 @@
    "isic": "I",
    "sp": 0.5086,
    "f": 0.7088,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8616,
    "hi": 1.1219,
    "ep": {
@@ -84477,7 +84477,7 @@
    "isic": "I",
    "sp": 0.5086,
    "f": 0.8218,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8261,
    "hi": 1.1597,
    "ep": {
@@ -84588,7 +84588,7 @@
    "isic": "I",
    "sp": 0.5086,
    "f": 0.8458,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8377,
    "hi": 1.1295,
    "ep": {
@@ -84700,7 +84700,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.5102,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.5558,
    "hi": 1.1344,
    "ep": {
@@ -84811,7 +84811,7 @@
    "isic": "O",
    "sp": 1.0929,
    "f": 1.2381,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.5959,
    "hi": 1.3554,
    "ep": {
@@ -84909,7 +84909,7 @@
    "isic": "M",
    "sp": 1.5004,
    "f": 0.8644,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.6303,
    "hi": 1.1867,
    "ep": {
@@ -85012,7 +85012,7 @@
    "isic": "O",
    "sp": 1.0929,
    "f": 1.0315,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8002,
    "hi": 1.2222,
    "ep": {
@@ -85123,7 +85123,7 @@
    "isic": "O",
    "sp": 1.0929,
    "f": 0.8407,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7514,
    "hi": 1.1571,
    "ep": {
@@ -85232,7 +85232,7 @@
    },
    "fUK": 0.8812,
    "f": 0.8863,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7411,
    "hi": 1.19,
    "ep": {
@@ -85343,7 +85343,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.0271,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7222,
    "hi": 1.1489,
    "ep": {
@@ -85454,7 +85454,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.7434,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7725,
    "hi": 1.1521,
    "ep": {
@@ -85554,7 +85554,7 @@
    "isic": "O",
    "sp": 1.0934,
    "f": 0.94,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7012,
    "hi": 1.1825,
    "ep": {
@@ -85657,7 +85657,7 @@
    "isic": "O",
    "sp": 1.0929,
    "f": 1.2526,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7498,
    "hi": 1.1816,
    "ep": {
@@ -85769,7 +85769,7 @@
    "isic": "O",
    "sp": 1.0929,
    "f": 1.7889,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7769,
    "hi": 1.1914,
    "ep": {
@@ -85881,7 +85881,7 @@
    "isic": "O",
    "sp": 1.0929,
    "f": 1.5047,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7701,
    "hi": 1.1606,
    "ep": {
@@ -85992,7 +85992,7 @@
    "isic": "O",
    "sp": 1.0929,
    "f": 1.4487,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7644,
    "hi": 1.192,
    "ep": {
@@ -86103,7 +86103,7 @@
    "isic": "N",
    "sp": 0.8095,
    "f": 1.0774,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8381,
    "hi": 1.1201,
    "ep": {
@@ -86214,7 +86214,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.1063,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6699,
    "hi": 1.2252,
    "ep": {
@@ -86325,7 +86325,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.6799,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7087,
    "hi": 1.1427,
    "ep": {
@@ -86438,7 +86438,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 0.8599,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6952,
    "hi": 1.178,
    "ep": {
@@ -86549,7 +86549,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.9609,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7125,
    "hi": 1.1693,
    "ep": {
@@ -86660,7 +86660,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.7429,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.5693,
    "hi": 1.1671,
    "ep": {
@@ -86771,7 +86771,7 @@
    "isic": "R",
    "sp": 0.757,
    "f": 0.7017,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.5135,
    "hi": 1.1374,
    "ep": {
@@ -86882,7 +86882,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 0.8456,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6764,
    "hi": 1.1842,
    "ep": {
@@ -86991,7 +86991,7 @@
    },
    "fUK": 0.8745,
    "f": 0.8975,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7309,
    "hi": 1.1912,
    "ep": {
@@ -87102,7 +87102,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 0.9061,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6362,
    "hi": 1.1781,
    "ep": {
@@ -87213,7 +87213,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 0.9306,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.4428,
    "hi": 0.9609,
    "ep": {
@@ -87325,7 +87325,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.7424,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7012,
    "hi": 1.2181,
    "ep": {
@@ -87436,7 +87436,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 0.9629,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.624,
    "hi": 1.1373,
    "ep": {
@@ -87534,7 +87534,7 @@
    "isic": "J",
    "sp": 1.794,
    "f": 0.7477,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.4492,
    "hi": 0.9588,
    "ep": {
@@ -87637,7 +87637,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.0028,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6955,
    "hi": 1.1503,
    "ep": {
@@ -87748,7 +87748,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.7875,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7185,
    "hi": 1.1234,
    "ep": {
@@ -87859,7 +87859,7 @@
    "isic": "R",
    "sp": 0.757,
    "f": 0.8355,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6141,
    "hi": 0.9897,
    "ep": {
@@ -87970,7 +87970,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 0.965,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6968,
    "hi": 1.1953,
    "ep": {
@@ -88081,7 +88081,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 0.9818,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6969,
    "hi": 1.1674,
    "ep": {
@@ -88192,7 +88192,7 @@
    "isic": "J",
    "sp": 1.6481,
    "f": 0.9544,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6975,
    "hi": 1.1719,
    "ep": {
@@ -88303,7 +88303,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.9322,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6816,
    "hi": 1.1973,
    "ep": {
@@ -88414,7 +88414,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.3091,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6526,
    "hi": 1.3013,
    "ep": {
@@ -88525,7 +88525,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.1535,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7517,
    "hi": 1.2489,
    "ep": {
@@ -88636,7 +88636,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.0306,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6913,
    "hi": 1.2248,
    "ep": {
@@ -88747,7 +88747,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.9496,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6915,
    "hi": 1.2499,
    "ep": {
@@ -88858,7 +88858,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.1511,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6772,
    "hi": 1.1952,
    "ep": {
@@ -88969,7 +88969,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.2166,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.665,
    "hi": 1.1913,
    "ep": {
@@ -89080,7 +89080,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.9775,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.648,
    "hi": 1.0679,
    "ep": {
@@ -89191,7 +89191,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.0457,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7423,
    "hi": 1.1958,
    "ep": {
@@ -89302,7 +89302,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.9232,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6875,
    "hi": 1.2536,
    "ep": {
@@ -89413,7 +89413,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.8514,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7369,
    "hi": 1.1576,
    "ep": {
@@ -89524,7 +89524,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.0101,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6833,
    "hi": 1.1929,
    "ep": {
@@ -89635,7 +89635,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.9914,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6553,
    "hi": 1.0535,
    "ep": {
@@ -89746,7 +89746,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.8745,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7083,
    "hi": 1.1327,
    "ep": {
@@ -89857,7 +89857,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.7342,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7481,
    "hi": 1.1871,
    "ep": {
@@ -89955,7 +89955,7 @@
    "isic": "M",
    "sp": 1.5004,
    "f": 0.9057,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7216,
    "hi": 1.2233,
    "ep": {
@@ -90059,7 +90059,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 1.2758,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6369,
    "hi": 1.1984,
    "ep": {
@@ -90170,7 +90170,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.9263,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7162,
    "hi": 1.1958,
    "ep": {
@@ -90281,7 +90281,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.7514,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7855,
    "hi": 1.1858,
    "ep": {
@@ -90392,7 +90392,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.7788,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7052,
    "hi": 1.2308,
    "ep": {
@@ -90503,7 +90503,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.7943,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.775,
    "hi": 1.147,
    "ep": {
@@ -90614,7 +90614,7 @@
    "isic": "M",
    "sp": 1.3846,
    "f": 0.7785,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7875,
    "hi": 1.136,
    "ep": {
@@ -90725,7 +90725,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.5861,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7233,
    "hi": 1.1611,
    "ep": {
@@ -90836,7 +90836,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.692,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8104,
    "hi": 1.1588,
    "ep": {
@@ -90949,7 +90949,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.7329,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8293,
    "hi": 1.1376,
    "ep": {
@@ -91060,7 +91060,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.6241,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7309,
    "hi": 1.1876,
    "ep": {
@@ -91174,7 +91174,7 @@
    "isic": "S",
    "sp": 0.8293,
    "f": 0.6227,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7977,
    "hi": 1.144,
    "ep": {
@@ -91272,7 +91272,7 @@
    "isic": "Q",
    "sp": 0.9829,
    "f": 0.696,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.6908,
    "hi": 1.189,
    "ep": {
@@ -91375,7 +91375,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.6798,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8186,
    "hi": 1.1365,
    "ep": {
@@ -91473,7 +91473,7 @@
    "isic": "Q",
    "sp": 0.9829,
    "f": 0.7489,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.8124,
    "hi": 1.1132,
    "ep": {
@@ -91576,7 +91576,7 @@
    "isic": "S",
    "sp": 0.8293,
    "f": 0.7297,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.6812,
    "hi": 1.227,
    "ep": {
@@ -91687,7 +91687,7 @@
    "isic": "R",
    "sp": 0.757,
    "f": 0.6845,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.673,
    "hi": 1.1776,
    "ep": {
@@ -91798,7 +91798,7 @@
    "isic": "S",
    "sp": 0.8293,
    "f": 0.9296,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7306,
    "hi": 1.1315,
    "ep": {
@@ -91909,7 +91909,7 @@
    "isic": "S",
    "sp": 0.8293,
    "f": 0.9619,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7228,
    "hi": 1.2015,
    "ep": {
@@ -92020,7 +92020,7 @@
    "isic": "S",
    "sp": 0.8293,
    "f": 1.0242,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7721,
    "hi": 1.1177,
    "ep": {
@@ -92131,7 +92131,7 @@
    "isic": "S",
    "sp": 0.8293,
    "f": 0.8834,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8696,
    "hi": 1.0824,
    "ep": {
@@ -92242,7 +92242,7 @@
    "isic": "Q",
    "sp": 0.9206,
    "f": 0.834,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8457,
    "hi": 1.1175,
    "ep": {
@@ -92353,7 +92353,7 @@
    "isic": "S",
    "sp": 0.8293,
    "f": 0.8908,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8448,
    "hi": 1.0825,
    "ep": {
@@ -92464,7 +92464,7 @@
    "isic": "N",
    "sp": 0.8095,
    "f": 0.7906,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8069,
    "hi": 1.069,
    "ep": {
@@ -92575,7 +92575,7 @@
    "isic": "N",
    "sp": 0.8095,
    "f": 0.9213,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8485,
    "hi": 1.1382,
    "ep": {
@@ -92686,7 +92686,7 @@
    },
    "fUK": 0.9142,
    "f": 0.9129,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8477,
    "hi": 1.0808,
    "ep": {
@@ -92799,7 +92799,7 @@
    "isic": "S",
    "sp": 0.8293,
    "f": 0.87,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.89,
    "hi": 1.0924,
    "ep": {
@@ -92910,7 +92910,7 @@
    "isic": "N",
    "sp": 0.8095,
    "f": 1.0357,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8664,
    "hi": 1.099,
    "ep": {
@@ -93021,7 +93021,7 @@
    "isic": "E",
    "sp": 1.019,
    "f": 1.1754,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.8023,
    "hi": 1.1177,
    "ep": {
@@ -93132,7 +93132,7 @@
    "isic": "G",
    "sp": 0.7311,
    "f": 0.9564,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7329,
    "hi": 1.2158,
    "ep": {
@@ -93243,7 +93243,7 @@
    "isic": "G",
    "sp": 0.7311,
    "f": 1.0212,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7824,
    "hi": 1.1787,
    "ep": {
@@ -93354,7 +93354,7 @@
    "isic": "G",
    "sp": 0.7311,
    "f": 0.9214,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.767,
    "hi": 1.1793,
    "ep": {
@@ -93465,7 +93465,7 @@
    "isic": "G",
    "sp": 0.7311,
    "f": 0.9678,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7922,
    "hi": 1.1521,
    "ep": {
@@ -93576,7 +93576,7 @@
    "isic": "H",
    "sp": 0.9505,
    "f": 1.3477,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7391,
    "hi": 1.1698,
    "ep": {
@@ -93687,7 +93687,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 1.1091,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7663,
    "hi": 1.1812,
    "ep": {
@@ -93783,7 +93783,7 @@
    },
    "fUS": 0.8888,
    "f": 0.8888,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7594,
    "hi": 1.1644,
    "ep": {
@@ -93886,7 +93886,7 @@
    "isic": "F",
    "sp": 1.0686,
    "f": 1.0829,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7465,
    "hi": 1.1896,
    "ep": {
@@ -93984,7 +93984,7 @@
    "isic": "F",
    "sp": 0.9947,
    "f": 1.8149,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.722,
    "hi": 1.2358,
    "ep": {
@@ -94087,7 +94087,7 @@
    "isic": "C",
    "sp": 1.1196,
    "f": 1.1854,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7791,
    "hi": 1.1639,
    "ep": {
@@ -94185,7 +94185,7 @@
    "isic": "Q",
    "sp": 0.9829,
    "f": 1.0896,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.72,
    "hi": 1.1907,
    "ep": {
@@ -94288,7 +94288,7 @@
    "isic": "S",
    "sp": 0.8293,
    "f": 0.9352,
-   "fBasis": "AS+UK",
+   "fBasis": "US+UK",
    "lo": 0.7645,
    "hi": 1.1767,
    "ep": {
@@ -94386,7 +94386,7 @@
    "isic": "S",
    "sp": 0.7735,
    "f": 0.9167,
-   "fBasis": "AS",
+   "fBasis": "US",
    "lo": 0.7781,
    "hi": 1.1639,
    "ep": {
@@ -94869,19 +94869,6 @@
    "nameEn": "BLS OEWS May 2021 (national), via the GPTs-are-GPTs repository data",
    "orgEn": "U.S. Bureau of Labor Statistics",
    "licenseEn": "Public domain (BLS); MIT copy"
-  },
-  {
-   "id": "onet",
-   "group": "ai",
-   "name": "O*NET Work Context (via data repositori GPTs-are-GPTs)",
-   "org": "USDOL/ETA (O*NET)",
-   "url": "https://www.onetcenter.org/database.html",
-   "license": "CC BY 4.0",
-   "use": "Data pembanding untuk konteks tugas AS",
-   "useEn": "Supplementary US task descriptors",
-   "nameEn": "O*NET Work Context (via the GPTs-are-GPTs repository data)",
-   "orgEn": "USDOL/ETA (O*NET)",
-   "licenseEn": "CC BY 4.0"
   },
   {
    "id": "ilo-emp",

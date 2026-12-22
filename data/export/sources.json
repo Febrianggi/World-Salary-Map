@@ -247,19 +247,6 @@
     "licenseEn": "Public domain (BLS); MIT copy"
   },
   {
-    "id": "onet",
-    "group": "ai",
-    "name": "O*NET Work Context (via data repositori GPTs-are-GPTs)",
-    "org": "USDOL/ETA (O*NET)",
-    "url": "https://www.onetcenter.org/database.html",
-    "license": "CC BY 4.0",
-    "use": "Data pembanding untuk konteks tugas AS",
-    "useEn": "Supplementary US task descriptors",
-    "nameEn": "O*NET Work Context (via the GPTs-are-GPTs repository data)",
-    "orgEn": "USDOL/ETA (O*NET)",
-    "licenseEn": "CC BY 4.0"
-  },
-  {
     "id": "ilo-emp",
     "group": "ai",
     "name": "ILOSTAT: Employment by sex and occupation (EMP_TEMP_SEX_OC2_NB_A, EMP_TEMP_SEX_OCU_NB_A)",

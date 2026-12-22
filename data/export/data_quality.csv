@@ -6,16 +6,16 @@ ALB,Albania,2022,2022,2022,2025,ALL,40000.0,848.9,ISCO-08,reported,,,ADM-IR - Ge
 DZA,Algeria,,,,2024,DZD,20000.0,473.2,,minimum_only,,,,not_harmonised,,avg|gap|gMed|sec|employment|realPay
 USA,United States of America,2025,2025,2025,2026,USD,1257.0,1257.0,ISCO-08,reported,,,LFS - Current Population Survey,not_harmonised,survey_specific,
 AGO,Angola,2024,2024,2024,2024,AOA,70000.0,224.9,ISCO-08,reported,,,LFS - Employment Survey,not_harmonised,survey_specific,
-ATG,Antigua and Barbuda,2023,2023,,2024,XCD,1559.0,702.1,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gMed|sec|employment|realPay
+ATG,Antigua and Barbuda,2023,2023,,2024,XCD,1559.0,702.1,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gMed|sec|employment|realPay
 SAU,Saudi Arabia,2022,2022,2022,2024,SAR,4000.0,2124.0,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,gMed|employment|realPay
 ARG,Argentina,2025,2025,2025,2024,ARS,271571.0,567.9,ISCO-08,reported,,,"LFS - Permanent Household Survey, Urban",not_harmonised,survey_specific,realPay
 ARM,Armenia,2023,2017,2023,2024,AMD,75000.0,475.9,ISCO-08,scaled,,nowcast,LFS - Household Labour Force Survey,not_harmonised,survey_specific,employment|realPay
 ABW,Aruba,2010,2010,,,AWG,,,ISCO-08,reported,,,PC - Population and Housing Census,not_harmonised,survey_specific,gMed|mw|sec|employment|realPay
 AUS,Australia,2021,2021,,2024,AUD,4023.0,2819.0,ISCO-88,reported,,,"HIES - Household, Income and Labour Dynamics Survey",not_harmonised,survey_specific,sec|realPay
 AUT,Austria,2025,2025,2025,,EUR,,,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,mw
-AZE,Azerbaijan,2022,2022,2022,2024,AZN,345.0,653.5,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gMed|employment|realPay
+AZE,Azerbaijan,2022,2022,2022,2024,AZN,345.0,653.5,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gMed|employment|realPay
 BHS,Bahamas,2024,2024,2024,2024,BSD,1126.0,1017.0,ISCO-08,reported,,,LFS - Labour Force & Household Survey,not_harmonised,survey_specific,
-BHR,Bahrain,2020,2020,,2024,BHD,300.0,1590.0,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gMed|sec|employment|realPay
+BHR,Bahrain,2020,2020,,2024,BHD,300.0,1590.0,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gMed|sec|employment|realPay
 BGD,Bangladesh,2024,2024,2024,2024,BDT,12500.0,378.9,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,
 BRB,Barbados,2016,2016,2016,2024,BBD,1473.0,592.5,ISCO-08,reported,,,HIES - Survey on Living Conditions,not_harmonised,survey_specific,realPay
 NLD,Netherlands,2025,2025,2025,2025,EUR,2246.0,2927.0,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,
@@ -27,7 +27,7 @@ BMU,Bermuda,2013,2013,,,BMD,,,ISCO-88,reported,,,LFS - Labour Force Survey,not_h
 BTN,Bhutan,2025,2024,2025,2024,BTN,3750.0,179.6,ISCO-08,scaled,,nowcast,LFS - Labour Force Survey,not_harmonised,survey_specific,
 BOL,Bolivia,2025,2025,2025,2024,BOB,2500.0,1078.0,ISCO-08,reported,,,LFS - Continuous Employment Survey,not_harmonised,survey_specific,
 BIH,Bosnia and Herzegovina,2025,2025,2025,2024,BAM,626.0,850.1,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,
-BWA,Botswana,2024,2024,2024,2024,BWP,1883.0,354.4,ISCO-08,partial,6,isi:6,HS - Multi-Topic Household Survey,not_harmonised,survey_specific,
+BWA,Botswana,2024,2024,2024,2024,BWP,1883.0,354.4,ISCO-08,partial,6,imputed:6,HS - Multi-Topic Household Survey,not_harmonised,survey_specific,
 BRA,Brazil,2025,2025,2025,2024,BRL,1412.0,559.3,ISCO-08,reported,,,HS - Continuous National Household Sample Survey,not_harmonised,survey_specific,
 BRN,Brunei Darussalam,2014,2014,2014,,BND,,,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,mw|realPay
 BGR,Bulgaria,2025,2025,2025,2025,EUR,551.0,1329.0,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,
@@ -36,7 +36,7 @@ BDI,Burundi,2020,2020,2020,,BIF,,,ISCO-08,reported,,,HIES - Living Standards Sur
 CZE,Czech Republic,2025,2025,2025,2025,CZK,20800.0,1419.0,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,
 TCD,Chad,2022,2022,2022,2024,XAF,60000.0,252.0,ISCO-08,reported,,,HIES - Modular and Integrated Household Survey on Living Conditions,not_harmonised,survey_specific,employment|realPay
 CHL,Chile,2024,2024,2024,2024,CLP,500000.0,1076.0,ISCO-08,reported,,,HIES - Supplemental Income Survey,not_harmonised,survey_specific,
-CHN,People's Republic of China,2022,2022,2022,2024,CNY,1930.0,543.5,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gap|gMed|employment|realPay
+CHN,People's Republic of China,2022,2022,2022,2024,CNY,1930.0,543.5,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gap|gMed|employment|realPay
 DNK,Denmark,2025,2025,2025,,DKK,,,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,mw
 DJI,Djibouti,2017,2017,,,DJF,,,ISCO-08,reported,,,HS - Djiboutian Household Survey,not_harmonised,survey_specific,mw|sec|employment|realPay
 DMA,Dominica,,,,2024,XCD,1560.0,999.7,,minimum_only,,,,not_harmonised,,avg|gap|gMed|sec|employment|realPay
@@ -71,7 +71,7 @@ ISL,Iceland,2020,2020,2020,2024,ISK,425985.0,2730.0,ISCO-08,reported,,,HIES - EU
 ISR,Israel,2021,2021,2021,2024,ILS,5880.0,1630.0,ISCO-08,reported,,,HIES - Income Survey,not_harmonised,survey_specific,gMed|realPay
 ITA,Italy,2025,2025,2025,,EUR,,,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,mw
 JAM,Jamaica,2014,2014,,2024,JMD,64950.0,669.5,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,sec|employment|realPay
-JPN,Japan,2021,2021,2021,2024,JPY,182726.0,1839.0,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gMed|realPay
+JPN,Japan,2021,2021,2021,2024,JPY,182726.0,1839.0,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gMed|realPay
 DEU,Germany,2022,2022,2022,2025,EUR,2161.0,3006.0,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,realPay
 KHM,Cambodia,2025,2025,2025,,KHR,,,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,mw|employment|realPay
 CMR,Cameroon,2014,2014,2014,2024,XAF,43969.0,211.8,ISCO-08,reported,,,HS - Household Survey,not_harmonised,survey_specific,employment|realPay
@@ -80,31 +80,31 @@ KAZ,Kazakhstan,2022,2017,2022,2024,KZT,85000.0,483.0,ISCO-08,scaled,,nowcast,ADM
 KEN,Kenya,2019,2019,2019,2024,KES,16033.0,361.2,ISCO-08,reported,,,HS - Continuous household survey,not_harmonised,survey_specific,employment|realPay
 MHL,Marshall Islands,2019,2019,2019,2024,USD,624.0,,ISCO-08,reported,,,HIES - Household Income and Expenditure Survey,not_harmonised,survey_specific,employment|realPay
 SLB,Solomon Islands,,,,2024,SBD,1664.0,219.0,,minimum_only,,,,not_harmonised,,avg|gap|gMed|sec|employment|realPay
-KGZ,Kyrgyzstan,2022,2022,2022,2024,KGS,2534.0,91.1,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gMed|employment|realPay
+KGZ,Kyrgyzstan,2022,2022,2022,2024,KGS,2534.0,91.1,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gMed|employment|realPay
 KIR,Kiribati,2023,2023,2023,2024,AUD,270.4,289.4,ISCO-08,reported,,,HIES - Household Income and Expenditure Survey,not_harmonised,survey_specific,employment|realPay
 COL,Colombia,2025,2025,2025,2024,COP,1300000.0,843.0,ISCO-08,reported,,,LFS - Integrated Household Survey,not_harmonised,survey_specific,
 COM,Comoros,2021,2021,2021,2024,KMF,55000.0,217.9,ISCO-08,reported,,,LFS - National Survey on Employment and the Informal Sector,not_harmonised,survey_specific,employment|realPay
 COG,Republic of the Congo,,,,2024,XAF,120000.0,517.4,,minimum_only,,,,not_harmonised,,avg|gap|gMed|sec|employment|realPay
 COD,Democratic Republic of the Congo,2016,2016,2012,2023,CDF,183950.0,,ISCO-08,reported,,,HS - Core Welfare Indicators Questionnaire,not_harmonised,survey_specific,employment|realPay
-KOR,South Korea,2022,2022,2022,2024,KRW,2060740.0,2362.0,ISCO-08,partial,3,isi:3,ES - Survey on labor conditions by employment type,not_harmonised,survey_specific,gMed|realPay
-KOS,Kosovo,2019,2019,,,EUR,,,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gap|gMed|mw|sec|realPay
+KOR,South Korea,2022,2022,2022,2024,KRW,2060740.0,2362.0,ISCO-08,partial,3,imputed:3,ES - Survey on labor conditions by employment type,not_harmonised,survey_specific,gMed|realPay
+KOS,Kosovo,2019,2019,,,EUR,,,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gap|gMed|mw|sec|realPay
 CRI,Costa Rica,2025,2025,2025,2024,CRC,358609.0,1093.0,ISCO-08,reported,,,LFS - Continuous Employment Survey,not_harmonised,survey_specific,
 HRV,Croatia,2025,2025,2025,2025,EUR,970.0,1863.0,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,
-KWT,Kuwait,2016,2016,,2024,KWD,75.0,408.1,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gap|gMed|sec|employment|realPay
+KWT,Kuwait,2016,2016,,2024,KWD,75.0,408.1,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gap|gMed|sec|employment|realPay
 LAO,Lao People's Democratic Republic,2022,2022,2022,2024,LAK,1600000.0,286.0,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,employment|realPay
 LVA,Latvia,2025,2025,2025,2025,EUR,740.0,1340.0,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,
 LBN,Lebanon,2019,2019,2019,2024,LBP,18000000.0,343.5,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,employment|realPay
 LSO,Lesotho,2024,2024,2024,2024,LSL,1881.0,306.4,ISCO-08,reported,,,LFS - Integrated Labour Force Survey,not_harmonised,survey_specific,employment|realPay
 LBR,Liberia,2017,2017,2017,,LRD,,,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,mw|employment|realPay
 LBY,Libya,,,,2024,LYD,1000.0,553.2,,minimum_only,,,,not_harmonised,,avg|gap|gMed|sec|employment|realPay
-LIE,Liechtenstein,2018,2018,,,CHF,,,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gMed|mw|sec|ppp|employment|realPay
+LIE,Liechtenstein,2018,2018,,,CHF,,,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gMed|mw|sec|ppp|employment|realPay
 LTU,Lithuania,2025,2025,2025,2025,EUR,1038.0,1889.0,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,
 LUX,Luxembourg,2025,2025,2025,2025,EUR,2704.0,3097.0,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,
-MAC,Macao,2018,2018,,,MOP,,,ISCO-88,partial,6,isi:6,LFS - Employment Survey,not_harmonised,survey_specific,gMed|mw|sec|employment|realPay
+MAC,Macao,2018,2018,,,MOP,,,ISCO-88,partial,6,imputed:6,LFS - Employment Survey,not_harmonised,survey_specific,gMed|mw|sec|employment|realPay
 MKD,The Republic of North Macedonia,2014,2014,2014,2025,MKD,36037.0,1609.0,ISCO-08,reported,,,ES - Structure of Earnings Survey,not_harmonised,survey_specific,gMed|realPay
 MWI,Malawi,2013,2013,,2023,MWK,50000.0,127.9,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,sec|employment|realPay
 MYS,Malaysia,2020,2020,2020,2024,MYR,1500.0,1035.0,ISCO-08,reported,,,ES - Salaries and Wages Survey,not_harmonised,survey_specific,gMed|employment|realPay
-MDV,Maldives,2025,2025,2025,2022,MVR,5700.0,587.0,ISCO-08,partial,6,isi:6,LFS - Labour Force Survey,not_harmonised,survey_specific,employment|realPay
+MDV,Maldives,2025,2025,2025,2022,MVR,5700.0,587.0,ISCO-08,partial,6,imputed:6,LFS - Labour Force Survey,not_harmonised,survey_specific,employment|realPay
 MLI,Mali,2024,2024,2024,2024,XOF,40000.0,207.9,ISCO-08,reported,,,LFS - Continuous Household Employment Survey,not_harmonised,survey_specific,
 MLT,Malta,2020,2020,2020,2025,EUR,961.0,1574.0,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,realPay
 MRT,Mauritania,,,,2022,MRU,3000.0,244.2,,minimum_only,,,,not_harmonised,,avg|gap|gMed|sec|employment|realPay
@@ -114,7 +114,7 @@ EGY,Egypt,2025,2024,2024,2024,EGP,6000.0,863.1,ISCO-08,scaled,,nowcast,LFS - Lab
 MDA,"Moldova, Republic of",2025,2025,2025,2025,MDL,5500.0,626.9,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,
 MCO,Monaco,,,,2024,EUR,2018.0,,,minimum_only,,,,not_harmonised,,avg|gap|gMed|sec|ppp|employment|realPay
 MNG,Mongolia,2025,2025,2025,2024,MNT,660000.0,591.1,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,
-MNE,Montenegro,2022,2014,2022,2025,EUR,670.0,1526.0,ISCO-08,scaled,6,nowcast|isi:6,ES - Structure of Earnings Survey,not_harmonised,survey_specific,gMed|realPay
+MNE,Montenegro,2022,2014,2022,2025,EUR,670.0,1526.0,ISCO-08,scaled,6,nowcast|imputed:6,ES - Structure of Earnings Survey,not_harmonised,survey_specific,gMed|realPay
 MAR,Morocco,,,,2024,MAD,3120.0,772.6,,minimum_only,,,,not_harmonised,,avg|gap|gMed|sec|employment|realPay
 MOZ,Mozambique,2022,2022,2022,2024,MZN,9498.0,378.5,ISCO-08,reported,,,HIES - Household Budget Survey,not_harmonised,survey_specific,employment|realPay
 MMR,Myanmar,2020,2020,2020,2020,MMK,124800.0,286.6,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,employment|realPay
@@ -142,16 +142,16 @@ ROU,Romania,2025,2025,2025,2025,RON,4050.0,1857.0,ISCO-08,reported,,,HIES - EU S
 RUS,Russian Federation,2021,2021,2021,2024,RUB,19242.0,662.4,ISCO-08,reported,,,ES - Establishments sample Survey on employees' wages by Occupation,not_harmonised,survey_specific,gMed|realPay
 RWA,Rwanda,2024,2024,2024,,RWF,,,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,mw
 KNA,Saint Kitts and Nevis,,,,2024,XCD,1560.0,740.2,,minimum_only,,,,not_harmonised,,avg|gap|gMed|sec|employment|realPay
-LCA,Saint Lucia,2016,2016,2016,,XCD,,,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gMed|mw|realPay
+LCA,Saint Lucia,2016,2016,2016,,XCD,,,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gMed|mw|realPay
 VCT,Saint Vincent and the Grenadines,,,,2024,XCD,1310.0,766.3,,minimum_only,,,,not_harmonised,,avg|gap|gMed|sec|employment|realPay
 WSM,Samoa,2022,2022,2022,2024,WST,832.0,440.1,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,employment|realPay
-SMR,San Marino,2022,2022,2022,2024,EUR,1728.0,2339.0,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gap|gMed|employment|realPay
-NZL,New Zealand,2022,2022,2022,2024,NZD,4010.0,2673.0,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gMed|employment|realPay
+SMR,San Marino,2022,2022,2022,2024,EUR,1728.0,2339.0,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gap|gMed|employment|realPay
+NZL,New Zealand,2022,2022,2022,2024,NZD,4010.0,2673.0,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gMed|employment|realPay
 SEN,Senegal,2025,2025,2025,2024,XOF,64175.0,279.9,ISCO-08,reported,,,LFS - National Employment Survey,not_harmonised,survey_specific,
 SRB,Serbia,2025,2025,2025,2025,RSD,72396.0,1368.0,ISCO-08,reported,,,HIES - Survey on Income and living Conditions,not_harmonised,survey_specific,
-SYC,Seychelles,2022,2022,2022,2024,SCR,6628.0,766.1,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gap|gMed|realPay
+SYC,Seychelles,2022,2022,2022,2024,SCR,6628.0,766.1,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gap|gMed|realPay
 SLE,Sierra Leone,,,,2023,SLE,800.0,151.1,,minimum_only,,,,not_harmonised,,avg|gap|gMed|sec|employment|realPay
-SGP,Singapore,2021,2021,2021,,SGD,,,ISCO-08,partial,6,isi:6,LFS - Labour Force Survey,not_harmonised,survey_specific,gMed|mw|realPay
+SGP,Singapore,2021,2021,2021,,SGD,,,ISCO-08,partial,6,imputed:6,LFS - Labour Force Survey,not_harmonised,survey_specific,gMed|mw|realPay
 CYP,Cyprus,2025,2025,2025,2025,EUR,1000.0,1688.0,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,
 SVK,Slovakia,2025,2025,2025,2025,EUR,816.0,1442.0,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,
 SVN,Slovenia,2025,2025,2025,2025,EUR,1278.0,2156.0,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,
@@ -161,7 +161,7 @@ SDN,Sudan,2022,2022,2022,,SDG,,,ISCO-08,reported,,,LFS - Labor Market Panel Surv
 SUR,Suriname,2022,2022,2022,2024,SRD,4160.0,283.0,ISCO-08,reported,,,HIES - Survey on Living Conditions,not_harmonised,survey_specific,employment|realPay
 SWE,Sweden,2025,2025,2025,,SEK,,,ISCO-08,reported,,,HIES - EU Statistics on Income and Living Conditions,not_harmonised,survey_specific,mw
 CHE,Switzerland,2025,2025,2025,2024,CHF,4212.0,3804.0,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,
-TJK,Tajikistan,2019,2019,2019,2024,TJS,800.0,251.8,,modelled_groups,1|2|3|4|5|6|7|8|9,struktur,ILOSTAT (rata-rata total) + struktur kelompok dari negara pembanding,not_harmonised,survey_specific,gap|gMed|employment|realPay
+TJK,Tajikistan,2019,2019,2019,2024,TJS,800.0,251.8,,modelled_groups,1|2|3|4|5|6|7|8|9,group_structure,ILOSTAT (national mean) + modelled group structure,not_harmonised,survey_specific,gap|gMed|employment|realPay
 CPV,Cape Verde,2015,2015,2015,2024,CVE,15000.0,282.2,ISCO-08,reported,,,LFS - Continuous Multi-Objective Survey Employment and Labor Market Statistics,not_harmonised,survey_specific,employment|realPay
 TZA,United Republic of Tanzania,2024,2024,2024,2024,TZS,150000.0,228.1,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,employment|realPay
 THA,Thailand,2025,2025,2025,2024,THB,8963.0,821.8,ISCO-08,reported,,,LFS - Labour Force Survey,not_harmonised,survey_specific,

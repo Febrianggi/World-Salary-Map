@@ -1,323 +1,323 @@
-﻿id,pekerjaan,pekerjaan_en,sektor,soc2018,kode_frey_osborne,peluang_komputerisasi_fo2017,paparan_llm_beta_eloundou2024,kategori_ai_bls,proyeksi_as_2025_35_pct,tag_wef,kelas,bukti_turun_proyeksi_wef_paparan,bukti_tahan_fo_llm_bls_proyeksi
-software-developer,Pengembang Perangkat Lunak,Software Developer,it,15-1252,15-1132;15-1133,0.086,0.447,Sangat tinggi,10.2,fast_grow;big_grow,risiko rendah,001,1001
-web-developer,Pengembang Web,Web Developer,it,15-1254,15-1179,0.21,0.635,Sangat tinggi,3.8,,risiko rendah,001,1001
-ui-ux-designer,Desainer UI/UX,Web & Digital Interface (UI/UX) Designer,it,15-1255,15-1179,0.21,0.633,Sangat tinggi,6.0,fast_grow,risiko rendah,001,1001
-data-scientist,Ilmuwan / Analis Data,Data Scientist & Data Analyst,it,15-2051,15-2041,0.22,0.582,Sangat tinggi,34.6,fast_grow,risiko rendah,001,1001
-data-engineer,Data Engineer / Arsitek Basis Data,Database Architect & Data Engineer,it,15-1243,15-1141,0.03,0.646,Sangat tinggi,9.4,fast_grow,risiko rendah,001,1001
-systems-analyst,Analis Sistem Komputer,Computer Systems Analyst,it,15-1211,15-1121,0.0065,0.553,Sangat tinggi,7.9,,risiko rendah,001,1001
-database-admin,Administrator Basis Data,Database Administrator,it,15-1242,15-1141,0.03,0.597,Sangat tinggi,-0.1,,risiko rendah,101,1000
-network-admin,Administrator Jaringan & Sistem,Network & Computer Systems Administrator,it,15-1244,15-1142,0.03,0.513,Sangat tinggi,-4.1,,risiko rendah,101,1000
-network-architect,Arsitek Jaringan Komputer,Computer Network Architect,it,15-1241,15-1179,0.21,0.543,Sangat tinggi,7.7,,risiko rendah,001,1001
-cybersecurity,Analis Keamanan Siber,Information Security Analyst,it,15-1212,15-1179,0.21,0.543,Sangat tinggi,21.0,fast_grow,risiko rendah,001,1001
-qa-tester,Penguji Perangkat Lunak (QA),Software QA Analyst & Tester,it,15-1253,15-1799,0.22,0.614,Sangat tinggi,5.7,,risiko rendah,001,1001
-programmer,Pemrogram Komputer,Computer Programmer,it,15-1251,15-1131,0.48,0.683,Sangat tinggi,-7.3,,risiko sedang,101,0000
-it-support,Spesialis Dukungan TI (IT Support),Computer User Support Specialist,it,15-1232,15-1150,0.65,0.667,Sangat tinggi,-3.5,,risiko sedang,101,0000
-network-support,Teknisi Jaringan Komputer,Computer Network Support Specialist,it,15-1231,15-1150,0.65,0.538,Sangat tinggi,1.2,,risiko sedang,001,0001
-it-manager,Manajer TI,Computer & Information Systems Manager,it,11-3021,11-3021,0.035,0.561,Sangat tinggi,15.8,,risiko rendah,001,1001
-ai-researcher,Peneliti AI & Ilmu Komputer,Computer & Information Research Scientist (AI/ML),it,15-1221,15-1111,0.015,0.5,Sangat tinggi,21.8,fast_grow,risiko rendah,001,1001
-devops-cloud,Insinyur DevOps & Cloud,"DevOps & Cloud Engineer (Computer Occupations, All Other)",it,15-1299,15-1799,0.22,0.597,Sangat tinggi,5.1,,risiko rendah,001,1001
-hardware-engineer,Insinyur Perangkat Keras Komputer,Computer Hardware Engineer,it,17-2061,17-2061,0.22,0.318,Sangat tinggi,9.1,,risiko rendah,001,1001
-telecom-technician,Teknisi Telekomunikasi,Telecommunications Equipment Installer & Repairer,it,49-2022,49-2022,0.36,0.203,Tinggi,-3.3,,risiko sedang,101,0100
-dokter-umum,Dokter Umum,General Practitioner (Family Medicine Physician),kesehatan,29-1215,29-1060,0.0042,0.375,Tinggi,3.3,,risiko rendah,001,1001
-dokter-penyakit-dalam,Dokter Spesialis Penyakit Dalam,General Internal Medicine Physician,kesehatan,29-1216,29-1060,0.0042,0.371,Tinggi,4.0,,risiko rendah,001,1001
-dokter-anak,Dokter Spesialis Anak,Pediatrician,kesehatan,29-1221,29-1060,0.0042,0.367,Tinggi,1.5,,risiko rendah,001,1001
-dokter-bedah,Dokter Spesialis Bedah,Surgeon,kesehatan,29-1249,29-1060,0.0042,0.265,Sedang,4.0,,AI-resilient,000,1111
-dokter-anestesi,Dokter Spesialis Anestesi,Anesthesiologist,kesehatan,29-1211,29-1060,0.0042,0.294,Rendah,3.6,,AI-resilient,000,1111
-psikiater,Psikiater,Psychiatrist,kesehatan,29-1223,29-1060,0.0042,0.522,Tinggi,7.2,,risiko rendah,001,1001
-dokter-kandungan,Dokter Kandungan (Obgyn),Obstetrician & Gynecologist,kesehatan,29-1218,29-1060,0.0042,0.304,Tinggi,1.7,,risiko rendah,001,1001
-radiolog,Dokter Spesialis Radiologi,Radiologist,kesehatan,29-1224,29-1060,0.0042,0.511,Tinggi,3.4,,risiko rendah,001,1001
-dokter-kulit,Dokter Spesialis Kulit,Dermatologist,kesehatan,29-1213,29-1060,0.0042,0.324,Sedang,6.8,,risiko rendah,000,1011
-kardiolog,Dokter Spesialis Jantung,Cardiologist,kesehatan,29-1212,29-1060,0.0042,0.231,Tinggi,4.8,,risiko rendah,001,1101
-dokter-gigi,Dokter Gigi,Dentist,kesehatan,29-1021,29-1021,0.0044,0.225,Sedang,5.7,,AI-resilient,000,1111
-apoteker,Apoteker,Pharmacist,kesehatan,29-1051,29-1051,0.012,0.4,Tinggi,5.2,,risiko rendah,001,1001
-perawat,Perawat (Ners),Registered Nurse,kesehatan,29-1141,29-1111,0.009,0.335,Tinggi,5.6,big_grow,risiko rendah,001,1001
-perawat-praktisi,Perawat Praktisi Lanjut,Nurse Practitioner,kesehatan,29-1171,29-1111,0.009,0.315,Tinggi,41.0,,risiko rendah,001,1001
-bidan,Bidan,Midwife (Nurse Midwife),kesehatan,29-1161,29-1111,0.009,0.293,Tinggi,11.5,,risiko rendah,001,1101
-asisten-dokter,Asisten Dokter (Physician Assistant),Physician Assistant,kesehatan,29-1071,29-1071,0.14,0.11,Rendah,21.1,,AI-resilient,000,1111
-perawat-vokasi,Perawat Vokasi,Licensed Practical Nurse,kesehatan,29-2061,29-2061,0.058,0.25,Rendah,3.0,,AI-resilient,000,1111
-fisioterapis,Fisioterapis,Physical Therapist,kesehatan,29-1123,29-1123,0.021,0.34,Tinggi,11.9,,risiko rendah,001,1001
-terapis-okupasi,Terapis Okupasi,Occupational Therapist,kesehatan,29-1122,29-1122,0.0035,0.341,Tinggi,14.8,,risiko rendah,001,1001
-terapis-wicara,Terapis Wicara,Speech-Language Pathologist,kesehatan,29-1127,29-1127,0.0064,0.39,Tinggi,16.6,,risiko rendah,001,1001
-ahli-gizi,Ahli Gizi (Dietisien),Dietitian & Nutritionist,kesehatan,29-1031,29-1031,0.0039,0.463,Sangat tinggi,7.7,,risiko rendah,001,1001
-psikolog-klinis,Psikolog Klinis,Clinical & Counseling Psychologist,kesehatan,19-3033,19-3031,0.0047,0.509,Tinggi,11.7,,risiko rendah,001,1001
-optometris,Optometris,Optometrist,kesehatan,29-1041,29-1041,0.14,0.05,Rendah,9.5,,AI-resilient,000,1111
-dokter-hewan,Dokter Hewan,Veterinarian,kesehatan,29-1131,29-1131,0.038,0.23,Tinggi,9.4,,risiko rendah,001,1101
-analis-lab-medis,Ahli Teknologi Laboratorium Medis,Medical & Clinical Laboratory Technologist,kesehatan,29-2010,29-2011;29-2012,0.685,0.148,Sedang,2.7,,risiko sedang,000,0111
-radiografer,Radiografer,Radiologic Technologist,kesehatan,29-2034,29-2037,0.23,0.281,Sedang,5.0,,AI-resilient,000,1111
-sonografer,Sonografer,Diagnostic Medical Sonographer,kesehatan,29-2032,29-2032,0.35,0.289,Sedang,13.9,,risiko sedang,000,0111
-paramedis,Paramedis,Paramedic,kesehatan,29-2043,29-2041,0.049,0.192,Rendah,5.7,,AI-resilient,000,1111
-teknisi-farmasi,Tenaga Teknis Kefarmasian,Pharmacy Technician,kesehatan,29-2052,29-2052,0.92,0.426,Tinggi,6.4,,"risiko tinggi (> 0,70)",001,0001
-terapis-gigi,Terapis Gigi & Mulut,Dental Hygienist,kesehatan,29-1292,29-2021,0.68,0.094,Rendah,8.0,,risiko sedang,000,0111
-perekam-medis,Perekam Medis & Informasi Kesehatan,Medical Records Specialist,kesehatan,29-2072,29-2071,0.91,0.559,Sangat tinggi,7.8,,"risiko tinggi (> 0,70)",001,0001
-asisten-medis,Asisten Medis,Medical Assistant,kesehatan,31-9092,31-9092,0.3,0.141,Sedang,12.9,,risiko sedang,000,0111
-asisten-perawat,Asisten Perawat,Nursing Assistant,kesehatan,31-1131,,,0.136,Rendah,2.6,,tanpa padanan,000,0111
-pramurukti,Pramurukti / Pendamping Lansia,Home Health & Personal Care Aide,kesehatan,31-1120,31-1011;39-9021,0.565,0.186,Sedang,18.1,big_grow,risiko sedang,000,0111
-manajer-rs,Manajer Layanan Kesehatan,Medical & Health Services Manager,kesehatan,11-9111,11-9111,0.0073,0.371,Tinggi,24.2,,risiko rendah,001,1001
-guru-paud,Guru PAUD / TK,Preschool Teacher,pendidikan,25-2011,25-2011,0.0074,0.311,Sedang,4.5,,risiko rendah,000,1011
-guru-sd,Guru SD,Elementary School Teacher,pendidikan,25-2021,25-2021,0.0044,0.311,Tinggi,-0.4,,risiko rendah,101,1000
-guru-smp,Guru SMP,Middle School Teacher,pendidikan,25-2022,25-2022,0.17,0.341,Tinggi,-0.4,big_grow,risiko rendah,101,1000
-guru-sma,Guru SMA / SMK,Secondary School Teacher,pendidikan,25-2031,25-2031,0.0078,0.341,Tinggi,-0.2,big_grow,risiko rendah,101,1000
-guru-slb,Guru Pendidikan Khusus (SLB),Special Education Teacher,pendidikan,25-2052,25-2053;25-2054,0.0118,0.31,Tinggi,-0.4,,risiko rendah,101,1000
-dosen,Dosen,Postsecondary Teacher (University Lecturer),pendidikan,25-1000,25-1000,0.032,0.469,Sangat tinggi,6.0,big_grow,risiko rendah,001,1001
-instruktur-vokasi,Instruktur Pendidikan Vokasi,"Career & Technical Education Teacher, Postsecondary",pendidikan,25-1194,25-1000,0.032,0.449,Sangat tinggi,-0.3,,risiko rendah,101,1000
-guru-bahasa,Guru Bahasa & Pendidikan Orang Dewasa,Adult Basic Education & ESL Instructor,pendidikan,25-3011,25-3011,0.19,0.426,Sangat tinggi,-13.9,,risiko rendah,101,1000
-guru-les,Guru Les / Tutor,Tutor,pendidikan,25-3041,25-3999,0.0095,0.371,Sangat tinggi,-0.2,,risiko rendah,101,1000
-asisten-guru,Asisten Guru,Teaching Assistant,pendidikan,25-9045,25-9041,0.56,0.299,Tinggi,-0.3,,risiko sedang,101,0100
-kepala-sekolah,Kepala Sekolah,K-12 Education Administrator (Principal),pendidikan,11-9032,11-9032,0.0046,0.455,Tinggi,-0.3,,risiko rendah,101,1000
-admin-pendidikan-tinggi,Pimpinan / Administrator Perguruan Tinggi,Postsecondary Education Administrator,pendidikan,11-9033,11-9033,0.01,0.476,Tinggi,1.8,,risiko rendah,001,1001
-desainer-instruksional,Desainer Instruksional,Instructional Coordinator,pendidikan,25-9031,25-9031,0.0042,0.525,Sangat tinggi,1.6,,risiko rendah,001,1001
-pustakawan,Pustakawan,Librarian & Media Collections Specialist,pendidikan,25-4022,25-4021,0.65,0.5,Sangat tinggi,2.6,,risiko sedang,001,0001
-konselor-sekolah,Konselor Pendidikan & Karier,"Educational, Guidance & Career Counselor",pendidikan,21-1012,21-1012,0.0085,0.325,Sangat tinggi,2.9,,risiko rendah,001,1001
-akuntan,Akuntan & Auditor,Accountant & Auditor,keuangan,13-2011,13-2011,0.94,0.52,Sangat tinggi,5.0,fast_decline,"risiko tinggi (> 0,70)",011,0001
-analis-keuangan,Analis Keuangan,Financial & Investment Analyst,keuangan,13-2051,13-2051,0.23,0.5,Sangat tinggi,7.2,,risiko rendah,001,1001
-perencana-keuangan,Perencana Keuangan,Personal Financial Advisor,keuangan,13-2052,13-2052,0.58,0.671,Sangat tinggi,1.4,,risiko sedang,001,0001
-manajer-keuangan,Manajer Keuangan,Financial Manager,keuangan,11-3031,11-3031,0.069,0.454,Sangat tinggi,9.7,,risiko rendah,001,1001
-aktuaris,Aktuaris,Actuary,keuangan,15-2011,15-2011,0.21,0.537,Sangat tinggi,9.2,,risiko rendah,001,1001
-analis-anggaran,Analis Anggaran,Budget Analyst,keuangan,13-2031,13-2031,0.94,0.64,Sangat tinggi,1.9,,"risiko tinggi (> 0,70)",001,0001
-analis-kredit,Analis Kredit,Credit Analyst,keuangan,13-2041,13-2041,0.98,0.556,Sangat tinggi,-4.3,,"risiko tinggi (> 0,70)",101,0000
-pemeriksa-keuangan,Pemeriksa Keuangan (Regulator),Financial Examiner,keuangan,13-2061,13-2061,0.17,0.576,Sangat tinggi,9.3,,risiko rendah,001,1001
-pialang,Pialang & Sales Sekuritas,Securities & Financial Services Sales Agent,keuangan,41-3031,41-3031,0.016,0.519,Sangat tinggi,1.4,,risiko rendah,001,1001
-petugas-kredit,Petugas Kredit (Loan Officer),Loan Officer,keuangan,13-2072,13-2072,0.98,0.648,Sangat tinggi,1.1,,"risiko tinggi (> 0,70)",001,0001
-underwriter,Underwriter Asuransi,Insurance Underwriter,keuangan,13-2053,13-2053,0.99,0.5,Sangat tinggi,-3.8,,"risiko tinggi (> 0,70)",101,0000
-penilai-klaim,Penilai Klaim Asuransi,"Claims Adjuster, Examiner & Investigator",keuangan,13-1031,13-1031,0.98,0.49,Sangat tinggi,-5.5,,"risiko tinggi (> 0,70)",101,0000
-agen-asuransi,Agen Asuransi,Insurance Sales Agent,keuangan,41-3021,41-3021,0.92,0.53,Sangat tinggi,3.3,,"risiko tinggi (> 0,70)",001,0001
-konsultan-pajak,Konsultan / Penyusun Pajak,Tax Preparer,keuangan,13-2082,13-2082,0.99,0.625,Sangat tinggi,4.7,,"risiko tinggi (> 0,70)",001,0001
-penilai-properti,Penilai Properti (Appraiser),Property Appraiser & Assessor,keuangan,13-2020,13-2021,0.9,0.518,Sangat tinggi,3.5,,"risiko tinggi (> 0,70)",001,0001
-teller,Teller Bank,Bank Teller,keuangan,43-3071,43-3071,0.98,0.333,Tinggi,-13.2,,"risiko tinggi (> 0,70)",101,0000
-staf-pembukuan,Staf Pembukuan & Akuntansi,"Bookkeeping, Accounting & Auditing Clerk",keuangan,43-3031,43-3031,0.98,0.314,Sangat tinggi,-5.6,,"risiko tinggi (> 0,70)",101,0000
-staf-penggajian,Staf Penggajian (Payroll),Payroll & Timekeeping Clerk,keuangan,43-3051,43-3051,0.97,0.486,Sangat tinggi,-15.9,,"risiko tinggi (> 0,70)",101,0000
-penagih,Penagih Tagihan (Collector),Bill & Account Collector,keuangan,43-3011,43-3011,0.95,0.429,Sangat tinggi,-10.4,,"risiko tinggi (> 0,70)",101,0000
-ceo,Direktur Utama / CEO,Chief Executive,bisnis,11-1011,11-1011,0.015,0.369,Sangat tinggi,3.2,,risiko rendah,001,1001
-manajer-umum,Manajer Umum & Operasional,General & Operations Manager,bisnis,11-1021,11-1021,0.16,0.385,Tinggi,5.0,big_grow,risiko rendah,001,1001
-manajer-sdm,Manajer SDM,Human Resources Manager,bisnis,11-3121,11-3121,0.0055,0.45,Tinggi,5.5,,risiko rendah,001,1001
-manajer-administrasi,Manajer Layanan Administrasi,Administrative Services Manager,bisnis,11-3012,11-3011,0.73,0.5,Sedang,5.2,,"risiko tinggi (> 0,70)",001,0011
-manajer-fasilitas,Manajer Fasilitas,Facilities Manager,bisnis,11-3013,11-3011,0.73,0.404,Tinggi,4.6,,"risiko tinggi (> 0,70)",001,0001
-manajer-pengadaan,Manajer Pengadaan,Purchasing Manager,bisnis,11-3061,11-3061,0.03,0.471,Sangat tinggi,4.0,,risiko rendah,001,1001
-konsultan-manajemen,Konsultan Manajemen & Analis Bisnis,Management Analyst / Consultant,bisnis,13-1111,13-1111,0.13,0.5,Sangat tinggi,10.1,,risiko rendah,001,1001
-manajer-proyek,Manajer Proyek,Project Management Specialist,bisnis,13-1082,13-1199,0.23,0.4,Sangat tinggi,6.7,big_grow,risiko rendah,001,1001
-spesialis-keberlanjutan,Spesialis Keberlanjutan & Operasional Bisnis,Sustainability & Business Operations Specialist,bisnis,13-1199,13-1199,0.23,0.538,Sangat tinggi,3.9,,risiko rendah,001,1001
-spesialis-sdm,Spesialis SDM & Rekrutmen,Human Resources Specialist / Recruiter,bisnis,13-1071,13-1078,0.31,0.589,Sangat tinggi,6.4,,risiko sedang,001,0001
-kompensasi-benefit,Spesialis Kompensasi & Benefit,Compensation & Benefits Specialist,bisnis,13-1141,13-1141,0.47,0.474,Sangat tinggi,6.0,,risiko sedang,001,0001
-spesialis-pelatihan,Spesialis Pelatihan & Pengembangan,Training & Development Specialist,bisnis,13-1151,13-1151,0.014,0.592,Sangat tinggi,10.8,,risiko rendah,001,1001
-event-planner,Perencana Acara (Event Planner),"Meeting, Convention & Event Planner",bisnis,13-1121,13-1121,0.037,0.365,Tinggi,5.8,,risiko rendah,001,1001
-staf-pengadaan,Buyer & Staf Pengadaan,Buyer & Purchasing Agent,bisnis,13-1020,13-1021;13-1022;13-1023,0.6433,0.339,Sangat tinggi,6.0,,risiko sedang,001,0001
-asisten-eksekutif,Sekretaris Eksekutif,Executive Secretary & Administrative Assistant,bisnis,43-6011,43-6011,0.86,0.743,Sangat tinggi,0.0,fast_decline,"risiko tinggi (> 0,70)",011,0001
-sekretaris,Sekretaris & Asisten Administrasi,Secretary & Administrative Assistant,bisnis,43-6014,43-6014,0.96,0.567,Sangat tinggi,-6.0,fast_decline;big_decline,"risiko tinggi (> 0,70)",111,0000
-staf-administrasi,Staf Administrasi Umum,General Office Clerk,bisnis,43-9061,43-9061,0.96,0.5,Sangat tinggi,-6.0,big_decline,"risiko tinggi (> 0,70)",111,0000
-entri-data,Petugas Entri Data,Data Entry Keyer,bisnis,43-9021,43-9021,0.99,0.5,Sangat tinggi,-25.5,big_decline,"risiko tinggi (> 0,70)",111,0000
-resepsionis,Resepsionis,Receptionist,bisnis,43-4171,43-4171,0.96,0.583,Sangat tinggi,-1.7,,"risiko tinggi (> 0,70)",101,0000
-customer-service,Customer Service,Customer Service Representative,bisnis,43-4051,43-4051,0.55,0.705,Sangat tinggi,-5.3,,risiko sedang,101,0000
-manajer-pemasaran,Manajer Pemasaran,Marketing Manager,pemasaran,11-2021,11-2021,0.014,0.578,Sangat tinggi,6.9,,risiko rendah,001,1001
-manajer-penjualan,Manajer Penjualan,Sales Manager,pemasaran,11-2022,11-2022,0.013,0.483,Tinggi,4.5,,risiko rendah,001,1001
-manajer-humas,Manajer Humas,Public Relations Manager,pemasaran,11-2032,11-2031,0.015,0.575,Sangat tinggi,5.7,,risiko rendah,001,1001
-manajer-periklanan,Manajer Periklanan & Promosi,Advertising & Promotions Manager,pemasaran,11-2011,11-2011,0.039,0.546,Sangat tinggi,-3.7,,risiko rendah,101,1000
-spesialis-pemasaran,Spesialis Pemasaran Digital & Riset Pasar,Market Research Analyst & Marketing Specialist,pemasaran,13-1161,13-1161,0.61,0.543,Sangat tinggi,7.0,,risiko sedang,001,0001
-spesialis-humas,Spesialis Humas (PR),Public Relations Specialist,pemasaran,27-3031,27-3031,0.18,0.788,Sangat tinggi,1.8,,risiko rendah,001,1001
-sales-teknis,Sales Teknis & Ilmiah,"Sales Representative, Technical & Scientific Products",pemasaran,41-4011,41-4011,0.25,0.574,Sangat tinggi,1.2,,risiko rendah,001,1001
-sales-engineer,Sales Engineer,Sales Engineer,pemasaran,41-9031,41-9031,0.0041,0.534,Sangat tinggi,2.8,,risiko rendah,001,1001
-sales-b2b,Sales Representative (B2B),"Sales Representative, Wholesale & Manufacturing",pemasaran,41-4012,41-4012,0.85,0.707,Sangat tinggi,-0.9,,"risiko tinggi (> 0,70)",101,0000
-sales-iklan,Sales Iklan,Advertising Sales Agent,pemasaran,41-3011,41-3011,0.54,0.692,Sangat tinggi,-7.2,,risiko sedang,101,0000
-supervisor-toko,Supervisor / Kepala Toko,First-Line Supervisor of Retail Sales Workers,pemasaran,41-1011,41-1011,0.28,0.405,Tinggi,-3.7,,risiko rendah,101,1000
-pramuniaga,Pramuniaga,Retail Salesperson,pemasaran,41-2031,41-2031,0.92,0.355,Sangat tinggi,-0.3,big_grow,"risiko tinggi (> 0,70)",101,0000
-kasir,Kasir,Cashier,pemasaran,41-2011,41-2011,0.97,0.36,Tinggi,-6.5,fast_decline,"risiko tinggi (> 0,70)",111,0000
-telemarketer,Telemarketer,Telemarketer,pemasaran,41-9041,41-9041,0.99,0.528,Sangat tinggi,-21.4,,"risiko tinggi (> 0,70)",101,0000
-insinyur-sipil,Insinyur Sipil,Civil Engineer,teknik,17-2051,17-2051,0.019,0.455,Tinggi,6.4,,risiko rendah,001,1001
-insinyur-mesin,Insinyur Mesin,Mechanical Engineer,teknik,17-2141,17-2141,0.011,0.501,Sangat tinggi,11.2,,risiko rendah,001,1001
-insinyur-listrik,Insinyur Listrik,Electrical Engineer,teknik,17-2071,17-2071,0.1,0.406,Tinggi,9.9,,risiko rendah,001,1001
-insinyur-elektronika,Insinyur Elektronika,Electronics Engineer,teknik,17-2072,17-2072,0.025,0.448,Sangat tinggi,3.7,,risiko rendah,001,1001
-insinyur-kimia,Insinyur Kimia,Chemical Engineer,teknik,17-2041,17-2041,0.017,0.346,Tinggi,4.7,,risiko rendah,001,1001
-insinyur-industri,Insinyur Industri,Industrial Engineer,teknik,17-2112,17-2112,0.029,0.52,Sangat tinggi,12.4,,risiko rendah,001,1001
-insinyur-lingkungan,Insinyur Lingkungan,Environmental Engineer,teknik,17-2081,17-2081,0.018,0.5,Sangat tinggi,6.3,fast_grow,risiko rendah,001,1001
-insinyur-dirgantara,Insinyur Dirgantara,Aerospace Engineer,teknik,17-2011,17-2011,0.017,0.518,Sangat tinggi,8.3,,risiko rendah,001,1001
-insinyur-biomedis,Insinyur Biomedis,Bioengineer & Biomedical Engineer,teknik,17-2031,17-2031,0.037,0.538,Sangat tinggi,7.6,,risiko rendah,001,1001
-insinyur-material,Insinyur Material,Materials Engineer,teknik,17-2131,17-2131,0.021,0.317,Tinggi,7.5,,risiko rendah,001,1001
-insinyur-nuklir,Insinyur Nuklir,Nuclear Engineer,teknik,17-2161,17-2161,0.07,0.475,Tinggi,0.4,,risiko rendah,001,1001
-insinyur-k3,Insinyur Keselamatan (K3),Health & Safety Engineer,teknik,17-2111,17-2111,0.028,0.568,Tinggi,5.4,,risiko rendah,001,1001
-arsitek,Arsitek,Architect,teknik,17-1011,17-1011,0.018,0.43,Tinggi,4.3,,risiko rendah,001,1001
-arsitek-lanskap,Arsitek Lanskap,Landscape Architect,teknik,17-1012,17-1012,0.045,0.368,Tinggi,4.4,,risiko rendah,001,1001
-surveyor,Surveyor (Juru Ukur),Surveyor,teknik,17-1022,17-1022,0.38,0.42,Tinggi,5.8,,risiko sedang,001,0001
-estimator-biaya,Estimator Biaya (Quantity Surveyor),Cost Estimator,teknik,13-1051,13-1051,0.57,0.481,Tinggi,-3.1,,risiko sedang,101,0000
-manajer-teknik,Manajer Teknik & Arsitektur,Architectural & Engineering Manager,teknik,11-9041,11-9041,0.017,0.331,Tinggi,5.5,,risiko rendah,001,1001
-drafter,Drafter / Juru Gambar Teknik,Architectural & Civil Drafter,teknik,17-3011,17-3011,0.52,0.52,Tinggi,5.2,,risiko sedang,001,0001
-teknisi-sipil,Teknisi Teknik Sipil,Civil Engineering Technician,teknik,17-3022,17-3022,0.75,0.477,Sangat tinggi,3.2,,"risiko tinggi (> 0,70)",001,0001
-teknisi-elektro,Teknisi Teknik Elektro,Electrical & Electronic Engineering Technician,teknik,17-3023,17-3023,0.84,0.33,Tinggi,2.4,,"risiko tinggi (> 0,70)",001,0001
-teknisi-mesin,Teknisi Teknik Mesin,Mechanical Engineering Technician,teknik,17-3027,17-3027,0.38,0.315,Tinggi,1.3,,risiko sedang,001,0001
-manajer-konstruksi,Manajer Konstruksi,Construction Manager,konstruksi,11-9021,11-9021,0.071,0.4,Tinggi,9.1,,risiko rendah,001,1001
-mandor,Mandor Konstruksi,First-Line Supervisor of Construction Trades,konstruksi,47-1011,47-1011,0.17,0.233,Sedang,5.0,,AI-resilient,000,1111
-inspektur-bangunan,Inspektur Bangunan,Construction & Building Inspector,konstruksi,47-4011,47-4011,0.63,0.282,Tinggi,0.0,,risiko sedang,001,0101
-tukang-listrik,Teknisi Listrik Bangunan (Electrician),Electrician,konstruksi,47-2111,47-2111,0.15,0.146,Sedang,9.2,,AI-resilient,000,1111
-tukang-ledeng,Tukang Ledeng / Pipa,"Plumber, Pipefitter & Steamfitter",konstruksi,47-2152,47-2152,0.35,0.064,Sedang,6.8,,risiko sedang,000,0111
-tukang-kayu,Tukang Kayu,Carpenter,konstruksi,47-2031,47-2031,0.72,0.089,Rendah,3.9,big_grow,"risiko tinggi (> 0,70)",000,0111
-tukang-batu,Tukang Batu,Brickmason & Blockmason,konstruksi,47-2021,47-2021,0.82,0.0,Rendah,1.1,,"risiko tinggi (> 0,70)",000,0111
-tukang-cor,Tukang Cor & Plester Beton,Cement Mason & Concrete Finisher,konstruksi,47-2051,47-2051,0.94,0.0,Rendah,1.6,,"risiko tinggi (> 0,70)",000,0111
-tukang-besi,Tukang Besi Beton,Reinforcing Iron & Rebar Worker,konstruksi,47-2171,47-2171,0.9,0.0,Rendah,-5.3,,"risiko tinggi (> 0,70)",100,0110
-tukang-keramik,Tukang Keramik & Batu Alam,Tile & Stone Setter,konstruksi,47-2044,47-2044,0.75,0.037,Rendah,9.8,,"risiko tinggi (> 0,70)",000,0111
-tukang-cat,Tukang Cat Bangunan,Construction Painter,konstruksi,47-2141,47-2141,0.75,0.029,Rendah,3.0,,"risiko tinggi (> 0,70)",000,0111
-tukang-atap,Tukang Atap,Roofer,konstruksi,47-2181,47-2181,0.9,0.0,Rendah,5.3,,"risiko tinggi (> 0,70)",000,0111
-operator-alat-berat,Operator Alat Berat,Construction Equipment Operator,konstruksi,47-2073,47-2073,0.95,0.087,Rendah,4.6,,"risiko tinggi (> 0,70)",000,0111
-kuli-bangunan,Pekerja Konstruksi,Construction Laborer,konstruksi,47-2061,47-2061,0.88,0.025,Rendah,7.3,big_grow,"risiko tinggi (> 0,70)",000,0111
-agen-properti,Agen Properti,Real Estate Sales Agent,konstruksi,41-9022,41-9022,0.86,0.411,Sangat tinggi,1.7,,"risiko tinggi (> 0,70)",001,0001
-manajer-properti,Manajer Properti,Property & Real Estate Manager,konstruksi,11-9141,11-9141,0.81,0.432,Tinggi,3.7,,"risiko tinggi (> 0,70)",001,0001
-manajer-produksi,Manajer Produksi / Pabrik,Industrial Production Manager,manufaktur,11-3051,11-3051,0.03,0.33,Tinggi,2.6,,risiko rendah,001,1001
-supervisor-produksi,Supervisor Produksi,First-Line Supervisor of Production Workers,manufaktur,51-1011,51-1011,0.016,0.225,Tinggi,1.8,,risiko rendah,001,1101
-operator-kimia,Operator Pabrik Kimia,Chemical Plant & System Operator,manufaktur,51-8091,51-8091,0.85,0.151,Rendah,-5.2,,"risiko tinggi (> 0,70)",100,0110
-operator-cnc,Operator Mesin CNC,CNC Tool Operator,manufaktur,51-9161,51-4011,0.86,0.18,Tinggi,-9.4,,"risiko tinggi (> 0,70)",101,0100
-masinis-mesin,Juru Mesin Perkakas (Machinist),Machinist,manufaktur,51-4041,51-4041,0.65,0.133,Sedang,1.0,,risiko sedang,000,0111
-tukang-las,Tukang Las,"Welder, Cutter & Brazer",manufaktur,51-4121,51-4121,0.94,0.039,Rendah,2.4,,"risiko tinggi (> 0,70)",000,0111
-pengrajin-mebel,Pengrajin Mebel,Cabinetmaker & Bench Carpenter,manufaktur,51-7011,51-7011,0.92,0.044,Rendah,-2.9,,"risiko tinggi (> 0,70)",100,0110
-penjahit,Penjahit,Tailor & Dressmaker,manufaktur,51-6052,51-6052,0.84,0.068,Sedang,-8.8,,"risiko tinggi (> 0,70)",100,0110
-tukang-roti,Tukang Roti,Baker,manufaktur,51-3011,51-3011,0.89,0.118,Sedang,5.5,,"risiko tinggi (> 0,70)",000,0111
-tukang-daging,Tukang Daging,Butcher & Meat Cutter,manufaktur,51-3021,51-3021,0.93,0.026,Sedang,2.4,,"risiko tinggi (> 0,70)",000,0111
-pengrajin-perhiasan,Pengrajin Perhiasan,Jeweler,manufaktur,51-9071,51-9071,0.95,0.134,Sedang,-3.2,,"risiko tinggi (> 0,70)",100,0110
-operator-cetak,Operator Mesin Cetak,Printing Press Operator,manufaktur,51-5112,51-5112,0.83,0.125,Sedang,-8.7,fast_decline,"risiko tinggi (> 0,70)",110,0110
-inspektur-qc,Pemeriksa Mutu (QC),Quality Control Inspector,manufaktur,51-9061,51-9061,0.98,0.177,Sedang,2.5,,"risiko tinggi (> 0,70)",000,0111
-operator-plastik,Operator Mesin Cetak Plastik,Plastic Molding Machine Operator,manufaktur,51-4072,51-4072,0.95,0.035,Rendah,-3.4,,"risiko tinggi (> 0,70)",100,0110
-operator-jahit,Operator Mesin Jahit,Sewing Machine Operator,manufaktur,51-6031,51-6031,0.89,0.023,Rendah,-15.1,,"risiko tinggi (> 0,70)",100,0110
-operator-pangan,Operator Pengolahan Makanan,Food Batchmaker,manufaktur,51-3092,51-3092,0.7,0.154,Sedang,6.5,big_grow,risiko sedang,000,0111
-operator-pengemasan,Operator Mesin Pengemasan,Packaging Machine Operator,manufaktur,51-9111,51-9111,0.98,0.075,Rendah,4.1,,"risiko tinggi (> 0,70)",000,0111
-perakit-elektronik,Perakit Elektronik,Electrical & Electronic Assembler,manufaktur,51-2028,51-2022,0.95,0.066,Sedang,5.0,,"risiko tinggi (> 0,70)",000,0111
-perakit,Perakit Produk (Assembler),Assembler & Fabricator,manufaktur,51-2090,51-2092,0.97,0.088,Sedang,1.1,,"risiko tinggi (> 0,70)",000,0111
-buruh-pabrik,Pembantu Produksi (Buruh Pabrik),Production Helper,manufaktur,51-9198,51-9198,0.66,0.056,Rendah,-8.2,,risiko sedang,100,0110
-manajer-pertanian,Manajer Pertanian / Perkebunan,"Farmer, Rancher & Agricultural Manager",pertanian,11-9013,11-9013,0.047,0.245,Sedang,-3.4,,risiko rendah,100,1110
-ahli-agronomi,Ahli Agronomi (Tanah & Tanaman),Soil & Plant Scientist,pertanian,19-1013,19-1013,0.021,0.63,Sangat tinggi,6.7,,risiko rendah,001,1001
-teknisi-pertanian,Teknisi Pertanian & Pangan,Agricultural Technician,pertanian,19-4012,19-4011,0.97,0.333,Tinggi,5.4,,"risiko tinggi (> 0,70)",001,0001
-pekerja-kehutanan,Pekerja Kehutanan & Konservasi,Forest & Conservation Worker,pertanian,45-4011,45-4011,0.87,0.065,Rendah,-1.5,,"risiko tinggi (> 0,70)",100,0110
-nelayan,Nelayan,Fishing & Hunting Worker,pertanian,45-3031,45-3011,0.83,0.009,Rendah,-4.2,,"risiko tinggi (> 0,70)",100,0110
-operator-alat-pertanian,Operator Mesin Pertanian,Agricultural Equipment Operator,pertanian,45-2091,45-2090,0.87,0.0,Rendah,8.6,,"risiko tinggi (> 0,70)",000,0111
-buruh-tani,Buruh Tani / Pekerja Kebun,Farmworker (Crop & Greenhouse),pertanian,45-2092,45-2090,0.87,0.071,Rendah,-2.4,big_grow,"risiko tinggi (> 0,70)",100,0110
-pekerja-peternakan,Pekerja Peternakan & Perikanan Budidaya,Farmworker (Livestock & Aquaculture),pertanian,45-2093,45-2090,0.87,0.078,Sedang,-3.2,big_grow,"risiko tinggi (> 0,70)",100,0110
-insinyur-perminyakan,Insinyur Perminyakan,Petroleum Engineer,energi,17-2171,17-2171,0.16,0.431,Tinggi,2.0,,risiko rendah,001,1001
-insinyur-pertambangan,Insinyur Pertambangan,Mining & Geological Engineer,energi,17-2151,17-2151,0.14,0.5,Tinggi,3.8,,risiko rendah,001,1001
-geolog,Geolog / Geosaintis,Geoscientist,energi,19-2042,19-2042,0.63,0.478,Tinggi,5.1,,risiko sedang,001,0001
-operator-pembangkit,Operator Pembangkit Listrik,Power Plant Operator,energi,51-8013,51-8013,0.85,0.091,Sedang,-5.1,,"risiko tinggi (> 0,70)",100,0110
-operator-ipal,Operator Instalasi Air & Limbah,Water & Wastewater Treatment Plant Operator,energi,51-8031,51-8031,0.61,0.125,Rendah,-5.7,,risiko sedang,100,0110
-operator-kilang,Operator Kilang Minyak,Petroleum Refinery Operator,energi,51-8093,51-8093,0.71,0.171,Sedang,-1.9,,"risiko tinggi (> 0,70)",100,0110
-pemasang-panel-surya,Pemasang Panel Surya,Solar Photovoltaic Installer,energi,47-2231,,,0.11,Sedang,36.5,,tanpa padanan,000,0111
-teknisi-turbin-angin,Teknisi Turbin Angin,Wind Turbine Technician,energi,49-9081,,,0.043,Sedang,29.5,,tanpa padanan,000,0111
-teknisi-jaringan-listrik,Teknisi Jaringan Listrik,Electrical Power-Line Installer & Repairer,energi,49-9051,49-9051,0.097,0.0,Rendah,10.3,,AI-resilient,000,1111
-operator-tambang,Operator Mesin Tambang,Mining Machine Operator,energi,47-5041,47-5041,0.54,0.06,Rendah,3.2,,risiko sedang,000,0111
-operator-pengeboran,Operator Pengeboran Migas,Rotary Drill Operator (Oil & Gas),energi,47-5012,47-5012,0.53,0.026,Rendah,0.8,,risiko sedang,000,0111
-pekerja-migas,Pekerja Lapangan Migas,Roustabout (Oil & Gas),energi,47-5071,47-5071,0.68,0.0,Rendah,3.6,,risiko sedang,000,0111
-pilot,Pilot Pesawat,"Airline Pilot, Copilot & Flight Engineer",transportasi,53-2011,53-2011,0.18,0.227,Sedang,8.3,,AI-resilient,000,1111
-atc,Pemandu Lalu Lintas Udara (ATC),Air Traffic Controller,transportasi,53-2021,53-2021,0.11,0.307,Sedang,1.7,,risiko rendah,000,1011
-nakhoda,Nakhoda & Perwira Kapal,"Ship Captain, Mate & Pilot",transportasi,53-5021,53-5021,0.27,0.209,Sedang,4.0,,AI-resilient,000,1111
-pramugari,Pramugari / Pramugara,Flight Attendant,transportasi,53-2031,53-2031,0.35,0.146,Tinggi,8.8,,risiko sedang,001,0101
-manajer-logistik,Manajer Logistik & Distribusi,"Transportation, Storage & Distribution Manager",transportasi,11-3071,11-3071,0.59,0.473,Sangat tinggi,6.1,,risiko sedang,001,0001
-analis-logistik,Analis Logistik,Logistician,transportasi,13-1081,13-1081,0.012,0.597,Sangat tinggi,17.6,,risiko rendah,001,1001
-agen-kargo,Agen Kargo & Forwarder,Cargo & Freight Agent,transportasi,43-5011,43-5011,0.99,0.429,Sangat tinggi,6.2,,"risiko tinggi (> 0,70)",001,0001
-dispatcher,Dispatcher (Pengatur Armada),Dispatcher,transportasi,43-5032,43-5032,0.96,0.652,Sangat tinggi,-0.7,,"risiko tinggi (> 0,70)",101,0000
-staf-pengiriman,Staf Pengiriman & Penerimaan Barang,"Shipping, Receiving & Inventory Clerk",transportasi,43-5071,43-5071,0.98,0.357,Tinggi,-7.6,,"risiko tinggi (> 0,70)",101,0000
-tukang-pos,Pengantar Pos,Postal Service Mail Carrier,transportasi,43-5052,43-5052,0.68,0.346,Sedang,-0.3,,risiko sedang,100,0010
-masinis-kereta,Masinis Kereta Api,Locomotive Engineer,transportasi,53-4011,53-4011,0.96,0.232,Sedang,0.5,,"risiko tinggi (> 0,70)",000,0111
-sopir-truk,Sopir Truk,Heavy & Tractor-Trailer Truck Driver,transportasi,53-3032,53-3032,0.79,0.173,Sedang,3.8,,"risiko tinggi (> 0,70)",000,0111
-kurir-pengiriman,Sopir Pengiriman Barang,Light Truck & Delivery Services Driver,transportasi,53-3033,53-3033,0.69,0.25,Sedang,6.3,fast_grow;big_grow,risiko sedang,000,0111
-sopir-bus,Sopir Bus,"Bus Driver, Transit & Intercity",transportasi,53-3052,53-3021,0.67,0.167,Sedang,4.1,,risiko sedang,000,0111
-sopir-taksi,Sopir Taksi / Online,Taxi Driver,transportasi,53-3054,53-3041,0.89,0.25,Sedang,11.5,big_grow,"risiko tinggi (> 0,70)",000,0111
-operator-crane,Operator Crane,Crane & Tower Operator,transportasi,53-7021,53-7021,0.9,0.026,Rendah,3.8,,"risiko tinggi (> 0,70)",000,0111
-operator-forklift,Operator Forklift,Industrial Truck & Tractor Operator,transportasi,53-7051,53-7051,0.93,0.031,Rendah,1.5,,"risiko tinggi (> 0,70)",000,0111
-pelaut,Pelaut / Anak Buah Kapal,Sailor & Marine Oiler,transportasi,53-5011,53-5011,0.83,0.011,Rendah,3.2,,"risiko tinggi (> 0,70)",000,0111
-pekerja-gudang,Pekerja Gudang & Bongkar Muat,"Laborer & Freight, Stock & Material Mover",transportasi,53-7062,53-7062,0.85,0.041,Rendah,1.8,,"risiko tinggi (> 0,70)",000,0111
-staf-stok,Petugas Stok & Pengambil Pesanan,Stocker & Order Filler,transportasi,53-7065,43-5081,0.64,0.191,Sedang,8.9,,risiko sedang,000,0111
-kurir,Kurir / Messenger,Courier & Messenger,transportasi,43-5021,43-5021,0.94,0.155,Sedang,8.0,,"risiko tinggi (> 0,70)",000,0111
-manajer-hotel,Manajer Hotel,Lodging Manager,pariwisata,11-9081,11-9081,0.0039,0.38,Tinggi,3.8,,risiko rendah,001,1001
-manajer-restoran,Manajer Restoran,Food Service Manager,pariwisata,11-9051,11-9051,0.083,0.396,Sedang,5.8,,risiko rendah,000,1011
-chef,Kepala Koki (Chef),Chef & Head Cook,pariwisata,35-1011,35-1011,0.1,0.262,Sedang,6.6,,AI-resilient,000,1111
-agen-perjalanan,Agen Perjalanan,Travel Agent,pariwisata,41-3041,41-3041,0.099,0.562,Sangat tinggi,0.2,,risiko rendah,001,1001
-resepsionis-hotel,Resepsionis Hotel (Front Desk),"Hotel, Motel & Resort Desk Clerk",pariwisata,43-4081,43-4081,0.94,0.397,Sangat tinggi,1.8,,"risiko tinggi (> 0,70)",001,0001
-pemandu-wisata,Pemandu Wisata,Tour & Travel Guide,pariwisata,39-7010,39-7011;39-7012,0.4835,0.373,Tinggi,6.3,,risiko sedang,001,0001
-juru-masak,Juru Masak Restoran,Restaurant Cook,pariwisata,35-2014,35-2014,0.96,0.122,Sedang,12.1,,"risiko tinggi (> 0,70)",000,0111
-pelayan,Pelayan Restoran (Waiter),Waiter & Waitress,pariwisata,35-3031,35-3031,0.94,0.225,Sedang,2.0,,"risiko tinggi (> 0,70)",000,0111
-bartender,Bartender,Bartender,pariwisata,35-3011,35-3011,0.77,0.139,Sedang,5.0,,"risiko tinggi (> 0,70)",000,0111
-barista,Barista & Pramusaji Konter,Fast Food & Counter Worker (incl. Barista),pariwisata,35-3023,35-3021;35-3022,0.94,0.115,Sedang,5.8,,"risiko tinggi (> 0,70)",000,0111
-juru-masak-cepat-saji,Juru Masak Cepat Saji,Fast Food Cook,pariwisata,35-2011,35-2011,0.81,0.026,Sedang,0.6,,"risiko tinggi (> 0,70)",000,0111
-pencuci-piring,Pencuci Piring,Dishwasher,pariwisata,35-9021,35-9021,0.77,0.0,Rendah,-1.0,,"risiko tinggi (> 0,70)",100,0110
-pengacara,Pengacara / Advokat,Lawyer,hukum,23-1011,23-1011,0.035,0.475,Sangat tinggi,4.7,,risiko rendah,001,1001
-hakim,Hakim,Judge & Magistrate,hukum,23-1023,23-1023,0.4,0.25,Tinggi,2.8,,risiko sedang,001,0101
-mediator,Mediator & Arbiter,"Arbitrator, Mediator & Conciliator",hukum,23-1022,23-1022,0.06,0.371,Sangat tinggi,4.7,,risiko rendah,001,1001
-analis-kebijakan,Analis Kebijakan / Ilmuwan Politik,Political Scientist,hukum,19-3094,19-3094,0.039,0.542,Sangat tinggi,-2.0,,risiko rendah,101,1000
-perencana-kota,Perencana Kota & Wilayah,Urban & Regional Planner,hukum,19-3051,19-3051,0.13,0.58,Sangat tinggi,3.9,,risiko rendah,001,1001
-ahli-k3,Ahli K3 (Keselamatan & Kesehatan Kerja),Occupational Health & Safety Specialist,hukum,19-5011,29-9011,0.17,0.357,Tinggi,18.5,,risiko rendah,001,1001
-paralegal,Paralegal / Asisten Hukum,Paralegal & Legal Assistant,hukum,23-2011,23-2011,0.94,0.45,Tinggi,-0.3,,"risiko tinggi (> 0,70)",101,0000
-sekretaris-hukum,Sekretaris Hukum,Legal Secretary,hukum,43-6012,43-6012,0.98,0.761,Sangat tinggi,-5.2,fast_decline,"risiko tinggi (> 0,70)",111,0000
-pemeriksa-pajak,Pemeriksa Pajak,"Tax Examiner, Collector & Revenue Agent",hukum,13-2081,13-2081,0.93,0.677,Sangat tinggi,-1.0,,"risiko tinggi (> 0,70)",101,0000
-detektif,Detektif / Penyidik,Detective & Criminal Investigator,hukum,33-3021,33-3021,0.34,0.348,Tinggi,0.2,,risiko sedang,001,0001
-polisi,Polisi Patroli,Police & Sheriff's Patrol Officer,hukum,33-3051,33-3051,0.098,0.247,Tinggi,3.5,,risiko rendah,001,1101
-pemadam-kebakaran,Petugas Pemadam Kebakaran,Firefighter,hukum,33-2011,33-2011,0.17,0.088,Rendah,3.7,,AI-resilient,000,1111
-sipir,Petugas Pemasyarakatan (Sipir),Correctional Officer & Jailer,hukum,33-3012,33-3012,0.6,0.239,Sedang,-7.4,,risiko sedang,100,0110
-satpam,Satpam (Petugas Keamanan),Security Guard,hukum,33-9032,33-9032,0.84,0.25,Sedang,0.9,,"risiko tinggi (> 0,70)",000,0111
-art-director,Direktur Seni (Art Director),Art Director,kreatif,27-1011,27-1011,0.023,0.431,Sangat tinggi,4.2,,risiko rendah,001,1001
-desainer-grafis,Desainer Grafis,Graphic Designer,kreatif,27-1024,27-1024,0.082,0.411,Sangat tinggi,-1.7,fast_decline,risiko rendah,111,1000
-animator,Animator & Seniman Efek Visual,Special Effects Artist & Animator,kreatif,27-1014,27-1014,0.015,0.475,Tinggi,-0.3,,risiko rendah,101,1000
-desainer-produk,Desainer Produk Industri,Commercial & Industrial Designer,kreatif,27-1021,27-1021,0.037,0.414,Tinggi,2.4,,risiko rendah,001,1001
-desainer-fesyen,Desainer Fesyen,Fashion Designer,kreatif,27-1022,27-1022,0.021,0.375,Tinggi,0.1,,risiko rendah,001,1001
-seniman,Seniman / Ilustrator,Fine Artist & Illustrator,kreatif,27-1013,27-1013,0.042,0.312,Tinggi,-2.9,,risiko rendah,101,1000
-penulis,Penulis & Pengarang,Writer & Author,kreatif,27-3043,27-3043,0.038,0.774,Sangat tinggi,-0.3,,risiko rendah,101,1000
-penulis-teknis,Penulis Teknis,Technical Writer,kreatif,27-3042,27-3042,0.89,0.633,Sangat tinggi,0.8,,"risiko tinggi (> 0,70)",001,0001
-editor,Editor Naskah,Editor,kreatif,27-3041,27-3041,0.055,0.647,Sangat tinggi,-1.1,,risiko rendah,101,1000
-jurnalis,Jurnalis / Reporter,"News Analyst, Reporter & Journalist",kreatif,27-3023,27-3021;27-3022,0.0885,0.633,Sangat tinggi,-5.9,,risiko rendah,101,1000
-penerjemah,Penerjemah & Juru Bahasa,Interpreter & Translator,kreatif,27-3091,27-3091,0.38,0.84,Sangat tinggi,2.0,,risiko sedang,001,0001
-produser-sutradara,Produser & Sutradara,Producer & Director,kreatif,27-2012,27-2012,0.022,0.437,Tinggi,4.0,,risiko rendah,001,1001
-penyiar,Penyiar Radio / TV,Broadcast Announcer & Radio DJ,kreatif,27-3011,27-3011,0.1,0.537,Sangat tinggi,-7.6,,risiko rendah,101,1000
-desainer-interior,Desainer Interior,Interior Designer,kreatif,27-1025,27-1025,0.022,0.362,Tinggi,2.7,,risiko rendah,001,1001
-fotografer,Fotografer,Photographer,kreatif,27-4021,27-4021,0.021,0.219,Tinggi,-0.7,,risiko rendah,101,1100
-pelatih-olahraga,Pelatih Olahraga,Coach & Scout,kreatif,27-2022,27-2022,0.013,0.144,Sedang,6.1,,AI-resilient,000,1111
-videografer,Videografer / Operator Kamera,"Camera Operator (TV, Video & Film)",kreatif,27-4031,27-4031,0.6,0.182,Tinggi,1.3,,risiko sedang,001,0101
-editor-video,Editor Video & Film,Film & Video Editor,kreatif,27-4032,27-4032,0.31,0.472,Tinggi,3.7,,risiko sedang,001,0001
-teknisi-audio,Teknisi Audio (Sound Engineer),Sound Engineering Technician,kreatif,27-4014,27-4014,0.13,0.278,Sedang,-3.1,,risiko rendah,100,1110
-manajer-riset,Manajer Riset Ilmiah,Natural Sciences Manager,sains,11-9121,11-9121,0.018,0.487,Tinggi,8.2,,risiko rendah,001,1001
-fisikawan,Fisikawan,Physicist,sains,19-2012,19-2012,0.1,0.636,Sangat tinggi,7.2,,risiko rendah,001,1001
-astronom,Astronom,Astronomer,sains,19-2011,19-2011,0.041,0.422,Sangat tinggi,7.8,,risiko rendah,001,1001
-meteorolog,Ahli Meteorologi,Atmospheric & Space Scientist,sains,19-2021,19-2021,0.67,0.609,Sangat tinggi,2.6,,risiko sedang,001,0001
-ahli-kimia,Ahli Kimia,Chemist,sains,19-2031,19-2031,0.1,0.4,Sangat tinggi,6.4,,risiko rendah,001,1001
-statistikawan,Ahli Statistik,Statistician,sains,15-2041,15-2041,0.22,0.725,Sangat tinggi,11.0,,risiko rendah,001,1001
-matematikawan,Matematikawan,Mathematician,sains,15-2021,15-2021,0.047,0.691,Sangat tinggi,0.6,,risiko rendah,001,1001
-analis-riset-operasi,Analis Riset Operasi,Operations Research Analyst,sains,15-2031,15-2031,0.035,0.629,Sangat tinggi,11.9,,risiko rendah,001,1001
-biokimiawan,Biokimiawan & Biofisikawan,Biochemist & Biophysicist,sains,19-1021,19-1021,0.027,0.443,Sangat tinggi,12.3,,risiko rendah,001,1001
-mikrobiolog,Mikrobiolog,Microbiologist,sains,19-1022,19-1022,0.012,0.312,Tinggi,6.2,,risiko rendah,001,1001
-ahli-zoologi,Ahli Zoologi & Satwa Liar,Zoologist & Wildlife Biologist,sains,19-1023,19-1023,0.3,0.524,Tinggi,3.6,,risiko sedang,001,0001
-ilmuwan-medis,Peneliti Medis,Medical Scientist,sains,19-1042,19-1042,0.0045,0.568,Sangat tinggi,12.6,,risiko rendah,001,1001
-epidemiolog,Epidemiolog,Epidemiologist,sains,19-1041,19-1041,0.2,0.558,Tinggi,18.7,,risiko rendah,001,1001
-ilmuwan-lingkungan,Ilmuwan Lingkungan,Environmental Scientist,sains,19-2041,19-2041,0.033,0.71,Sangat tinggi,6.1,,risiko rendah,001,1001
-ilmuwan-konservasi,Ilmuwan Konservasi,Conservation Scientist,sains,19-1031,19-1031,0.016,0.48,Tinggi,5.3,,risiko rendah,001,1001
-ahli-pangan,Ahli Teknologi Pangan,Food Scientist & Technologist,sains,19-1012,19-1012,0.077,0.5,Tinggi,6.2,,risiko rendah,001,1001
-ekonom,Ekonom,Economist,sains,19-3011,19-3011,0.43,0.617,Sangat tinggi,4.7,,risiko sedang,001,0001
-sosiolog,Sosiolog,Sociologist,sains,19-3041,19-3041,0.059,0.615,Sangat tinggi,3.8,,risiko rendah,001,1001
-antropolog,Antropolog & Arkeolog,Anthropologist & Archeologist,sains,19-3091,19-3091,0.0077,0.517,Sangat tinggi,6.0,,risiko rendah,001,1001
-sejarawan,Sejarawan,Historian,sains,19-3093,19-3093,0.44,0.5,Sangat tinggi,3.0,,risiko sedang,001,0001
-teknisi-kimia,Teknisi Laboratorium Kimia,Chemical Technician,sains,19-4031,19-4031,0.57,0.393,Tinggi,4.9,,risiko sedang,001,0001
-teknisi-biologi,Teknisi Biologi,Biological Technician,sains,19-4021,19-4021,0.3,0.267,Tinggi,7.4,,risiko sedang,001,0101
-manajer-layanan-sosial,Manajer Layanan Sosial,Social & Community Service Manager,sosial,11-9151,11-9151,0.0067,0.446,Sangat tinggi,7.2,,risiko rendah,001,1001
-pekerja-sosial,Pekerja Sosial (Anak & Keluarga),"Child, Family & School Social Worker",sosial,21-1021,21-1021,0.028,0.3,Tinggi,4.4,big_grow,risiko rendah,001,1001
-pekerja-sosial-medis,Pekerja Sosial Medis,Healthcare Social Worker,sosial,21-1022,21-1022,0.0035,0.422,Tinggi,8.5,,risiko rendah,001,1001
-konselor-kesehatan-mental,Konselor Kesehatan Mental & Adiksi,"Substance Abuse, Behavioral & Mental Health Counselor",sosial,21-1018,21-1011;21-1014,0.0189,0.277,Tinggi,18.4,big_grow,risiko rendah,001,1101
-pemuka-agama,Pemuka Agama,Clergy,sosial,21-2011,21-2011,0.0081,0.238,Tinggi,2.4,,risiko rendah,001,1101
-penyuluh-kesehatan,Penyuluh Kesehatan,Health Education Specialist,sosial,21-1091,21-1091,0.045,0.5,Sangat tinggi,5.6,,risiko rendah,001,1001
-pendamping-sosial,Pendamping Layanan Sosial,Social & Human Service Assistant,sosial,21-1093,21-1093,0.13,0.375,Tinggi,7.4,,risiko rendah,001,1001
-kader-kesehatan,Petugas Kesehatan Masyarakat,Community Health Worker,sosial,21-1094,21-1091,0.045,0.347,Tinggi,12.7,,risiko rendah,001,1001
-terapis-pijat,Terapis Pijat & Spa,Massage Therapist,jasa,31-9011,31-9011,0.54,0.185,Rendah,15.3,,risiko sedang,000,0111
-instruktur-kebugaran,Instruktur Kebugaran / Personal Trainer,Exercise Trainer & Group Fitness Instructor,jasa,39-9031,39-9031,0.085,0.235,Sedang,7.3,,AI-resilient,000,1111
-penata-rambut,Penata Rambut,"Hairdresser, Hairstylist & Cosmetologist",jasa,39-5012,39-5012,0.11,0.053,Sedang,7.7,,AI-resilient,000,1111
-tukang-cukur,Tukang Cukur (Barber),Barber,jasa,39-5011,39-5011,0.8,0.073,Sedang,3.3,,"risiko tinggi (> 0,70)",000,0111
-ahli-perawatan-kulit,Ahli Perawatan Kulit (Esthetician),Skincare Specialist,jasa,39-5094,39-5094,0.29,0.106,Sedang,8.8,,AI-resilient,000,1111
-manikuris,Manikuris & Pedikuris,Manicurist & Pedicurist,jasa,39-5092,39-5092,0.95,0.056,Rendah,9.2,,"risiko tinggi (> 0,70)",000,0111
-pengasuh-anak,Pengasuh Anak,Childcare Worker,jasa,39-9011,39-9011,0.084,0.34,Sedang,-2.0,,risiko rendah,100,1010
-perawat-hewan,Perawat & Groomer Hewan,Animal Caretaker,jasa,39-2021,39-2021,0.82,0.182,Sedang,12.1,,"risiko tinggi (> 0,70)",000,0111
-pengendali-hama,Pengendali Hama,Pest Control Worker,jasa,37-2021,37-2021,0.66,0.229,Sedang,5.5,,risiko sedang,000,0111
-petugas-kebersihan,Petugas Kebersihan (Cleaning Service),Janitor & Cleaner,jasa,37-2011,37-2011,0.66,0.028,Rendah,2.2,fast_decline,risiko sedang,010,0111
-housekeeping,Petugas Housekeeping / Asisten Rumah Tangga,Maid & Housekeeping Cleaner,jasa,37-2012,37-2012,0.69,0.059,Rendah,0.6,fast_decline,risiko sedang,010,0111
-petugas-laundry,Petugas Laundry,Laundry & Dry-Cleaning Worker,jasa,51-6011,51-6011,0.71,0.05,Rendah,4.3,,"risiko tinggi (> 0,70)",000,0111
-tukang-kebun,Tukang Kebun & Pertamanan,Landscaping & Groundskeeping Worker,jasa,37-3011,37-3011,0.95,0.024,Rendah,4.7,,"risiko tinggi (> 0,70)",000,0111
-petugas-sampah,Petugas Pengangkut Sampah,Refuse & Recyclable Material Collector,jasa,53-7081,53-7081,0.93,0.232,Rendah,2.1,,"risiko tinggi (> 0,70)",000,0111
-montir-mobil,Montir Mobil,Automotive Service Technician & Mechanic,perbaikan,49-3023,49-3023,0.59,0.073,Sedang,5.0,,risiko sedang,000,0111
-mekanik-diesel,Mekanik Diesel (Truk & Bus),Bus & Truck Mechanic / Diesel Engine Specialist,perbaikan,49-3031,49-3031,0.73,0.0,Rendah,3.6,,"risiko tinggi (> 0,70)",000,0111
-mekanik-motor,Mekanik Sepeda Motor,Motorcycle Mechanic,perbaikan,49-3052,49-3052,0.79,0.0,Rendah,2.1,,"risiko tinggi (> 0,70)",000,0111
-teknisi-bodi-mobil,Teknisi Bodi & Cat Mobil,Automotive Body Repairer,perbaikan,49-3021,49-3021,0.91,0.043,Rendah,3.7,,"risiko tinggi (> 0,70)",000,0111
-teknisi-pesawat,Teknisi Pesawat,Aircraft Mechanic & Service Technician,perbaikan,49-3011,49-3011,0.71,0.06,Rendah,5.4,,"risiko tinggi (> 0,70)",000,0111
-mekanik-industri,Mekanik Mesin Industri,Industrial Machinery Mechanic,perbaikan,49-9041,49-9041,0.67,0.145,Sedang,17.8,,risiko sedang,000,0111
-teknisi-pemeliharaan,Teknisi Pemeliharaan Gedung,General Maintenance & Repair Worker,perbaikan,49-9071,49-9071,0.64,0.078,Rendah,4.2,,risiko sedang,000,0111
-teknisi-ac,Teknisi AC & Refrigerasi,HVAC & Refrigeration Mechanic,perbaikan,49-9021,49-9021,0.65,0.14,Sedang,10.9,,risiko sedang,000,0111
-teknisi-lift,Teknisi Lift & Eskalator,Elevator & Escalator Installer & Repairer,perbaikan,47-4021,47-4021,0.39,0.079,Rendah,5.7,,risiko sedang,000,0111
-teknisi-elektronik,Teknisi Elektronik Industri,"Electrical & Electronics Repairer, Commercial & Industrial",perbaikan,49-2094,49-2094,0.41,0.282,Sedang,0.3,,risiko sedang,000,0111
-teknisi-elektromedis,Teknisi Elektromedis,Medical Equipment Repairer,perbaikan,49-9062,49-9062,0.27,0.273,Sedang,12.6,,AI-resilient,000,1111
-teknisi-komputer,Teknisi Servis Komputer & ATM,"Computer, ATM & Office Machine Repairer",perbaikan,49-2011,49-2011,0.74,0.204,Tinggi,-3.0,,"risiko tinggi (> 0,70)",101,0100
-tukang-kunci,Tukang Kunci,Locksmith & Safe Repairer,perbaikan,49-9094,49-9094,0.77,0.08,Rendah,-11.7,,"risiko tinggi (> 0,70)",100,0110
+﻿id,name_en,name_id,sector,soc2018,frey_osborne_codes,probability_computerisation_fo2017,llm_exposure_beta_eloundou2024,bls_ai_exposure,us_growth_2025_35_pct,wef_tags,class,decline_signals_bls_wef_exposure,resilience_tests_fo_llm_bls_growth
+software-developer,Software Developer,Pengembang Perangkat Lunak,Information Technology & Digital,15-1252,15-1132;15-1133,0.086,0.447,Very high,10.2,fast_grow;big_grow,low,001,1001
+web-developer,Web Developer,Pengembang Web,Information Technology & Digital,15-1254,15-1179,0.21,0.635,Very high,3.8,,low,001,1001
+ui-ux-designer,Web & Digital Interface (UI/UX) Designer,Desainer UI/UX,Information Technology & Digital,15-1255,15-1179,0.21,0.633,Very high,6.0,fast_grow,low,001,1001
+data-scientist,Data Scientist & Data Analyst,Ilmuwan / Analis Data,Information Technology & Digital,15-2051,15-2041,0.22,0.582,Very high,34.6,fast_grow,low,001,1001
+data-engineer,Database Architect & Data Engineer,Data Engineer / Arsitek Basis Data,Information Technology & Digital,15-1243,15-1141,0.03,0.646,Very high,9.4,fast_grow,low,001,1001
+systems-analyst,Computer Systems Analyst,Analis Sistem Komputer,Information Technology & Digital,15-1211,15-1121,0.0065,0.553,Very high,7.9,,low,001,1001
+database-admin,Database Administrator,Administrator Basis Data,Information Technology & Digital,15-1242,15-1141,0.03,0.597,Very high,-0.1,,low,101,1000
+network-admin,Network & Computer Systems Administrator,Administrator Jaringan & Sistem,Information Technology & Digital,15-1244,15-1142,0.03,0.513,Very high,-4.1,,low,101,1000
+network-architect,Computer Network Architect,Arsitek Jaringan Komputer,Information Technology & Digital,15-1241,15-1179,0.21,0.543,Very high,7.7,,low,001,1001
+cybersecurity,Information Security Analyst,Analis Keamanan Siber,Information Technology & Digital,15-1212,15-1179,0.21,0.543,Very high,21.0,fast_grow,low,001,1001
+qa-tester,Software QA Analyst & Tester,Penguji Perangkat Lunak (QA),Information Technology & Digital,15-1253,15-1799,0.22,0.614,Very high,5.7,,low,001,1001
+programmer,Computer Programmer,Pemrogram Komputer,Information Technology & Digital,15-1251,15-1131,0.48,0.683,Very high,-7.3,,mid,101,0000
+it-support,Computer User Support Specialist,Spesialis Dukungan TI (IT Support),Information Technology & Digital,15-1232,15-1150,0.65,0.667,Very high,-3.5,,mid,101,0000
+network-support,Computer Network Support Specialist,Teknisi Jaringan Komputer,Information Technology & Digital,15-1231,15-1150,0.65,0.538,Very high,1.2,,mid,001,0001
+it-manager,Computer & Information Systems Manager,Manajer TI,Information Technology & Digital,11-3021,11-3021,0.035,0.561,Very high,15.8,,low,001,1001
+ai-researcher,Computer & Information Research Scientist (AI/ML),Peneliti AI & Ilmu Komputer,Information Technology & Digital,15-1221,15-1111,0.015,0.5,Very high,21.8,fast_grow,low,001,1001
+devops-cloud,"DevOps & Cloud Engineer (Computer Occupations, All Other)",Insinyur DevOps & Cloud,Information Technology & Digital,15-1299,15-1799,0.22,0.597,Very high,5.1,,low,001,1001
+hardware-engineer,Computer Hardware Engineer,Insinyur Perangkat Keras Komputer,Information Technology & Digital,17-2061,17-2061,0.22,0.318,Very high,9.1,,low,001,1001
+telecom-technician,Telecommunications Equipment Installer & Repairer,Teknisi Telekomunikasi,Information Technology & Digital,49-2022,49-2022,0.36,0.203,High,-3.3,,mid,101,0100
+dokter-umum,General Practitioner (Family Medicine Physician),Dokter Umum,Health & Medicine,29-1215,29-1060,0.0042,0.375,High,3.3,,low,001,1001
+dokter-penyakit-dalam,General Internal Medicine Physician,Dokter Spesialis Penyakit Dalam,Health & Medicine,29-1216,29-1060,0.0042,0.371,High,4.0,,low,001,1001
+dokter-anak,Pediatrician,Dokter Spesialis Anak,Health & Medicine,29-1221,29-1060,0.0042,0.367,High,1.5,,low,001,1001
+dokter-bedah,Surgeon,Dokter Spesialis Bedah,Health & Medicine,29-1249,29-1060,0.0042,0.265,Moderate,4.0,,resilient,000,1111
+dokter-anestesi,Anesthesiologist,Dokter Spesialis Anestesi,Health & Medicine,29-1211,29-1060,0.0042,0.294,Low,3.6,,resilient,000,1111
+psikiater,Psychiatrist,Psikiater,Health & Medicine,29-1223,29-1060,0.0042,0.522,High,7.2,,low,001,1001
+dokter-kandungan,Obstetrician & Gynecologist,Dokter Kandungan (Obgyn),Health & Medicine,29-1218,29-1060,0.0042,0.304,High,1.7,,low,001,1001
+radiolog,Radiologist,Dokter Spesialis Radiologi,Health & Medicine,29-1224,29-1060,0.0042,0.511,High,3.4,,low,001,1001
+dokter-kulit,Dermatologist,Dokter Spesialis Kulit,Health & Medicine,29-1213,29-1060,0.0042,0.324,Moderate,6.8,,low,000,1011
+kardiolog,Cardiologist,Dokter Spesialis Jantung,Health & Medicine,29-1212,29-1060,0.0042,0.231,High,4.8,,low,001,1101
+dokter-gigi,Dentist,Dokter Gigi,Health & Medicine,29-1021,29-1021,0.0044,0.225,Moderate,5.7,,resilient,000,1111
+apoteker,Pharmacist,Apoteker,Health & Medicine,29-1051,29-1051,0.012,0.4,High,5.2,,low,001,1001
+perawat,Registered Nurse,Perawat (Ners),Health & Medicine,29-1141,29-1111,0.009,0.335,High,5.6,big_grow,low,001,1001
+perawat-praktisi,Nurse Practitioner,Perawat Praktisi Lanjut,Health & Medicine,29-1171,29-1111,0.009,0.315,High,41.0,,low,001,1001
+bidan,Midwife (Nurse Midwife),Bidan,Health & Medicine,29-1161,29-1111,0.009,0.293,High,11.5,,low,001,1101
+asisten-dokter,Physician Assistant,Asisten Dokter (Physician Assistant),Health & Medicine,29-1071,29-1071,0.14,0.11,Low,21.1,,resilient,000,1111
+perawat-vokasi,Licensed Practical Nurse,Perawat Vokasi,Health & Medicine,29-2061,29-2061,0.058,0.25,Low,3.0,,resilient,000,1111
+fisioterapis,Physical Therapist,Fisioterapis,Health & Medicine,29-1123,29-1123,0.021,0.34,High,11.9,,low,001,1001
+terapis-okupasi,Occupational Therapist,Terapis Okupasi,Health & Medicine,29-1122,29-1122,0.0035,0.341,High,14.8,,low,001,1001
+terapis-wicara,Speech-Language Pathologist,Terapis Wicara,Health & Medicine,29-1127,29-1127,0.0064,0.39,High,16.6,,low,001,1001
+ahli-gizi,Dietitian & Nutritionist,Ahli Gizi (Dietisien),Health & Medicine,29-1031,29-1031,0.0039,0.463,Very high,7.7,,low,001,1001
+psikolog-klinis,Clinical & Counseling Psychologist,Psikolog Klinis,Health & Medicine,19-3033,19-3031,0.0047,0.509,High,11.7,,low,001,1001
+optometris,Optometrist,Optometris,Health & Medicine,29-1041,29-1041,0.14,0.05,Low,9.5,,resilient,000,1111
+dokter-hewan,Veterinarian,Dokter Hewan,Health & Medicine,29-1131,29-1131,0.038,0.23,High,9.4,,low,001,1101
+analis-lab-medis,Medical & Clinical Laboratory Technologist,Ahli Teknologi Laboratorium Medis,Health & Medicine,29-2010,29-2011;29-2012,0.685,0.148,Moderate,2.7,,mid,000,0111
+radiografer,Radiologic Technologist,Radiografer,Health & Medicine,29-2034,29-2037,0.23,0.281,Moderate,5.0,,resilient,000,1111
+sonografer,Diagnostic Medical Sonographer,Sonografer,Health & Medicine,29-2032,29-2032,0.35,0.289,Moderate,13.9,,mid,000,0111
+paramedis,Paramedic,Paramedis,Health & Medicine,29-2043,29-2041,0.049,0.192,Low,5.7,,resilient,000,1111
+teknisi-farmasi,Pharmacy Technician,Tenaga Teknis Kefarmasian,Health & Medicine,29-2052,29-2052,0.92,0.426,High,6.4,,high,001,0001
+terapis-gigi,Dental Hygienist,Terapis Gigi & Mulut,Health & Medicine,29-1292,29-2021,0.68,0.094,Low,8.0,,mid,000,0111
+perekam-medis,Medical Records Specialist,Perekam Medis & Informasi Kesehatan,Health & Medicine,29-2072,29-2071,0.91,0.559,Very high,7.8,,high,001,0001
+asisten-medis,Medical Assistant,Asisten Medis,Health & Medicine,31-9092,31-9092,0.3,0.141,Moderate,12.9,,mid,000,0111
+asisten-perawat,Nursing Assistant,Asisten Perawat,Health & Medicine,31-1131,,,0.136,Low,2.6,,na,000,0111
+pramurukti,Home Health & Personal Care Aide,Pramurukti / Pendamping Lansia,Health & Medicine,31-1120,31-1011;39-9021,0.565,0.186,Moderate,18.1,big_grow,mid,000,0111
+manajer-rs,Medical & Health Services Manager,Manajer Layanan Kesehatan,Health & Medicine,11-9111,11-9111,0.0073,0.371,High,24.2,,low,001,1001
+guru-paud,Preschool Teacher,Guru PAUD / TK,Education,25-2011,25-2011,0.0074,0.311,Moderate,4.5,,low,000,1011
+guru-sd,Elementary School Teacher,Guru SD,Education,25-2021,25-2021,0.0044,0.311,High,-0.4,,low,101,1000
+guru-smp,Middle School Teacher,Guru SMP,Education,25-2022,25-2022,0.17,0.341,High,-0.4,big_grow,low,101,1000
+guru-sma,Secondary School Teacher,Guru SMA / SMK,Education,25-2031,25-2031,0.0078,0.341,High,-0.2,big_grow,low,101,1000
+guru-slb,Special Education Teacher,Guru Pendidikan Khusus (SLB),Education,25-2052,25-2053;25-2054,0.0118,0.31,High,-0.4,,low,101,1000
+dosen,Postsecondary Teacher (University Lecturer),Dosen,Education,25-1000,25-1000,0.032,0.469,Very high,6.0,big_grow,low,001,1001
+instruktur-vokasi,"Career & Technical Education Teacher, Postsecondary",Instruktur Pendidikan Vokasi,Education,25-1194,25-1000,0.032,0.449,Very high,-0.3,,low,101,1000
+guru-bahasa,Adult Basic Education & ESL Instructor,Guru Bahasa & Pendidikan Orang Dewasa,Education,25-3011,25-3011,0.19,0.426,Very high,-13.9,,low,101,1000
+guru-les,Tutor,Guru Les / Tutor,Education,25-3041,25-3999,0.0095,0.371,Very high,-0.2,,low,101,1000
+asisten-guru,Teaching Assistant,Asisten Guru,Education,25-9045,25-9041,0.56,0.299,High,-0.3,,mid,101,0100
+kepala-sekolah,K-12 Education Administrator (Principal),Kepala Sekolah,Education,11-9032,11-9032,0.0046,0.455,High,-0.3,,low,101,1000
+admin-pendidikan-tinggi,Postsecondary Education Administrator,Pimpinan / Administrator Perguruan Tinggi,Education,11-9033,11-9033,0.01,0.476,High,1.8,,low,001,1001
+desainer-instruksional,Instructional Coordinator,Desainer Instruksional,Education,25-9031,25-9031,0.0042,0.525,Very high,1.6,,low,001,1001
+pustakawan,Librarian & Media Collections Specialist,Pustakawan,Education,25-4022,25-4021,0.65,0.5,Very high,2.6,,mid,001,0001
+konselor-sekolah,"Educational, Guidance & Career Counselor",Konselor Pendidikan & Karier,Education,21-1012,21-1012,0.0085,0.325,Very high,2.9,,low,001,1001
+akuntan,Accountant & Auditor,Akuntan & Auditor,"Finance, Banking & Insurance",13-2011,13-2011,0.94,0.52,Very high,5.0,fast_decline,high,011,0001
+analis-keuangan,Financial & Investment Analyst,Analis Keuangan,"Finance, Banking & Insurance",13-2051,13-2051,0.23,0.5,Very high,7.2,,low,001,1001
+perencana-keuangan,Personal Financial Advisor,Perencana Keuangan,"Finance, Banking & Insurance",13-2052,13-2052,0.58,0.671,Very high,1.4,,mid,001,0001
+manajer-keuangan,Financial Manager,Manajer Keuangan,"Finance, Banking & Insurance",11-3031,11-3031,0.069,0.454,Very high,9.7,,low,001,1001
+aktuaris,Actuary,Aktuaris,"Finance, Banking & Insurance",15-2011,15-2011,0.21,0.537,Very high,9.2,,low,001,1001
+analis-anggaran,Budget Analyst,Analis Anggaran,"Finance, Banking & Insurance",13-2031,13-2031,0.94,0.64,Very high,1.9,,high,001,0001
+analis-kredit,Credit Analyst,Analis Kredit,"Finance, Banking & Insurance",13-2041,13-2041,0.98,0.556,Very high,-4.3,,high,101,0000
+pemeriksa-keuangan,Financial Examiner,Pemeriksa Keuangan (Regulator),"Finance, Banking & Insurance",13-2061,13-2061,0.17,0.576,Very high,9.3,,low,001,1001
+pialang,Securities & Financial Services Sales Agent,Pialang & Sales Sekuritas,"Finance, Banking & Insurance",41-3031,41-3031,0.016,0.519,Very high,1.4,,low,001,1001
+petugas-kredit,Loan Officer,Petugas Kredit (Loan Officer),"Finance, Banking & Insurance",13-2072,13-2072,0.98,0.648,Very high,1.1,,high,001,0001
+underwriter,Insurance Underwriter,Underwriter Asuransi,"Finance, Banking & Insurance",13-2053,13-2053,0.99,0.5,Very high,-3.8,,high,101,0000
+penilai-klaim,"Claims Adjuster, Examiner & Investigator",Penilai Klaim Asuransi,"Finance, Banking & Insurance",13-1031,13-1031,0.98,0.49,Very high,-5.5,,high,101,0000
+agen-asuransi,Insurance Sales Agent,Agen Asuransi,"Finance, Banking & Insurance",41-3021,41-3021,0.92,0.53,Very high,3.3,,high,001,0001
+konsultan-pajak,Tax Preparer,Konsultan / Penyusun Pajak,"Finance, Banking & Insurance",13-2082,13-2082,0.99,0.625,Very high,4.7,,high,001,0001
+penilai-properti,Property Appraiser & Assessor,Penilai Properti (Appraiser),"Finance, Banking & Insurance",13-2020,13-2021,0.9,0.518,Very high,3.5,,high,001,0001
+teller,Bank Teller,Teller Bank,"Finance, Banking & Insurance",43-3071,43-3071,0.98,0.333,High,-13.2,,high,101,0000
+staf-pembukuan,"Bookkeeping, Accounting & Auditing Clerk",Staf Pembukuan & Akuntansi,"Finance, Banking & Insurance",43-3031,43-3031,0.98,0.314,Very high,-5.6,,high,101,0000
+staf-penggajian,Payroll & Timekeeping Clerk,Staf Penggajian (Payroll),"Finance, Banking & Insurance",43-3051,43-3051,0.97,0.486,Very high,-15.9,,high,101,0000
+penagih,Bill & Account Collector,Penagih Tagihan (Collector),"Finance, Banking & Insurance",43-3011,43-3011,0.95,0.429,Very high,-10.4,,high,101,0000
+ceo,Chief Executive,Direktur Utama / CEO,"Business, Management & Administration",11-1011,11-1011,0.015,0.369,Very high,3.2,,low,001,1001
+manajer-umum,General & Operations Manager,Manajer Umum & Operasional,"Business, Management & Administration",11-1021,11-1021,0.16,0.385,High,5.0,big_grow,low,001,1001
+manajer-sdm,Human Resources Manager,Manajer SDM,"Business, Management & Administration",11-3121,11-3121,0.0055,0.45,High,5.5,,low,001,1001
+manajer-administrasi,Administrative Services Manager,Manajer Layanan Administrasi,"Business, Management & Administration",11-3012,11-3011,0.73,0.5,Moderate,5.2,,high,001,0011
+manajer-fasilitas,Facilities Manager,Manajer Fasilitas,"Business, Management & Administration",11-3013,11-3011,0.73,0.404,High,4.6,,high,001,0001
+manajer-pengadaan,Purchasing Manager,Manajer Pengadaan,"Business, Management & Administration",11-3061,11-3061,0.03,0.471,Very high,4.0,,low,001,1001
+konsultan-manajemen,Management Analyst / Consultant,Konsultan Manajemen & Analis Bisnis,"Business, Management & Administration",13-1111,13-1111,0.13,0.5,Very high,10.1,,low,001,1001
+manajer-proyek,Project Management Specialist,Manajer Proyek,"Business, Management & Administration",13-1082,13-1199,0.23,0.4,Very high,6.7,big_grow,low,001,1001
+spesialis-keberlanjutan,Sustainability & Business Operations Specialist,Spesialis Keberlanjutan & Operasional Bisnis,"Business, Management & Administration",13-1199,13-1199,0.23,0.538,Very high,3.9,,low,001,1001
+spesialis-sdm,Human Resources Specialist / Recruiter,Spesialis SDM & Rekrutmen,"Business, Management & Administration",13-1071,13-1078,0.31,0.589,Very high,6.4,,mid,001,0001
+kompensasi-benefit,Compensation & Benefits Specialist,Spesialis Kompensasi & Benefit,"Business, Management & Administration",13-1141,13-1141,0.47,0.474,Very high,6.0,,mid,001,0001
+spesialis-pelatihan,Training & Development Specialist,Spesialis Pelatihan & Pengembangan,"Business, Management & Administration",13-1151,13-1151,0.014,0.592,Very high,10.8,,low,001,1001
+event-planner,"Meeting, Convention & Event Planner",Perencana Acara (Event Planner),"Business, Management & Administration",13-1121,13-1121,0.037,0.365,High,5.8,,low,001,1001
+staf-pengadaan,Buyer & Purchasing Agent,Buyer & Staf Pengadaan,"Business, Management & Administration",13-1020,13-1021;13-1022;13-1023,0.6433,0.339,Very high,6.0,,mid,001,0001
+asisten-eksekutif,Executive Secretary & Administrative Assistant,Sekretaris Eksekutif,"Business, Management & Administration",43-6011,43-6011,0.86,0.743,Very high,0.0,fast_decline,high,011,0001
+sekretaris,Secretary & Administrative Assistant,Sekretaris & Asisten Administrasi,"Business, Management & Administration",43-6014,43-6014,0.96,0.567,Very high,-6.0,fast_decline;big_decline,high,111,0000
+staf-administrasi,General Office Clerk,Staf Administrasi Umum,"Business, Management & Administration",43-9061,43-9061,0.96,0.5,Very high,-6.0,big_decline,high,111,0000
+entri-data,Data Entry Keyer,Petugas Entri Data,"Business, Management & Administration",43-9021,43-9021,0.99,0.5,Very high,-25.5,big_decline,high,111,0000
+resepsionis,Receptionist,Resepsionis,"Business, Management & Administration",43-4171,43-4171,0.96,0.583,Very high,-1.7,,high,101,0000
+customer-service,Customer Service Representative,Customer Service,"Business, Management & Administration",43-4051,43-4051,0.55,0.705,Very high,-5.3,,mid,101,0000
+manajer-pemasaran,Marketing Manager,Manajer Pemasaran,"Marketing, Sales & Retail",11-2021,11-2021,0.014,0.578,Very high,6.9,,low,001,1001
+manajer-penjualan,Sales Manager,Manajer Penjualan,"Marketing, Sales & Retail",11-2022,11-2022,0.013,0.483,High,4.5,,low,001,1001
+manajer-humas,Public Relations Manager,Manajer Humas,"Marketing, Sales & Retail",11-2032,11-2031,0.015,0.575,Very high,5.7,,low,001,1001
+manajer-periklanan,Advertising & Promotions Manager,Manajer Periklanan & Promosi,"Marketing, Sales & Retail",11-2011,11-2011,0.039,0.546,Very high,-3.7,,low,101,1000
+spesialis-pemasaran,Market Research Analyst & Marketing Specialist,Spesialis Pemasaran Digital & Riset Pasar,"Marketing, Sales & Retail",13-1161,13-1161,0.61,0.543,Very high,7.0,,mid,001,0001
+spesialis-humas,Public Relations Specialist,Spesialis Humas (PR),"Marketing, Sales & Retail",27-3031,27-3031,0.18,0.788,Very high,1.8,,low,001,1001
+sales-teknis,"Sales Representative, Technical & Scientific Products",Sales Teknis & Ilmiah,"Marketing, Sales & Retail",41-4011,41-4011,0.25,0.574,Very high,1.2,,low,001,1001
+sales-engineer,Sales Engineer,Sales Engineer,"Marketing, Sales & Retail",41-9031,41-9031,0.0041,0.534,Very high,2.8,,low,001,1001
+sales-b2b,"Sales Representative, Wholesale & Manufacturing",Sales Representative (B2B),"Marketing, Sales & Retail",41-4012,41-4012,0.85,0.707,Very high,-0.9,,high,101,0000
+sales-iklan,Advertising Sales Agent,Sales Iklan,"Marketing, Sales & Retail",41-3011,41-3011,0.54,0.692,Very high,-7.2,,mid,101,0000
+supervisor-toko,First-Line Supervisor of Retail Sales Workers,Supervisor / Kepala Toko,"Marketing, Sales & Retail",41-1011,41-1011,0.28,0.405,High,-3.7,,low,101,1000
+pramuniaga,Retail Salesperson,Pramuniaga,"Marketing, Sales & Retail",41-2031,41-2031,0.92,0.355,Very high,-0.3,big_grow,high,101,0000
+kasir,Cashier,Kasir,"Marketing, Sales & Retail",41-2011,41-2011,0.97,0.36,High,-6.5,fast_decline,high,111,0000
+telemarketer,Telemarketer,Telemarketer,"Marketing, Sales & Retail",41-9041,41-9041,0.99,0.528,Very high,-21.4,,high,101,0000
+insinyur-sipil,Civil Engineer,Insinyur Sipil,Engineering,17-2051,17-2051,0.019,0.455,High,6.4,,low,001,1001
+insinyur-mesin,Mechanical Engineer,Insinyur Mesin,Engineering,17-2141,17-2141,0.011,0.501,Very high,11.2,,low,001,1001
+insinyur-listrik,Electrical Engineer,Insinyur Listrik,Engineering,17-2071,17-2071,0.1,0.406,High,9.9,,low,001,1001
+insinyur-elektronika,Electronics Engineer,Insinyur Elektronika,Engineering,17-2072,17-2072,0.025,0.448,Very high,3.7,,low,001,1001
+insinyur-kimia,Chemical Engineer,Insinyur Kimia,Engineering,17-2041,17-2041,0.017,0.346,High,4.7,,low,001,1001
+insinyur-industri,Industrial Engineer,Insinyur Industri,Engineering,17-2112,17-2112,0.029,0.52,Very high,12.4,,low,001,1001
+insinyur-lingkungan,Environmental Engineer,Insinyur Lingkungan,Engineering,17-2081,17-2081,0.018,0.5,Very high,6.3,fast_grow,low,001,1001
+insinyur-dirgantara,Aerospace Engineer,Insinyur Dirgantara,Engineering,17-2011,17-2011,0.017,0.518,Very high,8.3,,low,001,1001
+insinyur-biomedis,Bioengineer & Biomedical Engineer,Insinyur Biomedis,Engineering,17-2031,17-2031,0.037,0.538,Very high,7.6,,low,001,1001
+insinyur-material,Materials Engineer,Insinyur Material,Engineering,17-2131,17-2131,0.021,0.317,High,7.5,,low,001,1001
+insinyur-nuklir,Nuclear Engineer,Insinyur Nuklir,Engineering,17-2161,17-2161,0.07,0.475,High,0.4,,low,001,1001
+insinyur-k3,Health & Safety Engineer,Insinyur Keselamatan (K3),Engineering,17-2111,17-2111,0.028,0.568,High,5.4,,low,001,1001
+arsitek,Architect,Arsitek,Engineering,17-1011,17-1011,0.018,0.43,High,4.3,,low,001,1001
+arsitek-lanskap,Landscape Architect,Arsitek Lanskap,Engineering,17-1012,17-1012,0.045,0.368,High,4.4,,low,001,1001
+surveyor,Surveyor,Surveyor (Juru Ukur),Engineering,17-1022,17-1022,0.38,0.42,High,5.8,,mid,001,0001
+estimator-biaya,Cost Estimator,Estimator Biaya (Quantity Surveyor),Engineering,13-1051,13-1051,0.57,0.481,High,-3.1,,mid,101,0000
+manajer-teknik,Architectural & Engineering Manager,Manajer Teknik & Arsitektur,Engineering,11-9041,11-9041,0.017,0.331,High,5.5,,low,001,1001
+drafter,Architectural & Civil Drafter,Drafter / Juru Gambar Teknik,Engineering,17-3011,17-3011,0.52,0.52,High,5.2,,mid,001,0001
+teknisi-sipil,Civil Engineering Technician,Teknisi Teknik Sipil,Engineering,17-3022,17-3022,0.75,0.477,Very high,3.2,,high,001,0001
+teknisi-elektro,Electrical & Electronic Engineering Technician,Teknisi Teknik Elektro,Engineering,17-3023,17-3023,0.84,0.33,High,2.4,,high,001,0001
+teknisi-mesin,Mechanical Engineering Technician,Teknisi Teknik Mesin,Engineering,17-3027,17-3027,0.38,0.315,High,1.3,,mid,001,0001
+manajer-konstruksi,Construction Manager,Manajer Konstruksi,Construction & Property,11-9021,11-9021,0.071,0.4,High,9.1,,low,001,1001
+mandor,First-Line Supervisor of Construction Trades,Mandor Konstruksi,Construction & Property,47-1011,47-1011,0.17,0.233,Moderate,5.0,,resilient,000,1111
+inspektur-bangunan,Construction & Building Inspector,Inspektur Bangunan,Construction & Property,47-4011,47-4011,0.63,0.282,High,0.0,,mid,001,0101
+tukang-listrik,Electrician,Teknisi Listrik Bangunan (Electrician),Construction & Property,47-2111,47-2111,0.15,0.146,Moderate,9.2,,resilient,000,1111
+tukang-ledeng,"Plumber, Pipefitter & Steamfitter",Tukang Ledeng / Pipa,Construction & Property,47-2152,47-2152,0.35,0.064,Moderate,6.8,,mid,000,0111
+tukang-kayu,Carpenter,Tukang Kayu,Construction & Property,47-2031,47-2031,0.72,0.089,Low,3.9,big_grow,high,000,0111
+tukang-batu,Brickmason & Blockmason,Tukang Batu,Construction & Property,47-2021,47-2021,0.82,0.0,Low,1.1,,high,000,0111
+tukang-cor,Cement Mason & Concrete Finisher,Tukang Cor & Plester Beton,Construction & Property,47-2051,47-2051,0.94,0.0,Low,1.6,,high,000,0111
+tukang-besi,Reinforcing Iron & Rebar Worker,Tukang Besi Beton,Construction & Property,47-2171,47-2171,0.9,0.0,Low,-5.3,,high,100,0110
+tukang-keramik,Tile & Stone Setter,Tukang Keramik & Batu Alam,Construction & Property,47-2044,47-2044,0.75,0.037,Low,9.8,,high,000,0111
+tukang-cat,Construction Painter,Tukang Cat Bangunan,Construction & Property,47-2141,47-2141,0.75,0.029,Low,3.0,,high,000,0111
+tukang-atap,Roofer,Tukang Atap,Construction & Property,47-2181,47-2181,0.9,0.0,Low,5.3,,high,000,0111
+operator-alat-berat,Construction Equipment Operator,Operator Alat Berat,Construction & Property,47-2073,47-2073,0.95,0.087,Low,4.6,,high,000,0111
+kuli-bangunan,Construction Laborer,Pekerja Konstruksi,Construction & Property,47-2061,47-2061,0.88,0.025,Low,7.3,big_grow,high,000,0111
+agen-properti,Real Estate Sales Agent,Agen Properti,Construction & Property,41-9022,41-9022,0.86,0.411,Very high,1.7,,high,001,0001
+manajer-properti,Property & Real Estate Manager,Manajer Properti,Construction & Property,11-9141,11-9141,0.81,0.432,High,3.7,,high,001,0001
+manajer-produksi,Industrial Production Manager,Manajer Produksi / Pabrik,Manufacturing & Industry,11-3051,11-3051,0.03,0.33,High,2.6,,low,001,1001
+supervisor-produksi,First-Line Supervisor of Production Workers,Supervisor Produksi,Manufacturing & Industry,51-1011,51-1011,0.016,0.225,High,1.8,,low,001,1101
+operator-kimia,Chemical Plant & System Operator,Operator Pabrik Kimia,Manufacturing & Industry,51-8091,51-8091,0.85,0.151,Low,-5.2,,high,100,0110
+operator-cnc,CNC Tool Operator,Operator Mesin CNC,Manufacturing & Industry,51-9161,51-4011,0.86,0.18,High,-9.4,,high,101,0100
+masinis-mesin,Machinist,Juru Mesin Perkakas (Machinist),Manufacturing & Industry,51-4041,51-4041,0.65,0.133,Moderate,1.0,,mid,000,0111
+tukang-las,"Welder, Cutter & Brazer",Tukang Las,Manufacturing & Industry,51-4121,51-4121,0.94,0.039,Low,2.4,,high,000,0111
+pengrajin-mebel,Cabinetmaker & Bench Carpenter,Pengrajin Mebel,Manufacturing & Industry,51-7011,51-7011,0.92,0.044,Low,-2.9,,high,100,0110
+penjahit,Tailor & Dressmaker,Penjahit,Manufacturing & Industry,51-6052,51-6052,0.84,0.068,Moderate,-8.8,,high,100,0110
+tukang-roti,Baker,Tukang Roti,Manufacturing & Industry,51-3011,51-3011,0.89,0.118,Moderate,5.5,,high,000,0111
+tukang-daging,Butcher & Meat Cutter,Tukang Daging,Manufacturing & Industry,51-3021,51-3021,0.93,0.026,Moderate,2.4,,high,000,0111
+pengrajin-perhiasan,Jeweler,Pengrajin Perhiasan,Manufacturing & Industry,51-9071,51-9071,0.95,0.134,Moderate,-3.2,,high,100,0110
+operator-cetak,Printing Press Operator,Operator Mesin Cetak,Manufacturing & Industry,51-5112,51-5112,0.83,0.125,Moderate,-8.7,fast_decline,high,110,0110
+inspektur-qc,Quality Control Inspector,Pemeriksa Mutu (QC),Manufacturing & Industry,51-9061,51-9061,0.98,0.177,Moderate,2.5,,high,000,0111
+operator-plastik,Plastic Molding Machine Operator,Operator Mesin Cetak Plastik,Manufacturing & Industry,51-4072,51-4072,0.95,0.035,Low,-3.4,,high,100,0110
+operator-jahit,Sewing Machine Operator,Operator Mesin Jahit,Manufacturing & Industry,51-6031,51-6031,0.89,0.023,Low,-15.1,,high,100,0110
+operator-pangan,Food Batchmaker,Operator Pengolahan Makanan,Manufacturing & Industry,51-3092,51-3092,0.7,0.154,Moderate,6.5,big_grow,mid,000,0111
+operator-pengemasan,Packaging Machine Operator,Operator Mesin Pengemasan,Manufacturing & Industry,51-9111,51-9111,0.98,0.075,Low,4.1,,high,000,0111
+perakit-elektronik,Electrical & Electronic Assembler,Perakit Elektronik,Manufacturing & Industry,51-2028,51-2022,0.95,0.066,Moderate,5.0,,high,000,0111
+perakit,Assembler & Fabricator,Perakit Produk (Assembler),Manufacturing & Industry,51-2090,51-2092,0.97,0.088,Moderate,1.1,,high,000,0111
+buruh-pabrik,Production Helper,Pembantu Produksi (Buruh Pabrik),Manufacturing & Industry,51-9198,51-9198,0.66,0.056,Low,-8.2,,mid,100,0110
+manajer-pertanian,"Farmer, Rancher & Agricultural Manager",Manajer Pertanian / Perkebunan,"Agriculture, Forestry & Fishing",11-9013,11-9013,0.047,0.245,Moderate,-3.4,,low,100,1110
+ahli-agronomi,Soil & Plant Scientist,Ahli Agronomi (Tanah & Tanaman),"Agriculture, Forestry & Fishing",19-1013,19-1013,0.021,0.63,Very high,6.7,,low,001,1001
+teknisi-pertanian,Agricultural Technician,Teknisi Pertanian & Pangan,"Agriculture, Forestry & Fishing",19-4012,19-4011,0.97,0.333,High,5.4,,high,001,0001
+pekerja-kehutanan,Forest & Conservation Worker,Pekerja Kehutanan & Konservasi,"Agriculture, Forestry & Fishing",45-4011,45-4011,0.87,0.065,Low,-1.5,,high,100,0110
+nelayan,Fishing & Hunting Worker,Nelayan,"Agriculture, Forestry & Fishing",45-3031,45-3011,0.83,0.009,Low,-4.2,,high,100,0110
+operator-alat-pertanian,Agricultural Equipment Operator,Operator Mesin Pertanian,"Agriculture, Forestry & Fishing",45-2091,45-2090,0.87,0.0,Low,8.6,,high,000,0111
+buruh-tani,Farmworker (Crop & Greenhouse),Buruh Tani / Pekerja Kebun,"Agriculture, Forestry & Fishing",45-2092,45-2090,0.87,0.071,Low,-2.4,big_grow,high,100,0110
+pekerja-peternakan,Farmworker (Livestock & Aquaculture),Pekerja Peternakan & Perikanan Budidaya,"Agriculture, Forestry & Fishing",45-2093,45-2090,0.87,0.078,Moderate,-3.2,big_grow,high,100,0110
+insinyur-perminyakan,Petroleum Engineer,Insinyur Perminyakan,"Energy, Mining & Utilities",17-2171,17-2171,0.16,0.431,High,2.0,,low,001,1001
+insinyur-pertambangan,Mining & Geological Engineer,Insinyur Pertambangan,"Energy, Mining & Utilities",17-2151,17-2151,0.14,0.5,High,3.8,,low,001,1001
+geolog,Geoscientist,Geolog / Geosaintis,"Energy, Mining & Utilities",19-2042,19-2042,0.63,0.478,High,5.1,,mid,001,0001
+operator-pembangkit,Power Plant Operator,Operator Pembangkit Listrik,"Energy, Mining & Utilities",51-8013,51-8013,0.85,0.091,Moderate,-5.1,,high,100,0110
+operator-ipal,Water & Wastewater Treatment Plant Operator,Operator Instalasi Air & Limbah,"Energy, Mining & Utilities",51-8031,51-8031,0.61,0.125,Low,-5.7,,mid,100,0110
+operator-kilang,Petroleum Refinery Operator,Operator Kilang Minyak,"Energy, Mining & Utilities",51-8093,51-8093,0.71,0.171,Moderate,-1.9,,high,100,0110
+pemasang-panel-surya,Solar Photovoltaic Installer,Pemasang Panel Surya,"Energy, Mining & Utilities",47-2231,,,0.11,Moderate,36.5,,na,000,0111
+teknisi-turbin-angin,Wind Turbine Technician,Teknisi Turbin Angin,"Energy, Mining & Utilities",49-9081,,,0.043,Moderate,29.5,,na,000,0111
+teknisi-jaringan-listrik,Electrical Power-Line Installer & Repairer,Teknisi Jaringan Listrik,"Energy, Mining & Utilities",49-9051,49-9051,0.097,0.0,Low,10.3,,resilient,000,1111
+operator-tambang,Mining Machine Operator,Operator Mesin Tambang,"Energy, Mining & Utilities",47-5041,47-5041,0.54,0.06,Low,3.2,,mid,000,0111
+operator-pengeboran,Rotary Drill Operator (Oil & Gas),Operator Pengeboran Migas,"Energy, Mining & Utilities",47-5012,47-5012,0.53,0.026,Low,0.8,,mid,000,0111
+pekerja-migas,Roustabout (Oil & Gas),Pekerja Lapangan Migas,"Energy, Mining & Utilities",47-5071,47-5071,0.68,0.0,Low,3.6,,mid,000,0111
+pilot,"Airline Pilot, Copilot & Flight Engineer",Pilot Pesawat,Transport & Logistics,53-2011,53-2011,0.18,0.227,Moderate,8.3,,resilient,000,1111
+atc,Air Traffic Controller,Pemandu Lalu Lintas Udara (ATC),Transport & Logistics,53-2021,53-2021,0.11,0.307,Moderate,1.7,,low,000,1011
+nakhoda,"Ship Captain, Mate & Pilot",Nakhoda & Perwira Kapal,Transport & Logistics,53-5021,53-5021,0.27,0.209,Moderate,4.0,,resilient,000,1111
+pramugari,Flight Attendant,Pramugari / Pramugara,Transport & Logistics,53-2031,53-2031,0.35,0.146,High,8.8,,mid,001,0101
+manajer-logistik,"Transportation, Storage & Distribution Manager",Manajer Logistik & Distribusi,Transport & Logistics,11-3071,11-3071,0.59,0.473,Very high,6.1,,mid,001,0001
+analis-logistik,Logistician,Analis Logistik,Transport & Logistics,13-1081,13-1081,0.012,0.597,Very high,17.6,,low,001,1001
+agen-kargo,Cargo & Freight Agent,Agen Kargo & Forwarder,Transport & Logistics,43-5011,43-5011,0.99,0.429,Very high,6.2,,high,001,0001
+dispatcher,Dispatcher,Dispatcher (Pengatur Armada),Transport & Logistics,43-5032,43-5032,0.96,0.652,Very high,-0.7,,high,101,0000
+staf-pengiriman,"Shipping, Receiving & Inventory Clerk",Staf Pengiriman & Penerimaan Barang,Transport & Logistics,43-5071,43-5071,0.98,0.357,High,-7.6,,high,101,0000
+tukang-pos,Postal Service Mail Carrier,Pengantar Pos,Transport & Logistics,43-5052,43-5052,0.68,0.346,Moderate,-0.3,,mid,100,0010
+masinis-kereta,Locomotive Engineer,Masinis Kereta Api,Transport & Logistics,53-4011,53-4011,0.96,0.232,Moderate,0.5,,high,000,0111
+sopir-truk,Heavy & Tractor-Trailer Truck Driver,Sopir Truk,Transport & Logistics,53-3032,53-3032,0.79,0.173,Moderate,3.8,,high,000,0111
+kurir-pengiriman,Light Truck & Delivery Services Driver,Sopir Pengiriman Barang,Transport & Logistics,53-3033,53-3033,0.69,0.25,Moderate,6.3,fast_grow;big_grow,mid,000,0111
+sopir-bus,"Bus Driver, Transit & Intercity",Sopir Bus,Transport & Logistics,53-3052,53-3021,0.67,0.167,Moderate,4.1,,mid,000,0111
+sopir-taksi,Taxi Driver,Sopir Taksi / Online,Transport & Logistics,53-3054,53-3041,0.89,0.25,Moderate,11.5,big_grow,high,000,0111
+operator-crane,Crane & Tower Operator,Operator Crane,Transport & Logistics,53-7021,53-7021,0.9,0.026,Low,3.8,,high,000,0111
+operator-forklift,Industrial Truck & Tractor Operator,Operator Forklift,Transport & Logistics,53-7051,53-7051,0.93,0.031,Low,1.5,,high,000,0111
+pelaut,Sailor & Marine Oiler,Pelaut / Anak Buah Kapal,Transport & Logistics,53-5011,53-5011,0.83,0.011,Low,3.2,,high,000,0111
+pekerja-gudang,"Laborer & Freight, Stock & Material Mover",Pekerja Gudang & Bongkar Muat,Transport & Logistics,53-7062,53-7062,0.85,0.041,Low,1.8,,high,000,0111
+staf-stok,Stocker & Order Filler,Petugas Stok & Pengambil Pesanan,Transport & Logistics,53-7065,43-5081,0.64,0.191,Moderate,8.9,,mid,000,0111
+kurir,Courier & Messenger,Kurir / Messenger,Transport & Logistics,43-5021,43-5021,0.94,0.155,Moderate,8.0,,high,000,0111
+manajer-hotel,Lodging Manager,Manajer Hotel,"Tourism, Hospitality & Food",11-9081,11-9081,0.0039,0.38,High,3.8,,low,001,1001
+manajer-restoran,Food Service Manager,Manajer Restoran,"Tourism, Hospitality & Food",11-9051,11-9051,0.083,0.396,Moderate,5.8,,low,000,1011
+chef,Chef & Head Cook,Kepala Koki (Chef),"Tourism, Hospitality & Food",35-1011,35-1011,0.1,0.262,Moderate,6.6,,resilient,000,1111
+agen-perjalanan,Travel Agent,Agen Perjalanan,"Tourism, Hospitality & Food",41-3041,41-3041,0.099,0.562,Very high,0.2,,low,001,1001
+resepsionis-hotel,"Hotel, Motel & Resort Desk Clerk",Resepsionis Hotel (Front Desk),"Tourism, Hospitality & Food",43-4081,43-4081,0.94,0.397,Very high,1.8,,high,001,0001
+pemandu-wisata,Tour & Travel Guide,Pemandu Wisata,"Tourism, Hospitality & Food",39-7010,39-7011;39-7012,0.4835,0.373,High,6.3,,mid,001,0001
+juru-masak,Restaurant Cook,Juru Masak Restoran,"Tourism, Hospitality & Food",35-2014,35-2014,0.96,0.122,Moderate,12.1,,high,000,0111
+pelayan,Waiter & Waitress,Pelayan Restoran (Waiter),"Tourism, Hospitality & Food",35-3031,35-3031,0.94,0.225,Moderate,2.0,,high,000,0111
+bartender,Bartender,Bartender,"Tourism, Hospitality & Food",35-3011,35-3011,0.77,0.139,Moderate,5.0,,high,000,0111
+barista,Fast Food & Counter Worker (incl. Barista),Barista & Pramusaji Konter,"Tourism, Hospitality & Food",35-3023,35-3021;35-3022,0.94,0.115,Moderate,5.8,,high,000,0111
+juru-masak-cepat-saji,Fast Food Cook,Juru Masak Cepat Saji,"Tourism, Hospitality & Food",35-2011,35-2011,0.81,0.026,Moderate,0.6,,high,000,0111
+pencuci-piring,Dishwasher,Pencuci Piring,"Tourism, Hospitality & Food",35-9021,35-9021,0.77,0.0,Low,-1.0,,high,100,0110
+pengacara,Lawyer,Pengacara / Advokat,"Law, Government & Security",23-1011,23-1011,0.035,0.475,Very high,4.7,,low,001,1001
+hakim,Judge & Magistrate,Hakim,"Law, Government & Security",23-1023,23-1023,0.4,0.25,High,2.8,,mid,001,0101
+mediator,"Arbitrator, Mediator & Conciliator",Mediator & Arbiter,"Law, Government & Security",23-1022,23-1022,0.06,0.371,Very high,4.7,,low,001,1001
+analis-kebijakan,Political Scientist,Analis Kebijakan / Ilmuwan Politik,"Law, Government & Security",19-3094,19-3094,0.039,0.542,Very high,-2.0,,low,101,1000
+perencana-kota,Urban & Regional Planner,Perencana Kota & Wilayah,"Law, Government & Security",19-3051,19-3051,0.13,0.58,Very high,3.9,,low,001,1001
+ahli-k3,Occupational Health & Safety Specialist,Ahli K3 (Keselamatan & Kesehatan Kerja),"Law, Government & Security",19-5011,29-9011,0.17,0.357,High,18.5,,low,001,1001
+paralegal,Paralegal & Legal Assistant,Paralegal / Asisten Hukum,"Law, Government & Security",23-2011,23-2011,0.94,0.45,High,-0.3,,high,101,0000
+sekretaris-hukum,Legal Secretary,Sekretaris Hukum,"Law, Government & Security",43-6012,43-6012,0.98,0.761,Very high,-5.2,fast_decline,high,111,0000
+pemeriksa-pajak,"Tax Examiner, Collector & Revenue Agent",Pemeriksa Pajak,"Law, Government & Security",13-2081,13-2081,0.93,0.677,Very high,-1.0,,high,101,0000
+detektif,Detective & Criminal Investigator,Detektif / Penyidik,"Law, Government & Security",33-3021,33-3021,0.34,0.348,High,0.2,,mid,001,0001
+polisi,Police & Sheriff's Patrol Officer,Polisi Patroli,"Law, Government & Security",33-3051,33-3051,0.098,0.247,High,3.5,,low,001,1101
+pemadam-kebakaran,Firefighter,Petugas Pemadam Kebakaran,"Law, Government & Security",33-2011,33-2011,0.17,0.088,Low,3.7,,resilient,000,1111
+sipir,Correctional Officer & Jailer,Petugas Pemasyarakatan (Sipir),"Law, Government & Security",33-3012,33-3012,0.6,0.239,Moderate,-7.4,,mid,100,0110
+satpam,Security Guard,Satpam (Petugas Keamanan),"Law, Government & Security",33-9032,33-9032,0.84,0.25,Moderate,0.9,,high,000,0111
+art-director,Art Director,Direktur Seni (Art Director),"Media, Arts & Creative Industries",27-1011,27-1011,0.023,0.431,Very high,4.2,,low,001,1001
+desainer-grafis,Graphic Designer,Desainer Grafis,"Media, Arts & Creative Industries",27-1024,27-1024,0.082,0.411,Very high,-1.7,fast_decline,low,111,1000
+animator,Special Effects Artist & Animator,Animator & Seniman Efek Visual,"Media, Arts & Creative Industries",27-1014,27-1014,0.015,0.475,High,-0.3,,low,101,1000
+desainer-produk,Commercial & Industrial Designer,Desainer Produk Industri,"Media, Arts & Creative Industries",27-1021,27-1021,0.037,0.414,High,2.4,,low,001,1001
+desainer-fesyen,Fashion Designer,Desainer Fesyen,"Media, Arts & Creative Industries",27-1022,27-1022,0.021,0.375,High,0.1,,low,001,1001
+seniman,Fine Artist & Illustrator,Seniman / Ilustrator,"Media, Arts & Creative Industries",27-1013,27-1013,0.042,0.312,High,-2.9,,low,101,1000
+penulis,Writer & Author,Penulis & Pengarang,"Media, Arts & Creative Industries",27-3043,27-3043,0.038,0.774,Very high,-0.3,,low,101,1000
+penulis-teknis,Technical Writer,Penulis Teknis,"Media, Arts & Creative Industries",27-3042,27-3042,0.89,0.633,Very high,0.8,,high,001,0001
+editor,Editor,Editor Naskah,"Media, Arts & Creative Industries",27-3041,27-3041,0.055,0.647,Very high,-1.1,,low,101,1000
+jurnalis,"News Analyst, Reporter & Journalist",Jurnalis / Reporter,"Media, Arts & Creative Industries",27-3023,27-3021;27-3022,0.0885,0.633,Very high,-5.9,,low,101,1000
+penerjemah,Interpreter & Translator,Penerjemah & Juru Bahasa,"Media, Arts & Creative Industries",27-3091,27-3091,0.38,0.84,Very high,2.0,,mid,001,0001
+produser-sutradara,Producer & Director,Produser & Sutradara,"Media, Arts & Creative Industries",27-2012,27-2012,0.022,0.437,High,4.0,,low,001,1001
+penyiar,Broadcast Announcer & Radio DJ,Penyiar Radio / TV,"Media, Arts & Creative Industries",27-3011,27-3011,0.1,0.537,Very high,-7.6,,low,101,1000
+desainer-interior,Interior Designer,Desainer Interior,"Media, Arts & Creative Industries",27-1025,27-1025,0.022,0.362,High,2.7,,low,001,1001
+fotografer,Photographer,Fotografer,"Media, Arts & Creative Industries",27-4021,27-4021,0.021,0.219,High,-0.7,,low,101,1100
+pelatih-olahraga,Coach & Scout,Pelatih Olahraga,"Media, Arts & Creative Industries",27-2022,27-2022,0.013,0.144,Moderate,6.1,,resilient,000,1111
+videografer,"Camera Operator (TV, Video & Film)",Videografer / Operator Kamera,"Media, Arts & Creative Industries",27-4031,27-4031,0.6,0.182,High,1.3,,mid,001,0101
+editor-video,Film & Video Editor,Editor Video & Film,"Media, Arts & Creative Industries",27-4032,27-4032,0.31,0.472,High,3.7,,mid,001,0001
+teknisi-audio,Sound Engineering Technician,Teknisi Audio (Sound Engineer),"Media, Arts & Creative Industries",27-4014,27-4014,0.13,0.278,Moderate,-3.1,,low,100,1110
+manajer-riset,Natural Sciences Manager,Manajer Riset Ilmiah,Science & Research,11-9121,11-9121,0.018,0.487,High,8.2,,low,001,1001
+fisikawan,Physicist,Fisikawan,Science & Research,19-2012,19-2012,0.1,0.636,Very high,7.2,,low,001,1001
+astronom,Astronomer,Astronom,Science & Research,19-2011,19-2011,0.041,0.422,Very high,7.8,,low,001,1001
+meteorolog,Atmospheric & Space Scientist,Ahli Meteorologi,Science & Research,19-2021,19-2021,0.67,0.609,Very high,2.6,,mid,001,0001
+ahli-kimia,Chemist,Ahli Kimia,Science & Research,19-2031,19-2031,0.1,0.4,Very high,6.4,,low,001,1001
+statistikawan,Statistician,Ahli Statistik,Science & Research,15-2041,15-2041,0.22,0.725,Very high,11.0,,low,001,1001
+matematikawan,Mathematician,Matematikawan,Science & Research,15-2021,15-2021,0.047,0.691,Very high,0.6,,low,001,1001
+analis-riset-operasi,Operations Research Analyst,Analis Riset Operasi,Science & Research,15-2031,15-2031,0.035,0.629,Very high,11.9,,low,001,1001
+biokimiawan,Biochemist & Biophysicist,Biokimiawan & Biofisikawan,Science & Research,19-1021,19-1021,0.027,0.443,Very high,12.3,,low,001,1001
+mikrobiolog,Microbiologist,Mikrobiolog,Science & Research,19-1022,19-1022,0.012,0.312,High,6.2,,low,001,1001
+ahli-zoologi,Zoologist & Wildlife Biologist,Ahli Zoologi & Satwa Liar,Science & Research,19-1023,19-1023,0.3,0.524,High,3.6,,mid,001,0001
+ilmuwan-medis,Medical Scientist,Peneliti Medis,Science & Research,19-1042,19-1042,0.0045,0.568,Very high,12.6,,low,001,1001
+epidemiolog,Epidemiologist,Epidemiolog,Science & Research,19-1041,19-1041,0.2,0.558,High,18.7,,low,001,1001
+ilmuwan-lingkungan,Environmental Scientist,Ilmuwan Lingkungan,Science & Research,19-2041,19-2041,0.033,0.71,Very high,6.1,,low,001,1001
+ilmuwan-konservasi,Conservation Scientist,Ilmuwan Konservasi,Science & Research,19-1031,19-1031,0.016,0.48,High,5.3,,low,001,1001
+ahli-pangan,Food Scientist & Technologist,Ahli Teknologi Pangan,Science & Research,19-1012,19-1012,0.077,0.5,High,6.2,,low,001,1001
+ekonom,Economist,Ekonom,Science & Research,19-3011,19-3011,0.43,0.617,Very high,4.7,,mid,001,0001
+sosiolog,Sociologist,Sosiolog,Science & Research,19-3041,19-3041,0.059,0.615,Very high,3.8,,low,001,1001
+antropolog,Anthropologist & Archeologist,Antropolog & Arkeolog,Science & Research,19-3091,19-3091,0.0077,0.517,Very high,6.0,,low,001,1001
+sejarawan,Historian,Sejarawan,Science & Research,19-3093,19-3093,0.44,0.5,Very high,3.0,,mid,001,0001
+teknisi-kimia,Chemical Technician,Teknisi Laboratorium Kimia,Science & Research,19-4031,19-4031,0.57,0.393,High,4.9,,mid,001,0001
+teknisi-biologi,Biological Technician,Teknisi Biologi,Science & Research,19-4021,19-4021,0.3,0.267,High,7.4,,mid,001,0101
+manajer-layanan-sosial,Social & Community Service Manager,Manajer Layanan Sosial,Social & Religious Services,11-9151,11-9151,0.0067,0.446,Very high,7.2,,low,001,1001
+pekerja-sosial,"Child, Family & School Social Worker",Pekerja Sosial (Anak & Keluarga),Social & Religious Services,21-1021,21-1021,0.028,0.3,High,4.4,big_grow,low,001,1001
+pekerja-sosial-medis,Healthcare Social Worker,Pekerja Sosial Medis,Social & Religious Services,21-1022,21-1022,0.0035,0.422,High,8.5,,low,001,1001
+konselor-kesehatan-mental,"Substance Abuse, Behavioral & Mental Health Counselor",Konselor Kesehatan Mental & Adiksi,Social & Religious Services,21-1018,21-1011;21-1014,0.0189,0.277,High,18.4,big_grow,low,001,1101
+pemuka-agama,Clergy,Pemuka Agama,Social & Religious Services,21-2011,21-2011,0.0081,0.238,High,2.4,,low,001,1101
+penyuluh-kesehatan,Health Education Specialist,Penyuluh Kesehatan,Social & Religious Services,21-1091,21-1091,0.045,0.5,Very high,5.6,,low,001,1001
+pendamping-sosial,Social & Human Service Assistant,Pendamping Layanan Sosial,Social & Religious Services,21-1093,21-1093,0.13,0.375,High,7.4,,low,001,1001
+kader-kesehatan,Community Health Worker,Petugas Kesehatan Masyarakat,Social & Religious Services,21-1094,21-1091,0.045,0.347,High,12.7,,low,001,1001
+terapis-pijat,Massage Therapist,Terapis Pijat & Spa,Personal Services & Cleaning,31-9011,31-9011,0.54,0.185,Low,15.3,,mid,000,0111
+instruktur-kebugaran,Exercise Trainer & Group Fitness Instructor,Instruktur Kebugaran / Personal Trainer,Personal Services & Cleaning,39-9031,39-9031,0.085,0.235,Moderate,7.3,,resilient,000,1111
+penata-rambut,"Hairdresser, Hairstylist & Cosmetologist",Penata Rambut,Personal Services & Cleaning,39-5012,39-5012,0.11,0.053,Moderate,7.7,,resilient,000,1111
+tukang-cukur,Barber,Tukang Cukur (Barber),Personal Services & Cleaning,39-5011,39-5011,0.8,0.073,Moderate,3.3,,high,000,0111
+ahli-perawatan-kulit,Skincare Specialist,Ahli Perawatan Kulit (Esthetician),Personal Services & Cleaning,39-5094,39-5094,0.29,0.106,Moderate,8.8,,resilient,000,1111
+manikuris,Manicurist & Pedicurist,Manikuris & Pedikuris,Personal Services & Cleaning,39-5092,39-5092,0.95,0.056,Low,9.2,,high,000,0111
+pengasuh-anak,Childcare Worker,Pengasuh Anak,Personal Services & Cleaning,39-9011,39-9011,0.084,0.34,Moderate,-2.0,,low,100,1010
+perawat-hewan,Animal Caretaker,Perawat & Groomer Hewan,Personal Services & Cleaning,39-2021,39-2021,0.82,0.182,Moderate,12.1,,high,000,0111
+pengendali-hama,Pest Control Worker,Pengendali Hama,Personal Services & Cleaning,37-2021,37-2021,0.66,0.229,Moderate,5.5,,mid,000,0111
+petugas-kebersihan,Janitor & Cleaner,Petugas Kebersihan (Cleaning Service),Personal Services & Cleaning,37-2011,37-2011,0.66,0.028,Low,2.2,fast_decline,mid,010,0111
+housekeeping,Maid & Housekeeping Cleaner,Petugas Housekeeping / Asisten Rumah Tangga,Personal Services & Cleaning,37-2012,37-2012,0.69,0.059,Low,0.6,fast_decline,mid,010,0111
+petugas-laundry,Laundry & Dry-Cleaning Worker,Petugas Laundry,Personal Services & Cleaning,51-6011,51-6011,0.71,0.05,Low,4.3,,high,000,0111
+tukang-kebun,Landscaping & Groundskeeping Worker,Tukang Kebun & Pertamanan,Personal Services & Cleaning,37-3011,37-3011,0.95,0.024,Low,4.7,,high,000,0111
+petugas-sampah,Refuse & Recyclable Material Collector,Petugas Pengangkut Sampah,Personal Services & Cleaning,53-7081,53-7081,0.93,0.232,Low,2.1,,high,000,0111
+montir-mobil,Automotive Service Technician & Mechanic,Montir Mobil,"Technicians, Maintenance & Repair",49-3023,49-3023,0.59,0.073,Moderate,5.0,,mid,000,0111
+mekanik-diesel,Bus & Truck Mechanic / Diesel Engine Specialist,Mekanik Diesel (Truk & Bus),"Technicians, Maintenance & Repair",49-3031,49-3031,0.73,0.0,Low,3.6,,high,000,0111
+mekanik-motor,Motorcycle Mechanic,Mekanik Sepeda Motor,"Technicians, Maintenance & Repair",49-3052,49-3052,0.79,0.0,Low,2.1,,high,000,0111
+teknisi-bodi-mobil,Automotive Body Repairer,Teknisi Bodi & Cat Mobil,"Technicians, Maintenance & Repair",49-3021,49-3021,0.91,0.043,Low,3.7,,high,000,0111
+teknisi-pesawat,Aircraft Mechanic & Service Technician,Teknisi Pesawat,"Technicians, Maintenance & Repair",49-3011,49-3011,0.71,0.06,Low,5.4,,high,000,0111
+mekanik-industri,Industrial Machinery Mechanic,Mekanik Mesin Industri,"Technicians, Maintenance & Repair",49-9041,49-9041,0.67,0.145,Moderate,17.8,,mid,000,0111
+teknisi-pemeliharaan,General Maintenance & Repair Worker,Teknisi Pemeliharaan Gedung,"Technicians, Maintenance & Repair",49-9071,49-9071,0.64,0.078,Low,4.2,,mid,000,0111
+teknisi-ac,HVAC & Refrigeration Mechanic,Teknisi AC & Refrigerasi,"Technicians, Maintenance & Repair",49-9021,49-9021,0.65,0.14,Moderate,10.9,,mid,000,0111
+teknisi-lift,Elevator & Escalator Installer & Repairer,Teknisi Lift & Eskalator,"Technicians, Maintenance & Repair",47-4021,47-4021,0.39,0.079,Low,5.7,,mid,000,0111
+teknisi-elektronik,"Electrical & Electronics Repairer, Commercial & Industrial",Teknisi Elektronik Industri,"Technicians, Maintenance & Repair",49-2094,49-2094,0.41,0.282,Moderate,0.3,,mid,000,0111
+teknisi-elektromedis,Medical Equipment Repairer,Teknisi Elektromedis,"Technicians, Maintenance & Repair",49-9062,49-9062,0.27,0.273,Moderate,12.6,,resilient,000,1111
+teknisi-komputer,"Computer, ATM & Office Machine Repairer",Teknisi Servis Komputer & ATM,"Technicians, Maintenance & Repair",49-2011,49-2011,0.74,0.204,High,-3.0,,high,101,0100
+tukang-kunci,Locksmith & Safe Repairer,Tukang Kunci,"Technicians, Maintenance & Repair",49-9094,49-9094,0.77,0.08,Low,-11.7,,high,100,0110

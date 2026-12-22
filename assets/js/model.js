@@ -1,11 +1,58 @@
 /* ==========================================================================
    World Salary Map: model.js
-   Fungsi bersama untuk dashboard dan landing page: estimasi gaji, paparan AI dan proyeksi kelompok per negara, dan deteksi negara pengunjung.
+   Fungsi bersama untuk dashboard, halaman depan, dan asisten: pembuat elemen, bahasa, nama, median, estimasi gaji, proyeksi kelompok, dan deteksi negara pengunjung.
    ========================================================================== */
 (function () {
   'use strict';
 
   function clamp(x, a, b) { return Math.min(Math.max(x, a), b); }
+  function median(a) {
+    var x = a.filter(function (v) { return v != null && isFinite(v); }).sort(function (p, q) { return p - q; });
+    if (!x.length) return null;
+    var m = Math.floor(x.length / 2);
+    return x.length % 2 ? x[m] : (x[m - 1] + x[m]) / 2;
+  }
+  function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  /** Baca (tanpa v) atau simpan preferensi; diam bila localStorage diblokir. */
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; }
+  /** Bahasa tersimpan, atau tebakan dari bahasa browser. */
+  function savedLang() {
+    var s = store('pgd-lang');
+    if (s === 'id' || s === 'en') return s;
+    return /^id\b|^in\b|^ms\b/i.test(navigator.language || '') ? 'id' : 'en';
+  }
+
+  function append(e, k) {
+    if (k == null || k === false) return;
+    if (Array.isArray(k)) { k.forEach(function (x) { append(e, x); }); return; }
+    e.appendChild(k.nodeType ? k : document.createTextNode(String(k)));
+  }
+  /** Buat elemen HTML. Teks selalu lewat textContent, jadi aman dari injeksi HTML. */
+  function h(tag, attrs) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k === 'style' && typeof v === 'object') Object.assign(e.style, v);
+      else if (k.slice(0, 2) === 'on' && typeof v === 'function') e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? '' : v);
+    });
+    for (var i = 2; i < arguments.length; i++) append(e, arguments[i]);
+    return e;
+  }
+
+  /** Nama negara, pekerjaan, sektor, dan benua dalam bahasa `lang` ('id' atau 'en'). */
+  var NAMES = {
+    country: function (D, lang, c) { return lang === 'en' ? (c.nameEn || c.name) : c.name; },
+    job: function (D, lang, o) { return lang === 'en' ? o.en : o.name; },
+    sector: function (D, lang, k) { return lang === 'en' ? D.en.sectors[k] : D.sectors.find(function (s) { return s.key === k; }).name; },
+    continent: function (D, lang, k) { return (lang === 'en' ? D.en.continents : D.continents)[k]; }
+  };
+
+  var CONT_ORDER = ['AS', 'EU', 'AF', 'NA', 'SA', 'OC'];
+  var AGG_MIN_YEAR = 2015;  // angka wilayah hanya memakai data dari tahun ini ke atas
 
   /** Premi sektor yang diredam: (rasio sektor di negara / rasio di AS-Inggris) ^ elastisitas, dibatasi. */
   function sectorAdj(D, c, o) {
@@ -22,7 +69,7 @@
     var v = c.g[o.g - 1] * o.f * sectorAdj(D, c, o);
     return {v: v, lo: v*o.lo, hi: v*o.hi, year: c.year,
       bounds: o.rangeDefault ? 'group_proxy' : 'anchor_proxy',
-      kind: c.groupImputed.includes(o.g) ? 'struktur' : 'model'};
+      kind: c.groupImputed.includes(o.g) ? 'imputed_group' : 'model'};
   }
 
   function minimum(c, cur, annual) {
@@ -76,5 +123,5 @@
     }, function (err) { cb(null, err && err.code === 1 ? 'denied' : 'error'); }, { timeout: 12000, maximumAge: 600000 });
   }
 
-  window.WSM = { clamp: clamp, sectorAdj: sectorAdj, estUSD: estUSD, outlook: outlook, pressure: pressure, minimum: minimum, detectIso: detectIso, locateIso: locateIso };
+  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, outlook: outlook, pressure: pressure, minimum: minimum, detectIso: detectIso, locateIso: locateIso };
 })();

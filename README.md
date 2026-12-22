@@ -123,7 +123,7 @@ Years, worker coverage and gross/net reporting vary. Seven legacy ISCO-88 breakd
 - Frey & Osborne probabilities measure technical feasibility, not how many jobs are actually lost. They date from 2013, before generative AI, with a horizon of one to two decades.
 - Occupation-level measures tend to overstate risk because tasks vary within an occupation (Arntz et al. 2017).
 - LLM exposure can mean help rather than replacement. A high value marks the tasks that change most.
-- The SOC 2018 to Frey & Osborne crosswalk sometimes uses combined codes; for example all medical specialists share one "Physicians and Surgeons" value. Three jobs (nursing assistant, solar PV installer, wind turbine technician) have no match; their forecast uses the average of their ISCO group.
+- The SOC 2018 to Frey & Osborne crosswalk sometimes uses combined codes; for example all medical specialists share one "Physicians and Surgeons" value. Three jobs (nursing assistant, solar PV installer, wind turbine technician) have no match, so no probability is shown for them.
 - Guessing the country from the time zone fails for time zones shared by several countries and for travellers; the country can always be changed by hand.
 - Public views come from a US survey (Pew) and a 32-country online panel (Ipsos; the Indonesian sample is more urban and educated). The media corpus has only 25 headlines collected through a search engine and does not represent all public opinion.
 

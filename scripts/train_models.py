@@ -46,7 +46,7 @@ def examples(kind):
     obs = defaultdict(dict)
     for r in rows(kind+'_panel.csv'):
         iso, src, year = r['iso3'], r['source'], int(r['year'])
-        if iso not in countries or src.startswith('XA:'):
+        if iso not in countries:
             continue
         base = measure(iso, year, 'cpi_2010') if pay else 1
         if not base > 0:
