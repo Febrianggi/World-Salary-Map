@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-22: Rapikan hierarki dashboard, cari cepat, animasi, dan tema gelap obsidian](#2026-12-22-rapikan-hierarki-dashboard-cari-cepat-animasi-dan-tema-gelap-obsidian)
+- [2026-12-23: Jaga teks tombol tetap terbaca saat disorot dan hapus ruang kosong grafik](#2026-12-23-jaga-teks-tombol-tetap-terbaca-saat-disorot-dan-hapus-ruang-kosong-grafik)
+- [`921065a` (2026-12-22): Rapikan hierarki dashboard, cari cepat, animasi, dan tema gelap obsidian](#921065a-2026-12-22-rapikan-hierarki-dashboard-cari-cepat-animasi-dan-tema-gelap-obsidian)
 - [`81dfba2` (2026-12-22): Perbaiki tema terang dan gelap serta tambah tombol atur ulang](#81dfba2-2026-12-22-perbaiki-tema-terang-dan-gelap-serta-tambah-tombol-atur-ulang)
 - [`679bcd7` (2026-12-22): Biarkan pengunjung menentukan bobot peringkat sendiri](#679bcd7-2026-12-22-biarkan-pengunjung-menentukan-bobot-peringkat-sendiri)
 - [`679bcd7` (2026-12-22): Percepat halaman dan hentikan tata letak yang melompat](#679bcd7-2026-12-22-percepat-halaman-dan-hentikan-tata-letak-yang-melompat)
@@ -36,7 +37,29 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-22: Rapikan hierarki dashboard, cari cepat, animasi, dan tema gelap obsidian
+## 2026-12-23: Jaga teks tombol tetap terbaca saat disorot dan hapus ruang kosong grafik
+
+Saat kursor berada di atas tombol utama, misalnya **Buka dashboard**, teksnya hilang di kedua tema karena latarnya berganti tetapi warna teksnya tidak. Grafik pendek di samping grafik panjang juga menyisakan ruang kosong yang besar, sampai 580 px di **Negara Anda**.
+
+### Ringkasan perubahan
+
+- **Tombol utama (`assets/css/style.css`):** Gaya saat disorot kini mempertahankan latar tombol itu sendiri. Teks di atas warna itu berasal dari satu token, `--on-data`, dengan nilai untuk tiap tema. Ini memperbaiki **Buka dashboard**, tombol negara di halaman depan, dan tombol gaji di **Negara Anda**.
+- **Teks contoh di kolom isian (`assets/css/style.css`):** Semua kolom memakai abu-abu terbaca yang sama. Sebelumnya sedikit terlalu pudar di asisten dan di kolom gaji **Di negara mana?** pada tema gelap.
+- **Ruang kosong (`assets/js/app.js`, `assets/css/style.css`):** Gaji per kelompok jabatan punya 9 baris, sedangkan gaji per sektor sampai 21. Kini masing-masing selebar halaman dengan batang dalam dua kolom, di **Ringkasan**, **Negara**, dan **Negara Anda**. Grafik benua dan dua grafik media di **AI 2029** mengikuti. Di layar selebar 1100 px atau kurang, batangnya tetap satu kolom.
+- **Tinggi yang sama (`assets/js/app.js`, `assets/css/style.css`):** Di **Negara**, daftar di sekitar median menampilkan 15 pekerjaan, sama seperti daftar gaji tertinggi di sampingnya. Untuk satu benua, daftar negaranya setinggi grafik di sebelahnya.
+- **Animasi batang (`assets/js/model.js`):** Fungsi pembuat elemen mengabaikan variabel CSS, sehingga semua batang tumbuh serentak. Kini batang mulai bergantian, sesuai rancangannya.
+
+### Berkas berubah (5)
+
+- `M` `assets/css/style.css` — `--on-data`, latar tombol utama saat disorot, warna teks contoh, batang dua kolom, tinggi daftar negara
+- `M` `assets/js/app.js` — grafik selebar halaman di empat tab, 15 pekerjaan di sekitar median
+- `M` `assets/js/model.js` — `h()` memasang variabel CSS yang diberikan lewat `style`
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit entri sebelumnya
+
+---
+
+## `921065a` (2026-12-22): Rapikan hierarki dashboard, cari cepat, animasi, dan tema gelap obsidian
 
 Dashboard menampilkan banyak kotak dengan bobot yang sama, dan mencari satu pekerjaan berarti harus membuka tab yang tepat dulu. Kini angka utama lebih menonjol, satu kotak pencarian menjangkau semua pekerjaan, negara, dan sektor, dan tema gelap berganti dari nila ke nyaris hitam. Halaman depan memakai berkas gaya yang sama, jadi tampilannya ikut berubah.
 

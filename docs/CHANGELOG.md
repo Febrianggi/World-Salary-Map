@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-22: Refine dashboard hierarchy, quick search, motion, and obsidian dark mode](#2026-12-22-refine-dashboard-hierarchy-quick-search-motion-and-obsidian-dark-mode)
+- [2026-12-23: Keep button text readable on hover and remove empty chart space](#2026-12-23-keep-button-text-readable-on-hover-and-remove-empty-chart-space)
+- [`921065a` (2026-12-22): Refine dashboard hierarchy, quick search, motion, and obsidian dark mode](#921065a-2026-12-22-refine-dashboard-hierarchy-quick-search-motion-and-obsidian-dark-mode)
 - [`81dfba2` (2026-12-22): Fix the light and dark themes and add a reset](#81dfba2-2026-12-22-fix-the-light-and-dark-themes-and-add-a-reset)
 - [`679bcd7` (2026-12-22): Let visitors set their own ranking weights](#679bcd7-2026-12-22-let-visitors-set-their-own-ranking-weights)
 - [`679bcd7` (2026-12-22): Load the pages faster and stop the layout from jumping](#679bcd7-2026-12-22-load-the-pages-faster-and-stop-the-layout-from-jumping)
@@ -36,7 +37,29 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-22: Refine dashboard hierarchy, quick search, motion, and obsidian dark mode
+## 2026-12-23: Keep button text readable on hover and remove empty chart space
+
+Pointing at a main button, such as **Open dashboard**, made its text disappear in both themes, because the background changed and the text colour did not. Short charts next to long ones also left large empty areas, up to 580 px in **Your Country**.
+
+### What changed
+
+- **Main buttons (`assets/css/style.css`):** The hover style now keeps the button's own background. Text on that colour comes from one token, `--on-data`, with a value for each theme. This fixes **Open dashboard**, the country button on the home page and the pay button in **Your Country**.
+- **Example text in input fields (`assets/css/style.css`):** Every field uses the same readable grey. It was slightly too faint in the assistant and in the pay field of **Which country?** in the dark theme.
+- **Empty space (`assets/js/app.js`, `assets/css/style.css`):** Pay by occupation group has 9 rows and pay by sector up to 21. Each now spans the page with its bars in two columns, in **Overview**, **Countries** and **Your Country**. The continent chart and the two media charts in **AI 2029** follow. On screens up to 1100 px wide the bars stay in one column.
+- **Matching heights (`assets/js/app.js`, `assets/css/style.css`):** In **Countries**, the list around the median shows 15 occupations, like the highest-paid list beside it. For a single continent, the country list is as tall as the chart next to it.
+- **Bar motion (`assets/js/model.js`):** The element helper ignored CSS variables, so all bars grew at once. They now start one after another, as intended.
+
+### Changed files (5)
+
+- `M` `assets/css/style.css` — `--on-data`, hover background of main buttons, placeholder colour, two-column bars, height of the country list
+- `M` `assets/js/app.js` — full-width charts in four tabs, 15 occupations around the median
+- `M` `assets/js/model.js` — `h()` sets CSS variables given in `style`
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the commit hash of the previous one
+
+---
+
+## `921065a` (2026-12-22): Refine dashboard hierarchy, quick search, motion, and obsidian dark mode
 
 The dashboard showed many boxes of equal weight, and finding one occupation meant opening the right tab first. Key figures now stand out, one search box reaches every occupation, country and sector, and the dark theme moves from indigo to near-black. The home page shares the stylesheet, so its look changes as well.
 
