@@ -8,6 +8,7 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
+- [2026-12-23: Tahan bilah dashboard tetap terlihat saat digulir](#2026-12-23-tahan-bilah-dashboard-tetap-terlihat-saat-digulir)
 - [2026-12-23: Pindahkan tab dan asisten ke dok di bawah](#2026-12-23-pindahkan-tab-dan-asisten-ke-dok-di-bawah)
 - [`0181454` (2026-12-23): Miringkan kotak isi dan lengkungkan tab serta navigasi](#0181454-2026-12-23-miringkan-kotak-isi-dan-lengkungkan-tab-serta-navigasi)
 - [`c3dfb15` (2026-12-23): Jaga teks tombol tetap terbaca saat disorot dan hapus ruang kosong grafik](#c3dfb15-2026-12-23-jaga-teks-tombol-tetap-terbaca-saat-disorot-dan-hapus-ruang-kosong-grafik)
@@ -36,6 +37,25 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
 - [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
 - [`84c0832` (2026-12-15): Unggahan awal World-Salary-Map](#84c0832-2026-12-15-unggahan-awal-world-salary-map)
+
+---
+
+## 2026-12-23: Tahan bilah dashboard tetap terlihat saat digulir
+
+Bilah halaman depan sudah tetap di atas saat digulir, tetapi bilah dashboard ikut hilang. Kontrol bahasa, tautan, dan tema hanya bisa dipakai dari bagian paling atas halaman. Bilah dashboard sekarang juga mengambang.
+
+### Ringkasan perubahan
+
+- **Bilah mengambang (`assets/css/style.css`):** bilahnya tetap 12 piksel di bawah tepi atas jendela. Menu bagian di tab AI 2029 berhenti tepat di bawahnya. Kedua bilah kini berlatar hampir pekat, jadi grafik tidak lagi tembus di belakang teks.
+- **Tidak ada yang tertutup bilah (`assets/css/style.css`):** melompat ke satu bagian, atau berpindah dengan keyboard, kini berhenti di bawah bilah atas dan di atas dok.
+- **Layar pendek (`assets/css/style.css`, `assets/css/landing.css`):** pada ponsel mendatar, bilah atas ikut bergulir di kedua halaman, karena bilah itu memakan seperlima tinggi layar.
+
+### Berkas berubah (4)
+
+- `M` `assets/css/landing.css` — bilah halaman depan ikut bergulir di layar pendek
+- `M` `assets/css/style.css` — bilah dashboard yang menempel, jarak gulir, latar bilah yang pekat
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
 
 ---
 

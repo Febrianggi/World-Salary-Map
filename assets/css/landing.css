@@ -14,6 +14,7 @@
   max-width: var(--wrap); margin: var(--s3) auto 0; padding: var(--s2) 24px;
   border-radius: var(--leaf-panel);
 }
+@media (max-height: 480px) { .l-top { position: static; } }
 .l-top .brand { gap: var(--s3); min-height: 44px; min-width: 44px; }
 .l-top .brand-title { font-size: var(--fs-18); }
 .l-top .brand-mark { width: 34px; height: 34px; }

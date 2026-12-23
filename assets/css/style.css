@@ -142,6 +142,12 @@
 /* ---------- dasar ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--page-a); }
+/* --under-nav: tepi bawah bilah navigasi yang mengambang. Hasil gulir ke judul atau fokus keyboard tidak tertutup bilah maupun dok. */
+:root { --under-nav: 86px; }
+@media (max-width: 720px) { :root { --under-nav: 78px; } }
+@media (max-height: 480px) { :root { --under-nav: 10px; } }   /* ponsel mendatar: bilah atas ikut bergulir */
+:is(main, .filterbar, footer) :is(a, button, input, select, summary, [tabindex]), #main, .method .msec { scroll-margin: var(--under-nav) 0 108px; }
+
 body {
   margin: 0; color: var(--ink); min-height: 100vh;
   font: 400 var(--fs-16)/1.6 var(--font-body);
@@ -267,7 +273,8 @@ button, input, select { font: inherit; color: inherit; }
 .dock button:is([aria-current="page"], [aria-expanded="true"]) svg { transform: translateY(-6px) scale(1.06); }
 .dock-sep { flex: none; width: 1px; height: 26px; margin: 0 7px 11px; border: 0; background: var(--hair-strong); transform: skewX(-16deg); }
 
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); border-radius: var(--leaf-panel); padding: 10px 24px; }
+.topbar { position: sticky; top: 12px; z-index: 32; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); border-radius: var(--leaf-panel); padding: 10px 24px; background: var(--dock-bg); }
+@media (max-height: 480px) { .topbar { position: static; } }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 44px; text-decoration: none; color: var(--ink); border-radius: var(--r-ctl); }
 .brand > span { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .brand-mark { width: 36px; height: 36px; flex: none; }
@@ -344,7 +351,7 @@ select option, select optgroup { background: var(--page-a); color: var(--ink); }
 .filter-note { font-size: 12.5px; line-height: 1.45; color: var(--ink-3); max-width: none; }
 
 /* ---------- tata letak isi ---------- */
-#main { outline: none; scroll-margin-top: 24px; }
+#main { outline: none; }
 /* kelas digandakan agar spasi antarblok tidak kalah oleh `margin: 0` milik komponen seperti .guide */
 .stack.stack > * + * { margin-top: 20px; }
 .stack.stack > .lead-block + .guide-wrap,
@@ -439,9 +446,9 @@ select option, select optgroup { background: var(--page-a); color: var(--ink); }
 .fchip:active { transform: translateY(1px) scale(0.97); --sh: var(--btn-shadow-active); }
 .fchip svg { width: 12px; height: 12px; flex: none; }
 .subnav {
-  position: sticky; top: 10px; z-index: 20;
+  position: sticky; top: var(--under-nav); z-index: 20;
   display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 8px 16px;
-  background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: var(--leaf-panel);
+  background: var(--dock-bg); border: 1px solid var(--glass-border); border-radius: var(--leaf-panel);
   box-shadow: var(--glass-shadow); scrollbar-width: none;
 }
 .subnav::-webkit-scrollbar { display: none; }
@@ -453,7 +460,7 @@ select option, select optgroup { background: var(--page-a); color: var(--ink); }
 }
 .subnav-pill:hover { background: var(--data-soft); color: var(--ink); border-color: var(--data); transform: translateY(-1px); box-shadow: var(--btn-shadow-hover); }
 .subnav-pill:active { transform: translateY(1.5px) scale(0.97); box-shadow: var(--btn-shadow-active); }
-[id^="ai-"] { scroll-margin-top: 72px; }
+[id^="ai-"] { scroll-margin-top: calc(var(--under-nav) + 70px); }   /* di bawah .subnav */
 .mix-wrap { width: 100%; margin-top: 10px; }
 .mix-wrap .mix { margin-top: 10px; }
 
@@ -836,7 +843,7 @@ details.how .note { margin-top: var(--s2); }
 .toc ul { list-style: none; margin: 0; padding: 0 0 var(--s4); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); border-bottom: 1px solid var(--hair); max-width: none; }
 .toc li + li { margin-top: 0; }
 .toc a { font-weight: 500; font-size: var(--fs-14); }
-.method .msec { scroll-margin-top: 24px; border-bottom: 1px solid var(--hair); }
+.method .msec { border-bottom: 1px solid var(--hair); }
 .method .msec:last-child { border-bottom: 0; }
 .method .msec > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 56px; padding: var(--s3) 0; cursor: pointer; border-radius: var(--r-ctl); }
 .method .msec > summary::-webkit-details-marker { display: none; }
@@ -1061,6 +1068,7 @@ details.how .note { margin-top: var(--s2); }
 }
 @media print {
   .dock, .filterbar, .header-actions, .card-tools, .subnav, .view-pulse { display: none; }
+  .topbar { position: static; }
   .shell { display: block; }
   .shell::after { display: none; }
   .card, .tile { break-inside: avoid; }
