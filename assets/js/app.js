@@ -114,9 +114,18 @@
     return h('p',{class:'note',text:items.join('. ') + (items.length ? '.' : '')});
   }
 
+  /** Riwayat dan contoh tugas diunduh sekali, saat panel pekerjaan pertama kali dibuka. Panel digambar ulang begitu datanya tiba. */
+  var historyTag = null;
+  function needHistory() {
+    if (window.EMPLOYMENT_HISTORY || historyTag) return;
+    historyTag = h('script', { src: '../data/history.js' });
+    historyTag.onload = function () { if (state.job) openDrawer(); };
+    historyTag.onerror = function () { historyTag.remove(); historyTag = null; };   // dicoba lagi saat panel berikutnya dibuka
+    document.head.appendChild(historyTag);
+  }
   /** Jumlah pekerja kelompok menurut survei, lalu satu titik ramalan 2029 dengan rentang galatnya. */
   function historyChart(c, f) {
-    if (!window.EMPLOYMENT_HISTORY) { window.addEventListener('load', function () { if (state.job) openDrawer(); }, { once: true }); return null; }
+    if (!window.EMPLOYMENT_HISTORY) return null;   // sedang diunduh, lihat needHistory
     var raw = EMPLOYMENT_HISTORY[c.iso3] && EMPLOYMENT_HISTORY[c.iso3][f.code];
     if (!raw) return null;
     var pts = raw.slice(1).map(function (v, i) { return { y: raw[0] + i, v: v }; }).filter(function (p) { return p.v != null; });
@@ -201,7 +210,7 @@
     if (WSM.pressure(c,o)) box.appendChild(h('p',{class:'note',text:L('Dua sinyal muncul bersama. Paparan tugas minimal 50/100 dan peluang jumlah pekerja kelompok menyusut mencapai 50% atau lebih. Penyebabnya belum diketahui.', 'Both signals are present. Exposure reaches 50/100 and the chance of group contraction reaches at least 50%. The cause is unknown.')}));
     var samples = h('details',{class:'how'},h('summary',{text:L('Tugas mana yang bisa diambil alih AI?', 'Which tasks could AI take over?')}),
       h('p',{class:'note',text:L('Contoh pada dua ujung rentang skor. Teks asli ILO dalam bahasa Inggris.', 'Examples from both ends of the score range, in the original ILO wording.')}));
-    g.examples.forEach(function(ex,i){
+    (g.examples || []).forEach(function(ex,i){
       samples.appendChild(h('p',null,h('strong',{text:(i ? L('Terendah','Lowest') : L('Tertinggi','Highest'))+' · '+pp(ex[1])+'  '}),h('span',{lang:'en',text:ex[0]})));
     });
     box.appendChild(samples);
@@ -433,9 +442,17 @@
       h('span', null, swatch(true), L('dotted fill = estimasi model', 'dotted fill = model estimate')),
       h('button', { class: 'linkish', type: 'button', onclick: function () { go('metodologi'); } }, L('Cara estimasi dihitung', 'How estimates are made')));
   }
+  /** Jalankan setelah bingkai berikutnya tergambar, jadi tombol yang diklik berubah lebih dulu sebelum pekerjaan berat dimulai. */
+  function afterPaint(fn) { requestAnimationFrame(function () { setTimeout(fn, 0); }); }
+  var queued = false, toTop = false;
+  function renderSoon() {
+    if (queued) return;
+    queued = true;
+    afterPaint(function () { queued = false; render(); if (toTop) window.scrollTo({ top: 0 }); toTop = false; });
+  }
   function go(tab, extra) {
     state.tab = tab; if (extra) Object.assign(state, extra);
-    render(); window.scrollTo({ top: 0 });
+    toTop = true; syncTabs(); renderSoon();
   }
 
   /** Bar horizontal (HTML). rows: {label, sub, value, text, hl, est, pips, onClick, tip} */
@@ -455,7 +472,7 @@
         r.pips ? h('span', { class: 'pips', 'aria-hidden': 'true' }, r.pips.map(function (p) { return h('i', { class: p ? 'on' : '' }); })) : null);
       var meta = h('div', { class: 'bar-meta' }, lab, end);
       var track = h('div', { class: 'bar-track' },
-        h('div', { class: 'bar' + (r.hl ? ' hl' : '') + (r.est ? ' est dither' : '') + (r.risk ? ' risk' : ''), style: { width: (frac * 100).toFixed(2) + '%', '--bar-delay': Math.min(grid.childNodes.length, 14) * 22 + 'ms' } }),
+        h('div', { class: 'bar' + (r.hl ? ' hl' : '') + (r.est ? ' est dither' : '') + (r.risk ? ' risk' : ''), style: { width: (frac * 100).toFixed(2) + '%' } }),
         refFrac != null ? h('span', { class: 'ref-tick' + (opts.ref.cls ? ' ' + opts.ref.cls : ''), 'aria-hidden': 'true', style: { left: (refFrac * 100).toFixed(2) + '%' } }) : null);
       row.appendChild(meta); row.appendChild(track);
       var show = function (e) { showTip(e, function (el) { tipLines(el, r.text, r.label + (r.sub ? ' · ' + r.sub : ''), r.tip); }); };
@@ -514,7 +531,7 @@
     state.iso = iso || '';
     if (iso) state.cont = byIso.get(iso).cont || state.cont;
     if (!iso && state.cur === 'LCU') state.cur = 'USD';
-    render();
+    renderSoon();
   }
   function jobRow(o, v, extra) {
     return Object.assign({ label: jobName(o), sub: secName(o.sector), value: v.v, text: money(v.v, { compact: true }), est: isEst(v.kind), onClick: function () { selectJob(o.id); } }, extra || {});
@@ -565,7 +582,7 @@
   }
   function buildFilters() {
     var fc = $('#f-cont');
-    fc.addEventListener('change', function () { state.cont = fc.value; state.iso = ''; if (state.cur === 'LCU') state.cur = 'USD'; render(); });
+    fc.addEventListener('change', function () { state.cont = fc.value; state.iso = ''; if (state.cur === 'LCU') state.cur = 'USD'; renderSoon(); });
     $('#f-country').addEventListener('change', function (e) { selectCountry(e.target.value); });
     $('#btn-reset-geo').addEventListener('click', function () {
       state.cont = 'ALL'; state.iso = ''; if (state.cur === 'LCU') state.cur = 'USD'; render();
@@ -639,8 +656,9 @@
         e.preventDefault(); qs.focus(); qs.select();
       }
     });
-    $$('#f-per button').forEach(function (b) { b.addEventListener('click', function () { state.per = b.dataset.v; render(); }); });
-    $$('#f-cur button').forEach(function (b) { b.addEventListener('click', function () { if (b.disabled) return; state.cur = b.dataset.v; render(); }); });
+    function press(b) { $$('button', b.parentNode).forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); }); renderSoon(); }
+    $$('#f-per button').forEach(function (b) { b.addEventListener('click', function () { state.per = b.dataset.v; press(b); }); });
+    $$('#f-cur button').forEach(function (b) { b.addEventListener('click', function () { if (b.disabled) return; state.cur = b.dataset.v; press(b); }); });
     $$('#f-lang button').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.dataset.v, true); });
     });
@@ -649,7 +667,7 @@
       b.addEventListener('click', function () { go(b.dataset.tab); });
       b.addEventListener('focus', function () { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
     });
-    themeLabel = WSM.bindTheme($('#btn-theme'), L, repaintMap);
+    themeLabel = WSM.bindTheme($('#btn-theme'), L, function () { afterPaint(repaintMap); });
     $('#btn-share').addEventListener('click', function () {
       state.lang = LANG; writeHash();
       var url = location.href;
@@ -668,6 +686,14 @@
     if (!slide || !mark.style.width) { mark.style.transition = 'none'; setTimeout(function () { mark.style.transition = ''; }, 50); }
     mark.style.width = b.offsetWidth + 'px';
     mark.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+  }
+  function syncTabs() {
+    $$('#tabs button').forEach(function (b) {
+      var on = b.dataset.tab === state.tab;
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      if (on) placeMark(b, true);
+      if (on) b.parentNode.scrollTo({ left: b.offsetLeft - (b.parentNode.clientWidth - b.offsetWidth) / 2 });   // di ponsel deret tabnya bisa digeser
+    });
   }
   function syncFilters() {
     $('#f-cont').value = state.cont;
@@ -688,12 +714,7 @@
       b.setAttribute('aria-checked', String(b.dataset.v === state.cur));
       if (b.dataset.v === 'LCU') { b.disabled = !state.iso; b.title = state.iso ? L('Mata uang lokal: ', 'Local currency: ') + (byIso.get(state.iso).cur || '') : L('Pilih satu negara untuk melihat mata uang lokal', 'Pick one country to see its local currency'); }
     });
-    $$('#tabs button').forEach(function (b) {
-      var on = b.dataset.tab === state.tab;
-      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
-      if (on) placeMark(b, true);
-      if (on) b.parentNode.scrollTo({ left: b.offsetLeft - (b.parentNode.clientWidth - b.offsetWidth) / 2 });   // di ponsel deret tabnya bisa digeser
-    });
+    syncTabs();
     var note;
     if (state.iso) {
       var c = byIso.get(state.iso);
@@ -774,7 +795,8 @@
       center: [100, 8], inset: 56,
       onSelect: function (it) { hideTip(); if (onWorkMap()) togglePick(it.key); else selectCountry(it.key); },
       onHover: function (it, e) { if (onWorkMap()) workTip(it, e); else mapTip(it, e); },
-      onLeave: hideTip
+      onLeave: hideTip,
+      onTurn: function (c) { if (back) back.focus(c, 1, true); }   // globe latar ikut berputar, tidak ikut membesar
     });
     host.textContent = '';
     host.appendChild(globe.el);
@@ -1093,7 +1115,7 @@
     t.appendChild(h('thead', null, h('tr', null, th(L('Pekerjaan', 'Occupation'), 'name'), th(L('Kelompok', 'Group'), 'group'), th(L('Gaji', 'Pay'), 'pay', true), th(L('Rentang P25–P75', 'P25–P75 range'), null, true), th(L('Proyeksi AS', 'US outlook'), 'growth', true), th(L('GenAI /100', 'GenAI /100'), 'risk', true))));
     var tbody = h('tbody');
     if (!rows.length) tbody.appendChild(h('tr', null, h('td', { colspan: 6, class: 'empty', text: L('Tidak ada pekerjaan yang cocok. Coba kata kunci lain atau hapus filter.', 'No matching occupations. Try another keyword or clear the filters.') })));
-    rows.forEach(function (r) {
+    function addRow(r) {
       var o = r.o, v = r.v;
       var tr = h('tr', { tabindex: '0', 'aria-label': jobName(o) + ', ' + (v ? money(v.v) : L('tanpa data', 'no data')) });
       tr.addEventListener('click', function () { selectJob(o.id); });
@@ -1108,7 +1130,15 @@
       var p29v = pc(o);
       tr.appendChild(h('td', { class: 'num', title: L('Skor GenAI: rata-rata ', 'GenAI score: mean of ') + o.genAI.n + L(' tugas ILO–NASK. Ukuran lain, probability of computerisation (Frey & Osborne): ', ' ILO–NASK tasks. A different measure, probability of computerisation (Frey & Osborne): ') + pct100(o.fo) }, h('span', { class: 'risk-cell' }, h('span', { class: 'pbar', 'aria-hidden': 'true' }, h('i', { class: p29v >= 0.5 ? 'hi' : null, style: { width: ((p29v || 0) * 100) + '%' } })), pp(p29v), p29v >= 0.5 ? h('span', { class: 'rtag high', text: L('Terpapar', 'Exposed') }) : o.aiClass === 'resilient' ? riskTag(o) : null)));
       tbody.appendChild(tr);
-    });
+    }
+    // Baris yang langsung terlihat dulu, sisanya menyusul sedikit demi sedikit supaya halaman tetap bisa diklik.
+    var next = 0;
+    function more() {
+      if (next && !t.isConnected) return;   // tabel sudah diganti
+      rows.slice(next, next += 40).forEach(addRow);
+      if (next < rows.length) setTimeout(more, 0);
+    }
+    more();
     t.appendChild(tbody);
     host.textContent = '';
     host.appendChild(h('div', { class: 'table-wrap' }, t));
@@ -2082,6 +2112,7 @@
     return h('div', { class: 'ev' }, h('h4', { text: title }), h('ul', null, items.map(function (it) { return h('li', { class: it[0] ? 'yes' : 'no' }, icon(it[0] ? 'check' : 'cross'), h('span', { text: it[1] })); })));
   }
   function openDrawer() {
+    needHistory();
     var o = byId.get(state.job);
     if (!o) return;
     if (drawer.hidden) lastFocus = document.activeElement;
@@ -2244,7 +2275,7 @@
     if (oldPulse) oldPulse.remove();
     var pulse = h('div', { class: 'view-pulse', 'aria-hidden': 'true' });
     main.insertBefore(pulse, main.firstChild);
-    setTimeout(function () { if (pulse.parentNode) pulse.remove(); }, 460);
+    setTimeout(function () { if (pulse.parentNode) pulse.remove(); }, 260);
 
     var blocks = $$('#view > .stack > *');
     var vh = window.innerHeight || 900;
@@ -2252,7 +2283,6 @@
     blocks.forEach(function (el, idx) {
       var rect = el.getBoundingClientRect();
       if (idx < 3 || rect.top < vh * 0.92) {
-        el.style.setProperty('--delay', Math.min(idx, 5) * 45 + 'ms');
         el.classList.add('reveal-in');
       } else {
         el.classList.add('scroll-reveal');

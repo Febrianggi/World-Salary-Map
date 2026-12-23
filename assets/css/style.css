@@ -147,6 +147,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(-
 @media (max-height: 480px) { :root { --under-nav: 10px; } }   /* ponsel mendatar: bilah atas ikut bergulir */
 :is(main, .filterbar, footer) :is(a, button, input, select, summary, [tabindex]), #main, .method .msec { scroll-margin: var(--under-nav) 0 88px; }
 
+:is(a, button, input, select, summary, label, tr) { touch-action: manipulation; }   /* ponsel tidak menunggu ketukan kedua */
 body {
   margin: 0; color: var(--ink); min-height: 100vh;
   font: 400 var(--fs-16)/1.6 var(--font-body);
@@ -245,7 +246,7 @@ button, input, select { font: inherit; color: inherit; }
   background: var(--dock-bg); border: 1px solid var(--hair-strong); box-shadow: var(--shadow);
 }
 .dock-tabs { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-width: 0; }
-.tab-mark { position: absolute; z-index: -1; left: 0; top: auto; bottom: 3px; height: 29px; pointer-events: none; transition: transform 320ms var(--ease-out-expo), width 320ms var(--ease-out-expo); }
+.tab-mark { position: absolute; z-index: -1; left: 0; top: auto; bottom: 3px; height: 29px; pointer-events: none; transition: transform 220ms var(--ease-out-expo), width 220ms var(--ease-out-expo); }
 .tab-mark::before { content: ""; position: absolute; inset: 0 2px; border-radius: 14px 4px 14px 4px; background: var(--data); }
 .dock button {
   position: relative; isolation: isolate; flex: 0 0 auto; width: 78px; display: flex; flex-direction: column; align-items: center; gap: 1px;
@@ -1058,7 +1059,7 @@ details.how .note { margin-top: var(--s2); }
   position: absolute; left: 12px; right: 12px; top: 0; height: 2px; border-radius: 999px;
   background: linear-gradient(90deg, transparent, var(--data) 35%, var(--lime) 70%, transparent);
   pointer-events: none; z-index: 25; transform-origin: left center;
-  animation: view-sweep 420ms var(--ease-out-expo) forwards;
+  animation: view-sweep 220ms var(--ease-out-expo) forwards;
 }
 @keyframes view-sweep {
   0% { opacity: 0.95; transform: scaleX(0.08); }
@@ -1066,22 +1067,21 @@ details.how .note { margin-top: var(--s2); }
   100% { opacity: 0; transform: scaleX(1); }
 }
 .reveal-in {
-  opacity: 0; transform: translateY(12px);
-  animation: section-rise 380ms var(--ease-out-expo) var(--delay, 0ms) forwards;
+  animation: section-rise 160ms var(--ease-out-expo) forwards;
 }
 @keyframes section-rise {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0.4; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .scroll-reveal {
   opacity: 0; transform: translateY(14px);
-  transition: opacity 380ms var(--ease-out-expo), transform 420ms var(--ease-out-expo);
+  transition: opacity 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
 }
 .scroll-reveal.is-shown { opacity: 1; transform: translateY(0); }
 .bars-wrap.will-draw .bar, .career.will-draw .cf-bar i {
   transform-origin: left center;
   transform: scaleX(0);
-  transition: transform 520ms var(--ease-out-expo) var(--bar-delay, 0ms);
+  transition: transform 260ms var(--ease-out-expo);
 }
 .bars-wrap.will-draw.is-drawn .bar, .career.will-draw.is-drawn .cf-bar i { transform: scaleX(1); }
 .search-pop { animation: pop-in 160ms var(--ease-out-expo); transform-origin: top center; }

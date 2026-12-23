@@ -17,10 +17,10 @@ def read(file, folder=OUT):
 
 def check():
     data = json.loads((OUT/'dataset.json').read_text(encoding='utf8'))
-    # The dashboard loads data.js and then detail.js. Together they must equal the published dataset.
+    # The dashboard loads data.js, then detail.js, and history.js when a job panel opens. Together they must equal the published dataset.
     load = "global.window={}; const run=f=>(0,eval)(require('fs').readFileSync(f,'utf8')); run('data/data.js'); %s process.stdout.write(JSON.stringify(window.DASHBOARD_DATA))"
     page = lambda extra: json.loads(subprocess.check_output(['node','-e',load % extra],cwd=ROOT))
-    assert page("run('data/detail.js');") == data
+    assert page("run('data/detail.js'); run('data/history.js');") == data
     # The home page and the assistant work with data.js alone.
     home = page('')
     assert all('f' in o and 'direct' in o and 'score' in o['genAI'] for o in home['occupations']) and all(('employment' in c) != ('regional' in c) for c in home['countries'])
@@ -60,7 +60,7 @@ def check():
     assert not countries['LIE'].get('ppp')
     assert countries['LBN']['mwLcu']==18000000
     # The chart's last observation must be the survey value each forecast starts from.
-    history = json.loads((ROOT/'data/history.js').read_text(encoding='utf8').split('window.EMPLOYMENT_HISTORY=',1)[1].strip().removesuffix(';'))
+    history = json.loads((ROOT/'data/history.js').read_text(encoding='utf8').split('window.EMPLOYMENT_HISTORY=',1)[1].split(';\n',1)[0])
     panel = {(r['iso3'],r['source'],r['year'],k): v for name in ('employment_panel.csv','major_employment_panel.csv') for r in read(name,RAW) for k,v in r.items() if k.isdigit()}
     assert {(i,k) for i,x in history.items() for k in x} == {(i,k) for i,c in countries.items() for k in c.get('employment',{})}
     for r in scores:

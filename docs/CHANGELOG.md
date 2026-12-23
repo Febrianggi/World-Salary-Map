@@ -8,6 +8,7 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
+- [2026-12-23: Respond faster to clicks and download less data](#2026-12-23-respond-faster-to-clicks-and-download-less-data)
 - [2026-12-23: Meet SaMi and give every tab a designed icon](#2026-12-23-meet-sami-and-give-every-tab-a-designed-icon)
 - [`3e8d90c` (2026-12-23): Make the dock smaller and calm the background globe](#3e8d90c-2026-12-23-make-the-dock-smaller-and-calm-the-background-globe)
 - [`f3eac1e` (2026-12-23): Show a blurred globe behind the dashboard](#f3eac1e-2026-12-23-show-a-blurred-globe-behind-the-dashboard)
@@ -42,6 +43,42 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-23: Respond faster to clicks and download less data
+
+A click on a tab waited until the whole new page was built, which took up to 1.3 seconds on a slow device. The dashboard also downloaded data that most visits never open. This change answers the click first, builds the page after it, and cuts the first download from 809 to 590 KB on the dashboard and from 514 to 410 KB on the home page. No figure and no section is removed.
+
+### What changed
+
+- **Clicks (`assets/js/app.js`):** the tab, period, currency and country controls change on the next frame, and the content follows right after. On a test with a processor slowed down four times, a tab click went from 224 to 1,304 ms down to 56 to 104 ms.
+- **Long table (`assets/js/app.js`):** the Occupations tab shows its first 40 rows at once and adds the rest in small steps, so the page stays usable meanwhile.
+- **Shorter motion (`assets/css/style.css`):** entrance effects take 160 to 260 ms instead of up to 830 ms. Phones no longer wait for a possible second tap.
+- **Smaller data files (`scripts/build_data.py`, `data/data.js`):** the outlook table is stored by column and rebuilt in the browser. `check_data.py` confirms that the result equals the published dataset. `data.js` went from 211 to 161 KB compressed.
+- **Data on demand (`data/history.js`, `data/detail.js`):** employment history and task examples are downloaded when a job panel is opened for the first time.
+- **Smaller D3 (`assets/vendor/d3-subset.min.js`):** the file holds only the 19 D3 functions this site uses, 29 instead of 92 KB compressed. The rebuild command is in its first lines.
+- **Background globe (`assets/js/globe.js`, `assets/js/app.js`):** it turns along when the main globe is dragged or moved with the arrow keys, and keeps its size when the main globe is zoomed.
+
+<details><summary>Changed files (15)</summary>
+
+- `M` `assets/css/style.css` — shorter motion, no double-tap wait
+- `M` `assets/js/app.js` — answer clicks first, table in steps, load history on demand
+- `M` `assets/js/globe.js` — report turns made by the visitor
+- `A` `assets/vendor/d3-subset.min.js` — the 19 D3 functions in use
+- `D` `assets/vendor/d3.v7.min.js` — replaced by the subset
+- `M` `dashboard/index.html` — new D3 file, no history file at start
+- `M` `data/data.js` — rebuilt, same values
+- `M` `data/detail.js` — rebuilt without task examples
+- `M` `data/history.js` — rebuilt with task examples
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
+- `M` `index.html` — new D3 file
+- `M` `scripts/build_data.py` — write the smaller layout
+- `M` `scripts/check_data.py` — check all three files together
+- `M` `scripts/make_standalone.py` — include the history file directly
+
+</details>
 
 ---
 
