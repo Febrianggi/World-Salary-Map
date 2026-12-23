@@ -8,11 +8,12 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-23: Tampilkan globe buram di belakang dashboard](#2026-12-23-tampilkan-globe-buram-di-belakang-dashboard)
-- [2026-12-23: Pindahkan cari cepat ke navigasi yang mengambang](#2026-12-23-pindahkan-cari-cepat-ke-navigasi-yang-mengambang)
-- [2026-12-23: Hapus kotak di sekeliling navigasi atas](#2026-12-23-hapus-kotak-di-sekeliling-navigasi-atas)
-- [2026-12-23: Tahan bilah dashboard tetap terlihat saat digulir](#2026-12-23-tahan-bilah-dashboard-tetap-terlihat-saat-digulir)
-- [2026-12-23: Pindahkan tab dan asisten ke dok di bawah](#2026-12-23-pindahkan-tab-dan-asisten-ke-dok-di-bawah)
+- [2026-12-23: Kecilkan dok dan tenangkan globe latar](#2026-12-23-kecilkan-dok-dan-tenangkan-globe-latar)
+- [`f3eac1e` (2026-12-23): Tampilkan globe buram di belakang dashboard](#f3eac1e-2026-12-23-tampilkan-globe-buram-di-belakang-dashboard)
+- [`a418576` (2026-12-23): Pindahkan cari cepat ke navigasi yang mengambang](#a418576-2026-12-23-pindahkan-cari-cepat-ke-navigasi-yang-mengambang)
+- [`777818b` (2026-12-23): Hapus kotak di sekeliling navigasi atas](#777818b-2026-12-23-hapus-kotak-di-sekeliling-navigasi-atas)
+- [`ae27305` (2026-12-23): Tahan bilah dashboard tetap terlihat saat digulir](#ae27305-2026-12-23-tahan-bilah-dashboard-tetap-terlihat-saat-digulir)
+- [`10e231b` (2026-12-23): Pindahkan tab dan asisten ke dok di bawah](#10e231b-2026-12-23-pindahkan-tab-dan-asisten-ke-dok-di-bawah)
 - [`0181454` (2026-12-23): Miringkan kotak isi dan lengkungkan tab serta navigasi](#0181454-2026-12-23-miringkan-kotak-isi-dan-lengkungkan-tab-serta-navigasi)
 - [`c3dfb15` (2026-12-23): Jaga teks tombol tetap terbaca saat disorot dan hapus ruang kosong grafik](#c3dfb15-2026-12-23-jaga-teks-tombol-tetap-terbaca-saat-disorot-dan-hapus-ruang-kosong-grafik)
 - [`921065a` (2026-12-22): Rapikan hierarki dashboard, cari cepat, animasi, dan tema gelap obsidian](#921065a-2026-12-22-rapikan-hierarki-dashboard-cari-cepat-animasi-dan-tema-gelap-obsidian)
@@ -43,7 +44,38 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-23: Tampilkan globe buram di belakang dashboard
+## 2026-12-23: Kecilkan dok dan tenangkan globe latar
+
+Setelah navigasi baru dipakai, empat detail perlu dirapikan. Doknya terlalu tinggi, warna tab yang terbuka berganti tanpa kaitan dengan tab sebelumnya, globe latar berputar di setiap huruf yang diketik, dan menu bagian AI 2029 mengambang di atas teks.
+
+### Ringkasan perubahan
+
+- **Dok lebih kecil (`assets/css/style.css`):** ikonnya berubah dari 44 menjadi 34 piksel, dan tinggi seluruh dok dari 69 menjadi 55 piksel. Ikonnya tetap berdiri melewati bilah, dan tiap tab tetap lebih besar dari 44 kali 44 piksel.
+- **Sorot yang bergeser (`dashboard/index.html`, `assets/js/app.js`, `assets/css/style.css`):** satu sel berwarna kini bergeser dari tab lama ke tab baru. Bila gerak dikurangi, sel itu langsung berpindah.
+- **Globe lebih tenang (`assets/js/app.js`):** globe latar tidak lagi bereaksi saat nama sedang diketik di cari cepat. Globe baru berputar setelah negara dipilih dengan Enter, klik, atau filter.
+- **Menu bagian (`assets/css/style.css`):** menu di tab AI 2029 ikut bergulir bersama halaman, tidak lagi menutupi teks.
+- **Asisten di halaman depan (`assets/js/bot.js`, `assets/css/landing.css`):** tombolnya kini hanya ikon asisten dari dok, di tengah bawah. Namanya muncul saat kursor diarahkan dan dibaca pembaca layar, dan panel obrolannya terbuka di tengah.
+- **Catatan perubahan:** hash commit pull request #16 sampai #20 sudah diisi.
+
+<details><summary>Berkas berubah (11)</summary>
+
+- `M` `README.md` — globe latar mengikuti negara yang dipilih
+- `M` `assets/css/landing.css` — ruang untuk ikon asisten di bawah kaki halaman
+- `M` `assets/css/style.css` — dok lebih kecil, sorot yang bergeser, menu bagian yang ikut bergulir
+- `M` `assets/js/app.js` — menempatkan sorot, globe hanya mengikuti wilayah yang dipilih
+- `M` `assets/js/bot.js` — tombol ikon saja dan panel di tengah pada halaman depan
+- `M` `dashboard/index.html` — satu elemen untuk sorot
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
+- `M` `docs/README.id.md` — perubahan yang sama dalam bahasa Indonesia
+- `M` `docs/screenshot-en.png` — tangkapan layar dashboard yang baru
+- `M` `docs/screenshot.png` — tangkapan layar dashboard yang baru dalam bahasa Indonesia
+
+</details>
+
+---
+
+## `f3eac1e` (2026-12-23): Tampilkan globe buram di belakang dashboard
 
 Globe 3D hanya terlihat di tab Ringkasan. Globe kedua yang buram kini berada di belakang setiap tab dashboard. Globe itu berputar ke negara atau benua yang dipilih, dan ke negara yang sedang diketik di cari cepat, dengan gerak putar dan naik yang sama seperti globe utama.
 
@@ -71,7 +103,7 @@ Globe 3D hanya terlihat di tab Ringkasan. Globe kedua yang buram kini berada di 
 
 ---
 
-## 2026-12-23: Pindahkan cari cepat ke navigasi yang mengambang
+## `a418576` (2026-12-23): Pindahkan cari cepat ke navigasi yang mengambang
 
 Cari cepat membuka pekerjaan, negara, atau sektor apa pun, tetapi letaknya di kotak filter sehingga ikut hilang saat halaman digulir. Sekarang kolomnya berada di navigasi yang mengambang, jadi bisa dipakai dari bagian halaman mana pun.
 
@@ -94,7 +126,7 @@ Cari cepat membuka pekerjaan, negara, atau sektor apa pun, tetapi letaknya di ko
 
 ---
 
-## 2026-12-23: Hapus kotak di sekeliling navigasi atas
+## `777818b` (2026-12-23): Hapus kotak di sekeliling navigasi atas
 
 Setelah kedua bilah mengambang, kotaknya yang selebar halaman terus menutupi satu jalur isi. Navigasi sekarang tanpa kotak: logo, pilihan bahasa, dan tombol mengambang sendiri-sendiri, dan isi di antaranya tetap terlihat serta bisa diklik.
 
@@ -115,7 +147,7 @@ Setelah kedua bilah mengambang, kotaknya yang selebar halaman terus menutupi sat
 
 ---
 
-## 2026-12-23: Tahan bilah dashboard tetap terlihat saat digulir
+## `ae27305` (2026-12-23): Tahan bilah dashboard tetap terlihat saat digulir
 
 Bilah halaman depan sudah tetap di atas saat digulir, tetapi bilah dashboard ikut hilang. Kontrol bahasa, tautan, dan tema hanya bisa dipakai dari bagian paling atas halaman. Bilah dashboard sekarang juga mengambang.
 
@@ -134,7 +166,7 @@ Bilah halaman depan sudah tetap di atas saat digulir, tetapi bilah dashboard iku
 
 ---
 
-## 2026-12-23: Pindahkan tab dan asisten ke dok di bawah
+## `10e231b` (2026-12-23): Pindahkan tab dan asisten ke dok di bawah
 
 Rel tab di kanan memakan 96 piksel di setiap baris dashboard, dan tombol asisten mengambang sendiri di sudut. Keduanya sekarang berada di satu dok di bagian bawah layar. Susunannya mengikuti menu lobi game: tiap ikon lebih besar daripada bilahnya dan berdiri sedikit melewati tepi atasnya.
 

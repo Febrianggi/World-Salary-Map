@@ -108,29 +108,26 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
     brasil: "BRA", brazil: "BRA", nigeria: "NGA", norwegia: "NOR", norway: "NOR"
   };
 
-  const RIGHT = DOCK ? "max(18px, calc(50vw - 490px))" : "18px";
+  // Di dashboard panelnya sejajar ujung kanan dok; di halaman depan di tengah, di atas ikonnya.
+  const SIDE = DOCK ? "right: max(18px, calc(50vw - 390px));" : "left: 0; right: 0; margin: 0 auto;";
   const css = `
 .wsm-bot-launch {
-  position: fixed; z-index: 45; right: 18px; bottom: 18px;
-  display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 7px 15px;
-  --bd: var(--data); --bg: var(--glass-strong); --h: 46px; color: var(--ink);
-  font: 600 14px/1 "Space Grotesk", "Open Sans", system-ui, sans-serif; cursor: pointer;
-  --sh: 0 10px 26px rgba(11, 16, 38, 0.34); touch-action: manipulation;
-  transition: transform 200ms ease;
+  position: fixed; z-index: 45; inset: auto 0 14px; margin: 0 auto; width: 56px; height: 56px; padding: 4px;
+  border: 0; background: none; cursor: pointer; touch-action: manipulation;
 }
-.wsm-bot-launch:hover { --bd: var(--ink); transform: translateY(-1px); }
+.wsm-bot-launch svg { width: 48px; height: 48px; overflow: visible; filter: drop-shadow(0 6px 10px rgba(11, 16, 38, 0.34)); transition: transform 200ms ease; }
+.wsm-bot-launch:hover svg { transform: translateY(-3px); }
 .wsm-bot-launch[aria-expanded="true"] { display: none; }
-.dock .wsm-bot-dot { top: 0; right: 20px; width: 11px; height: 11px; }
+.dock .wsm-bot-dot { top: 0; right: 18px; }
 /* the job drawer is modal: keep the assistant from covering it */
 .drawer:not([hidden]) ~ #wsm-bot-root { display: none; }
-.wsm-bot-launch .wsm-bot-ico { width: 26px; height: 26px; margin-left: -4px; flex: 0 0 auto; }
 .wsm-bot-dot {
   position: absolute; top: 2px; right: 4px; width: 9px; height: 9px; border-radius: 999px;
   background: #A3E635; border: 2px solid #0B1026; pointer-events: none;
 }
 #wsm-bot-launch:not(.has-nudge) .wsm-bot-dot { display: none; }
 .wsm-nudge {
-  position: fixed; z-index: 45; right: ${RIGHT}; bottom: ${DOCK ? "98px" : "74px"};
+  position: fixed; z-index: 45; ${SIDE} bottom: 80px;
   width: min(312px, calc(100vw - 32px)); display: flex; align-items: flex-start; gap: 6px;
   padding: 10px calc(var(--slant) + 4px);
   --bg: var(--sheet-a); --bd: var(--hair-strong); color: var(--ink);
@@ -149,8 +146,8 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 }
 .wsm-nudge-x:hover { opacity: 1; --bg: rgba(14, 116, 144, 0.12); }
 .wsm-panel {
-  position: fixed; z-index: 60; right: ${RIGHT}; bottom: ${DOCK ? "98px" : "18px"};
-  width: min(415px, calc(100vw - 24px)); height: min(565px, calc(100vh - ${DOCK ? "116px" : "36px"}));
+  position: fixed; z-index: 60; ${SIDE} bottom: ${DOCK ? "78px" : "18px"};
+  width: min(415px, calc(100vw - 24px)); height: min(565px, calc(100vh - ${DOCK ? "96px" : "36px"}));
   display: flex; flex-direction: column; padding: 0 var(--slant);
   --bg: var(--sheet-b); --bd: var(--hair-strong); color: var(--ink);
   --sh: 0 20px 48px rgba(11, 16, 38, 0.28); font: 400 14px/1.5 "Open Sans", system-ui, sans-serif;
@@ -195,12 +192,11 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 .wsm-send:disabled { opacity: 0.55; cursor: default; }
 .wsm-foot { padding: 6px 8px 8px; font-size: 11.5px; opacity: 0.78; border-top: 1px solid rgba(14, 116, 144, 0.14); }
 @media (max-width: 900px) {
-  .wsm-bot-launch { right: 12px; bottom: 14px; }
-  .wsm-nudge { right: 12px; bottom: ${DOCK ? "88px" : "70px"}; }
-  .wsm-panel { right: 8px; bottom: ${DOCK ? "88px" : "10px"}; width: calc(100vw - 16px); height: min(70vh, 510px); }
+  .wsm-nudge { ${DOCK ? "right: 12px; " : ""}bottom: 74px; }
+  .wsm-panel { ${DOCK ? "right: 8px; " : ""}bottom: ${DOCK ? "74px" : "10px"}; width: calc(100vw - 16px); height: min(70vh, 510px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wsm-bot-launch, .wsm-nudge { transition: none; }
+  .wsm-bot-launch svg, .wsm-nudge { transition: none; }
 }
 `;
 
@@ -455,7 +451,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   const root = document.createElement("div");
   root.id = "wsm-bot-root";
   root.innerHTML =
-    `<button type="button" class="${DOCK ? "" : "wsm-bot-launch "}has-nudge" id="wsm-bot-launch" aria-expanded="false" aria-controls="wsm-bot-panel">${DOCK ? DOCK_SVG : ICON_SVG}<span class="lbl" id="wsm-bot-launch-lbl"></span><span class="wsm-bot-dot" aria-hidden="true"></span></button>` +
+    `<button type="button" class="${DOCK ? "" : "wsm-bot-launch "}has-nudge" id="wsm-bot-launch" aria-expanded="false" aria-controls="wsm-bot-panel">${DOCK_SVG}${DOCK ? '<span class="lbl" id="wsm-bot-launch-lbl"></span>' : ""}<span class="wsm-bot-dot" aria-hidden="true"></span></button>` +
     `<div class="wsm-nudge" id="wsm-bot-nudge" hidden>` +
       `<button type="button" class="wsm-nudge-open" id="wsm-nudge-open">${ICON_SVG}<span id="wsm-nudge-txt"></span></button>` +
       `<button type="button" class="wsm-nudge-x" id="wsm-nudge-x" aria-label="Close">×</button>` +
@@ -500,8 +496,9 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 
   function renderStrings() {
     const t = UI[getLang()];
-    launchLbl.textContent = DOCK ? t.dock : t.launch;
+    if (launchLbl) launchLbl.textContent = t.dock;
     launch.setAttribute("aria-label", t.launch);
+    launch.title = t.launch;
     titleEl.textContent = t.title;
     closeBtn.setAttribute("aria-label", t.close);
     nudgeTxt.textContent = t.nudge;
