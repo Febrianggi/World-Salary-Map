@@ -8,6 +8,7 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
+- [2026-12-23: Keep the dashboard bar in view while scrolling](#2026-12-23-keep-the-dashboard-bar-in-view-while-scrolling)
 - [2026-12-23: Move the tabs and the assistant into a dock at the bottom](#2026-12-23-move-the-tabs-and-the-assistant-into-a-dock-at-the-bottom)
 - [`0181454` (2026-12-23): Slant content boxes and round the tabs and navigation](#0181454-2026-12-23-slant-content-boxes-and-round-the-tabs-and-navigation)
 - [`c3dfb15` (2026-12-23): Keep button text readable on hover and remove empty chart space](#c3dfb15-2026-12-23-keep-button-text-readable-on-hover-and-remove-empty-chart-space)
@@ -36,6 +37,25 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-23: Keep the dashboard bar in view while scrolling
+
+The home page bar already stayed at the top while scrolling, but the dashboard bar scrolled away. The language, link and theme controls were only reachable from the top of the page. The dashboard bar now floats too.
+
+### What changed
+
+- **Floating bar (`assets/css/style.css`):** the bar stays 12 pixels below the top of the window. The section menu on the AI 2029 tab stops right under it. Both bars now have a nearly solid background, so charts no longer show through the text.
+- **Nothing hides behind the bars (`assets/css/style.css`):** jumping to a section, or moving through the page with the keyboard, now stops below the top bar and above the dock.
+- **Short screens (`assets/css/style.css`, `assets/css/landing.css`):** on a phone held sideways the top bar scrolls with the page on both pages, because it would take a fifth of the height.
+
+### Changed files (4)
+
+- `M` `assets/css/landing.css` — let the home page bar scroll away on short screens
+- `M` `assets/css/style.css` — sticky dashboard bar, scroll offsets, solid bar background
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
 
 ---
 
