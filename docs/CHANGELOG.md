@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-23: Slant content boxes and round the tabs and navigation](#2026-12-23-slant-content-boxes-and-round-the-tabs-and-navigation)
+- [2026-12-23: Move the tabs and the assistant into a dock at the bottom](#2026-12-23-move-the-tabs-and-the-assistant-into-a-dock-at-the-bottom)
+- [`0181454` (2026-12-23): Slant content boxes and round the tabs and navigation](#0181454-2026-12-23-slant-content-boxes-and-round-the-tabs-and-navigation)
 - [`c3dfb15` (2026-12-23): Keep button text readable on hover and remove empty chart space](#c3dfb15-2026-12-23-keep-button-text-readable-on-hover-and-remove-empty-chart-space)
 - [`921065a` (2026-12-22): Refine dashboard hierarchy, quick search, motion, and obsidian dark mode](#921065a-2026-12-22-refine-dashboard-hierarchy-quick-search-motion-and-obsidian-dark-mode)
 - [`81dfba2` (2026-12-22): Fix the light and dark themes and add a reset](#81dfba2-2026-12-22-fix-the-light-and-dark-themes-and-add-a-reset)
@@ -38,7 +39,37 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-23: Slant content boxes and round the tabs and navigation
+## 2026-12-23: Move the tabs and the assistant into a dock at the bottom
+
+The tab rail on the right took 96 pixels of every dashboard row, and the assistant button floated separately in the corner. Both now sit in one dock at the bottom of the screen. Its layout follows the menu of a game lobby: each icon is larger than the bar and stands slightly above its top edge.
+
+### What changed
+
+- **One dock (`dashboard/index.html`, `assets/css/style.css`):** eight tabs and the assistant share a floating bar at the bottom center. The content column uses the full page width again. The open tab gets a filled cell and its icon rises a little.
+- **New icons (`dashboard/index.html`, `assets/js/bot.js`):** nine two-tone icons drawn for this site as inline SVG, colored from the existing cyan, lime and navy palette. No image files were added.
+- **Assistant in the dock (`assets/js/bot.js`):** the button opens and closes the same chat panel, and the panel, the hint and the status message now appear above the dock. The home page keeps its own assistant button.
+- **Phones (`assets/css/style.css`, `assets/js/app.js`):** the tab row scrolls sideways, the assistant stays at the right edge, and the open or focused tab is always scrolled into view.
+- **Assistant details (`assets/js/bot.js`, `assets/css/landing.css`):** with a job panel open on top, Escape no longer closes the assistant behind it too. On phones the floating button no longer covers the last footer link on the home page.
+
+<details><summary>Changed files (11)</summary>
+
+- `M` `README.md` — describe the dock
+- `M` `assets/css/landing.css` — more room under the home page footer on phones
+- `M` `assets/css/style.css` — replace the rail rules with the dock, make the page one column
+- `M` `assets/js/app.js` — scroll the open or focused tab into view
+- `M` `assets/js/bot.js` — put the assistant button in the dock on the dashboard, move its panel above it
+- `M` `dashboard/index.html` — dock markup and the new tab icons
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the commit hash of the previous one
+- `M` `docs/README.id.md` — the same change in Indonesian
+- `M` `docs/screenshot-en.png` — new dashboard screenshot
+- `M` `docs/screenshot.png` — new dashboard screenshot in Indonesian
+
+</details>
+
+---
+
+## `0181454` (2026-12-23): Slant content boxes and round the tabs and navigation
 
 Every box had the same rounded rectangle, so content, controls and navigation looked alike. Content boxes, buttons and input fields are now parallelograms, while tabs and navigation have two strongly rounded opposite corners. Text and charts inside stay upright.
 

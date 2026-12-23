@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-23: Miringkan kotak isi dan lengkungkan tab serta navigasi](#2026-12-23-miringkan-kotak-isi-dan-lengkungkan-tab-serta-navigasi)
+- [2026-12-23: Pindahkan tab dan asisten ke dok di bawah](#2026-12-23-pindahkan-tab-dan-asisten-ke-dok-di-bawah)
+- [`0181454` (2026-12-23): Miringkan kotak isi dan lengkungkan tab serta navigasi](#0181454-2026-12-23-miringkan-kotak-isi-dan-lengkungkan-tab-serta-navigasi)
 - [`c3dfb15` (2026-12-23): Jaga teks tombol tetap terbaca saat disorot dan hapus ruang kosong grafik](#c3dfb15-2026-12-23-jaga-teks-tombol-tetap-terbaca-saat-disorot-dan-hapus-ruang-kosong-grafik)
 - [`921065a` (2026-12-22): Rapikan hierarki dashboard, cari cepat, animasi, dan tema gelap obsidian](#921065a-2026-12-22-rapikan-hierarki-dashboard-cari-cepat-animasi-dan-tema-gelap-obsidian)
 - [`81dfba2` (2026-12-22): Perbaiki tema terang dan gelap serta tambah tombol atur ulang](#81dfba2-2026-12-22-perbaiki-tema-terang-dan-gelap-serta-tambah-tombol-atur-ulang)
@@ -38,7 +39,37 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-23: Miringkan kotak isi dan lengkungkan tab serta navigasi
+## 2026-12-23: Pindahkan tab dan asisten ke dok di bawah
+
+Rel tab di kanan memakan 96 piksel di setiap baris dashboard, dan tombol asisten mengambang sendiri di sudut. Keduanya sekarang berada di satu dok di bagian bawah layar. Susunannya mengikuti menu lobi game: tiap ikon lebih besar daripada bilahnya dan berdiri sedikit melewati tepi atasnya.
+
+### Ringkasan perubahan
+
+- **Satu dok (`dashboard/index.html`, `assets/css/style.css`):** delapan tab dan asisten berbagi satu bilah mengambang di tengah bawah. Kolom isi kembali memakai seluruh lebar halaman. Tab yang terbuka mendapat sel berwarna dan ikonnya naik sedikit.
+- **Ikon baru (`dashboard/index.html`, `assets/js/bot.js`):** sembilan ikon dua warna digambar khusus untuk situs ini sebagai SVG inline, dengan warna sian, lime, dan navy yang sudah ada. Tidak ada berkas gambar baru.
+- **Asisten di dalam dok (`assets/js/bot.js`):** tombolnya membuka dan menutup panel obrolan yang sama, dan panel, petunjuk, serta pesan status kini muncul di atas dok. Halaman depan tetap memakai tombol asistennya sendiri.
+- **Ponsel (`assets/css/style.css`, `assets/js/app.js`):** deret tab bisa digeser ke samping, asisten tetap di tepi kanan, dan tab yang terbuka atau sedang difokus selalu digeser ke tampilan.
+- **Detail asisten (`assets/js/bot.js`, `assets/css/landing.css`):** saat panel pekerjaan terbuka di atasnya, Escape tidak lagi ikut menutup asisten di belakangnya. Di ponsel, tombol mengambangnya tidak lagi menutupi tautan terakhir di kaki halaman depan.
+
+<details><summary>Berkas berubah (11)</summary>
+
+- `M` `README.md` — menyebut dok
+- `M` `assets/css/landing.css` — ruang lebih di bawah kaki halaman depan di ponsel
+- `M` `assets/css/style.css` — mengganti aturan rel dengan dok, halaman menjadi satu kolom
+- `M` `assets/js/app.js` — menggeser tab yang terbuka atau difokus ke tampilan
+- `M` `assets/js/bot.js` — menaruh tombol asisten di dok pada dashboard, memindahkan panelnya ke atas dok
+- `M` `dashboard/index.html` — markup dok dan ikon tab yang baru
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit entri sebelumnya
+- `M` `docs/README.id.md` — perubahan yang sama dalam bahasa Indonesia
+- `M` `docs/screenshot-en.png` — tangkapan layar dashboard yang baru
+- `M` `docs/screenshot.png` — tangkapan layar dashboard yang baru dalam bahasa Indonesia
+
+</details>
+
+---
+
+## `0181454` (2026-12-23): Miringkan kotak isi dan lengkungkan tab serta navigasi
 
 Semua kotak berbentuk persegi membulat yang sama, sehingga isi, tombol, dan navigasi terlihat serupa. Kini kotak isi, tombol, dan kolom isian berbentuk jajar genjang, sedangkan tab dan navigasi punya dua sudut berseberangan yang sangat melengkung. Teks dan grafik di dalamnya tetap tegak.
 
