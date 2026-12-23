@@ -8,6 +8,7 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
+- [2026-12-23: Move quick search into the floating navigation](#2026-12-23-move-quick-search-into-the-floating-navigation)
 - [2026-12-23: Remove the box around the top navigation](#2026-12-23-remove-the-box-around-the-top-navigation)
 - [2026-12-23: Keep the dashboard bar in view while scrolling](#2026-12-23-keep-the-dashboard-bar-in-view-while-scrolling)
 - [2026-12-23: Move the tabs and the assistant into a dock at the bottom](#2026-12-23-move-the-tabs-and-the-assistant-into-a-dock-at-the-bottom)
@@ -38,6 +39,29 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-23: Move quick search into the floating navigation
+
+Quick search opens any occupation, country or sector, but it sat in the filter box and scrolled away with it. It now lives in the floating navigation, so it is within reach anywhere on the page.
+
+### What changed
+
+- **Search in the navigation (`dashboard/index.html`, `assets/css/style.css`):** the field sits between the logo and the buttons, with only its own frame around it. The frame stays because a search field without an edge is hard to recognize.
+- **Phones (`assets/css/style.css`):** the field shrinks to a button with a magnifying glass. Tapping it opens the field across the full width of the bar.
+- **Fast typing (`assets/js/app.js`):** pressing Enter right after typing did nothing, or opened a result for the previous text, because the list updates 90 ms later. Enter now searches the current text first.
+- **Enter on a table row (`assets/js/app.js`):** opening an occupation row with the keyboard closed its panel again at once, because the same key press also reached the close button. This works now.
+- **Result list (`assets/js/app.js`):** moving through the results with the arrow keys scrolls only the list, and the list closes when the field loses focus.
+- **Smaller filter box (`assets/css/style.css`):** the data-year note moved into the space the search field left, so the box is one row shorter on wide screens. Two texts that pointed to the "top bar" now say "filter box".
+
+### Changed files (5)
+
+- `M` `assets/css/style.css` — search field in the navigation, phone version, shorter filter box
+- `M` `assets/js/app.js` — two Enter fixes, list scrolling and closing, two texts
+- `M` `dashboard/index.html` — move the search field into the header
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
 
 ---
 

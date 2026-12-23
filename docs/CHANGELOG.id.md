@@ -8,6 +8,7 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
+- [2026-12-23: Pindahkan cari cepat ke navigasi yang mengambang](#2026-12-23-pindahkan-cari-cepat-ke-navigasi-yang-mengambang)
 - [2026-12-23: Hapus kotak di sekeliling navigasi atas](#2026-12-23-hapus-kotak-di-sekeliling-navigasi-atas)
 - [2026-12-23: Tahan bilah dashboard tetap terlihat saat digulir](#2026-12-23-tahan-bilah-dashboard-tetap-terlihat-saat-digulir)
 - [2026-12-23: Pindahkan tab dan asisten ke dok di bawah](#2026-12-23-pindahkan-tab-dan-asisten-ke-dok-di-bawah)
@@ -38,6 +39,29 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
 - [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
 - [`84c0832` (2026-12-15): Unggahan awal World-Salary-Map](#84c0832-2026-12-15-unggahan-awal-world-salary-map)
+
+---
+
+## 2026-12-23: Pindahkan cari cepat ke navigasi yang mengambang
+
+Cari cepat membuka pekerjaan, negara, atau sektor apa pun, tetapi letaknya di kotak filter sehingga ikut hilang saat halaman digulir. Sekarang kolomnya berada di navigasi yang mengambang, jadi bisa dipakai dari bagian halaman mana pun.
+
+### Ringkasan perubahan
+
+- **Pencarian di navigasi (`dashboard/index.html`, `assets/css/style.css`):** kolomnya berada di antara logo dan tombol, hanya dengan bingkainya sendiri. Bingkai itu dipertahankan karena kolom pencarian tanpa tepi sulit dikenali.
+- **Ponsel (`assets/css/style.css`):** kolomnya mengecil menjadi tombol kaca pembesar. Saat diketuk, kolom terbuka selebar bilah.
+- **Mengetik cepat (`assets/js/app.js`):** menekan Enter tepat setelah mengetik tidak menghasilkan apa-apa, atau membuka hasil dari teks sebelumnya, karena daftarnya diperbarui 90 ms kemudian. Enter sekarang mencari teks yang terbaru lebih dulu.
+- **Enter di baris tabel (`assets/js/app.js`):** membuka baris pekerjaan dengan keyboard langsung menutup panelnya lagi, karena tekanan tombol yang sama juga mengenai tombol tutup. Sekarang sudah benar.
+- **Daftar hasil (`assets/js/app.js`):** berpindah hasil dengan tombol panah hanya menggulir daftarnya, dan daftar menutup saat kolom ditinggalkan.
+- **Kotak filter lebih ringkas (`assets/css/style.css`):** keterangan tahun data pindah ke ruang bekas kolom pencarian, jadi kotaknya berkurang satu baris di layar lebar. Dua teks yang menunjuk "bilah atas" kini menyebut "kotak filter".
+
+### Berkas berubah (5)
+
+- `M` `assets/css/style.css` — kolom pencarian di navigasi, versi ponsel, kotak filter yang lebih ringkas
+- `M` `assets/js/app.js` — dua perbaikan Enter, gulir dan penutupan daftar, dua teks
+- `M` `dashboard/index.html` — memindahkan kolom pencarian ke header
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
 
 ---
 
