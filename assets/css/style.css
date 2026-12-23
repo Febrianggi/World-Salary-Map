@@ -145,7 +145,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(-
 :root { --under-nav: 86px; }
 @media (max-width: 720px) { :root { --under-nav: 78px; --globe-bg: 0.26; } }
 @media (max-height: 480px) { :root { --under-nav: 10px; } }   /* ponsel mendatar: bilah atas ikut bergulir */
-:is(main, .filterbar, footer) :is(a, button, input, select, summary, [tabindex]), #main, .method .msec { scroll-margin: var(--under-nav) 0 108px; }
+:is(main, .filterbar, footer) :is(a, button, input, select, summary, [tabindex]), #main, .method .msec { scroll-margin: var(--under-nav) 0 88px; }
 
 body {
   margin: 0; color: var(--ink); min-height: 100vh;
@@ -181,7 +181,7 @@ button, input, select { font: inherit; color: inherit; }
 :where(
   .card, .lead-block, .answer, .find, .filterbar, .drawer, .wsm-panel,
   .tile, .sector-card, .claim-card, .int-btn, .note, .hl2029, .more-filters, .facts > .is29, .search-pop, .tooltip, .wsm-nudge, .wsm-msg,
-  .btn, .slot, .fchip, .guide-close, .sp-item, .bar-row, .jlist a, .toast, .wsm-bot-launch, .wsm-close, .wsm-nudge-x, .wsm-chip, .wsm-send,
+  .btn, .slot, .fchip, .guide-close, .sp-item, .bar-row, .jlist a, .toast, .wsm-close, .wsm-nudge-x, .wsm-chip, .wsm-send,
   .badge, .chip, .rtag, .verdict, .y29, .search-kbd, .g-tag
 ) {
   position: relative; isolation: isolate; border: 0; background: none;
@@ -190,7 +190,7 @@ button, input, select { font: inherit; color: inherit; }
 :is(
   .card, .lead-block, .answer, .find, .filterbar, .drawer, .wsm-panel,
   .tile, .sector-card, .claim-card, .int-btn, .note, .hl2029, .more-filters, .facts > .is29, .search-pop, .tooltip, .wsm-nudge, .wsm-msg,
-  .btn, .slot, .fchip, .guide-close, .sp-item, .bar-row, .jlist a, .toast, .wsm-bot-launch, .wsm-close, .wsm-nudge-x, .wsm-chip, .wsm-send,
+  .btn, .slot, .fchip, .guide-close, .sp-item, .bar-row, .jlist a, .toast, .wsm-close, .wsm-nudge-x, .wsm-chip, .wsm-send,
   .badge, .chip, .rtag, .verdict, .y29, .search-kbd, .g-tag
 )::before {
   content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--slant) / 2); pointer-events: none;
@@ -202,19 +202,19 @@ button, input, select { font: inherit; color: inherit; }
 :is(
   .card, .lead-block, .answer, .find, .filterbar, .drawer, .wsm-panel,
   .tile, .sector-card, .claim-card, .int-btn, .note, .hl2029, .more-filters, .facts > .is29, .search-pop, .tooltip, .wsm-nudge, .wsm-msg,
-  .btn, .slot, .fchip, .guide-close, .sp-item, .bar-row, .jlist a, .toast, .wsm-bot-launch, .wsm-close, .wsm-nudge-x, .wsm-chip, .wsm-send,
+  .btn, .slot, .fchip, .guide-close, .sp-item, .bar-row, .jlist a, .toast, .wsm-close, .wsm-nudge-x, .wsm-chip, .wsm-send,
   .badge, .chip, .rtag, .verdict, .y29, .search-kbd, .g-tag
 ):focus-visible { outline: none; }
 :is(
   .card, .lead-block, .answer, .find, .filterbar, .drawer, .wsm-panel,
   .tile, .sector-card, .claim-card, .int-btn, .note, .hl2029, .more-filters, .facts > .is29, .search-pop, .tooltip, .wsm-nudge, .wsm-msg,
-  .btn, .slot, .fchip, .guide-close, .sp-item, .bar-row, .jlist a, .toast, .wsm-bot-launch, .wsm-close, .wsm-nudge-x, .wsm-chip, .wsm-send,
+  .btn, .slot, .fchip, .guide-close, .sp-item, .bar-row, .jlist a, .toast, .wsm-close, .wsm-nudge-x, .wsm-chip, .wsm-send,
   .badge, .chip, .rtag, .verdict, .y29, .search-kbd, .g-tag
 ):focus-visible::before, .slot:has(:focus-visible)::before { outline: 2px solid var(--focus); outline-offset: 2px; }
 .slot > :focus-visible { outline: none; }
 :where(.card, .lead-block, .answer, .find, .filterbar, .drawer, .wsm-panel) { --r: var(--r-card); }
 :where(.tile, .sector-card, .claim-card, .int-btn, .note, .hl2029, .more-filters, .facts > .is29, .search-pop, .tooltip, .wsm-nudge, .wsm-msg) { --r: 10px; --slant: var(--slant-mid); }
-:where(.btn, .slot, .fchip, .guide-close, .sp-item, .bar-row, .jlist a, .toast, .wsm-bot-launch, .wsm-close, .wsm-nudge-x, .wsm-chip, .wsm-send) { --r: var(--r-ctl); --slant: var(--slant-ctl); --h: var(--ctl); }
+:where(.btn, .slot, .fchip, .guide-close, .sp-item, .bar-row, .jlist a, .toast, .wsm-close, .wsm-nudge-x, .wsm-chip, .wsm-send) { --r: var(--r-ctl); --slant: var(--slant-ctl); --h: var(--ctl); }
 :where(.badge, .chip, .rtag, .verdict, .y29, .search-kbd, .g-tag) { --r: var(--r-sm); --slant: var(--slant-tag); --h: 24px; }
 
 /* ---------- pola titik (estimasi) ---------- */
@@ -233,39 +233,43 @@ button, input, select { font: inherit; color: inherit; }
 .shell { max-width: 1440px; margin: 0 auto; padding: 14px 20px 0; min-height: 100vh; }
 .main-col { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 /* Isi halaman memudar di belakang dok supaya ikonnya tidak bertabrakan dengan teks. */
-.shell::after { content: ""; position: fixed; z-index: 35; inset: auto 0 0; height: 108px; pointer-events: none; background: linear-gradient(transparent, var(--page-b) 82%); }
+.shell::after { content: ""; position: fixed; z-index: 35; inset: auto 0 0; height: 88px; pointer-events: none; background: linear-gradient(transparent, var(--page-b) 82%); }
 /* Dok: bilahnya digambar di ::before mulai --pop dari atas, jadi ikon berdiri melewati tepi atasnya. */
+.dock, .wsm-bot-launch { --i-line: #0B1026; --i-a: #38BDF8; --i-b: #FFFFFF; --i-c: #A3E635; --i-d: #0E7490; }
 .dock {
-  --pop: 25px; --i-line: #0B1026; --i-a: #38BDF8; --i-b: #FFFFFF; --i-c: #A3E635; --i-d: #0E7490;
-  position: fixed; z-index: 40; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
-  display: flex; align-items: flex-end; max-width: calc(100vw - 32px); padding: 0 16px; pointer-events: none;
+  --pop: 18px;
+  position: fixed; z-index: 40; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  display: flex; align-items: flex-end; max-width: calc(100vw - 32px); padding: 0 12px; pointer-events: none;
 }
 .dock::before {
-  content: ""; position: absolute; z-index: -1; inset: var(--pop) 0 0; border-radius: 30px 9px 30px 9px; pointer-events: auto;
+  content: ""; position: absolute; z-index: -1; inset: var(--pop) 0 0; border-radius: 24px 8px 24px 8px; pointer-events: auto;
   background: var(--dock-bg); border: 1px solid var(--hair-strong); box-shadow: var(--shadow);
 }
-.dock-tabs { display: flex; align-items: flex-end; min-width: 0; }
+.dock-tabs { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-width: 0; }
+.tab-mark { position: absolute; z-index: -1; left: 0; top: auto; bottom: 3px; height: 29px; pointer-events: none; transition: transform 320ms var(--ease-out-expo), width 320ms var(--ease-out-expo); }
+.tab-mark::before { content: ""; position: absolute; inset: 0 2px; border-radius: 14px 4px 14px 4px; background: var(--data); }
 .dock button {
-  position: relative; isolation: isolate; flex: 0 0 auto; width: clamp(84px, 9.4vw, 92px); display: flex; flex-direction: column; align-items: center; gap: 1px;
-  padding: 0 4px 8px; border: 0; background: none; color: var(--ink-2); cursor: pointer; pointer-events: auto; border-radius: var(--leaf-tab);
+  position: relative; isolation: isolate; flex: 0 0 auto; width: 78px; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 0 2px 6px; border: 0; background: none; color: var(--ink-2); cursor: pointer; pointer-events: auto; border-radius: var(--leaf-tab);
+  transition: color 200ms var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
 .dock button::before {
-  content: ""; position: absolute; z-index: -1; inset: calc(var(--pop) + 5px) 2px 4px; border-radius: 18px 5px 18px 5px;
+  content: ""; position: absolute; z-index: -1; inset: auto 2px 3px; height: 29px; border-radius: 14px 4px 14px 4px;
   transition: background-color var(--t-fast) var(--ease);
 }
-.dock svg { width: 44px; height: 44px; flex: none; overflow: visible; filter: drop-shadow(0 3px 3px rgba(11, 16, 38, 0.24)); transition: transform var(--t-slow) var(--ease-spring); }
-.dock svg > * { stroke: var(--i-line); stroke-width: 2.2; stroke-linejoin: round; }
-.dock .a { fill: var(--i-a); } .dock .b { fill: var(--i-b); } .dock .c { fill: var(--i-c); } .dock .d { fill: var(--i-d); }
-.dock .lbl { font-size: 12.5px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.dock svg { width: 34px; height: 34px; flex: none; overflow: visible; filter: drop-shadow(0 3px 3px rgba(11, 16, 38, 0.24)); transition: transform var(--t-slow) var(--ease-spring); }
+:is(.dock, .wsm-bot-launch) svg > * { stroke: var(--i-line); stroke-width: 2.2; stroke-linejoin: round; }
+:is(.dock, .wsm-bot-launch) .a { fill: var(--i-a); } :is(.dock, .wsm-bot-launch) .b { fill: var(--i-b); } :is(.dock, .wsm-bot-launch) .c { fill: var(--i-c); } :is(.dock, .wsm-bot-launch) .d { fill: var(--i-d); }
+.dock .lbl { font-size: 11.5px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
 .dock button:hover { color: var(--ink); }
-.dock button:hover::before { background: var(--inset-2); }
-.dock button:hover svg { transform: translateY(-4px); }
+.dock button:not([aria-current], [aria-expanded="true"]):hover::before { background: var(--inset-2); }
+.dock button:hover svg { transform: translateY(-3px); }
 .dock button:active svg { transform: translateY(1px) scale(0.95); }
 .dock button:is([aria-current="page"], [aria-expanded="true"]) { color: var(--on-data); }
-.dock button:is([aria-current="page"], [aria-expanded="true"])::before { background: var(--data); }
-.dock button:is([aria-current="page"], [aria-expanded="true"]) svg { transform: translateY(-6px) scale(1.06); }
-.dock-sep { flex: none; width: 1px; height: 26px; margin: 0 7px 11px; border: 0; background: var(--hair-strong); transform: skewX(-16deg); }
+.dock button[aria-expanded="true"]::before { background: var(--data); }
+.dock button:is([aria-current="page"], [aria-expanded="true"]) svg { transform: translateY(-4px) scale(1.06); }
+.dock-sep { flex: none; width: 1px; height: 20px; margin: 0 5px 8px; border: 0; background: var(--hair-strong); transform: skewX(-16deg); }
 
 .topbar { top: 12px; z-index: 42; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 44px; text-decoration: none; color: var(--ink); border-radius: var(--r-ctl); }
@@ -461,7 +465,7 @@ select option, select optgroup { background: var(--page-a); color: var(--ink); }
 .guide li::before { content: counter(g, decimal-leading-zero); grid-row: span 2; font: 600 12px/1.35 var(--font-code); color: var(--link); padding-top: 2px; font-variant-numeric: tabular-nums; }
 .guide strong { color: var(--ink); font-size: 13.5px; font-weight: 600; line-height: 1.35; }
 
-/* filter lanjutan & chip aktif (Pekerjaan) + subnav sticky (AI 2029) */
+/* filter lanjutan & chip aktif (Pekerjaan) + menu bagian (AI 2029) */
 .more-filters { display: flex; flex-wrap: wrap; gap: 12px 16px; padding: 12px calc(var(--slant) + 10px); --bg: var(--surface); --bd: var(--hair); }
 .more-filters .field { flex: 1 1 220px; }
 .more-filters select { width: 100%; }
@@ -474,7 +478,6 @@ select option, select optgroup { background: var(--page-a); color: var(--ink); }
 .fchip:active { transform: translateY(1px) scale(0.97); --sh: var(--btn-shadow-active); }
 .fchip svg { width: 12px; height: 12px; flex: none; }
 .subnav {
-  position: sticky; top: var(--under-nav); z-index: 20;
   display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 8px 16px;
   background: var(--dock-bg); border: 1px solid var(--glass-border); border-radius: var(--leaf-panel);
   box-shadow: var(--glass-shadow); scrollbar-width: none;
@@ -488,7 +491,7 @@ select option, select optgroup { background: var(--page-a); color: var(--ink); }
 }
 .subnav-pill:hover { background: var(--data-soft); color: var(--ink); border-color: var(--data); transform: translateY(-1px); box-shadow: var(--btn-shadow-hover); }
 .subnav-pill:active { transform: translateY(1.5px) scale(0.97); box-shadow: var(--btn-shadow-active); }
-[id^="ai-"] { scroll-margin-top: calc(var(--under-nav) + 70px); }   /* di bawah .subnav */
+[id^="ai-"] { scroll-margin-top: calc(var(--under-nav) + 10px); }
 .mix-wrap { width: 100%; margin-top: 10px; }
 .mix-wrap .mix { margin-top: 10px; }
 
@@ -962,10 +965,10 @@ details.how .note { margin-top: var(--s2); }
 .tt-l { opacity: 0.88; }
 .tt-row { display: flex; justify-content: space-between; gap: var(--s3); margin-top: 3px; }
 .toast {
-  position: fixed; bottom: 104px; left: 50%; transform: translateX(-50%); z-index: 70; max-width: calc(100% - 32px); overflow-wrap: anywhere; --bg: var(--tip-bg);
+  position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); z-index: 70; max-width: calc(100% - 32px); overflow-wrap: anywhere; --bg: var(--tip-bg);
   color: var(--tip-ink); padding: var(--s2) var(--s4); font-size: var(--fs-14);
 }
-.site-footer { padding: var(--s4) var(--s2) 116px; color: var(--ink-3); font-size: 13px; line-height: 1.62; }
+.site-footer { padding: var(--s4) var(--s2) 98px; color: var(--ink-3); font-size: 13px; line-height: 1.62; }
 .site-footer p { max-width: none; text-wrap: pretty; }
 .site-footer p + p { margin-top: var(--s2); }
 
@@ -988,9 +991,8 @@ details.how .note { margin-top: var(--s2); }
   .dock-tabs::-webkit-scrollbar { display: none; }
   .dock-tabs button { scroll-margin-inline: 28px; }
   .dock-sep { display: none; }
-  .dock button { width: auto; min-width: 66px; padding: 0 5px 8px; }
+  .dock button { width: auto; min-width: 62px; padding: 0 5px 6px; }
   .dock-tabs button { flex: 1 0 auto; }
-  .dock svg { width: 40px; height: 40px; }
   .dock .lbl { font-size: 11px; }
   .guide { grid-template-columns: 1fr; }
 }

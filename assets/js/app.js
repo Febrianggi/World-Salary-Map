@@ -571,9 +571,8 @@
       state.cont = 'ALL'; state.iso = ''; if (state.cur === 'LCU') state.cur = 'USD'; render();
     });
     // Pencarian cepat global (profesi, negara, sektor)
-    var qs = $('#f-search'), qpop = $('#f-search-list'), qIdx = -1, qItems = [], peeked = '';
-    function peek(it) { var iso = it && it.kind === 'country' ? it.id : ''; if (iso !== peeked) { peeked = iso; followRegion(iso); } }   // globe latar menengok negara yang dicari
-    function closeSearch() { peek(); qpop.hidden = true; qs.setAttribute('aria-expanded', 'false'); qs.removeAttribute('aria-activedescendant'); qIdx = -1; }
+    var qs = $('#f-search'), qpop = $('#f-search-list'), qIdx = -1, qItems = [];
+    function closeSearch() { qpop.hidden = true; qs.setAttribute('aria-expanded', 'false'); qs.removeAttribute('aria-activedescendant'); qIdx = -1; }
     function highlightSearch() {
       var activeEl = null;
       $$('.sp-item', qpop).forEach(function (el, i) {
@@ -583,7 +582,6 @@
         if (on) activeEl = el;
       });
       if (activeEl) {
-        peek(qItems[qIdx]);
         qs.setAttribute('aria-activedescendant', activeEl.id);
         var a = activeEl.getBoundingClientRect(), b = qpop.getBoundingClientRect();   // hanya daftarnya yang bergulir, bukan halaman
         qpop.scrollTop += Math.min(0, a.top - b.top) || Math.max(0, a.bottom - b.bottom);
@@ -620,7 +618,6 @@
       addGroup(L('Negara', 'Countries'), mC.map(function (c) { return { kind: 'country', id: c.iso3, label: cName(c), meta: contName(c.cont) }; }));
       addGroup(L('Sektor', 'Sectors'), mS.map(function (sx) { return { kind: 'sector', id: sx.key, label: secName(sx.key), meta: L('Sektor', 'Sector') }; }));
       if (!qItems.length) qpop.appendChild(h('p', { class: 'sp-empty', text: L('Tidak ada hasil untuk "' + raw + '".', 'No results for "' + raw + '".') }));
-      peek(qItems.filter(function (it) { return it.kind === 'country'; })[0]);
       qpop.hidden = false; qs.setAttribute('aria-expanded', 'true');
     }
     qs.addEventListener('input', debounce(runSearch, 90));
@@ -647,6 +644,7 @@
     $$('#f-lang button').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.dataset.v, true); });
     });
+    if (window.ResizeObserver) new ResizeObserver(function () { placeMark($('#tabs [aria-current]')); }).observe($('#tabs'));
     $$('#tabs button').forEach(function (b) {
       b.addEventListener('click', function () { go(b.dataset.tab); });
       b.addEventListener('focus', function () { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
@@ -663,6 +661,13 @@
     LANG = lang; setLocale(); cache = null;
     if (user) { state.lang = lang; store('pgd-lang', lang); }
     applyStatic(); render();
+  }
+  /** Sorot tab: satu lempeng di belakang tab aktif. Bergeser saat tab diganti, langsung pas saat ukurannya berubah. */
+  function placeMark(b, slide) {
+    var mark = $('#tab-mark');
+    if (!slide || !mark.style.width) { mark.style.transition = 'none'; setTimeout(function () { mark.style.transition = ''; }, 50); }
+    mark.style.width = b.offsetWidth + 'px';
+    mark.style.transform = 'translateX(' + b.offsetLeft + 'px)';
   }
   function syncFilters() {
     $('#f-cont').value = state.cont;
@@ -686,6 +691,7 @@
     $$('#tabs button').forEach(function (b) {
       var on = b.dataset.tab === state.tab;
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      if (on) placeMark(b, true);
       if (on) b.parentNode.scrollTo({ left: b.offsetLeft - (b.parentNode.clientWidth - b.offsetWidth) / 2 });   // di ponsel deret tabnya bisa digeser
     });
     var note;
@@ -741,11 +747,11 @@
     else if (b) g.focus([(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2], CONT_ZOOM[cont], instant);
     else if (!instant) g.focus([100, 8], 1);
   }
-  // Globe buram di belakang halaman: mengikuti wilayah yang dipilih, dan negara yang sedang dicari di cari cepat.
+  // Globe buram di belakang halaman: mengikuti wilayah yang dipilih.
   var back = null, backKey = null, backDone = null;
-  function followRegion(iso) {
+  function followRegion() {
     if (!back) return;
-    var c = byIso.get(iso || state.iso), cont = c ? c.cont : state.cont, key = (c ? c.iso3 : '') + '|' + cont, theme = document.documentElement.dataset.theme;
+    var c = byIso.get(state.iso), cont = c ? c.cont : state.cont, key = (c ? c.iso3 : '') + '|' + cont, theme = document.documentElement.dataset.theme;
     if (key + theme === backDone) return;
     backDone = key + theme;
     var S = shade(cont, function (x) { return x.avg ? conv(x.avg, x, 'USD') : null; }),

@@ -8,11 +8,12 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-23: Show a blurred globe behind the dashboard](#2026-12-23-show-a-blurred-globe-behind-the-dashboard)
-- [2026-12-23: Move quick search into the floating navigation](#2026-12-23-move-quick-search-into-the-floating-navigation)
-- [2026-12-23: Remove the box around the top navigation](#2026-12-23-remove-the-box-around-the-top-navigation)
-- [2026-12-23: Keep the dashboard bar in view while scrolling](#2026-12-23-keep-the-dashboard-bar-in-view-while-scrolling)
-- [2026-12-23: Move the tabs and the assistant into a dock at the bottom](#2026-12-23-move-the-tabs-and-the-assistant-into-a-dock-at-the-bottom)
+- [2026-12-23: Make the dock smaller and calm the background globe](#2026-12-23-make-the-dock-smaller-and-calm-the-background-globe)
+- [`f3eac1e` (2026-12-23): Show a blurred globe behind the dashboard](#f3eac1e-2026-12-23-show-a-blurred-globe-behind-the-dashboard)
+- [`a418576` (2026-12-23): Move quick search into the floating navigation](#a418576-2026-12-23-move-quick-search-into-the-floating-navigation)
+- [`777818b` (2026-12-23): Remove the box around the top navigation](#777818b-2026-12-23-remove-the-box-around-the-top-navigation)
+- [`ae27305` (2026-12-23): Keep the dashboard bar in view while scrolling](#ae27305-2026-12-23-keep-the-dashboard-bar-in-view-while-scrolling)
+- [`10e231b` (2026-12-23): Move the tabs and the assistant into a dock at the bottom](#10e231b-2026-12-23-move-the-tabs-and-the-assistant-into-a-dock-at-the-bottom)
 - [`0181454` (2026-12-23): Slant content boxes and round the tabs and navigation](#0181454-2026-12-23-slant-content-boxes-and-round-the-tabs-and-navigation)
 - [`c3dfb15` (2026-12-23): Keep button text readable on hover and remove empty chart space](#c3dfb15-2026-12-23-keep-button-text-readable-on-hover-and-remove-empty-chart-space)
 - [`921065a` (2026-12-22): Refine dashboard hierarchy, quick search, motion, and obsidian dark mode](#921065a-2026-12-22-refine-dashboard-hierarchy-quick-search-motion-and-obsidian-dark-mode)
@@ -43,7 +44,38 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-23: Show a blurred globe behind the dashboard
+## 2026-12-23: Make the dock smaller and calm the background globe
+
+After using the new navigation, four details needed work. The dock was too tall, the open tab changed color without any link to the previous one, the background globe turned on every letter typed, and the AI 2029 section menu floated on top of the text.
+
+### What changed
+
+- **Smaller dock (`assets/css/style.css`):** icons went from 44 to 34 pixels and the whole dock from 69 to 55 pixels high. The icons still stand above the bar, and every tab is still larger than 44 by 44 pixels.
+- **Sliding highlight (`dashboard/index.html`, `assets/js/app.js`, `assets/css/style.css`):** one colored cell now slides from the old tab to the new one. With reduced motion it moves at once.
+- **Calmer globe (`assets/js/app.js`):** the background globe no longer reacts while a name is being typed in quick search. It turns only after a country is chosen with Enter, a click or the filters.
+- **Section menu (`assets/css/style.css`):** the menu on the AI 2029 tab scrolls away with the page instead of covering the text.
+- **Assistant on the home page (`assets/js/bot.js`, `assets/css/landing.css`):** the button is now only the assistant icon from the dock, at the bottom center. Its name appears on hover and is read by screen readers, and the chat panel opens in the center.
+- **Changelog:** the commit hashes of pull requests #16 to #20 are filled in.
+
+<details><summary>Changed files (11)</summary>
+
+- `M` `README.md` — the background globe follows the chosen country
+- `M` `assets/css/landing.css` — room for the assistant icon under the footer
+- `M` `assets/css/style.css` — smaller dock, sliding highlight, section menu that scrolls away
+- `M` `assets/js/app.js` — place the highlight, globe follows only the chosen region
+- `M` `assets/js/bot.js` — icon-only button and centered panel on the home page
+- `M` `dashboard/index.html` — one element for the highlight
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
+- `M` `docs/README.id.md` — the same change in Indonesian
+- `M` `docs/screenshot-en.png` — new dashboard screenshot
+- `M` `docs/screenshot.png` — new dashboard screenshot in Indonesian
+
+</details>
+
+---
+
+## `f3eac1e` (2026-12-23): Show a blurred globe behind the dashboard
 
 The 3D globe was only visible on the Overview tab. A second, blurred globe now sits behind every dashboard tab. It turns to the selected country or continent, and to the country being typed in quick search, with the same turning and rising motion as the main globe.
 
@@ -71,7 +103,7 @@ The 3D globe was only visible on the Overview tab. A second, blurred globe now s
 
 ---
 
-## 2026-12-23: Move quick search into the floating navigation
+## `a418576` (2026-12-23): Move quick search into the floating navigation
 
 Quick search opens any occupation, country or sector, but it sat in the filter box and scrolled away with it. It now lives in the floating navigation, so it is within reach anywhere on the page.
 
@@ -94,7 +126,7 @@ Quick search opens any occupation, country or sector, but it sat in the filter b
 
 ---
 
-## 2026-12-23: Remove the box around the top navigation
+## `777818b` (2026-12-23): Remove the box around the top navigation
 
 With both bars floating, their full-width boxes covered a strip of the page all the time. The navigation now has no box: the logo, the language switch and the buttons float separately, and the page stays visible and clickable between them.
 
@@ -115,7 +147,7 @@ With both bars floating, their full-width boxes covered a strip of the page all 
 
 ---
 
-## 2026-12-23: Keep the dashboard bar in view while scrolling
+## `ae27305` (2026-12-23): Keep the dashboard bar in view while scrolling
 
 The home page bar already stayed at the top while scrolling, but the dashboard bar scrolled away. The language, link and theme controls were only reachable from the top of the page. The dashboard bar now floats too.
 
@@ -134,7 +166,7 @@ The home page bar already stayed at the top while scrolling, but the dashboard b
 
 ---
 
-## 2026-12-23: Move the tabs and the assistant into a dock at the bottom
+## `10e231b` (2026-12-23): Move the tabs and the assistant into a dock at the bottom
 
 The tab rail on the right took 96 pixels of every dashboard row, and the assistant button floated separately in the corner. Both now sit in one dock at the bottom of the screen. Its layout follows the menu of a game lobby: each icon is larger than the bar and stands slightly above its top edge.
 
