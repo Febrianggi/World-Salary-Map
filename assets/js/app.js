@@ -641,7 +641,10 @@
     $$('#f-lang button').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.dataset.v, true); });
     });
-    $$('#tabs button').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.tab); }); });
+    $$('#tabs button').forEach(function (b) {
+      b.addEventListener('click', function () { go(b.dataset.tab); });
+      b.addEventListener('focus', function () { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+    });
     themeLabel = WSM.bindTheme($('#btn-theme'), L, repaintMap);
     $('#btn-share').addEventListener('click', function () {
       state.lang = LANG; writeHash();
@@ -677,10 +680,7 @@
     $$('#tabs button').forEach(function (b) {
       var on = b.dataset.tab === state.tab;
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
-      if (on && b.parentNode.scrollWidth > b.parentNode.clientWidth) {
-        var pr = b.parentNode.getBoundingClientRect(), br = b.getBoundingClientRect();
-        if (br.left < pr.left || br.right > pr.right) b.parentNode.scrollLeft += br.left - pr.left - 16;
-      }
+      if (on) b.parentNode.scrollTo({ left: b.offsetLeft - (b.parentNode.clientWidth - b.offsetWidth) / 2 });   // di ponsel deret tabnya bisa digeser
     });
     var note;
     if (state.iso) {

@@ -33,13 +33,13 @@ Setiap negara punya prospek 2029 dari salah satu dari dua sumber. **Riwayat nega
 - **25 dari 97 pekerjaan itu didukung minimal dua bukti terkini** (proyeksi BLS 2025-35 turun, tag "menurun" WEF 2025, atau AI exposure tinggi). Sebagian besar adalah pekerjaan kantor, administrasi, dan penjualan. Daftar lengkapnya ada di [`data/export/automation_risk.csv`](../data/export/automation_risk.csv).
 - **20 pekerjaan lolos keempat uji ketahanan AI** (peluang < 30%, LLM exposure < 30%, AI exposure BLS rendah atau sedang, dan proyeksi lapangan kerja AS tidak turun): dokter spesialis bedah, dokter spesialis anestesi, dokter gigi, asisten dokter, perawat vokasi, optometris, radiografer, paramedis, mandor konstruksi, teknisi listrik bangunan, teknisi jaringan listrik, pilot, nakhoda, kepala koki, petugas pemadam kebakaran, pelatih olahraga, instruktur kebugaran, penata rambut, ahli perawatan kulit, dan teknisi elektromedis. Kesamaannya: kerja fisik di tempat yang tidak teratur, keputusan cepat dengan risiko keselamatan, atau sentuhan langsung dengan orang.
 
-![Dashboard World Salary Map dalam bahasa Indonesia: panel miring, tab rail di kanan, dan globe 3D yang tinggi negaranya menunjukkan rata-rata gaji bulanan](screenshot.png)
+![Dashboard World Salary Map dalam bahasa Indonesia: panel miring, dok tab di bawah, dan globe 3D yang tinggi negaranya menunjukkan rata-rata gaji bulanan](screenshot.png)
 
 ## Cara memakai website
 
 Di halaman depan, ganti profesi dan negara pada kalimat **Sebagai**. Globe menunjukkan perkiraan gaji profesi itu di tiap negara, dan mengklik negara akan memilihnya. Garis menuju lima negara dengan daya beli tertinggi untuk profesi itu. **Profil pekerjaan ini** membuka bukti untuk pilihan itu. Filter atas mengatur periode dan mata uang. Pilih negara untuk melihat proyeksi lokal.
 
-| Tab (label di rel) | Isi | Cara memakai |
+| Tab (label di dok) | Isi | Cara memakai |
 |---|---|---|
 | **Ringkasan** | Gaji, cakupan, dan globe 3D | Tinggi dan warna negara menunjukkan ukuran yang dipilih. Seret untuk memutar, pakai **+** dan **−** untuk memperbesar, dan klik negara untuk menaikkan negara itu saja. **3D** menaikkan semua negara atau meratakannya. Globe di halaman depan punya tombol yang sama. Dengan papan ketik: panah, tambah, kurang, dan Enter. |
 | **Pekerjaan** | Gaji, P25–P75, proyeksi AS, dan skor GenAI | Buka baris lalu **Tugas mana yang bisa diambil alih AI?** atau **Cara angka ini dihitung**. Bila negara dipilih, grafik menampilkan jumlah pekerja kelompok profesi itu menurut survei dan rentang 2029-nya. |

@@ -17,7 +17,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   const W = window.WSM;
   if (!D || !W || document.getElementById("wsm-bot-root")) return;
 
-  const HAS_RAIL = !!document.getElementById("tabs");
+  const DOCK = document.getElementById("dock");   // di dashboard tombolnya menjadi bagian dari dok tab
 
   const ICON_SVG =
     '<svg class="wsm-bot-ico" viewBox="0 0 32 32" aria-hidden="true">' +
@@ -27,9 +27,18 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
     '<circle cx="24" cy="8.5" r="3.6" fill="#A3E635" stroke="#0B1026" stroke-width="1.3"/>' +
     "</svg>";
 
+  const DOCK_SVG =
+    '<svg viewBox="0 0 48 48" aria-hidden="true">' +
+    '<path class="d" d="M22 3h4v8h-4z"/><circle class="c" cx="24" cy="4.5" r="3.5"/>' +
+    '<path class="b" d="M11 9h26a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7H25l-9 7v-7h-5a7 7 0 0 1-7-7V16a7 7 0 0 1 7-7z"/>' +
+    '<rect class="a" x="10" y="15" width="28" height="17" rx="6"/>' +
+    '<path class="d" d="M16.5 20h4v7h-4zM27.5 20h4v7h-4z"/>' +
+    "</svg>";
+
   const UI = {
     id: {
       launch: "Tanya Asisten",
+      dock: "Asisten",
       title: "Asisten Gaji",
       close: "Tutup",
       nudge: "Halo, saya Asisten Gaji World Salary Map. Tanya gaji profesi di suatu negara, paparan GenAI, UMP Indonesia, atau proyeksi 2029.",
@@ -55,6 +64,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
     },
     en: {
       launch: "Ask Assistant",
+      dock: "Assistant",
       title: "Salary Assistant",
       close: "Close",
       nudge: "Hi, I'm the World Salary Map assistant. Ask about occupation pay by country, GenAI task exposure, Indonesia UMP 2027, or 2029 outlooks.",
@@ -98,9 +108,10 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
     brasil: "BRA", brazil: "BRA", nigeria: "NGA", norwegia: "NOR", norway: "NOR"
   };
 
+  const RIGHT = DOCK ? "max(18px, calc(50vw - 490px))" : "18px";
   const css = `
 .wsm-bot-launch {
-  position: fixed; z-index: 45; right: ${HAS_RAIL ? "104px" : "18px"}; bottom: 18px;
+  position: fixed; z-index: 45; right: 18px; bottom: 18px;
   display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 7px 15px;
   --bd: var(--data); --bg: var(--glass-strong); --h: 46px; color: var(--ink);
   font: 600 14px/1 "Space Grotesk", "Open Sans", system-ui, sans-serif; cursor: pointer;
@@ -109,6 +120,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 }
 .wsm-bot-launch:hover { --bd: var(--ink); transform: translateY(-1px); }
 .wsm-bot-launch[aria-expanded="true"] { display: none; }
+.dock .wsm-bot-dot { top: 0; right: 20px; width: 11px; height: 11px; }
 /* the job drawer is modal: keep the assistant from covering it */
 .drawer:not([hidden]) ~ #wsm-bot-root { display: none; }
 .wsm-bot-launch .wsm-bot-ico { width: 26px; height: 26px; margin-left: -4px; flex: 0 0 auto; }
@@ -116,9 +128,9 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   position: absolute; top: 2px; right: 4px; width: 9px; height: 9px; border-radius: 999px;
   background: #A3E635; border: 2px solid #0B1026; pointer-events: none;
 }
-.wsm-bot-launch:not(.has-nudge) .wsm-bot-dot { display: none; }
+#wsm-bot-launch:not(.has-nudge) .wsm-bot-dot { display: none; }
 .wsm-nudge {
-  position: fixed; z-index: 45; right: ${HAS_RAIL ? "104px" : "18px"}; bottom: 74px;
+  position: fixed; z-index: 45; right: ${RIGHT}; bottom: ${DOCK ? "98px" : "74px"};
   width: min(312px, calc(100vw - 32px)); display: flex; align-items: flex-start; gap: 6px;
   padding: 10px calc(var(--slant) + 4px);
   --bg: var(--sheet-a); --bd: var(--hair-strong); color: var(--ink);
@@ -137,8 +149,8 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 }
 .wsm-nudge-x:hover { opacity: 1; --bg: rgba(14, 116, 144, 0.12); }
 .wsm-panel {
-  position: fixed; z-index: 60; right: ${HAS_RAIL ? "104px" : "18px"}; bottom: 18px;
-  width: min(415px, calc(100vw - 24px)); height: min(565px, calc(100vh - 36px));
+  position: fixed; z-index: 60; right: ${RIGHT}; bottom: ${DOCK ? "98px" : "18px"};
+  width: min(415px, calc(100vw - 24px)); height: min(565px, calc(100vh - ${DOCK ? "116px" : "36px"}));
   display: flex; flex-direction: column; padding: 0 var(--slant);
   --bg: var(--sheet-b); --bd: var(--hair-strong); color: var(--ink);
   --sh: 0 20px 48px rgba(11, 16, 38, 0.28); font: 400 14px/1.5 "Open Sans", system-ui, sans-serif;
@@ -183,9 +195,9 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 .wsm-send:disabled { opacity: 0.55; cursor: default; }
 .wsm-foot { padding: 6px 8px 8px; font-size: 11.5px; opacity: 0.78; border-top: 1px solid rgba(14, 116, 144, 0.14); }
 @media (max-width: 900px) {
-  .wsm-bot-launch { right: 12px; bottom: ${HAS_RAIL ? "76px" : "14px"}; }
-  .wsm-nudge { right: 12px; bottom: ${HAS_RAIL ? "132px" : "70px"}; }
-  .wsm-panel { right: 8px; bottom: ${HAS_RAIL ? "74px" : "10px"}; width: calc(100vw - 16px); height: min(70vh, 510px); }
+  .wsm-bot-launch { right: 12px; bottom: 14px; }
+  .wsm-nudge { right: 12px; bottom: ${DOCK ? "88px" : "70px"}; }
+  .wsm-panel { right: 8px; bottom: ${DOCK ? "88px" : "10px"}; width: calc(100vw - 16px); height: min(70vh, 510px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .wsm-bot-launch, .wsm-nudge { transition: none; }
@@ -443,7 +455,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   const root = document.createElement("div");
   root.id = "wsm-bot-root";
   root.innerHTML =
-    `<button type="button" class="wsm-bot-launch has-nudge" id="wsm-bot-launch" aria-expanded="false" aria-controls="wsm-bot-panel">${ICON_SVG}<span id="wsm-bot-launch-lbl"></span><span class="wsm-bot-dot" aria-hidden="true"></span></button>` +
+    `<button type="button" class="${DOCK ? "" : "wsm-bot-launch "}has-nudge" id="wsm-bot-launch" aria-expanded="false" aria-controls="wsm-bot-panel">${DOCK ? DOCK_SVG : ICON_SVG}<span class="lbl" id="wsm-bot-launch-lbl"></span><span class="wsm-bot-dot" aria-hidden="true"></span></button>` +
     `<div class="wsm-nudge" id="wsm-bot-nudge" hidden>` +
       `<button type="button" class="wsm-nudge-open" id="wsm-nudge-open">${ICON_SVG}<span id="wsm-nudge-txt"></span></button>` +
       `<button type="button" class="wsm-nudge-x" id="wsm-nudge-x" aria-label="Close">×</button>` +
@@ -462,6 +474,11 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   root.querySelectorAll(".wsm-panel, .wsm-nudge").forEach(W.measure);
 
   const launch = document.getElementById("wsm-bot-launch");
+  if (DOCK) {
+    DOCK.appendChild(launch);
+    const cur = DOCK.querySelector('[aria-current="page"]');   // deret tab menyempit, jadi tab aktif digeser lagi ke tampilan
+    if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+  }
   const launchLbl = document.getElementById("wsm-bot-launch-lbl");
   const nudge = document.getElementById("wsm-bot-nudge");
   const nudgeOpen = document.getElementById("wsm-nudge-open");
@@ -483,7 +500,8 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 
   function renderStrings() {
     const t = UI[getLang()];
-    launchLbl.textContent = t.launch;
+    launchLbl.textContent = DOCK ? t.dock : t.launch;
+    launch.setAttribute("aria-label", t.launch);
     titleEl.textContent = t.title;
     closeBtn.setAttribute("aria-label", t.close);
     nudgeTxt.textContent = t.nudge;
@@ -566,12 +584,13 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
     }
   }
 
-  launch.addEventListener("click", openPanel);
+  launch.addEventListener("click", () => panel.hidden ? openPanel() : closePanel());
   nudgeOpen.addEventListener("click", openPanel);
   nudgeX.addEventListener("click", dismissNudge);
   closeBtn.addEventListener("click", closePanel);
   form.addEventListener("submit", (e) => { e.preventDefault(); submitQuestion(input.value); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) closePanel(); });
+  // Lebih dulu dari panel pekerjaan: selama panel itu terbuka asisten tersembunyi, dan Escape hanya milik panel itu.
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && panel.getClientRects().length) closePanel(); }, true);
 
   renderStrings();
   new MutationObserver(renderStrings).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

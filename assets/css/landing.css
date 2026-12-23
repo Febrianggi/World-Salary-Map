@@ -162,7 +162,7 @@
   .find h3 { font-size: var(--fs-18); }
   .jlist a { grid-template-columns: minmax(0, 1fr) 64px 56px; font-size: var(--fs-14); }
   .duo-v { font-size: var(--fs-32); }
-  .l-foot { padding: var(--s4) var(--s4) var(--s6); }
+  .l-foot { padding: var(--s4) var(--s4) 84px; }   /* di atas tombol asisten */
 }
 @media (max-width: 520px) {
   .l-top .brand-title { display: none; }

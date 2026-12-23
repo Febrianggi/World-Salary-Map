@@ -33,13 +33,13 @@ Every country has a 2029 outlook, from one of two sources. **This country's hist
 - **25 of those 97 are backed by at least two recent signals** (a falling BLS 2025-35 projection, a WEF 2025 "declining" tag, or high AI exposure). Most are office, clerical and sales roles. The full list is in [`data/export/automation_risk.csv`](data/export/automation_risk.csv).
 - **20 occupations pass all four AI-resilience tests** (probability < 30%, LLM exposure < 30%, BLS AI exposure low or moderate, and no projected US decline): surgeons, anesthesiologists, dentists, physician assistants, licensed practical nurses, optometrists, radiologic technologists, paramedics, construction supervisors, electricians, power-line installers, airline pilots, ship captains, chefs, firefighters, coaches, fitness instructors, hairdressers, skincare specialists and medical equipment repairers. What they share is physical work in unstructured places, quick decisions with safety stakes, or hands-on contact with people.
 
-![World Salary Map dashboard in English: slanted panels, a tab rail on the right and a 3D globe where country height shows average monthly pay](docs/screenshot-en.png)
+![World Salary Map dashboard in English: slanted panels, a tab dock at the bottom and a 3D globe where country height shows average monthly pay](docs/screenshot-en.png)
 
 ## How to use the website
 
 On the home page, change the job and country in **As a**. The globe shows estimated pay for that job in each country, and clicking a country selects it. Lines lead to the five countries where that pay buys the most. **This job's profile** opens the evidence for the selection. Use the top filters to change the period and currency. Choose a country for local projections.
 
-| Tab (rail label) | What it shows | How to use it |
+| Tab (dock label) | What it shows | How to use it |
 |---|---|---|
 | **Overview** | Pay, coverage and the 3D globe | Country height and colour show the chosen measure. Drag to rotate, use **+** and **−** to zoom, and click a country to raise it alone. **3D** raises every country or flattens them all. The home page globe has the same buttons. With a keyboard: arrows, plus, minus and Enter. |
 | **Occupations** | Pay, P25–P75, US growth and GenAI score | Open a row, then **Which tasks could AI take over?** or **How this number is computed**. With a country selected, a chart shows survey headcounts for the job's group and its 2029 range. |

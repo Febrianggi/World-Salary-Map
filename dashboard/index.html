@@ -109,18 +109,20 @@
       </footer>
     </div>
 
-    <nav class="rail glass" id="tabs" aria-label="Bagian dashboard">
-      <button type="button" data-tab="ringkasan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg><span class="lbl"></span></button>
-      <button type="button" data-tab="pekerjaan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3.5 13h17"/></svg><span class="lbl"></span></button>
-      <button type="button" data-tab="karier"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span class="lbl"></span></button>
-      <button type="button" data-tab="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/><path d="M10.5 12.5l1-2.5 1 2.5h-2z"/></svg><span class="lbl"></span></button>
-      <hr class="rail-sep" aria-hidden="true">
-      <button type="button" data-tab="negara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21V3.5M5.5 4h11l-2 4.25 2 4.25h-11"/></svg><span class="lbl"></span></button>
-      <button type="button" data-tab="sektor"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lbl"></span></button>
-      <button type="button" data-tab="negaraku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="lbl"></span></button>
-      <hr class="rail-sep" aria-hidden="true">
-      <button type="button" data-tab="metodologi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6M9 10.5h4"/></svg><span class="lbl"></span></button>
-    </nav>
+    <div class="dock" id="dock">
+      <nav class="dock-tabs" id="tabs" aria-label="Bagian dashboard">
+        <button type="button" data-tab="ringkasan"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="d" d="M17 37h12l4 7H13z"/><path class="a" d="M38 8c7 8 6 21-3 27l-3-3c7-5 8-15 2-21z"/><circle class="b" cx="22" cy="20" r="14.5"/><path class="a" d="M12 12c3-3 7-4 9-2 2 3 0 6-3 7-2 1-3 4-5 3-3-1-3-5-1-8zM24 15c4-2 9-1 11 3 1 4-1 9-4 10-3 0-3-4-6-6-3-1-4-5-1-7zM15 26c3-1 6 0 7 3 0 2-1 3-2 4-4-1-6-4-5-7z"/></svg><span class="lbl"></span></button>
+        <button type="button" data-tab="pekerjaan"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="d" d="M16 14V9a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v5h-5v-4h-6v4z"/><rect class="b" x="4" y="13" width="40" height="29" rx="5"/><path class="a" d="M4 18a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v7c-12 6-28 6-40 0z"/><rect class="c" x="19.5" y="23" width="9" height="10" rx="2.5"/></svg><span class="lbl"></span></button>
+        <button type="button" data-tab="karier"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="d" d="M20 2h8v7h-8z"/><circle class="a" cx="24" cy="26" r="19"/><circle class="b" cx="24" cy="26" r="13"/><path class="c" d="M33 17l-5 13-4-4z"/><path class="d" d="M33 17l-13 5 4 4zM15 35l5-13 4 4z"/><path class="c" d="M15 35l13-5-4-4z"/></svg><span class="lbl"></span></button>
+        <button type="button" data-tab="ai"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="d" d="M14 3h5v8h-5zM29 3h5v8h-5zM14 37h5v8h-5zM29 37h5v8h-5zM3 14h8v5H3zM3 29h8v5H3zM37 14h8v5h-8zM37 29h8v5h-8z"/><rect class="a" x="8" y="8" width="32" height="32" rx="6"/><rect class="b" x="14.5" y="14.5" width="19" height="19" rx="3"/><path class="c" d="M24 16.5l2.200 5.300 5.300 2.200-5.300 2.200-2.200 5.300-2.200-5.300-5.300-2.200 5.300-2.200z"/></svg><span class="lbl"></span></button>
+        <hr class="dock-sep" aria-hidden="true">
+        <button type="button" data-tab="negara"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="d" d="M8 4h5v40H8z"/><path class="b" d="M13 7c9-5 16 5 29 0-3 7-3 14 0 21-13 5-20-5-29 0z"/><path class="a" d="M13 15c9-5 17 5 27.5 0-.6 2-.6 4 0 6-10.5 5-18.5-5-27.5 0z"/><path class="c" d="M4 41h13v4H4z"/></svg><span class="lbl"></span></button>
+        <button type="button" data-tab="sektor"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="b" d="M4 22h13v22H4z"/><path class="a" d="M15 5h17v39H15z"/><path class="c" d="M31 18h13v26H31z"/><path class="d" d="M19.5 11h3v5h-3zM25 11h3v5h-3zM19.5 21h3v5h-3zM25 21h3v5h-3zM21 33h6v11h-6zM8 28h4v4H8zM8 36h4v4H8zM35.5 24h4v4h-4zM35.5 32h4v4h-4z"/></svg><span class="lbl"></span></button>
+        <button type="button" data-tab="negaraku"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="b" d="M3 25l13-5 16 5 13-5v19l-13 5-16-5-13 5z"/><path class="c" d="M16 20l16 5v19l-16-5z"/><path class="a" d="M24 3c8 0 13 6 13 13 0 8-7 13-13 20-6-7-13-12-13-20C11 9 16 3 24 3z"/><circle class="b" cx="24" cy="16" r="5.5"/></svg><span class="lbl"></span></button>
+        <hr class="dock-sep" aria-hidden="true">
+        <button type="button" data-tab="metodologi"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="d" d="M8 8h29a4 4 0 0 1 4 4v32H12a5 5 0 0 1-5-5z"/><path class="b" d="M12 35h28v7H12a3.5 3.5 0 0 1 0-7z"/><path class="a" d="M12 3h29v32H12a5 5 0 0 0-5 4V8a5 5 0 0 1 5-5z"/><path class="b" d="M17 9h17v4H17zM17 17h11v4H17z"/><path class="c" d="M31 22h7v16l-3.5-3-3.5 3z"/></svg><span class="lbl"></span></button>
+      </nav>
+    </div>
   </div>
 
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
