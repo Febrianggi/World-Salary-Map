@@ -8,6 +8,7 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
+- [2026-12-23: Tampilkan globe buram di belakang dashboard](#2026-12-23-tampilkan-globe-buram-di-belakang-dashboard)
 - [2026-12-23: Pindahkan cari cepat ke navigasi yang mengambang](#2026-12-23-pindahkan-cari-cepat-ke-navigasi-yang-mengambang)
 - [2026-12-23: Hapus kotak di sekeliling navigasi atas](#2026-12-23-hapus-kotak-di-sekeliling-navigasi-atas)
 - [2026-12-23: Tahan bilah dashboard tetap terlihat saat digulir](#2026-12-23-tahan-bilah-dashboard-tetap-terlihat-saat-digulir)
@@ -39,6 +40,34 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
 - [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
 - [`84c0832` (2026-12-15): Unggahan awal World-Salary-Map](#84c0832-2026-12-15-unggahan-awal-world-salary-map)
+
+---
+
+## 2026-12-23: Tampilkan globe buram di belakang dashboard
+
+Globe 3D hanya terlihat di tab Ringkasan. Globe kedua yang buram kini berada di belakang setiap tab dashboard. Globe itu berputar ke negara atau benua yang dipilih, dan ke negara yang sedang diketik di cari cepat, dengan gerak putar dan naik yang sama seperti globe utama.
+
+### Ringkasan perubahan
+
+- **Globe latar (`assets/js/globe.js`, `assets/js/app.js`):** halaman memakai ulang kode globe dan bentuk negara yang sudah dibuat. Versi latarnya beresolusi rendah, tidak menerima klik atau fokus keyboard, dan disembunyikan dari pembaca layar.
+- **Mengikuti pencarian (`assets/js/app.js`):** mengetik nama negara memutar globe ke negara itu dan menyalakannya dengan warna lime. Menutup daftar mengembalikannya ke negara yang dipilih.
+- **Ringan (`assets/js/globe.js`):** globe dimulai setelah halaman siap dan hanya digambar saat ada yang bergerak. Bila gerak dikurangi, globe langsung pindah tanpa berputar. Tanpa WebGL2, dan saat dicetak, tidak ada globe latar.
+- **Teks tetap terbaca (`assets/css/style.css`):** daratannya dipudarkan, dan warna teks sekunder serta tautan sedikit dipertegas. Di titik globe yang paling terang dan paling gelap, teks sekunder dan tautan di halaman tetap berkontras minimal 4,5 banding 1. Kotak isi di tema terang sedikit lebih tembus.
+- **Warna peta bersama (`assets/js/app.js`):** aturan warna, tinggi, dan arah pandang globe utama pindah ke dua fungsi yang dipakai kedua globe.
+
+<details><summary>Berkas berubah (9)</summary>
+
+- `M` `README.md` — menyebut globe latar
+- `M` `assets/css/style.css` — gaya globe latar, teks sekunder dan tautan yang lebih tegas
+- `M` `assets/js/app.js` — memulai globe latar dan mengarahkannya ke wilayah atau hasil pencarian
+- `M` `assets/js/globe.js` — pilihan latar dan bentuk negara yang dipakai bersama
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
+- `M` `docs/README.id.md` — perubahan yang sama dalam bahasa Indonesia
+- `M` `docs/screenshot-en.png` — tangkapan layar dashboard yang baru
+- `M` `docs/screenshot.png` — tangkapan layar dashboard yang baru dalam bahasa Indonesia
+
+</details>
 
 ---
 

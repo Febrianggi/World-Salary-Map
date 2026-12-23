@@ -47,7 +47,7 @@
 
   --page-a: #EEF2FF; --page-b: #F0FDFF; --sheet-a: #FFFFFF; --sheet-b: #F6FAFF;
   --blob-1: rgba(34, 211, 238, 0.16); --blob-2: rgba(99, 102, 241, 0.10);
-  --surface: rgba(255, 255, 255, 0.90);
+  --surface: rgba(255, 255, 255, 0.80);
   --surface-sub: rgba(240, 246, 255, 0.72);
   --glass: rgba(255, 255, 255, 0.72);
   --glass-strong: rgba(255, 255, 255, 0.96);
@@ -59,11 +59,11 @@
   --row-alt: rgba(11, 16, 38, 0.02);
   --row-hover: rgba(14, 116, 144, 0.065);
 
-  --nav-shadow: 0 6px 18px rgba(11, 16, 38, 0.12); --dock-bg: rgba(255, 255, 255, 0.95); --on-data: #fff; /* teks di atas --data */
-  --ink: #0B1026; --ink-2: #39436B; --ink-3: #565F84;
+  --globe-bg: 0.32; --globe-pick: #A3E635; --nav-shadow: 0 6px 18px rgba(11, 16, 38, 0.12); --dock-bg: rgba(255, 255, 255, 0.95); --on-data: #fff; /* teks di atas --data */
+  --ink: #0B1026; --ink-2: #39436B; --ink-3: #454E75;
   --hair: rgba(11, 16, 38, 0.10); --hair-strong: rgba(11, 16, 38, 0.2);
   --data: #0E7490; --data-soft: rgba(14, 116, 144, 0.14);
-  --link: #0E6A85; --link-strong: #0B4F63;
+  --link: #0B566C; --link-strong: #083C4C;
   --lime: #65A30D; --lime-ink: #3F6212; --lime-soft: rgba(132, 204, 22, 0.16); --lime-line: rgba(101, 163, 13, 0.55);
   --risk: #DC2626; --risk-ink: #B91C1C;
   --warn-ink: #A1580A;
@@ -96,8 +96,8 @@
   --btn-primary-active: 0 0 0 rgba(56, 189, 248, 0), inset 0 2px 5px rgba(7, 11, 18, 0.45);
   --inset: rgba(255, 255, 255, 0.045); --inset-2: rgba(255, 255, 255, 0.09);
   --row-alt: rgba(255, 255, 255, 0.022); --row-hover: rgba(56, 189, 248, 0.10);
-  --nav-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); --dock-bg: rgba(17, 25, 40, 0.96); --on-data: #0B1026;
-  --ink: #F1F5F9; --ink-2: #B8C4D8; --ink-3: #8796AE;
+  --globe-pick: #4D7C0F; --nav-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); --dock-bg: rgba(17, 25, 40, 0.96); --on-data: #0B1026;
+  --ink: #F1F5F9; --ink-2: #B8C4D8; --ink-3: #A3B0C6;
   --hair: rgba(255, 255, 255, 0.09); --hair-strong: rgba(255, 255, 255, 0.17);
   --data: #38BDF8; --data-soft: rgba(56, 189, 248, 0.14);
   --link: #7DD3FC; --link-strong: #BAE6FD;
@@ -143,7 +143,7 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--page-a); }
 /* --under-nav: tepi bawah bilah navigasi yang mengambang. Hasil gulir ke judul atau fokus keyboard tidak tertutup bilah maupun dok. */
 :root { --under-nav: 86px; }
-@media (max-width: 720px) { :root { --under-nav: 78px; } }
+@media (max-width: 720px) { :root { --under-nav: 78px; --globe-bg: 0.26; } }
 @media (max-height: 480px) { :root { --under-nav: 10px; } }   /* ponsel mendatar: bilah atas ikut bergulir */
 :is(main, .filterbar, footer) :is(a, button, input, select, summary, [tabindex]), #main, .method .msec { scroll-margin: var(--under-nav) 0 108px; }
 
@@ -458,7 +458,7 @@ select option, select optgroup { background: var(--page-a); color: var(--ink); }
 .guide-close:hover { --bg: var(--inset-2); color: var(--ink); }
 .guide-restore { display: flex; justify-content: flex-end; font-size: 12.5px; padding: 0 2px; }
 .guide li { counter-increment: g; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; row-gap: 2px; align-content: start; font-size: 12.5px; color: var(--ink-3); line-height: 1.48; }
-.guide li::before { content: counter(g, decimal-leading-zero); grid-row: span 2; font: 600 12px/1.35 var(--font-code); color: var(--data); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.guide li::before { content: counter(g, decimal-leading-zero); grid-row: span 2; font: 600 12px/1.35 var(--font-code); color: var(--link); padding-top: 2px; font-variant-numeric: tabular-nums; }
 .guide strong { color: var(--ink); font-size: 13.5px; font-weight: 600; line-height: 1.35; }
 
 /* filter lanjutan & chip aktif (Pekerjaan) + subnav sticky (AI 2029) */
@@ -542,6 +542,10 @@ select option, select optgroup { background: var(--page-a); color: var(--ink); }
 /* ---------- globe 3D (assets/js/globe.js) ---------- */
 .globe { position: relative; display: block; width: 100%; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: var(--r-card); }
 .globe canvas, .globe .globe-svg { display: block; width: 100%; height: 100%; }
+/* Globe latar: di bawah semua isi, buram, dan cukup pudar agar teks di atasnya tetap terbaca. */
+body { isolation: isolate; }
+.globe.globe-bg { position: fixed; z-index: -1; inset: 50% auto auto 50%; width: max(118vh, 92vw); height: max(118vh, 92vw); transform: translate(-50%, -50%); filter: blur(7px); opacity: var(--globe-bg); pointer-events: none; }
+.globe-bg .g-aim { display: none; }
 .globe.can-pick { cursor: pointer; }
 .globe.dragging { cursor: grabbing; }
 .globe:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -1096,7 +1100,7 @@ details.how .note { margin-top: var(--s2); }
 @media print {
   .dock, .filterbar, .search-wrap, .header-actions, .card-tools, .subnav, .view-pulse { display: none; }
   .topbar { position: static; }
-  .topbar::before { display: none; }
+  .topbar::before, .globe-bg { display: none; }
   .shell { display: block; }
   .shell::after { display: none; }
   .card, .tile { break-inside: avoid; }

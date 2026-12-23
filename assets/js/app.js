@@ -571,8 +571,9 @@
       state.cont = 'ALL'; state.iso = ''; if (state.cur === 'LCU') state.cur = 'USD'; render();
     });
     // Pencarian cepat global (profesi, negara, sektor)
-    var qs = $('#f-search'), qpop = $('#f-search-list'), qIdx = -1, qItems = [];
-    function closeSearch() { qpop.hidden = true; qs.setAttribute('aria-expanded', 'false'); qs.removeAttribute('aria-activedescendant'); qIdx = -1; }
+    var qs = $('#f-search'), qpop = $('#f-search-list'), qIdx = -1, qItems = [], peeked = '';
+    function peek(it) { var iso = it && it.kind === 'country' ? it.id : ''; if (iso !== peeked) { peeked = iso; followRegion(iso); } }   // globe latar menengok negara yang dicari
+    function closeSearch() { peek(); qpop.hidden = true; qs.setAttribute('aria-expanded', 'false'); qs.removeAttribute('aria-activedescendant'); qIdx = -1; }
     function highlightSearch() {
       var activeEl = null;
       $$('.sp-item', qpop).forEach(function (el, i) {
@@ -582,6 +583,7 @@
         if (on) activeEl = el;
       });
       if (activeEl) {
+        peek(qItems[qIdx]);
         qs.setAttribute('aria-activedescendant', activeEl.id);
         var a = activeEl.getBoundingClientRect(), b = qpop.getBoundingClientRect();   // hanya daftarnya yang bergulir, bukan halaman
         qpop.scrollTop += Math.min(0, a.top - b.top) || Math.max(0, a.bottom - b.bottom);
@@ -618,6 +620,7 @@
       addGroup(L('Negara', 'Countries'), mC.map(function (c) { return { kind: 'country', id: c.iso3, label: cName(c), meta: contName(c.cont) }; }));
       addGroup(L('Sektor', 'Sectors'), mS.map(function (sx) { return { kind: 'sector', id: sx.key, label: secName(sx.key), meta: L('Sektor', 'Sector') }; }));
       if (!qItems.length) qpop.appendChild(h('p', { class: 'sp-empty', text: L('Tidak ada hasil untuk "' + raw + '".', 'No results for "' + raw + '".') }));
+      peek(qItems.filter(function (it) { return it.kind === 'country'; })[0]);
       qpop.hidden = false; qs.setAttribute('aria-expanded', 'true');
     }
     qs.addEventListener('input', debounce(runSearch, 90));
@@ -712,23 +715,56 @@
   var globe = null, globeKey = null, globeFocus = false, lastMap = null;
   /** Warna globe dan legendanya digambar skrip, jadi hanya bagian itu yang diulang saat tema berganti. */
   function repaintMap() {
+    followRegion();
     if (!lastMap || !lastMap.host.isConnected) return;
     var old = lastMap.leg; old.replaceWith(renderMap(lastMap.host, lastMap.o));
   }
   var CONT_ZOOM = { AF: 1.55, AS: 1.35, EU: 2.6, NA: 1.45, SA: 1.75, OC: 1.8 };
   function mapCur() { return state.cur === 'PPP' ? 'PPP' : 'USD'; }
+  var globeList = null;
+  function globeItems() { return globeList || (globeList = WSMGlobe.itemsFor(D)); }
+  /** Warna dan tinggi tiap negara untuk satu benua (atau 'ALL'); dipakai peta dan globe latar. */
+  function shade(cont, valueOf) {
+    var inView = function (c) { return cont === 'ALL' || !cont || c.cont === cont; }, vals = [];
+    countries.forEach(function (c) { if (!inView(c)) return; var v = valueOf(c); if (v != null) vals.push(v); });
+    var scale = (vals.length >= 7 ? d3.scaleQuantile().domain(vals) : d3.scaleQuantize().domain([d3.min(vals) || 0, d3.max(vals) || 1])).range(WSM.ramp());
+    var top = d3.max(vals) || 1, none = getComputedStyle(document.documentElement).getPropertyValue('--g-nodata').trim();
+    return { vals: vals, scale: scale, paint: function (it) {
+      var c = byIso.get(it.key), v = c ? valueOf(c) : null, on = c && inView(c), color = v == null ? none : scale(v);
+      return { v: v, color: on ? color : d3.interpolateRgb(color, none)(0.7), height: v == null || !on ? 0 : v / top };
+    } };
+  }
+  /** Putar globe ke satu negara, satu benua, atau seluruh dunia. */
+  function lookAt(g, c, cont, instant) {
+    var b = CONT_BOX[cont];
+    if (c && c.pt) g.focus([c.pt[0], c.pt[1] - (g.flat ? 0 : 20)], 1.35, instant);   // dilihat miring supaya dinding baloknya tampak
+    else if (b) g.focus([(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2], CONT_ZOOM[cont], instant);
+    else if (!instant) g.focus([100, 8], 1);
+  }
+  // Globe buram di belakang halaman: mengikuti wilayah yang dipilih, dan negara yang sedang dicari di cari cepat.
+  var back = null, backKey = null, backDone = null;
+  function followRegion(iso) {
+    if (!back) return;
+    var c = byIso.get(iso || state.iso), cont = c ? c.cont : state.cont, key = (c ? c.iso3 : '') + '|' + cont, theme = document.documentElement.dataset.theme;
+    if (key + theme === backDone) return;
+    backDone = key + theme;
+    var S = shade(cont, function (x) { return x.avg ? conv(x.avg, x, 'USD') : null; }),
+      css = getComputedStyle(document.documentElement), pick = css.getPropertyValue('--globe-pick').trim(), sea = css.getPropertyValue('--ocean-hi').trim();   // daratan dipudarkan, negara yang dituju menyala
+    back.update({ label: '', paint: function (it) { var p = S.paint(it); p.color = c && it.key === c.iso3 ? pick : d3.interpolateRgb(p.color, sea)(0.5); return p; }, only: c ? [c.iso3] : null });
+    if (key !== backKey) { lookAt(back, c, cont, backKey === null); backKey = key; }
+  }
+  function startBackdrop() {
+    var g = WSMGlobe.create(globeItems(), { backdrop: true });
+    if (g.flat) return;   // tanpa WebGL2 latarnya tetap polos
+    back = g; document.body.appendChild(g.el); followRegion();
+  }
   /** Pilihan `o` dipakai tampilan "Di negara mana?": { val(c), title, links: [iso3], tags, focus }. Tanpa itu, peta Ringkasan. */
   function renderMap(host, o) {
     o = o || {};
     var cur = o.val ? 'PPP' : mapCur(), mapValue_ = o.val || function (c) { return mapValue(c, cur); };
     var focusCont = o.val ? 'ALL' : state.iso ? byIso.get(state.iso).cont : state.cont;
-    var inView = function (c) { return focusCont === 'ALL' || !focusCont || c.cont === focusCont; };
-    var vals = [];
-    countries.forEach(function (c) { if (!inView(c)) return; var v = mapValue_(c); if (v != null) vals.push(v); });
-    var RAMP = WSM.ramp();
-    var scale = (vals.length >= 7 ? d3.scaleQuantile().domain(vals) : d3.scaleQuantize().domain([d3.min(vals) || 0, d3.max(vals) || 1])).range(RAMP);
-    var top = d3.max(vals) || 1, none = getComputedStyle(document.documentElement).getPropertyValue('--g-nodata').trim();
-    if (!globe) globe = WSMGlobe.create(WSMGlobe.itemsFor(D), {
+    var S = shade(focusCont, mapValue_), vals = S.vals, scale = S.scale, RAMP = scale.range();
+    if (!globe) globe = WSMGlobe.create(globeItems(), {
       center: [100, 8], inset: 56,
       onSelect: function (it) { hideTip(); if (onWorkMap()) togglePick(it.key); else selectCountry(it.key); },
       onHover: function (it, e) { if (onWorkMap()) workTip(it, e); else mapTip(it, e); },
@@ -741,10 +777,9 @@
     globe.update({
       label: L('Globe ', 'Globe of ') + (o.title || mapTitle()) + L('. Tombol panah memutar, tambah dan kurang memperbesar, Enter memilih negara di tengah. Tabel lengkap ada di tab Negara.', '. Arrow keys rotate, plus and minus zoom, Enter picks the country in the centre. The full table is in the Countries tab.'),
       paint: function (it) {
-        var c = byIso.get(it.key), v = c ? mapValue_(c) : null, on = c && inView(c);
-        var color = v == null ? none : scale(v);
-        return { color: on ? color : d3.interpolateRgb(color, none)(0.7), height: v == null || !on ? 0 : v / top,
-          text: c ? cName(c) + ', ' + (v == null ? L('tidak ada data', 'no data') : money(v, { code: cur })) : it.name };
+        var p = S.paint(it), c = byIso.get(it.key);
+        p.text = c ? cName(c) + ', ' + (p.v == null ? L('tidak ada data', 'no data') : money(p.v, { code: cur })) : it.name;
+        return p;
       },
       links: o.links ? { from: state.iso, to: o.links } : null,
       only: o.links ? [state.iso].concat(o.links) : state.iso ? [state.iso] : null,
@@ -753,9 +788,7 @@
     var key = o.focus ? o.focus.join() : (state.iso || '') + '|' + (focusCont || 'ALL');
     if (globeKey !== key) {
       if (o.focus) globe.focus(o.focus, 0.9, globeKey === null);
-      else if (c1 && c1.pt) globe.focus([c1.pt[0], c1.pt[1] - (globe.flat ? 0 : 20)], 1.35, globeKey === null);   // dilihat miring supaya dinding baloknya tampak
-      else if (CONT_BOX[focusCont]) { var b = CONT_BOX[focusCont]; globe.focus([(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2], CONT_ZOOM[focusCont], globeKey === null); }
-      else if (globeKey !== null) globe.focus([100, 8], 1);
+      else lookAt(globe, c1, focusCont, globeKey === null);
       globeKey = key;
     }
     host.appendChild(globe.controls(L));
@@ -2255,7 +2288,7 @@
     try { view.appendChild(VIEWS[state.tab]()); }
     catch (err) { view.appendChild(h('p', { class: 'empty', text: L('Terjadi kesalahan saat menampilkan bagian ini. Muat ulang halaman.', 'Something went wrong while showing this section. Reload the page.') })); if (window.console) console.error(err); }
     if (focusQ) { var qi = $('input[type="search"]', view); if (qi) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); } }
-    writeHash();
+    writeHash(); followRegion();
     if (state.job) openDrawer();
     if (tabChanged) requestAnimationFrame(triggerViewMotion);
   }
@@ -2272,4 +2305,5 @@
   applyStatic();
   buildFilters();
   render();
+  (window.requestIdleCallback || setTimeout)(startBackdrop);
 })();
