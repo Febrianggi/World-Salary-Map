@@ -8,8 +8,9 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-23: Respond faster to clicks and download less data](#2026-12-23-respond-faster-to-clicks-and-download-less-data)
-- [2026-12-23: Meet SaMi and give every tab a designed icon](#2026-12-23-meet-sami-and-give-every-tab-a-designed-icon)
+- [2026-12-23: Give World Salary Map its own logo](#2026-12-23-give-world-salary-map-its-own-logo)
+- [`4197de8` (2026-12-23): Respond faster to clicks and download less data](#4197de8-2026-12-23-respond-faster-to-clicks-and-download-less-data)
+- [`240f198` (2026-12-23): Meet SaMi and give every tab a designed icon](#240f198-2026-12-23-meet-sami-and-give-every-tab-a-designed-icon)
 - [`3e8d90c` (2026-12-23): Make the dock smaller and calm the background globe](#3e8d90c-2026-12-23-make-the-dock-smaller-and-calm-the-background-globe)
 - [`f3eac1e` (2026-12-23): Show a blurred globe behind the dashboard](#f3eac1e-2026-12-23-show-a-blurred-globe-behind-the-dashboard)
 - [`a418576` (2026-12-23): Move quick search into the floating navigation](#a418576-2026-12-23-move-quick-search-into-the-floating-navigation)
@@ -46,7 +47,35 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-23: Respond faster to clicks and download less data
+## 2026-12-23: Give World Salary Map its own logo
+
+The browser tab showed SaMi, the assistant, and the page header still used a plain wireframe globe. The site now has one logo of its own, used in both places.
+
+### What changed
+
+- **Logo (`index.html`, `dashboard/index.html`, `assets/css/style.css`):** a folded map in the shape of a W stands in front of a rising globe. Its right arm is taller, like the raised countries on the 3D globe. There is no money symbol in it. SaMi stays the face of the assistant.
+- **Favicon (`assets/img/favicon.png`, `assets/img/apple-touch-icon.png`):** the same logo for the browser tab and the phone home screen. The W stays readable at 16 pixels.
+- **Link preview and screenshots (`assets/social-preview.jpg`, `docs/`):** taken again with the new logo.
+- **Changelog:** the commit hashes of #22 and #23 are filled in.
+
+<details><summary>Changed files (10)</summary>
+
+- `M` `assets/css/style.css` — remove the colors of the old logo
+- `M` `assets/img/apple-touch-icon.png` — new logo
+- `M` `assets/img/favicon.png` — new logo
+- `M` `assets/social-preview.jpg` — link preview with the new logo
+- `M` `dashboard/index.html` — new logo in the header
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the commit hash of the previous one
+- `M` `docs/screenshot-en.png` — new dashboard screenshot
+- `M` `docs/screenshot.png` — new dashboard screenshot in Indonesian
+- `M` `index.html` — new logo in the header
+
+</details>
+
+---
+
+## `4197de8` (2026-12-23): Respond faster to clicks and download less data
 
 A click on a tab waited until the whole new page was built, which took up to 1.3 seconds on a slow device. The dashboard also downloaded data that most visits never open. This change answers the click first, builds the page after it, and cuts the first download from 809 to 590 KB on the dashboard and from 514 to 410 KB on the home page. No figure and no section is removed.
 
@@ -82,7 +111,7 @@ A click on a tab waited until the whole new page was built, which took up to 1.3
 
 ---
 
-## 2026-12-23: Meet SaMi and give every tab a designed icon
+## `240f198` (2026-12-23): Meet SaMi and give every tab a designed icon
 
 The assistant had a plain robot icon and a different name in each language. It is now SaMi (Salary Map Intelligence), a small smiling world with a coin on its head. The tab icons now come from a professional icon set with the same dark outline and flat colors, so the dock looks like one family.
 

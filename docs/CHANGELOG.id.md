@@ -8,8 +8,9 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-23: Tanggapi klik lebih cepat dan unduh lebih sedikit data](#2026-12-23-tanggapi-klik-lebih-cepat-dan-unduh-lebih-sedikit-data)
-- [2026-12-23: Kenalkan SaMi dan ganti ikon setiap tab](#2026-12-23-kenalkan-sami-dan-ganti-ikon-setiap-tab)
+- [2026-12-23: Beri World Salary Map logo sendiri](#2026-12-23-beri-world-salary-map-logo-sendiri)
+- [`4197de8` (2026-12-23): Tanggapi klik lebih cepat dan unduh lebih sedikit data](#4197de8-2026-12-23-tanggapi-klik-lebih-cepat-dan-unduh-lebih-sedikit-data)
+- [`240f198` (2026-12-23): Kenalkan SaMi dan ganti ikon setiap tab](#240f198-2026-12-23-kenalkan-sami-dan-ganti-ikon-setiap-tab)
 - [`3e8d90c` (2026-12-23): Kecilkan dok dan tenangkan globe latar](#3e8d90c-2026-12-23-kecilkan-dok-dan-tenangkan-globe-latar)
 - [`f3eac1e` (2026-12-23): Tampilkan globe buram di belakang dashboard](#f3eac1e-2026-12-23-tampilkan-globe-buram-di-belakang-dashboard)
 - [`a418576` (2026-12-23): Pindahkan cari cepat ke navigasi yang mengambang](#a418576-2026-12-23-pindahkan-cari-cepat-ke-navigasi-yang-mengambang)
@@ -46,7 +47,35 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-23: Tanggapi klik lebih cepat dan unduh lebih sedikit data
+## 2026-12-23: Beri World Salary Map logo sendiri
+
+Tab peramban menampilkan SaMi, sang asisten, sedangkan kepala halaman masih memakai globe garis yang polos. Situs ini sekarang punya satu logo sendiri yang dipakai di keduanya.
+
+### Ringkasan perubahan
+
+- **Logo (`index.html`, `dashboard/index.html`, `assets/css/style.css`):** peta lipat berbentuk huruf W berdiri di depan bola dunia yang terbit. Lengan kanannya lebih tinggi, seperti negara yang terangkat di globe 3D. Tidak ada simbol uang di dalamnya. SaMi tetap menjadi wajah asisten.
+- **Favicon (`assets/img/favicon.png`, `assets/img/apple-touch-icon.png`):** logo yang sama untuk tab peramban dan layar utama ponsel. Huruf W tetap terbaca di 16 piksel.
+- **Pratinjau tautan dan tangkapan layar (`assets/social-preview.jpg`, `docs/`):** diambil ulang dengan logo baru.
+- **Catatan perubahan:** hash commit #22 dan #23 sudah diisi.
+
+<details><summary>Berkas berubah (10)</summary>
+
+- `M` `assets/css/style.css` — menghapus warna logo lama
+- `M` `assets/img/apple-touch-icon.png` — logo baru
+- `M` `assets/img/favicon.png` — logo baru
+- `M` `assets/social-preview.jpg` — pratinjau tautan dengan logo baru
+- `M` `dashboard/index.html` — logo baru di kepala halaman
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit entri sebelumnya
+- `M` `docs/screenshot-en.png` — tangkapan layar dashboard yang baru
+- `M` `docs/screenshot.png` — tangkapan layar dashboard yang baru dalam bahasa Indonesia
+- `M` `index.html` — logo baru di kepala halaman
+
+</details>
+
+---
+
+## `4197de8` (2026-12-23): Tanggapi klik lebih cepat dan unduh lebih sedikit data
 
 Klik pada tab dulu menunggu seluruh halaman baru selesai disusun, sampai 1,3 detik di perangkat lambat. Dashboard juga mengunduh data yang jarang dibuka. Perubahan ini menjawab klik lebih dulu, menyusun halaman setelahnya, dan memangkas unduhan awal dari 809 menjadi 590 KB di dashboard serta dari 514 menjadi 410 KB di halaman depan. Tidak ada angka atau bagian yang dihapus.
 
@@ -82,7 +111,7 @@ Klik pada tab dulu menunggu seluruh halaman baru selesai disusun, sampai 1,3 det
 
 ---
 
-## 2026-12-23: Kenalkan SaMi dan ganti ikon setiap tab
+## `240f198` (2026-12-23): Kenalkan SaMi dan ganti ikon setiap tab
 
 Asisten sebelumnya memakai ikon robot polos dan nama yang berbeda di tiap bahasa. Sekarang namanya SaMi (Salary Map Intelligence), dunia kecil yang tersenyum dengan koin di kepala. Ikon tab kini diambil dari set ikon profesional dengan garis luar gelap dan warna datar yang sama, jadi doknya terlihat sebagai satu keluarga.
 
