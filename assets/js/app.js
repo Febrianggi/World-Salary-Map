@@ -542,7 +542,6 @@
       b.title = L(TABS[t][0], TABS[t][1]);
     });
     $('#brand-link').setAttribute('aria-label', L('World Salary Map, halaman depan', 'World Salary Map, home page'));
-    $('#lbl-search').textContent = L('Cari cepat', 'Quick search');
     $('#f-search').placeholder = L('Cari profesi, negara, atau sektor…', 'Search jobs, countries, or sectors…');
     $('#f-search').setAttribute('aria-label', L('Cari profesi, negara, atau sektor', 'Search occupations, countries, or sectors'));
     $('#f-search-list').setAttribute('aria-label', L('Hasil pencarian cepat', 'Quick search results'));
@@ -584,11 +583,13 @@
       });
       if (activeEl) {
         qs.setAttribute('aria-activedescendant', activeEl.id);
-        activeEl.scrollIntoView({ block: 'nearest' });
+        var a = activeEl.getBoundingClientRect(), b = qpop.getBoundingClientRect();   // hanya daftarnya yang bergulir, bukan halaman
+        qpop.scrollTop += Math.min(0, a.top - b.top) || Math.max(0, a.bottom - b.bottom);
       } else qs.removeAttribute('aria-activedescendant');
     }
     function pickSearch(it) {
       qs.value = ''; closeSearch();
+      if (window.innerWidth <= 520) qs.blur();   // kolomnya menutup lagi di ponsel
       if (it.kind === 'job') selectJob(it.id);
       else if (it.kind === 'country') selectCountry(it.id);
       else if (it.kind === 'sector') go('sektor', { sector: it.id });
@@ -596,7 +597,7 @@
     function runSearch() {
       var raw = qs.value.trim(), terms = norm(raw).split(/\s+/).filter(Boolean);
       qpop.textContent = ''; qItems = []; qIdx = -1;
-      if (!terms.length) { closeSearch(); return; }
+      if (!terms.length || document.activeElement !== qs) { closeSearch(); return; }   // fokus bisa sudah pindah sebelum jeda 90 ms habis
       var match = function (txt) { var hay = norm(txt); for (var i = 0; i < terms.length; i++) if (hay.indexOf(terms[i]) < 0) return false; return true; };
       var mJobs = occ.filter(function (o) { return match(o.name + ' ' + o.en + ' ' + secName(o.sector)); }).slice(0, 5);
       var mC = countries.filter(function (c) { return match(c.name + ' ' + (c.nameEn || '') + ' ' + c.iso3); }).slice(0, 4);
@@ -606,7 +607,7 @@
         qpop.appendChild(h('div', { class: 'sp-group', text: title }));
         arr.forEach(function (it) {
           var idx = qItems.length; qItems.push(it);
-          var btn = h('button', { type: 'button', id: 'sp-opt-' + idx, class: 'sp-item', role: 'option', 'aria-selected': 'false', onclick: function () { pickSearch(it); } },
+          var btn = h('button', { type: 'button', id: 'sp-opt-' + idx, class: 'sp-item', role: 'option', tabindex: '-1', 'aria-selected': 'false', onclick: function () { pickSearch(it); } },
             h('span', { class: 'sp-main', text: it.label }),
             it.meta ? h('span', { class: 'sp-meta', text: it.meta }) : null);
           btn.addEventListener('pointerenter', function () { qIdx = idx; highlightSearch(); });
@@ -623,12 +624,14 @@
     qs.addEventListener('focus', function () { if (qs.value.trim()) runSearch(); });
     qs.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { closeSearch(); qs.blur(); return; }
+      if (e.key === 'Enter' && qIdx < 0) runSearch();   // jangan pakai hasil lama saat mengetik cepat
       if (qpop.hidden || !qItems.length) return;
       if (e.key === 'ArrowDown') { e.preventDefault(); qIdx = (qIdx + 1) % qItems.length; highlightSearch(); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); qIdx = (qIdx - 1 + qItems.length) % qItems.length; highlightSearch(); }
       else if (e.key === 'Enter') { e.preventDefault(); pickSearch(qItems[qIdx >= 0 ? qIdx : 0]); }
     });
-    document.addEventListener('click', function (e) { if (!e.target.closest('.field-search')) closeSearch(); });
+    qpop.addEventListener('mousedown', function (e) { e.preventDefault(); });   // fokus tetap di kolom, jadi klik tidak menutup daftar lebih dulu
+    qs.addEventListener('blur', closeSearch);
     document.addEventListener('keydown', function (e) {
       var tag = e.target && e.target.tagName;
       var inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
@@ -811,7 +814,7 @@
           L('Tampilkan panduan singkat', 'Show quick guide')));
     }
     var steps = [
-      [L('Pilih wilayah', 'Pick an area'), L('Benua, negara, periode, dan mata uang di bilah atas berlaku untuk semua tab.', 'Continent, country, period and currency in the top bar apply to every tab.')],
+      [L('Pilih wilayah', 'Pick an area'), L('Benua, negara, periode, dan mata uang di kotak filter berlaku untuk semua tab.', 'Continent, country, period and currency in the filter box apply to every tab.')],
       [L('Baca peta dan daftar', 'Read the map and lists'), L('Arahkan kursor untuk angka persis; dotted fill berarti estimasi.', 'Hover for exact figures; dotted fills mean estimates.')],
       [L('Buka satu pekerjaan', 'Open one occupation'), L('Klik nama pekerjaan untuk gaji, perbandingan negara, dan risiko AI hingga 2029. Tab Negara Anda merangkum satu negara.', 'Click an occupation for pay, country comparison and the AI exposure and the 2029 outlook. The Your Country tab sums up one country.')]
     ];
@@ -1055,7 +1058,7 @@
       var o = r.o, v = r.v;
       var tr = h('tr', { tabindex: '0', 'aria-label': jobName(o) + ', ' + (v ? money(v.v) : L('tanpa data', 'no data')) });
       tr.addEventListener('click', function () { selectJob(o.id); });
-      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') selectJob(o.id); });
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); selectJob(o.id); } });
       var wef = o.wef.map(function (w) { return h('span', { class: 'badge', title: 'WEF Future of Jobs 2025: ' + wefName(w) }, icon(w.indexOf('grow') >= 0 ? 'up' : 'down'), 'WEF'); });
       tr.appendChild(h('td', null, h('div', { class: 'job-name' }, jobName(o), ' ', wef), h('div', { class: 'job-en', text: jobAlt(o) + ' · ' + secName(o.sector) })));
       tr.appendChild(h('td', { class: 'muted small', text: o.g + ' · ' + grp(o.g) }));
@@ -1248,7 +1251,7 @@
       var v = vals.get(o.id);
       var tr = h('tr', { tabindex: '0' });
       tr.addEventListener('click', function () { selectJob(o.id); });
-      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') selectJob(o.id); });
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); selectJob(o.id); } });
       tr.appendChild(h('td', null, h('div', { class: 'job-name', text: jobName(o) }), h('div', { class: 'job-en', text: secName(o.sector) })));
       tr.appendChild(h('td', { class: 'num', text: v ? money(v.v, { compact: true }) : '–' }));
       tr.appendChild(h('td', { class: 'num lime-ink', text: pp(pc(o)) }));
@@ -1359,7 +1362,7 @@
     list.forEach(function (c) {
       var tr = h('tr', { tabindex: '0' });
       tr.addEventListener('click', function () { selectCountry(c.iso3); });
-      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') selectCountry(c.iso3); });
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); selectCountry(c.iso3); } });
       tr.appendChild(h('td', null, h('div', { class: 'job-name', text: cName(c) }), h('div', { class: 'job-en', text: contName(c.cont) + (regName(c) ? ' · ' + regName(c) : '') })));
       tr.appendChild(h('td', { class: 'num' }, c.year && c.year < 2018 ? yearBadge(c) : String(c.year || c.mwYear || '–')));
       tr.appendChild(h('td', { class: 'num', text: money(countryAvg(c)) }));
@@ -2070,7 +2073,7 @@
           sec1.appendChild(h('details', { class: 'how' }, h('summary', { text: L('Cara angka ini dihitung', 'How this number is computed') }),
             h('p', { class: 'note' }, L('Rata-rata kelompok "', 'Average of the "'), grp(o.g), L('" di ', '" group in '), cName(c), ' ', money(base, { compact: true }), L(' × posisi pekerjaan ini di dalam kelompoknya ', ' × this job\'s position within its group ') + NF1.format(o.f * 100) + '%', L(' (acuan ', ' (based on ') + o.fBasis.replace('US', L('AS', 'US')) + ')', adj !== 1 ? L(' × penyesuaian sektor ', ' × sector adjustment ') + NF1.format(adj * 100) + '%' : '', ' = ', money(v.v, { compact: true }), L('. Data tahun ', '. Data year ') + c.year + '.')));
         }
-      } else sec1.appendChild(h('p', { class: 'small muted', style: { marginTop: '8px' }, text: L('Median dari ' + v.n + ' negara dengan data tahun ' + AGG_MIN_YEAR + ' ke atas. Pilih satu negara di filter atas untuk angka negara tertentu.', 'Median of ' + v.n + ' countries with data from ' + AGG_MIN_YEAR + ' onward. Pick one country in the top bar for its own figure.') }));
+      } else sec1.appendChild(h('p', { class: 'small muted', style: { marginTop: '8px' }, text: L('Median dari ' + v.n + ' negara dengan data tahun ' + AGG_MIN_YEAR + ' ke atas. Pilih satu negara di kotak filter untuk angka negara tertentu.', 'Median of ' + v.n + ' countries with data from ' + AGG_MIN_YEAR + ' onward. Pick one country in the filter box for its own figure.') }));
     } else sec1.appendChild(h('p', { class: 'muted', text: L('Tidak ada data untuk wilayah ini.', 'No data for this area.') }));
     dbody.appendChild(sec1);
 
@@ -2246,7 +2249,7 @@
     lastAnimatedTab = state.tab;
     hideTip();
     syncFilters();
-    var focusQ = document.activeElement && document.activeElement.type === 'search';
+    var focusQ = view.contains(document.activeElement) && document.activeElement.type === 'search';   // bukan cari cepat di navigasi
     globeFocus = globe && document.activeElement === globe.el;
     view.textContent = '';
     try { view.appendChild(VIEWS[state.tab]()); }
