@@ -27,13 +27,21 @@
     if (Array.isArray(k)) { k.forEach(function (x) { append(e, x); }); return; }
     e.appendChild(k.nodeType ? k : document.createTextNode(String(k)));
   }
+  /* Kotak jajar genjang yang tingginya berubah (lihat "bentuk" di style.css): tingginya diteruskan ke --h agar pergeseran sisinya tetap. */
+  var BOX = /(^| )(card|lead-block|answer|find|filterbar|drawer|wsm-panel|tile|sector-card|claim-card|int-btn|note|hl2029|more-filters|is29|search-pop|tooltip|wsm-nudge|wsm-msg|sp-item|bar-row)( |$)/;
+  var boxes = window.ResizeObserver && new ResizeObserver(function (list) {
+    list.forEach(function (x) { if (x.target.offsetHeight) x.target.style.setProperty('--h', x.target.offsetHeight + 'px'); });
+  });
+  function measure(e) { if (boxes && BOX.test(e.className)) boxes.observe(e, { box: 'border-box' }); }
+  if (boxes) document.querySelectorAll('body [class]').forEach(measure);   // kotak yang sudah ada di HTML
+
   /** Buat elemen HTML. Teks selalu lewat textContent, jadi aman dari injeksi HTML. */
   function h(tag, attrs) {
     var e = document.createElement(tag);
     if (attrs) Object.keys(attrs).forEach(function (k) {
       var v = attrs[k];
       if (v == null || v === false) return;
-      if (k === 'class') e.className = v;
+      if (k === 'class') { e.className = v; measure(e); }
       else if (k === 'text') e.textContent = v;
       else if (k === 'style' && typeof v === 'object') Object.keys(v).forEach(function (p) { if (p.slice(0, 2) === '--') e.style.setProperty(p, v[p]); else e.style[p] = v[p]; });
       else if (k.slice(0, 2) === 'on' && typeof v === 'function') e.addEventListener(k.slice(2), v);
@@ -306,5 +314,5 @@
     }, function (err) { cb(null, err && err.code === 1 ? 'denied' : 'error'); }, { timeout: 12000, maximumAge: 600000 });
   }
 
-  window.WSM = { h: h, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, bindTheme: bindTheme, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, weights: weights, whereToWork: whereToWork, samePower: samePower, detectIso: detectIso, locateIso: locateIso };
+  window.WSM = { h: h, measure: measure, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, bindTheme: bindTheme, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, weights: weights, whereToWork: whereToWork, samePower: samePower, detectIso: detectIso, locateIso: locateIso };
 })();

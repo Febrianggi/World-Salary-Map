@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-23: Jaga teks tombol tetap terbaca saat disorot dan hapus ruang kosong grafik](#2026-12-23-jaga-teks-tombol-tetap-terbaca-saat-disorot-dan-hapus-ruang-kosong-grafik)
+- [2026-12-23: Miringkan kotak isi dan lengkungkan tab serta navigasi](#2026-12-23-miringkan-kotak-isi-dan-lengkungkan-tab-serta-navigasi)
+- [`c3dfb15` (2026-12-23): Jaga teks tombol tetap terbaca saat disorot dan hapus ruang kosong grafik](#c3dfb15-2026-12-23-jaga-teks-tombol-tetap-terbaca-saat-disorot-dan-hapus-ruang-kosong-grafik)
 - [`921065a` (2026-12-22): Rapikan hierarki dashboard, cari cepat, animasi, dan tema gelap obsidian](#921065a-2026-12-22-rapikan-hierarki-dashboard-cari-cepat-animasi-dan-tema-gelap-obsidian)
 - [`81dfba2` (2026-12-22): Perbaiki tema terang dan gelap serta tambah tombol atur ulang](#81dfba2-2026-12-22-perbaiki-tema-terang-dan-gelap-serta-tambah-tombol-atur-ulang)
 - [`679bcd7` (2026-12-22): Biarkan pengunjung menentukan bobot peringkat sendiri](#679bcd7-2026-12-22-biarkan-pengunjung-menentukan-bobot-peringkat-sendiri)
@@ -37,7 +38,42 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-23: Jaga teks tombol tetap terbaca saat disorot dan hapus ruang kosong grafik
+## 2026-12-23: Miringkan kotak isi dan lengkungkan tab serta navigasi
+
+Semua kotak berbentuk persegi membulat yang sama, sehingga isi, tombol, dan navigasi terlihat serupa. Kini kotak isi, tombol, dan kolom isian berbentuk jajar genjang, sedangkan tab dan navigasi punya dua sudut berseberangan yang sangat melengkung. Teks dan grafik di dalamnya tetap tegak.
+
+### Ringkasan perubahan
+
+- **Kotak miring (`assets/css/style.css`, `assets/css/landing.css`):** Satu aturan menggambar bingkai miring di belakang isi. Aturan ini mencakup kartu, tabel, catatan, tombol, kolom isian, label, keterangan melayang, dan panel pekerjaan. Pergeseran sisinya sama untuk semua kotak dalam satu kelompok ukuran, jadi kotak tinggi tidak memakan tempat lebih banyak daripada kotak pendek. Di ponsel pergeserannya setengah. Batang grafik tidak dimiringkan karena panjangnya adalah data.
+- **Tab dan navigasi (`assets/css/style.css`):** Rel tab, bilah atas, tombol bagian di **AI 2029**, dan sakelar seperti **Bulanan** dan **Tahunan** melengkung kuat di kiri atas dan kanan bawah.
+- **Tinggi kotak (`assets/js/model.js`):** Halaman mengukur kotak yang tingginya berubah dan meneruskan nilainya ke berkas gaya. Browser yang tidak mendukungnya menampilkan kotak tegak.
+- **Hasil pencarian dan panel pekerjaan (`assets/js/app.js`, `dashboard/index.html`):** Keduanya kini bergulir di dalam bingkainya. Daftar hasil lebih lebar dan tidak lagi tembus pandang.
+- **Asisten Gaji (`assets/js/bot.js`):** Jendela, pesan, saran, dan tombolnya memakai bentuk dan warna yang sama.
+- **Halaman depan (`assets/css/landing.css`):** Daftar pekerjaan yang paling terpapar AI kini selebar halaman. Di samping dua kartu lain, daftar ini menyisakan ruang kosong yang besar di negara dengan daftar pendek.
+- **Layar sangat sempit (`assets/css/style.css`, `assets/css/landing.css`):** Pada 320 px, bilah atas halaman depan dan sakelar mata uang tidak lagi meluber.
+
+<details><summary>Berkas berubah (14)</summary>
+
+- `M` `README.md` — keterangan gambar sesuai tampilan baru
+- `M` `assets/css/landing.css` — kartu miring, bilah atas melengkung, daftar pekerjaan selebar halaman, perbaikan 320 px
+- `M` `assets/css/style.css` — aturan bentuk dan kelompok ukurannya, tab dan navigasi melengkung, jarak yang mengikuti kemiringan; aturan yang tidak terpakai dihapus
+- `M` `assets/js/app.js` — bingkai untuk kolom pilihan dan isian, area gulir di panel pekerjaan, bingkai tabel **Pekerjaan**
+- `M` `assets/js/bot.js` — asisten memakai bentuk bersama
+- `M` `assets/js/model.js` — mengukur kotak yang tingginya berubah
+- `M` `assets/social-preview.jpg` — gambar pratinjau tautan diambil ulang
+- `M` `dashboard/index.html` — bingkai filter atas, area gulir untuk hasil pencarian dan panel pekerjaan
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit entri sebelumnya
+- `M` `docs/README.id.md` — keterangan gambar sesuai tampilan baru
+- `M` `docs/screenshot-en.png` — diambil ulang
+- `M` `docs/screenshot.png` — diambil ulang
+- `M` `index.html` — kartu halaman depan memakai bingkai miring
+
+</details>
+
+---
+
+## `c3dfb15` (2026-12-23): Jaga teks tombol tetap terbaca saat disorot dan hapus ruang kosong grafik
 
 Saat kursor berada di atas tombol utama, misalnya **Buka dashboard**, teksnya hilang di kedua tema karena latarnya berganti tetapi warna teksnya tidak. Grafik pendek di samping grafik panjang juga menyisakan ruang kosong yang besar, sampai 580 px di **Negara Anda**.
 

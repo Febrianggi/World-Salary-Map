@@ -55,23 +55,23 @@
         </div>
       </header>
 
-      <div class="filterbar glass" role="group" id="filters">
+      <div class="filterbar" role="group" id="filters">
         <div class="field field-search">
           <label for="f-search" id="lbl-search">Cari cepat</label>
-          <div class="search-wrap">
+          <div class="search-wrap slot">
             <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input type="search" id="f-search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="f-search-list">
             <kbd class="search-kbd" aria-hidden="true">/</kbd>
-            <div class="search-pop" id="f-search-list" role="listbox" hidden></div>
+            <div class="search-pop"><div id="f-search-list" role="listbox" hidden></div></div>
           </div>
         </div>
         <label class="field">
           <span id="lbl-cont">Benua</span>
-          <select id="f-cont"></select>
+          <span class="slot"><select id="f-cont"></select></span>
         </label>
         <label class="field">
           <span id="lbl-country">Negara</span>
-          <select id="f-country"></select>
+          <span class="slot"><select id="f-country"></select></span>
         </label>
         <button class="btn ghost keep-lbl filter-reset" id="btn-reset-geo" type="button" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 14.5A8 8 0 1 0 6 7.2L4 10"/></svg>
@@ -125,7 +125,7 @@
 
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden></aside>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden><div class="drawer-body" id="drawer-body"></div></aside>
   <div class="toast" id="toast" role="status" hidden></div>
   <noscript><p class="noscript">Dashboard ini membutuhkan JavaScript. This dashboard needs JavaScript.</p></noscript>
 
