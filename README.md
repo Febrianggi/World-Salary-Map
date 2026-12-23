@@ -41,7 +41,7 @@ On the home page, change the job and country in **As a**. The globe shows estima
 
 | Tab (dock label) | What it shows | How to use it |
 |---|---|---|
-| **Overview** | Pay, coverage and the 3D globe | Country height and colour show the chosen measure. Drag to rotate, use **+** and **−** to zoom, and click a country to raise it alone. **3D** raises every country or flattens them all. The home page globe has the same buttons. With a keyboard: arrows, plus, minus and Enter. |
+| **Overview** | Pay, coverage and the 3D globe | A blurred copy of the globe behind every tab turns to the country you pick or search for. Country height and colour show the chosen measure. Drag to rotate, use **+** and **−** to zoom, and click a country to raise it alone. **3D** raises every country or flattens them all. The home page globe has the same buttons. With a keyboard: arrows, plus, minus and Enter. |
 | **Occupations** | Pay, P25–P75, US growth and GenAI score | Open a row, then **Which tasks could AI take over?** or **How this number is computed**. With a country selected, a chart shows survey headcounts for the job's group and its 2029 range. |
 | **Careers** | Jobs that fit your interests, major and country | Pick up to three interests, a major or both. Pick a starting point under **What matters most**, then drag the four sliders to set your own weights. Open a job for its full profile. **Which country?** ranks countries for one job by purchasing power, draws them on the globe and works out what would match your current pay there. **Reset** starts it over. |
 | **AI & the Future 2029** | Exposure, headcount and share | Compare **Both signals**, **Top 20** and **Table**. Expand the cutoff sensitivity check. |

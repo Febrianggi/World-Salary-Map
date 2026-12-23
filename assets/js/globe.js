@@ -252,18 +252,21 @@
   }
 
   // ------------------------------------------------------------------ globe
+  var mesh = null;   // balok dibangun sekali, dipakai bersama oleh semua globe dengan daftar negara yang sama
+  function meshFor(items) { if (!mesh || mesh.items !== items) { mesh = buildMesh(items); mesh.items = items; } return mesh; }
+
   /**
    * items: [{ key, feature | lonlat }], tetap selama globe hidup. key dipakai pemanggil untuk mengenali negara.
-   * opts: label (aria), center [lon, lat], inset (lebar tombol di kanan atas, px), onSelect(item), onHover(item, event), onLeave().
+   * opts: backdrop (hiasan buram di belakang halaman: resolusi rendah, tanpa kontrol), center [lon, lat], inset (lebar tombol di kanan atas, px), onSelect(item), onHover(item, event), onLeave().
    * Pemanggil memindahkan `el` ke mana pun lalu memanggil update(); balok dan warna bergerak halus ke nilai baru.
    */
   function create(items, opts) {
     var h = window.WSM.h, n = items.length, at = new Map(items.map(function (it, i) { return [it.key, i]; }));
     var live = h('span', { class: 'sr-only', 'aria-live': 'polite' });
     var aim = h('i', { class: 'g-aim', 'aria-hidden': 'true' });
-    var el = h('div', { class: 'globe', tabindex: '0', role: 'application' }, live);
+    var el = h('div', opts.backdrop ? { class: 'globe globe-bg', 'aria-hidden': 'true' } : { class: 'globe', tabindex: '0', role: 'application' }, live);
     var canvas = h('canvas', { 'aria-hidden': 'true' }), draw = null;
-    try { draw = window.earcut && glRenderer(canvas, buildMesh(items), n); } catch (e) { if (window.console) console.warn('WebGL2 tidak dipakai:', e.message); }
+    try { draw = window.earcut && glRenderer(canvas, meshFor(items), n); } catch (e) { if (window.console) console.warn('WebGL2 tidak dipakai:', e.message); }
     var flat = !draw;
     if (flat) draw = svgRenderer(el, items); else el.appendChild(canvas);
     el.appendChild(aim);
@@ -335,7 +338,7 @@
       });
     }
     function resize() {
-      var w = el.clientWidth, hh = el.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+      var w = el.clientWidth, hh = el.clientHeight, dpr = opts.backdrop ? 0.4 : Math.min(2, window.devicePixelRatio || 1);
       if (!w || !hh) return;
       if (w === W && hh === H && canvas.width === Math.round(w * dpr)) return;
       W = w; H = hh; canvas.width = Math.round(w * dpr); canvas.height = Math.round(hh * dpr);
@@ -406,6 +409,7 @@
     function zoomBy(f) { focus([lon, lat], clamp((turn ? turn.a[2] + turn.d[2] : zoom) * f, 0.9, 5)); }
     /** Putar (dan perbesar) sampai [lon, lat] ada di tengah. */
     function focus(c, z, instant) {
+      if (opts.backdrop) z = 1.08;   // seluruh bola tetap masuk bingkai
       spin = null;
       var a = [lon, lat, zoom], d = [((c[0] - lon + 540) % 360 + 360) % 360 - 180, clamp(c[1], -70, 70) - lat, (z || 1) - zoom];
       if (instant || reduce()) { lon += d[0]; lat += d[1]; zoom += d[2]; turn = null; } else turn = { a: a, d: d, t0: performance.now() };
@@ -461,7 +465,7 @@
     new ResizeObserver(resize).observe(el);
     new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; queue(); }, { rootMargin: '80px' }).observe(el);
     if (!flat) canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
-    if (!flat) canvas.addEventListener('webglcontextrestored', function () { draw = glRenderer(canvas, buildMesh(items), n); update(update.last); });
+    if (!flat) canvas.addEventListener('webglcontextrestored', function () { draw = glRenderer(canvas, meshFor(items), n); update(update.last); });
 
     return { el: el, flat: flat, update: update, focus: focus, controls: controls,
       forget: function () { asked = ''; } };   // supaya negara terpilih naik lagi walau tombol 3D sempat ditekan

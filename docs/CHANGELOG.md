@@ -8,6 +8,7 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
+- [2026-12-23: Show a blurred globe behind the dashboard](#2026-12-23-show-a-blurred-globe-behind-the-dashboard)
 - [2026-12-23: Move quick search into the floating navigation](#2026-12-23-move-quick-search-into-the-floating-navigation)
 - [2026-12-23: Remove the box around the top navigation](#2026-12-23-remove-the-box-around-the-top-navigation)
 - [2026-12-23: Keep the dashboard bar in view while scrolling](#2026-12-23-keep-the-dashboard-bar-in-view-while-scrolling)
@@ -39,6 +40,34 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-23: Show a blurred globe behind the dashboard
+
+The 3D globe was only visible on the Overview tab. A second, blurred globe now sits behind every dashboard tab. It turns to the selected country or continent, and to the country being typed in quick search, with the same turning and rising motion as the main globe.
+
+### What changed
+
+- **Background globe (`assets/js/globe.js`, `assets/js/app.js`):** the page reuses the globe code and the country shapes it has already built. The background version has a low resolution, takes no clicks or keyboard focus, and is hidden from screen readers.
+- **Follows the search (`assets/js/app.js`):** typing a country name turns the globe to that country and lights it up in lime. Closing the list turns it back to the selected country.
+- **Light on the device (`assets/js/globe.js`):** it starts after the page is ready and draws only while something moves. With reduced motion it jumps to the country without turning. Without WebGL2, and in print, there is no background globe.
+- **Readable text (`assets/css/style.css`):** the land is faded, and the secondary text and link colors are a little stronger. In the lightest and darkest spots of the globe, secondary text and links on the page keep a contrast of at least 4.5 to 1. Content boxes in the light theme let slightly more of the background through.
+- **Shared map colors (`assets/js/app.js`):** the color, height and aiming rules of the main globe moved into two functions that both globes use.
+
+<details><summary>Changed files (9)</summary>
+
+- `M` `README.md` — mention the background globe
+- `M` `assets/css/style.css` — background globe styles, stronger secondary text and links
+- `M` `assets/js/app.js` — start the background globe and point it at the region or search result
+- `M` `assets/js/globe.js` — background option and shared country shapes
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
+- `M` `docs/README.id.md` — the same change in Indonesian
+- `M` `docs/screenshot-en.png` — new dashboard screenshot
+- `M` `docs/screenshot.png` — new dashboard screenshot in Indonesian
+
+</details>
 
 ---
 
