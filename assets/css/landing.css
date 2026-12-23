@@ -9,12 +9,10 @@
 
 /* ---------- bilah atas ---------- */
 .l-top {
-  position: sticky; top: var(--s3); z-index: 20;
+  top: var(--s3); z-index: 20;
   display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
-  max-width: var(--wrap); margin: var(--s3) auto 0; padding: var(--s2) 24px;
-  border-radius: var(--leaf-panel);
+  max-width: var(--wrap); margin: var(--s3) auto 0;
 }
-@media (max-height: 480px) { .l-top { position: static; } }
 .l-top .brand { gap: var(--s3); min-height: 44px; min-width: 44px; }
 .l-top .brand-title { font-size: var(--fs-18); }
 .l-top .brand-mark { width: 34px; height: 34px; }
@@ -150,7 +148,7 @@
   .steps { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 }
 @media (max-width: 720px) {
-  .l-top { margin: var(--s2) var(--s2) 0; top: var(--s2); padding: var(--s1) var(--s2) var(--s1) var(--s3); border-radius: 26px 8px 26px 8px; gap: var(--s2); }
+  .l-top { margin: var(--s2) var(--s2) 0; top: var(--s2); gap: var(--s2); }
   .l-top .btn.l-open { padding: 0 var(--s3); }
   .hero { padding: var(--s6) var(--s4) var(--s5); min-height: 0; align-items: flex-start; }
   .hero-map { max-width: 340px; }
@@ -166,7 +164,6 @@
   .l-foot { padding: var(--s4) var(--s4) 84px; }   /* di atas tombol asisten */
 }
 @media (max-width: 520px) {
-  .l-top .brand-title { display: none; }
   .ans-row { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
   .hero-actions .btn { flex: 1 1 100%; }
   .cbar { grid-template-columns: minmax(96px, 36%) minmax(0, 1fr) auto; }
