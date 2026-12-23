@@ -32,6 +32,10 @@ def main():
     # tautan logo ke halaman depan tidak ada di versi satu file: arahkan ke repo
     html = html.replace('href="../" id="brand-link"', 'href="https://github.com/gregopradana-ship-it/World-Salary-Map" id="brand-link"')
 
+    icon = base64.b64encode((ROOT / "assets/img/favicon.png").read_bytes()).decode("ascii")
+    html = html.replace('href="../assets/img/favicon.png"', 'href="data:image/png;base64,' + icon + '"')
+    html = re.sub(r'  <link rel="apple-touch-icon"[^>]*>\n', "", html)
+
     css = read("assets/css/style.css")
     # font lokal ikut di-inline (base64) agar tampilan sama walau dibuka tanpa folder assets/
     def font_uri(m):
@@ -45,7 +49,13 @@ def main():
 
     def inline(m):
         src = m.group(1).replace("../", "", 1)
-        return "<script>/* " + src + " */\n" + safe_js(read(src)) + "\n</script>"
+        code = read(src)
+        if src.endswith("bot.js"):   # maskot SaMi ikut di-inline
+            img = "assets/img/sami-160.webp"
+            if code.count('"' + img + '"') != 1:
+                sys.exit("Alamat gambar SaMi tidak ditemukan di " + src)
+            code = code.replace(img, "data:image/webp;base64," + base64.b64encode((ROOT / img).read_bytes()).decode("ascii"))
+        return "<script>/* " + src + " */\n" + safe_js(code) + "\n</script>"
 
     html, n_js = re.subn(r'<script src="([^"]+)"[^>]*></script>', inline, html)
     if n_js != 11:

@@ -52,6 +52,16 @@ Di halaman depan, ganti profesi dan negara pada kalimat **Sebagai**. Globe menun
 
 Batang bertitik menandai estimasi. P25–P75 menggambarkan separuh tengah distribusi upah, sering kali memakai rasio AS dan Inggris. Rentang galat historis terpisah menunjukkan ketidakpastian pertumbuhan kelompok. Deteksi zona waktu berlangsung lokal. Penggunaan lokasi opsional.
 
+### Kenalan dengan SaMi, asisten data
+
+<img src="../assets/img/sami-160.webp" alt="Maskot SaMi: bola dunia sian yang tersenyum dan sekaligus celengan, melirik koin emas di kepalanya" width="80" align="left">
+
+**SaMi** (**Sa**lary **M**ap **I**ntelligence) menjawab pertanyaan tentang angka di website ini. Maskotnya dunia kecil dengan koin di kepala, karena semua angka di sini tentang gaji di seluruh dunia. Buka lewat tombol **SaMi** di dok dashboard atau maskot di bagian bawah halaman depan, lalu ketik pertanyaan atau pilih salah satu saran.
+
+Pertanyaan dikirim ke layanan AI (Gemini atau Groq) bersama angka yang sesuai dari proyek ini, dan modelnya diminta hanya memakai angka tersebut. Jika layanan itu tidak bisa dihubungi, SaMi menjawab dari data di peramban dan menyebutkan bahwa tidak ada AI yang terlibat. Jangan menulis data pribadi.
+
+<br clear="left">
+
 ### Benarkah sektor "kebal AI" itu kebal?
 
 Tiap sektor dinilai dengan tiga sinyal terpisah dari median pekerjaannya: generative AI exposure, peluang otomatisasi, dan permintaan tenaga kerja sampai 2035. Klaim **didukung** bila minimal dua sinyal baik dan tidak ada sinyal buruk, dan **tidak didukung** bila minimal dua sinyal buruk. Tabel berikut memuat sektor yang disebut aman dari AI oleh judul media Indonesia.

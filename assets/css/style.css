@@ -235,7 +235,6 @@ button, input, select { font: inherit; color: inherit; }
 /* Isi halaman memudar di belakang dok supaya ikonnya tidak bertabrakan dengan teks. */
 .shell::after { content: ""; position: fixed; z-index: 35; inset: auto 0 0; height: 88px; pointer-events: none; background: linear-gradient(transparent, var(--page-b) 82%); }
 /* Dok: bilahnya digambar di ::before mulai --pop dari atas, jadi ikon berdiri melewati tepi atasnya. */
-.dock, .wsm-bot-launch { --i-line: #0B1026; --i-a: #38BDF8; --i-b: #FFFFFF; --i-c: #A3E635; --i-d: #0E7490; }
 .dock {
   --pop: 18px;
   position: fixed; z-index: 40; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
@@ -258,17 +257,18 @@ button, input, select { font: inherit; color: inherit; }
   content: ""; position: absolute; z-index: -1; inset: auto 2px 3px; height: 29px; border-radius: 14px 4px 14px 4px;
   transition: background-color var(--t-fast) var(--ease);
 }
-.dock svg { width: 34px; height: 34px; flex: none; overflow: visible; filter: drop-shadow(0 3px 3px rgba(11, 16, 38, 0.24)); transition: transform var(--t-slow) var(--ease-spring); }
-:is(.dock, .wsm-bot-launch) svg > * { stroke: var(--i-line); stroke-width: 2.2; stroke-linejoin: round; }
-:is(.dock, .wsm-bot-launch) .a { fill: var(--i-a); } :is(.dock, .wsm-bot-launch) .b { fill: var(--i-b); } :is(.dock, .wsm-bot-launch) .c { fill: var(--i-c); } :is(.dock, .wsm-bot-launch) .d { fill: var(--i-d); }
+.dock button :is(svg, img) { width: 34px; height: 34px; flex: none; overflow: visible; filter: drop-shadow(0 3px 3px rgba(11, 16, 38, 0.24)); transition: transform var(--t-slow) var(--ease-spring); }
+.dock button img { width: 42px; height: 42px; margin: -8px 0 0; }
+/* Ikon tab: Streamline Ultimate Color (CC BY 4.0, assets/vendor/LICENSE-streamline.txt). Di tema gelap tepinya diberi garis terang tipis supaya bentuknya tetap utuh. */
+:root[data-theme="dark"] :is(.dock, .wsm-bot-launch) :is(svg, img) { filter: drop-shadow(0 0 .8px #E6EDF7) drop-shadow(0 0 .8px #E6EDF7); }
 .dock .lbl { font-size: 11.5px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
 .dock button:hover { color: var(--ink); }
 .dock button:not([aria-current], [aria-expanded="true"]):hover::before { background: var(--inset-2); }
-.dock button:hover svg { transform: translateY(-3px); }
-.dock button:active svg { transform: translateY(1px) scale(0.95); }
+.dock button:hover :is(svg, img) { transform: translateY(-3px); }
+.dock button:active :is(svg, img) { transform: translateY(1px) scale(0.95); }
 .dock button:is([aria-current="page"], [aria-expanded="true"]) { color: var(--on-data); }
 .dock button[aria-expanded="true"]::before { background: var(--data); }
-.dock button:is([aria-current="page"], [aria-expanded="true"]) svg { transform: translateY(-4px) scale(1.06); }
+.dock button:is([aria-current="page"], [aria-expanded="true"]) :is(svg, img) { transform: translateY(-4px) scale(1.06); }
 .dock-sep { flex: none; width: 1px; height: 20px; margin: 0 5px 8px; border: 0; background: var(--hair-strong); transform: skewX(-16deg); }
 
 .topbar { top: 12px; z-index: 42; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }

@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-23: Kecilkan dok dan tenangkan globe latar](#2026-12-23-kecilkan-dok-dan-tenangkan-globe-latar)
+- [2026-12-23: Kenalkan SaMi dan ganti ikon setiap tab](#2026-12-23-kenalkan-sami-dan-ganti-ikon-setiap-tab)
+- [`3e8d90c` (2026-12-23): Kecilkan dok dan tenangkan globe latar](#3e8d90c-2026-12-23-kecilkan-dok-dan-tenangkan-globe-latar)
 - [`f3eac1e` (2026-12-23): Tampilkan globe buram di belakang dashboard](#f3eac1e-2026-12-23-tampilkan-globe-buram-di-belakang-dashboard)
 - [`a418576` (2026-12-23): Pindahkan cari cepat ke navigasi yang mengambang](#a418576-2026-12-23-pindahkan-cari-cepat-ke-navigasi-yang-mengambang)
 - [`777818b` (2026-12-23): Hapus kotak di sekeliling navigasi atas](#777818b-2026-12-23-hapus-kotak-di-sekeliling-navigasi-atas)
@@ -44,7 +45,43 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-23: Kecilkan dok dan tenangkan globe latar
+## 2026-12-23: Kenalkan SaMi dan ganti ikon setiap tab
+
+Asisten sebelumnya memakai ikon robot polos dan nama yang berbeda di tiap bahasa. Sekarang namanya SaMi (Salary Map Intelligence), dunia kecil yang tersenyum dengan koin di kepala. Ikon tab kini diambil dari set ikon profesional dengan garis luar gelap dan warna datar yang sama, jadi doknya terlihat sebagai satu keluarga.
+
+### Ringkasan perubahan
+
+- **SaMi (`assets/js/bot.js`, `assets/img/sami-160.webp`):** maskotnya muncul di dok, di tombol halaman depan, di sapaan, dan di bagian atas obrolan. Tombol, judul, label jawaban, dan sapaan memakai nama yang sama dalam bahasa Indonesia dan Inggris.
+- **Ikon tab (`dashboard/index.html`, `assets/css/style.css`):** delapan ikon dari Streamline Ultimate Color (CC BY 4.0), masing-masing dipilih sesuai isi tabnya, misalnya labu kimia untuk Metode dan pin rumah untuk Negara Anda. Di tema gelap ikonnya mendapat tepi terang tipis. Catatan lisensinya ada di `assets/vendor/LICENSE-streamline.txt`.
+- **Favicon (`index.html`, `dashboard/index.html`, `assets/img/`):** tab peramban dan layar utama ponsel kini menampilkan SaMi.
+- **Layanan AI (`worker/worker.js`):** instruksinya kini menyebut asisten sebagai SaMi. Ini baru berlaku setelah Worker di-deploy ulang.
+- **Versi satu berkas (`scripts/make_standalone.py`):** maskotnya ikut ditanam, jadi ikonnya tetap muncul tanpa folder gambar.
+- **README:** bagian singkat "Kenalan dengan SaMi" menjelaskan apa yang bisa dijawab, ke mana pertanyaan dikirim, dan apa yang terjadi tanpa layanan AI.
+
+<details><summary>Berkas berubah (16)</summary>
+
+- `M` `README.md` — memperkenalkan SaMi
+- `M` `assets/css/style.css` — ukuran ikon dan tepi terang di tema gelap
+- `A` `assets/img/apple-touch-icon.png` — ikon layar utama ponsel
+- `A` `assets/img/favicon.png` — ikon tab peramban, 64 piksel
+- `A` `assets/img/sami-160.webp` — maskot SaMi, 160 piksel, 9 KB
+- `M` `assets/js/bot.js` — nama, maskot, dan sapaan dalam dua bahasa
+- `A` `assets/vendor/LICENSE-streamline.txt` — sumber dan lisensi ikon tab
+- `M` `dashboard/index.html` — delapan ikon tab baru dan favicon
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit entri sebelumnya
+- `M` `docs/README.id.md` — perubahan yang sama dalam bahasa Indonesia
+- `M` `docs/screenshot-en.png` — tangkapan layar dashboard yang baru
+- `M` `docs/screenshot.png` — tangkapan layar dashboard yang baru dalam bahasa Indonesia
+- `M` `index.html` — favicon baru
+- `M` `scripts/make_standalone.py` — menanam maskot dan favicon di versi satu berkas
+- `M` `worker/worker.js` — memakai nama SaMi di instruksi
+
+</details>
+
+---
+
+## `3e8d90c` (2026-12-23): Kecilkan dok dan tenangkan globe latar
 
 Setelah navigasi baru dipakai, empat detail perlu dirapikan. Doknya terlalu tinggi, warna tab yang terbuka berganti tanpa kaitan dengan tab sebelumnya, globe latar berputar di setiap huruf yang diketik, dan menu bagian AI 2029 mengambang di atas teks.
 

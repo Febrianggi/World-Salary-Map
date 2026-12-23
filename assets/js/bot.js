@@ -1,5 +1,5 @@
 /*
-  Hybrid data assistant for World Salary Map.
+  SaMi (Salary Map Intelligence), the hybrid data assistant for World Salary Map.
   - When WORKER_URL is configured, sends the question plus a compact dynamic context
     built from window.DASHBOARD_DATA and window.WSM to the Cloudflare Worker proxy
     (Gemini primary, Groq failover).
@@ -19,36 +19,23 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 
   const DOCK = document.getElementById("dock");   // di dashboard tombolnya menjadi bagian dari dok tab
 
-  const ICON_SVG =
-    '<svg class="wsm-bot-ico" viewBox="0 0 32 32" aria-hidden="true">' +
-    '<circle cx="16" cy="16" r="15" fill="#0B1026"/>' +
-    '<circle cx="16" cy="16" r="10" fill="none" stroke="#22D3EE" stroke-width="1.8"/>' +
-    '<path d="M6 16h20M16 6c2.8 2.8 4.2 6.2 4.2 10S18.8 23.2 16 26M16 6c-2.8 2.8-4.2 6.2-4.2 10s1.4 7.2 4.2 10" fill="none" stroke="#22D3EE" stroke-width="1.4"/>' +
-    '<circle cx="24" cy="8.5" r="3.6" fill="#A3E635" stroke="#0B1026" stroke-width="1.3"/>' +
-    "</svg>";
-
-  const DOCK_SVG =
-    '<svg viewBox="0 0 48 48" aria-hidden="true">' +
-    '<path class="d" d="M22 3h4v8h-4z"/><circle class="c" cx="24" cy="4.5" r="3.5"/>' +
-    '<path class="b" d="M11 9h26a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7H25l-9 7v-7h-5a7 7 0 0 1-7-7V16a7 7 0 0 1 7-7z"/>' +
-    '<rect class="a" x="10" y="15" width="28" height="17" rx="6"/>' +
-    '<path class="d" d="M16.5 20h4v7h-4zM27.5 20h4v7h-4z"/>' +
-    "</svg>";
+  // Maskot SaMi (Salary Map Intelligence). make_standalone.py mengganti alamat ini dengan isi gambarnya.
+  const SAMI_SRC = "assets/img/sami-160.webp";
+  const SAMI = `<img class="wsm-sami" src="${DOCK && !SAMI_SRC.startsWith("data:") ? "../" : ""}${SAMI_SRC}" alt="" width="34" height="34" decoding="async">`;
 
   const UI = {
     id: {
-      launch: "Tanya Asisten",
-      dock: "Asisten",
-      title: "Asisten Gaji",
+      launch: "Tanya SaMi",
+      title: "SaMi, asisten data World Salary Map",
       close: "Tutup",
-      nudge: "Halo, saya Asisten Gaji World Salary Map. Tanya gaji profesi di suatu negara, paparan GenAI, UMP Indonesia, atau proyeksi 2029.",
+      nudge: "Halo, aku SaMi, asisten data World Salary Map. Tanya aku soal gaji profesi di suatu negara, paparan GenAI, UMP Indonesia, atau proyeksi 2029.",
       nudgeClose: "Tutup notifikasi",
-      intro: `Tanyakan gaji ${D.meta.nOccupations} profesi di ${D.meta.nCountries} negara, paparan tugas GenAI, perbandingan negara, UMP 2027 Indonesia, atau proyeksi tenaga kerja 2029.`,
+      intro: `Halo, aku SaMi! Tanyakan gaji ${D.meta.nOccupations} profesi di ${D.meta.nCountries} negara, paparan tugas GenAI, perbandingan negara, UMP 2027 Indonesia, atau proyeksi tenaga kerja 2029.`,
       label: "Pertanyaan Anda",
       placeholder: "Contoh: Gaji kasir di Indonesia? atau pekerjaan paling terpapar AI",
       send: "Kirim",
       you: "Anda",
-      bot: "Asisten Gaji",
+      bot: "SaMi",
       thinking: "Menyusun jawaban...",
       suggestions: [
         "Gaji kasir di Indonesia?",
@@ -63,18 +50,17 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
       help: "Coba sebut profesi dan negara (misalnya \"gaji dokter di Indonesia\", \"software developer di Jepang\"), bandingkan dua negara, tanya \"UMP 2027\", \"paling terpapar GenAI\", \"AI-resilient\", atau \"metode 2029\"."
     },
     en: {
-      launch: "Ask Assistant",
-      dock: "Assistant",
-      title: "Salary Assistant",
+      launch: "Ask SaMi",
+      title: "SaMi, the World Salary Map data assistant",
       close: "Close",
-      nudge: "Hi, I'm the World Salary Map assistant. Ask about occupation pay by country, GenAI task exposure, Indonesia UMP 2027, or 2029 outlooks.",
+      nudge: "Hi, I'm SaMi, the World Salary Map data assistant. Ask me about occupation pay by country, GenAI task exposure, Indonesia UMP 2027, or 2029 outlooks.",
       nudgeClose: "Dismiss notification",
-      intro: `Ask about pay for ${D.meta.nOccupations} occupations across ${D.meta.nCountries} countries, GenAI task exposure, country comparisons, Indonesia 2027 UMP, or 2029 employment outlooks.`,
+      intro: `Hi, I'm SaMi! Ask me about pay for ${D.meta.nOccupations} occupations across ${D.meta.nCountries} countries, GenAI task exposure, country comparisons, Indonesia 2027 UMP, or 2029 employment outlooks.`,
       label: "Your question",
       placeholder: "Example: Cashier pay in Indonesia? or jobs most exposed to GenAI",
       send: "Send",
       you: "You",
-      bot: "Salary Assistant",
+      bot: "SaMi",
       thinking: "Writing answer...",
       suggestions: [
         "Cashier pay in Indonesia?",
@@ -115,8 +101,8 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   position: fixed; z-index: 45; inset: auto 0 14px; margin: 0 auto; width: 56px; height: 56px; padding: 4px;
   border: 0; background: none; cursor: pointer; touch-action: manipulation;
 }
-.wsm-bot-launch svg { width: 48px; height: 48px; overflow: visible; filter: drop-shadow(0 6px 10px rgba(11, 16, 38, 0.34)); transition: transform 200ms ease; }
-.wsm-bot-launch:hover svg { transform: translateY(-3px); }
+.wsm-bot-launch img { width: 48px; height: 48px; filter: drop-shadow(0 6px 10px rgba(11, 16, 38, 0.34)); transition: transform 200ms ease; }
+.wsm-bot-launch:hover img { transform: translateY(-3px); }
 .wsm-bot-launch[aria-expanded="true"] { display: none; }
 .dock .wsm-bot-dot { top: 0; right: 18px; }
 /* the job drawer is modal: keep the assistant from covering it */
@@ -140,7 +126,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   flex: 1 1 auto; min-width: 0; border: 0; padding: 0; background: transparent; color: inherit;
   font: inherit; text-align: left; cursor: pointer; display: flex; align-items: flex-start; gap: 10px;
 }
-.wsm-nudge-open .wsm-bot-ico { width: 28px; height: 28px; flex: 0 0 auto; margin-top: 2px; }
+.wsm-nudge-open .wsm-sami { width: 40px; height: 40px; flex: 0 0 auto; }
 .wsm-nudge-x {
   flex: 0 0 auto; min-width: 32px; min-height: 32px; --h: 32px; color: inherit; opacity: 0.72; font: 700 18px/1 system-ui, sans-serif; cursor: pointer;
 }
@@ -158,7 +144,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   padding: 12px 8px; color: var(--ink); border-bottom: 1px solid var(--hair);
 }
 .wsm-head-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-.wsm-head-left .wsm-bot-ico { width: 26px; height: 26px; flex: 0 0 auto; }
+.wsm-head-left .wsm-sami { width: 34px; height: 34px; flex: 0 0 auto; }
 .wsm-head h2 { margin: 0; font: 600 15px/1.2 "Space Grotesk", system-ui, sans-serif; color: var(--ink); }
 .wsm-close {
   min-width: 34px; min-height: 34px; --bd: var(--hair-strong); --h: 34px; color: var(--ink); font: 600 18px/1 system-ui, sans-serif; cursor: pointer;
@@ -172,7 +158,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   align-self: flex-start; --bg: var(--inset-2); --bd: var(--hair); color: var(--ink);
 }
 .wsm-msg.user { align-self: flex-end; --bg: #0E7490; color: #FFFFFF; }
-.wsm-msg-who { display: block; font-size: 11px; font-weight: 700; opacity: 0.72; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.03em; }
+.wsm-msg-who { display: block; font-size: 11px; font-weight: 700; opacity: 0.72; margin-bottom: 3px; }
 .wsm-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 4px; border-top: 1px solid var(--hair); }
 .wsm-chip {
   padding: 5px 12px; --bd: var(--hair-strong); --bg: var(--data-soft); --h: 27px; color: inherit; font: 500 12px/1.25 "Open Sans", system-ui, sans-serif; cursor: pointer;
@@ -196,7 +182,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   .wsm-panel { ${DOCK ? "right: 8px; " : ""}bottom: ${DOCK ? "74px" : "10px"}; width: calc(100vw - 16px); height: min(70vh, 510px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wsm-bot-launch svg, .wsm-nudge { transition: none; }
+  .wsm-bot-launch img, .wsm-nudge { transition: none; }
 }
 `;
 
@@ -451,13 +437,13 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   const root = document.createElement("div");
   root.id = "wsm-bot-root";
   root.innerHTML =
-    `<button type="button" class="${DOCK ? "" : "wsm-bot-launch "}has-nudge" id="wsm-bot-launch" aria-expanded="false" aria-controls="wsm-bot-panel">${DOCK_SVG}${DOCK ? '<span class="lbl" id="wsm-bot-launch-lbl"></span>' : ""}<span class="wsm-bot-dot" aria-hidden="true"></span></button>` +
+    `<button type="button" class="${DOCK ? "" : "wsm-bot-launch "}has-nudge" id="wsm-bot-launch" aria-expanded="false" aria-controls="wsm-bot-panel">${SAMI}${DOCK ? '<span class="lbl" id="wsm-bot-launch-lbl"></span>' : ""}<span class="wsm-bot-dot" aria-hidden="true"></span></button>` +
     `<div class="wsm-nudge" id="wsm-bot-nudge" hidden>` +
-      `<button type="button" class="wsm-nudge-open" id="wsm-nudge-open">${ICON_SVG}<span id="wsm-nudge-txt"></span></button>` +
+      `<button type="button" class="wsm-nudge-open" id="wsm-nudge-open">${SAMI}<span id="wsm-nudge-txt"></span></button>` +
       `<button type="button" class="wsm-nudge-x" id="wsm-nudge-x" aria-label="Close">×</button>` +
     `</div>` +
     `<section class="wsm-panel" id="wsm-bot-panel" role="dialog" aria-labelledby="wsm-bot-title" hidden>` +
-      `<div class="wsm-head"><div class="wsm-head-left">${ICON_SVG}<h2 id="wsm-bot-title"></h2></div><button type="button" class="wsm-close" id="wsm-bot-close" aria-label="Close">×</button></div>` +
+      `<div class="wsm-head"><div class="wsm-head-left">${SAMI}<h2 id="wsm-bot-title"></h2></div><button type="button" class="wsm-close" id="wsm-bot-close" aria-label="Close">×</button></div>` +
       `<div class="wsm-log" id="wsm-bot-log" aria-live="polite"></div>` +
       `<div class="wsm-chips" id="wsm-bot-chips"></div>` +
       `<form class="wsm-form" id="wsm-bot-form">` +
@@ -496,7 +482,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 
   function renderStrings() {
     const t = UI[getLang()];
-    if (launchLbl) launchLbl.textContent = t.dock;
+    if (launchLbl) launchLbl.textContent = "SaMi";
     launch.setAttribute("aria-label", t.launch);
     launch.title = t.launch;
     titleEl.textContent = t.title;
