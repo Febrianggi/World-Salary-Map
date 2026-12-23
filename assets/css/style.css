@@ -59,7 +59,7 @@
   --row-alt: rgba(11, 16, 38, 0.02);
   --row-hover: rgba(14, 116, 144, 0.065);
 
-  --dock-bg: rgba(255, 255, 255, 0.95); --on-data: #fff; /* teks di atas --data */
+  --nav-shadow: 0 6px 18px rgba(11, 16, 38, 0.12); --dock-bg: rgba(255, 255, 255, 0.95); --on-data: #fff; /* teks di atas --data */
   --ink: #0B1026; --ink-2: #39436B; --ink-3: #565F84;
   --hair: rgba(11, 16, 38, 0.10); --hair-strong: rgba(11, 16, 38, 0.2);
   --data: #0E7490; --data-soft: rgba(14, 116, 144, 0.14);
@@ -96,7 +96,7 @@
   --btn-primary-active: 0 0 0 rgba(56, 189, 248, 0), inset 0 2px 5px rgba(7, 11, 18, 0.45);
   --inset: rgba(255, 255, 255, 0.045); --inset-2: rgba(255, 255, 255, 0.09);
   --row-alt: rgba(255, 255, 255, 0.022); --row-hover: rgba(56, 189, 248, 0.10);
-  --dock-bg: rgba(17, 25, 40, 0.96); --on-data: #0B1026;
+  --nav-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); --dock-bg: rgba(17, 25, 40, 0.96); --on-data: #0B1026;
   --ink: #F1F5F9; --ink-2: #B8C4D8; --ink-3: #8796AE;
   --hair: rgba(255, 255, 255, 0.09); --hair-strong: rgba(255, 255, 255, 0.17);
   --data: #38BDF8; --data-soft: rgba(56, 189, 248, 0.14);
@@ -122,7 +122,6 @@
     linear-gradient(165deg, var(--page-a), var(--page-b));
   background-attachment: fixed;
 }
-:root[data-theme="dark"] .glass,
 :root[data-theme="dark"] .subnav {
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   backdrop-filter: blur(18px) saturate(145%);
@@ -174,11 +173,6 @@ button, input, select { font: inherit; color: inherit; }
 .noscript { padding: var(--s5); }
 
 /* ---------- permukaan & kaca selektif (palet Midnight Cyan) ---------- */
-.glass {
-  background: var(--surface);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-}
 /* ---------- bentuk: kotak jajar genjang ----------
    Bingkai digambar di ::before yang dimiringkan, jadi teks dan grafik di dalamnya tetap tegak.
    Pergeserannya tetap (--slant), sudutnya mengikuti tinggi (--h). Kotak yang tingginya berubah diukur oleh BOX di model.js.
@@ -273,9 +267,17 @@ button, input, select { font: inherit; color: inherit; }
 .dock button:is([aria-current="page"], [aria-expanded="true"]) svg { transform: translateY(-6px) scale(1.06); }
 .dock-sep { flex: none; width: 1px; height: 26px; margin: 0 7px 11px; border: 0; background: var(--hair-strong); transform: skewX(-16deg); }
 
-.topbar { position: sticky; top: 12px; z-index: 32; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); border-radius: var(--leaf-panel); padding: 10px 24px; background: var(--dock-bg); }
-@media (max-height: 480px) { .topbar { position: static; } }
+.topbar { top: 12px; z-index: 32; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 44px; text-decoration: none; color: var(--ink); border-radius: var(--r-ctl); }
+/* Navigasi mengambang tanpa kotak pembungkus: tiap bagian punya latarnya sendiri, dan isi di sela-selanya tetap bisa diklik. */
+.topbar, .l-top { position: sticky; pointer-events: none; }
+.topbar > *, .l-top > * { pointer-events: auto; }
+/* Isi halaman memudar di belakangnya, sama seperti di belakang dok. */
+:is(.topbar, .l-top)::before { content: ""; position: fixed; z-index: -1; inset: 0 0 auto; height: 84px; background: linear-gradient(var(--page-a) 12%, transparent); }
+:is(.topbar, .l-top) .brand { padding: 3px 24px 3px 14px; border: 1px solid var(--hair-strong); border-radius: var(--leaf-tab); }
+:root :is(.topbar, .l-top) :is(.brand, .seg) { background-color: var(--dock-bg); box-shadow: var(--nav-shadow); }
+.header-actions .btn:not(.primary) { --bg: var(--dock-bg); --sh: var(--nav-shadow); }
+.header-actions .btn:not(.primary):hover { --bg: var(--page-a); }
 .brand > span { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .brand-mark { width: 36px; height: 36px; flex: none; }
 .brand-mark .bm-bg { fill: #0B1026; }
@@ -284,6 +286,15 @@ button, input, select { font: inherit; color: inherit; }
 .brand-title { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
 .tagline { color: var(--ink-3); font-size: 13px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .header-actions { display: flex; gap: var(--s2); flex: none; align-items: center; }
+
+@media (max-width: 520px) {
+  :is(.topbar, .l-top) .brand-title { display: none; }
+  :is(.topbar, .l-top) .brand { padding: 3px 14px 3px 10px; }
+}
+@media (max-height: 480px) {
+  .topbar, .l-top { position: static; }
+  :is(.topbar, .l-top)::before { display: none; }
+}
 
 /* ---------- tombol & kontrol (kedalaman taktil / tactile depth) ---------- */
 .btn {
@@ -973,7 +984,6 @@ details.how .note { margin-top: var(--s2); }
   .toc a, .method a, .src-list a { display: inline-block; padding: 11px 0; }
 }
 @media (max-width: 720px) {
-  .topbar { padding: var(--s2) var(--s4); border-radius: 26px 8px 26px 8px; }
   .tagline { display: none; }
   .brand-title { font-size: var(--fs-18); }
   .brand-mark { width: 32px; height: 32px; }
@@ -1069,6 +1079,7 @@ details.how .note { margin-top: var(--s2); }
 @media print {
   .dock, .filterbar, .header-actions, .card-tools, .subnav, .view-pulse { display: none; }
   .topbar { position: static; }
+  .topbar::before { display: none; }
   .shell { display: block; }
   .shell::after { display: none; }
   .card, .tile { break-inside: avoid; }

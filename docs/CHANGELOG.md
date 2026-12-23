@@ -8,6 +8,7 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
+- [2026-12-23: Remove the box around the top navigation](#2026-12-23-remove-the-box-around-the-top-navigation)
 - [2026-12-23: Keep the dashboard bar in view while scrolling](#2026-12-23-keep-the-dashboard-bar-in-view-while-scrolling)
 - [2026-12-23: Move the tabs and the assistant into a dock at the bottom](#2026-12-23-move-the-tabs-and-the-assistant-into-a-dock-at-the-bottom)
 - [`0181454` (2026-12-23): Slant content boxes and round the tabs and navigation](#0181454-2026-12-23-slant-content-boxes-and-round-the-tabs-and-navigation)
@@ -37,6 +38,27 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-23: Remove the box around the top navigation
+
+With both bars floating, their full-width boxes covered a strip of the page all the time. The navigation now has no box: the logo, the language switch and the buttons float separately, and the page stays visible and clickable between them.
+
+### What changed
+
+- **Separate pieces (`assets/css/style.css`, `index.html`, `dashboard/index.html`):** the logo and the language switch keep the rounded navigation shape, and the buttons keep the slanted button shape. Each has a nearly solid background and a soft shadow, so it stays readable over any chart.
+- **Soft fade at the top (`assets/css/style.css`):** the page fades out behind the navigation, as it already does behind the dock.
+- **Phones (`assets/css/style.css`, `assets/css/landing.css`):** the dashboard logo shows only its mark on narrow screens, as on the home page, so the title no longer wraps. The shared rules moved into one place.
+
+### Changed files (6)
+
+- `M` `assets/css/landing.css` — drop the rules for the home page box
+- `M` `assets/css/style.css` — navigation without a box, shared by both pages
+- `M` `dashboard/index.html` — remove the box and ghost button classes
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
+- `M` `index.html` — the same change on the home page
 
 ---
 
