@@ -33,7 +33,7 @@ Every country has a 2029 outlook, from one of two sources. **This country's hist
 - **25 of those 97 are backed by at least two recent signals** (a falling BLS 2025-35 projection, a WEF 2025 "declining" tag, or high AI exposure). Most are office, clerical and sales roles. The full list is in [`data/export/automation_risk.csv`](data/export/automation_risk.csv).
 - **20 occupations pass all four AI-resilience tests** (probability < 30%, LLM exposure < 30%, BLS AI exposure low or moderate, and no projected US decline): surgeons, anesthesiologists, dentists, physician assistants, licensed practical nurses, optometrists, radiologic technologists, paramedics, construction supervisors, electricians, power-line installers, airline pilots, ship captains, chefs, firefighters, coaches, fitness instructors, hairdressers, skincare specialists and medical equipment repairers. What they share is physical work in unstructured places, quick decisions with safety stakes, or hands-on contact with people.
 
-![World Salary Map dashboard in English: glass panels, a tab rail on the right and a 3D globe where country height shows average monthly pay](docs/screenshot-en.png)
+![World Salary Map dashboard in English: slanted panels, a tab rail on the right and a 3D globe where country height shows average monthly pay](docs/screenshot-en.png)
 
 ## How to use the website
 

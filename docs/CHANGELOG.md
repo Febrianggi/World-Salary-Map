@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-23: Keep button text readable on hover and remove empty chart space](#2026-12-23-keep-button-text-readable-on-hover-and-remove-empty-chart-space)
+- [2026-12-23: Slant content boxes and round the tabs and navigation](#2026-12-23-slant-content-boxes-and-round-the-tabs-and-navigation)
+- [`c3dfb15` (2026-12-23): Keep button text readable on hover and remove empty chart space](#c3dfb15-2026-12-23-keep-button-text-readable-on-hover-and-remove-empty-chart-space)
 - [`921065a` (2026-12-22): Refine dashboard hierarchy, quick search, motion, and obsidian dark mode](#921065a-2026-12-22-refine-dashboard-hierarchy-quick-search-motion-and-obsidian-dark-mode)
 - [`81dfba2` (2026-12-22): Fix the light and dark themes and add a reset](#81dfba2-2026-12-22-fix-the-light-and-dark-themes-and-add-a-reset)
 - [`679bcd7` (2026-12-22): Let visitors set their own ranking weights](#679bcd7-2026-12-22-let-visitors-set-their-own-ranking-weights)
@@ -37,7 +38,42 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-23: Keep button text readable on hover and remove empty chart space
+## 2026-12-23: Slant content boxes and round the tabs and navigation
+
+Every box had the same rounded rectangle, so content, controls and navigation looked alike. Content boxes, buttons and input fields are now parallelograms, while tabs and navigation have two strongly rounded opposite corners. Text and charts inside stay upright.
+
+### What changed
+
+- **Slanted boxes (`assets/css/style.css`, `assets/css/landing.css`):** One rule draws the slanted frame behind the content. It covers cards, tables, notes, buttons, input fields, labels, tooltips and the job panel. The sideways shift is the same for every box in a size group, so a tall box takes no more room than a short one. On phones the shift is halved. Chart bars keep their shape, because their length carries data.
+- **Tabs and navigation (`assets/css/style.css`):** The tab rail, top bar, section buttons in **AI 2029** and switches such as **Monthly** and **Yearly** curve strongly at the top left and bottom right.
+- **Box height (`assets/js/model.js`):** The page measures boxes whose height changes and passes the value to the stylesheet. Browsers without this support show upright boxes.
+- **Search results and job panel (`assets/js/app.js`, `dashboard/index.html`):** Both now scroll inside their frame. The result list is wider and no longer lets the page show through.
+- **Salary Assistant (`assets/js/bot.js`):** The window, messages, suggestions and buttons use the same shapes and colours.
+- **Home page (`assets/css/landing.css`):** The list of occupations most exposed to AI spans the page. Beside two other cards it left a large empty area in countries with a short list.
+- **Very narrow screens (`assets/css/style.css`, `assets/css/landing.css`):** At 320 px the top bar of the home page and the currency switch no longer overflow.
+
+<details><summary>Changed files (14)</summary>
+
+- `M` `README.md` — image description matches the new look
+- `M` `assets/css/landing.css` — slanted cards, rounded top bar, full-width occupation list, 320 px fix
+- `M` `assets/css/style.css` — shape rule and its size groups, rounded tabs and navigation, spacing that follows the slant; unused rules removed
+- `M` `assets/js/app.js` — frames for select and input fields, scroll area in the job panel, frame around the **Jobs** table
+- `M` `assets/js/bot.js` — assistant uses the shared shapes
+- `M` `assets/js/model.js` — measures boxes whose height changes
+- `M` `assets/social-preview.jpg` — link preview retaken
+- `M` `dashboard/index.html` — frames for the top filters, scroll areas for search results and the job panel
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the commit hash of the previous one
+- `M` `docs/README.id.md` — image description matches the new look
+- `M` `docs/screenshot-en.png` — retaken
+- `M` `docs/screenshot.png` — retaken
+- `M` `index.html` — home page cards use the slanted frame
+
+</details>
+
+---
+
+## `c3dfb15` (2026-12-23): Keep button text readable on hover and remove empty chart space
 
 Pointing at a main button, such as **Open dashboard**, made its text disappear in both themes, because the background changed and the text colour did not. Short charts next to long ones also left large empty areas, up to 580 px in **Your Country**.
 

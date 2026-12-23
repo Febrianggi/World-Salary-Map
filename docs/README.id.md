@@ -33,7 +33,7 @@ Setiap negara punya prospek 2029 dari salah satu dari dua sumber. **Riwayat nega
 - **25 dari 97 pekerjaan itu didukung minimal dua bukti terkini** (proyeksi BLS 2025-35 turun, tag "menurun" WEF 2025, atau AI exposure tinggi). Sebagian besar adalah pekerjaan kantor, administrasi, dan penjualan. Daftar lengkapnya ada di [`data/export/automation_risk.csv`](../data/export/automation_risk.csv).
 - **20 pekerjaan lolos keempat uji ketahanan AI** (peluang < 30%, LLM exposure < 30%, AI exposure BLS rendah atau sedang, dan proyeksi lapangan kerja AS tidak turun): dokter spesialis bedah, dokter spesialis anestesi, dokter gigi, asisten dokter, perawat vokasi, optometris, radiografer, paramedis, mandor konstruksi, teknisi listrik bangunan, teknisi jaringan listrik, pilot, nakhoda, kepala koki, petugas pemadam kebakaran, pelatih olahraga, instruktur kebugaran, penata rambut, ahli perawatan kulit, dan teknisi elektromedis. Kesamaannya: kerja fisik di tempat yang tidak teratur, keputusan cepat dengan risiko keselamatan, atau sentuhan langsung dengan orang.
 
-![Dashboard World Salary Map dalam bahasa Indonesia: panel kaca, tab rail di kanan, dan globe 3D yang tinggi negaranya menunjukkan rata-rata gaji bulanan](screenshot.png)
+![Dashboard World Salary Map dalam bahasa Indonesia: panel miring, tab rail di kanan, dan globe 3D yang tinggi negaranya menunjukkan rata-rata gaji bulanan](screenshot.png)
 
 ## Cara memakai website
 
