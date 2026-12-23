@@ -442,7 +442,7 @@
     var wrap = h('div', { class: 'bars-wrap' + (opts.ref ? ' has-ref' : '') });
     if (!rows.length) { wrap.appendChild(h('p', { class: 'empty', text: opts.empty || L('Tidak ada data untuk pilihan ini.', 'No data for this selection.') })); return wrap; }
     var max = opts.max || Math.max.apply(null, rows.map(function (r) { return r.value || 0; }).concat(opts.ref ? [opts.ref.value] : []));
-    var grid = h('div', { class: 'bars' + (opts.emph ? ' emph' : '') + (opts.compact ? ' compact' : '') });
+    var grid = h('div', { class: 'bars' + (opts.emph ? ' emph' : '') + (opts.compact ? ' compact' : '') + (opts.twoCol ? ' two-col' : ''), style: opts.twoCol ? { '--rows': Math.ceil(rows.length / 2) } : null });
     var refFrac = opts.ref && max > 0 ? clamp(opts.ref.value / max, 0, 1) : null;
     rows.forEach(function (r) {
       var frac = max > 0 ? clamp((r.value || 0) / max, 0, 1) : 0;
@@ -888,14 +888,15 @@
       var gv = state.iso ? (c1 && c1.g ? conv(c1.g[gi - 1], c1) : null) : median(list.map(function (c) { return conv(c.g[gi - 1], c); }));
       if (gv != null) grpRows.push({ label: grp(gi), sub: 'ISCO ' + gi, value: gv, text: money(gv, { compact: true }), est: !!(c1 && (c1.groupImputed.includes(gi) || c1.baseYear!==c1.year)) });
     }
-    var second;
+    /* 9 kelompok di samping 21 sektor menyisakan ruang kosong, jadi keduanya selebar halaman. */
+    var second, wide = !!state.iso || state.cont === 'ALL';
     if (!state.iso && state.cont === 'ALL') {
       var contRows = CONT_ORDER.map(function (k) {
         var cl = salC.filter(function (c) { return c.cont === k && c.year >= AGG_MIN_YEAR; });
         var v = median(cl.map(function (c) { return countryAvg(c); }));
         return v == null ? null : { label: contName(k), sub: cl.length + L(' negara', ' countries'), value: v, text: money(v, { compact: true }), onClick: function () { state.cont = k; render(); } };
       }).filter(Boolean).sort(function (a, b) { return b.value - a.value; });
-      second = chartCard(L('Median rata-rata gaji per benua', 'Median average pay by continent'), L('Klik benua untuk memperbesar · ', 'Click a continent to zoom in · ') + curLabel() + ' ' + perLabel(), contRows, {}, [L('Benua', 'Continent'), L('Median', 'Median')]);
+      second = chartCard(L('Median rata-rata gaji per benua', 'Median average pay by continent'), L('Klik benua untuk memperbesar · ', 'Click a continent to zoom in · ') + curLabel() + ' ' + perLabel(), contRows, { twoCol: true }, [L('Benua', 'Continent'), L('Median', 'Median')]);
     } else if (!state.iso) {
       var cRows = regionCountries(false).map(function (c) {
         var v = countryAvg(c);
@@ -905,10 +906,10 @@
       var wt = withTable(box, [L('Negara', 'Country'), L('Rata-rata', 'Average')], cRows.map(function (r) { return [r.label, r.text]; }));
       second = card(L('Rata-rata gaji per negara · ', 'Average pay by country · ') + contName(state.cont), L('Klik negara untuk profil · ', 'Click a country for its profile · ') + curLabel() + ' ' + perLabel(), wt.body, [wt.tool]);
     } else {
-      second = chartCard(L('Rata-rata gaji per sektor (ISIC)', 'Average pay by sector (ISIC)'), cName(c1) + (c1.secYear ? L(' · data ', ' · data ') + c1.secYear : ''), sectorRowsFor([c1]), {}, [L('Sektor', 'Sector'), L('Rata-rata', 'Average')], c1.secScaled ? L('Disesuaikan ke tahun referensi ', 'Scaled to the reference year ') + c1.year + L(' memakai rata-rata total ILO.', ' with the ILO national average.') : null);
+      second = chartCard(L('Rata-rata gaji per sektor (ISIC)', 'Average pay by sector (ISIC)'), cName(c1) + (c1.secYear ? L(' · data ', ' · data ') + c1.secYear : ''), sectorRowsFor([c1]), { twoCol: true }, [L('Sektor', 'Sector'), L('Rata-rata', 'Average')], c1.secScaled ? L('Disesuaikan ke tahun referensi ', 'Scaled to the reference year ') + c1.year + L(' memakai rata-rata total ILO.', ' with the ILO national average.') : null);
     }
-    root.appendChild(h('div', { class: 'grid two' },
-      chartCard(L('Gaji per kelompok jabatan (ISCO-08)', 'Pay by occupation group (ISCO-08)'), (state.iso ? regionTitle() : L('Median antarnegara · ', 'Median across countries · ') + regionTitle()) + ' · ' + curLabel() + ' ' + perLabel(), grpRows, {}, [L('Kelompok', 'Group'), L('Rata-rata', 'Average')], L('Sumber: ILOSTAT (rata-rata gaji bulanan karyawan per kelompok jabatan).', 'Source: ILOSTAT (average monthly pay of employees by occupation group).')),
+    root.appendChild(h('div', { class: wide ? 'stack' : 'grid two' },
+      chartCard(L('Gaji per kelompok jabatan (ISCO-08)', 'Pay by occupation group (ISCO-08)'), (state.iso ? regionTitle() : L('Median antarnegara · ', 'Median across countries · ') + regionTitle()) + ' · ' + curLabel() + ' ' + perLabel(), grpRows, { twoCol: wide }, [L('Kelompok', 'Group'), L('Rata-rata', 'Average')], L('Sumber: ILOSTAT (rata-rata gaji bulanan karyawan per kelompok jabatan).', 'Source: ILOSTAT (average monthly pay of employees by occupation group).')),
       second));
     return root;
   }
@@ -1323,10 +1324,10 @@
         L('Publik meremehkan risiko sopir truk (33% vs pakar 62%) dan pengacara, tetapi lebih cemas soal guru daripada pakar. Data model sejalan dengan pakar untuk sopir truk (peluang 79%).', 'The public underrates the risk for truck drivers (33% vs 62% of experts) and lawyers, but worries more about teachers than experts do. The model data side with experts on truck drivers (79% probability).')),
       chartCard(L('Pekerja yang mengira AI akan mengganti pekerjaannya dalam 5 tahun', 'Workers who expect AI to replace their job within 5 years'), L('Ipsos AI Monitor 2026, 32 negara (n = 23.532), hanya responden yang bekerja', 'Ipsos AI Monitor 2026, 32 countries (n = 23,532), employed respondents only'), ipsRows, { emph: true, max: 100 }, [L('Negara', 'Country'), L('Persen', 'Share')],
         L('Pekerja Indonesia jauh lebih cemas (56%) daripada rata-rata global (35%), padahal 87% juga memperkirakan pekerjaannya berubah, bukan hilang. Sampel daring Indonesia lebih urban dan berpendidikan.', 'Indonesian workers are far more worried (56%) than the global average (35%), yet 87% also expect their job to change rather than vanish. The Indonesian online sample is more urban and educated.'))));
-    root.appendChild(h('div', { class: 'grid two' },
-      chartCard(L('Sikap dalam judul media Indonesia', 'Stance in Indonesian media headlines'), L(A.media.items.length + ' judul tentang pekerjaan dan AI, dikumpulkan lewat mesin pencari pada 15 Des 2026', A.media.items.length + ' headlines about jobs and AI, collected through a search engine on 15 Dec 2026'), stRows, {}, [L('Sikap', 'Stance'), L('Jumlah', 'Count')],
+    root.appendChild(h('div', { class: 'stack' },
+      chartCard(L('Sikap dalam judul media Indonesia', 'Stance in Indonesian media headlines'), L(A.media.items.length + ' judul tentang pekerjaan dan AI, dikumpulkan lewat mesin pencari pada 15 Des 2026', A.media.items.length + ' headlines about jobs and AI, collected through a search engine on 15 Dec 2026'), stRows, { twoCol: true }, [L('Sikap', 'Stance'), L('Jumlah', 'Count')],
         h('span', null, L('Dikodekan manual, lalu dicek dengan aturan kata kunci di Python: cocok pada ' + pct100(A.media.agreement) + ' judul. ', 'Coded by hand, then checked with keyword rules in Python: they agree on ' + pct100(A.media.agreement) + ' of headlines. '), mediaList)),
-      chartCard(L('Sektor yang paling sering disebut aman', 'Sectors most often called safe'), L('Jumlah judul yang menyebut sektor itu tidak tergantikan AI', 'Number of headlines calling the sector irreplaceable by AI'), claimRows, {}, [L('Sektor', 'Sector'), L('Judul', 'Headlines')],
+      chartCard(L('Sektor yang paling sering disebut aman', 'Sectors most often called safe'), L('Jumlah judul yang menyebut sektor itu tidak tergantikan AI', 'Number of headlines calling the sector irreplaceable by AI'), claimRows, { twoCol: true }, [L('Sektor', 'Sector'), L('Judul', 'Headlines')],
         L('Narasi publik menumpuk pada kesehatan, kreatif, dan pendidikan. Data mendukung kesehatan dan pendidikan, tetapi hanya sebagian untuk kreatif karena generative AI exposure penulis, desainer, dan editor tinggi.', 'Public narratives cluster on health, creative work and education. The data support health and education, but only partly creative work because writers, designers and editors are highly exposed to generative AI.'))));
     return root;
   }
@@ -1400,13 +1401,13 @@
       var filled = c.groupImputed.includes(gi) || c.year!==c.baseYear;
       grpRows.push({ label: grp(gi), sub: 'ISCO ' + gi + (filled ? L(' · diestimasi', ' · estimated') : ''), value: v, text: money(v, { compact: true }), est: filled, tip: md ? [[L('Median', 'Median'), money(md, { compact: true })]] : null });
     }
-    root.appendChild(h('div', { class: 'grid two' },
-      chartCard(L('Rata-rata gaji per kelompok jabatan', 'Average pay by occupation group'), (c.cls || 'ISCO') + ' · ' + curLabel() + ' ' + perLabel(), grpRows, {}, [L('Kelompok', 'Group'), L('Rata-rata', 'Average')], c.gMed ? L('Arahkan kursor untuk melihat median.', 'Hover to see the median.') : null),
-      chartCard(L('Rata-rata gaji per sektor (ISIC Rev.4)', 'Average pay by sector (ISIC Rev.4)'), c.secYear ? L('Data sektor ', 'Sector data ') + c.secYear : L('Data sektor tidak tersedia', 'No sector data'), sectorRowsFor([c]), {}, [L('Sektor', 'Sector'), L('Rata-rata', 'Average')])));
+    root.appendChild(h('div', { class: 'stack' },
+      chartCard(L('Rata-rata gaji per kelompok jabatan', 'Average pay by occupation group'), (c.cls || 'ISCO') + ' · ' + curLabel() + ' ' + perLabel(), grpRows, { twoCol: true }, [L('Kelompok', 'Group'), L('Rata-rata', 'Average')], c.gMed ? L('Arahkan kursor untuk melihat median.', 'Hover to see the median.') : null),
+      chartCard(L('Rata-rata gaji per sektor (ISIC Rev.4)', 'Average pay by sector (ISIC Rev.4)'), c.secYear ? L('Data sektor ', 'Sector data ') + c.secYear : L('Data sektor tidak tersedia', 'No sector data'), sectorRowsFor([c]), { twoCol: true }, [L('Sektor', 'Sector'), L('Rata-rata', 'Average')])));
     var vals = new Map(occ.map(function (o) { var e = estUSD(c, o); return [o.id, e && conv(e.v,c) != null ? { v: conv(e.v, c), lo: conv(e.lo, c), hi: conv(e.hi, c), kind: e.kind } : null]; }));
     var ranked = occ.filter(function (o) { return vals.get(o.id); }).sort(function (a, b) { return vals.get(b.id).v - vals.get(a.id).v; });
     var rows = ranked.slice(0, 15).map(function (o) { return jobRow(o, vals.get(o.id)); });
-    var mid = ranked.slice(Math.floor(ranked.length / 2) - 6, Math.floor(ranked.length / 2) + 6).map(function (o) { return jobRow(o, vals.get(o.id)); });
+    var mid = ranked.slice(Math.floor(ranked.length / 2) - 7, Math.floor(ranked.length / 2) + 8).map(function (o) { return jobRow(o, vals.get(o.id)); });
     root.appendChild(h('div', { class: 'grid two' },
       chartCard(L('15 pekerjaan bergaji tertinggi', '15 highest-paid occupations'), L('Estimasi di ', 'Estimates for ') + cName(c), rows, {}, [L('Pekerjaan', 'Occupation'), L('Gaji', 'Pay')]),
       chartCard(L('Pekerjaan di sekitar median', 'Occupations around the median'), L('Gambaran gaji menengah di ', 'Middle-of-the-range pay in ') + cName(c), mid, { max: rows.length ? rows[0].value : null }, [L('Pekerjaan', 'Occupation'), L('Gaji', 'Pay')], h('span', null, L('Lihat semua di tab ', 'See them all in the '), h('button', { class: 'linkish', type: 'button', onclick: function () { go('pekerjaan'); } }, L('Pekerjaan', 'Occupations')), L('.', ' tab.')))));
@@ -1583,9 +1584,9 @@
         chartCard(L('Gaji terendah', 'Lowest pay'), curLabel() + ' ' + perLabel(), rowsOf(est.slice(-8).reverse()), { max: maxv }, [L('Pekerjaan', 'Occupation'), L('Gaji', 'Pay')], L('Skala sama dengan grafik gaji tertinggi.', 'Same scale as the highest-pay chart.'))));
       var grpRows = [];
       for (var gi = 1; gi <= 9; gi++) { var gv = conv(c.g[gi - 1], c); if (gv != null) grpRows.push({ label: grp(gi), sub: 'ISCO ' + gi, value: gv, text: money(gv, { compact: true }), est: c.groupImputed.includes(gi) || c.year!==c.baseYear }); }
-      root.appendChild(h('div', { class: 'grid two' },
-        chartCard(L('Gaji per kelompok jabatan', 'Pay by occupation group'), (c.cls || 'ISCO')+', ' + curLabel() + ' ' + perLabel(), grpRows, {}, [L('Kelompok', 'Group'), L('Rata-rata', 'Average')]),
-        chartCard(L('Gaji per sektor ekonomi', 'Pay by economic sector'), c.secYear ? L('ISIC Rev.4, data ', 'ISIC Rev.4, data ') + c.secYear : L('Data sektor tidak tersedia', 'No sector data'), sectorRowsFor([c]), {}, [L('Sektor', 'Sector'), L('Rata-rata', 'Average')])));
+      root.appendChild(h('div', { class: 'stack' },
+        chartCard(L('Gaji per kelompok jabatan', 'Pay by occupation group'), (c.cls || 'ISCO')+', ' + curLabel() + ' ' + perLabel(), grpRows, { twoCol: true }, [L('Kelompok', 'Group'), L('Rata-rata', 'Average')]),
+        chartCard(L('Gaji per sektor ekonomi', 'Pay by economic sector'), c.secYear ? L('ISIC Rev.4, data ', 'ISIC Rev.4, data ') + c.secYear : L('Data sektor tidak tersedia', 'No sector data'), sectorRowsFor([c]), { twoCol: true }, [L('Sektor', 'Sector'), L('Rata-rata', 'Average')])));
       root.appendChild(keyLegend());
     }
 
