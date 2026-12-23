@@ -7,6 +7,7 @@ Input  : data/raw/*            (data resmi ILOSTAT, BLS, ONS, BPS/Pemprov + meta
          scripts/catalog_*.py  (katalog 322 pekerjaan: nama, sektor, kode ISCO/SOC, deskripsi)
 Output : data/data.js          (window.DASHBOARD_DATA, dipakai kedua halaman)
          data/detail.js        (rincian yang hanya dimuat dashboard)
+         data/history.js       (riwayat dan contoh tugas, dimuat saat panel pekerjaan dibuka)
          data/export/*.csv|json (salinan rapi untuk diunduh / dianalisis ulang)
 
 Hanya memakai library standar Python 3.8+.
@@ -876,33 +877,48 @@ DETAIL = {
     "occupations": ("soc", "desc", "descEn", "us", "uk", "ep", "skills", "wef", "ai", "foSoc", "foTitle", "ri", "aiEvUp", "aiEvDown", "usChange", "usShareDown"),
     "countries": ("emp", "sec", "gMed", "ses", "realPay"),
 }
+OUTLOOKS = ("employment", "regional")
 core = {k: v for k, v in data.items() if k not in DETAIL["top"]}
 core["occupations"] = [dict({k: v for k, v in o.items() if k not in DETAIL["occupations"]},
                             genAI={k: v for k, v in o["genAI"].items() if k != "examples"}) for o in occupations]
-core["countries"] = [{k: v for k, v in c.items() if k not in DETAIL["countries"]} for c in clist]
+core["countries"] = [{k: v for k, v in c.items() if k not in DETAIL["countries"] + OUTLOOKS} for c in clist]
+# Tabel proyeksi disusun per kolom (semua tahun, lalu semua pertumbuhan, dst.) karena jauh lebih kecil setelah dikompresi.
+# Skrip pendek di akhir data.js mengembalikannya ke tiap negara, jadi isi DASHBOARD_DATA tidak berubah.
+packed = {}
+for f in OUTLOOKS:
+    rows = [(i, code, e) for i, c in enumerate(clist) for code, e in (c.get(f) or {}).items()]
+    names = list(rows[0][2])
+    assert all(list(e) == names for _, _, e in rows)
+    codes = [",".join(c[f]) if c.get(f) else 0 for c in clist]
+    packed[f] = {"names": names, "codes": codes, "cols": [[e[k] for _, _, e in rows] for k in names]}
 detail = {
     "top": {k: data[k] for k in DETAIL["top"]},
-    "occupations": [dict({k: o[k] for k in DETAIL["occupations"] if k in o}, genAI={"examples": o["genAI"]["examples"]}) for o in occupations],
+    "occupations": [{k: o[k] for k in DETAIL["occupations"] if k in o} for o in occupations],
     "countries": [{k: c[k] for k in DETAIL["countries"] if k in c} for c in clist],
 }
 with open(os.path.join(OUT, "data.js"), "w", encoding="utf-8") as f:
     f.write("/* Dibangun otomatis oleh scripts/build_data.py pada %s, jangan diedit manual. */\n" % BUILD_DATE)
     f.write("window.DASHBOARD_DATA=")
     json.dump(core, f, ensure_ascii=False, separators=(",", ":"))
-    f.write(";\n")
+    f.write(";\n(function(d,x){Object.keys(x).forEach(function(f){var t=x[f],n=0;t.codes.forEach(function(s,i){if(!s)return;var o=d.countries[i][f]={};"
+            "s.split(',').forEach(function(k){var e=o[k]={};t.names.forEach(function(name,j){e[name]=t.cols[j][n];});n++;});});});})(window.DASHBOARD_DATA,")
+    json.dump(packed, f, ensure_ascii=False, separators=(",", ":"))
+    f.write(");\n")
 # Sisanya digabungkan kembali ke DASHBOARD_DATA begitu berkas ini dimuat oleh dashboard.
 with open(os.path.join(OUT, "detail.js"), "w", encoding="utf-8") as f:
     f.write("/* Dibangun otomatis oleh scripts/build_data.py, jangan diedit manual. Rincian yang hanya dipakai dashboard. */\n")
-    f.write("(function(d,x){Object.assign(d,x.top);x.occupations.forEach(function(o,i){Object.assign(d.occupations[i].genAI,o.genAI);delete o.genAI;"
+    f.write("(function(d,x){Object.assign(d,x.top);x.occupations.forEach(function(o,i){"
             "Object.assign(d.occupations[i],o);});x.countries.forEach(function(c,i){Object.assign(d.countries[i],c);});})(window.DASHBOARD_DATA,")
     json.dump(detail, f, ensure_ascii=False, separators=(",", ":"))
     f.write(");\n")
-# Riwayat hanya dipakai panel pekerjaan di dashboard, jadi dimuat belakangan.
+# Riwayat dan contoh tugas hanya dipakai panel pekerjaan di dashboard, jadi diunduh saat panel itu pertama kali dibuka.
 with open(os.path.join(OUT, "history.js"), "w", encoding="utf-8") as f:
     f.write("/* Dibangun otomatis oleh scripts/build_data.py dari data/raw/*employment_panel.csv, jangan diedit manual. Satuan: ribu pekerja. */\n")
     f.write("window.EMPLOYMENT_HISTORY=")
     json.dump(forecast_model.history(), f, separators=(",", ":"))
-    f.write(";\n")
+    f.write(";\n(function(d,x){x.forEach(function(e,i){d.occupations[i].genAI.examples=e;});})(window.DASHBOARD_DATA,")
+    json.dump([o["genAI"]["examples"] for o in occupations], f, ensure_ascii=False, separators=(",", ":"))
+    f.write(");\n")
 with open(os.path.join(EXP, "dataset.json"), "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False, indent=1)
 STANCE_EN = {"aman": "safe", "berubah": "changing", "campuran": "mixed", "terancam": "at_risk"}

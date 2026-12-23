@@ -257,7 +257,7 @@
 
   /**
    * items: [{ key, feature | lonlat }], tetap selama globe hidup. key dipakai pemanggil untuk mengenali negara.
-   * opts: backdrop (hiasan buram di belakang halaman: resolusi rendah, tanpa kontrol), center [lon, lat], inset (lebar tombol di kanan atas, px), onSelect(item), onHover(item, event), onLeave().
+   * opts: backdrop (hiasan buram di belakang halaman: resolusi rendah, tanpa kontrol), center [lon, lat], inset (lebar tombol di kanan atas, px), onSelect(item), onHover(item, event), onLeave(), onTurn([lon, lat]) saat diputar pengunjung.
    * Pemanggil memindahkan `el` ke mana pun lalu memanggil update(); balok dan warna bergerak halus ke nilai baru.
    */
   function create(items, opts) {
@@ -321,7 +321,7 @@
     }
     // Hanya menggambar saat ada yang berubah dan globe terlihat di layar.
     function queue() { if (!queued && seen) { queued = true; requestAnimationFrame(frame); } }
-    function move(dx, dy) { lon = ((lon + dx + 540) % 360) - 180; lat = clamp(lat + dy, -80, 80); }
+    function move(dx, dy) { lon = ((lon + dx + 540) % 360) - 180; lat = clamp(lat + dy, -80, 80); if (opts.onTurn) opts.onTurn([lon, lat]); }
     function label() {
       var taken = [];
       tags.forEach(function (tag) {

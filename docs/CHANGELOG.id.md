@@ -8,6 +8,7 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
+- [2026-12-23: Tanggapi klik lebih cepat dan unduh lebih sedikit data](#2026-12-23-tanggapi-klik-lebih-cepat-dan-unduh-lebih-sedikit-data)
 - [2026-12-23: Kenalkan SaMi dan ganti ikon setiap tab](#2026-12-23-kenalkan-sami-dan-ganti-ikon-setiap-tab)
 - [`3e8d90c` (2026-12-23): Kecilkan dok dan tenangkan globe latar](#3e8d90c-2026-12-23-kecilkan-dok-dan-tenangkan-globe-latar)
 - [`f3eac1e` (2026-12-23): Tampilkan globe buram di belakang dashboard](#f3eac1e-2026-12-23-tampilkan-globe-buram-di-belakang-dashboard)
@@ -42,6 +43,42 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
 - [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
 - [`84c0832` (2026-12-15): Unggahan awal World-Salary-Map](#84c0832-2026-12-15-unggahan-awal-world-salary-map)
+
+---
+
+## 2026-12-23: Tanggapi klik lebih cepat dan unduh lebih sedikit data
+
+Klik pada tab dulu menunggu seluruh halaman baru selesai disusun, sampai 1,3 detik di perangkat lambat. Dashboard juga mengunduh data yang jarang dibuka. Perubahan ini menjawab klik lebih dulu, menyusun halaman setelahnya, dan memangkas unduhan awal dari 809 menjadi 590 KB di dashboard serta dari 514 menjadi 410 KB di halaman depan. Tidak ada angka atau bagian yang dihapus.
+
+### Ringkasan perubahan
+
+- **Klik (`assets/js/app.js`):** kontrol tab, periode, mata uang, dan negara berubah pada bingkai berikutnya, lalu isinya menyusul. Pada uji dengan prosesor yang dilambatkan empat kali, klik tab turun dari 224 sampai 1.304 ms menjadi 56 sampai 104 ms.
+- **Tabel panjang (`assets/js/app.js`):** tab Pekerjaan langsung menampilkan 40 baris pertama dan menambah sisanya sedikit demi sedikit, jadi halaman tetap bisa dipakai.
+- **Gerak lebih singkat (`assets/css/style.css`):** efek kemunculan memakan 160 sampai 260 ms, sebelumnya sampai 830 ms. Ponsel tidak lagi menunggu kemungkinan ketukan kedua.
+- **Berkas data lebih kecil (`scripts/build_data.py`, `data/data.js`):** tabel proyeksi disimpan per kolom dan disusun kembali di peramban. `check_data.py` memastikan hasilnya sama dengan dataset yang diterbitkan. `data.js` turun dari 211 menjadi 161 KB terkompresi.
+- **Data saat dibutuhkan (`data/history.js`, `data/detail.js`):** riwayat pekerja dan contoh tugas diunduh saat panel pekerjaan pertama kali dibuka.
+- **D3 lebih kecil (`assets/vendor/d3-subset.min.js`):** berkasnya hanya memuat 19 fungsi D3 yang dipakai situs ini, 29 KB terkompresi, sebelumnya 92 KB. Perintah untuk membuatnya ulang ada di baris pertamanya.
+- **Globe latar (`assets/js/globe.js`, `assets/js/app.js`):** ikut berputar saat globe utama digeser atau digerakkan dengan tombol panah, dan ukurannya tetap saat globe utama diperbesar.
+
+<details><summary>Berkas berubah (15)</summary>
+
+- `M` `assets/css/style.css` — gerak lebih singkat, tanpa jeda ketuk ganda
+- `M` `assets/js/app.js` — menjawab klik lebih dulu, tabel bertahap, riwayat saat dibutuhkan
+- `M` `assets/js/globe.js` — memberi tahu putaran yang dibuat pengunjung
+- `A` `assets/vendor/d3-subset.min.js` — 19 fungsi D3 yang dipakai
+- `D` `assets/vendor/d3.v7.min.js` — diganti berkas yang lebih kecil
+- `M` `dashboard/index.html` — berkas D3 baru, tanpa berkas riwayat di awal
+- `M` `data/data.js` — dibuat ulang, nilainya sama
+- `M` `data/detail.js` — dibuat ulang tanpa contoh tugas
+- `M` `data/history.js` — dibuat ulang dengan contoh tugas
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
+- `M` `index.html` — berkas D3 baru
+- `M` `scripts/build_data.py` — menulis susunan yang lebih kecil
+- `M` `scripts/check_data.py` — memeriksa ketiga berkas bersama
+- `M` `scripts/make_standalone.py` — menyertakan berkas riwayat langsung
+
+</details>
 
 ---
 
