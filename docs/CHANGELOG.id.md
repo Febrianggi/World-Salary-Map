@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-23: Beri World Salary Map logo sendiri](#2026-12-23-beri-world-salary-map-logo-sendiri)
+- [2026-12-23: Beri setiap situasi kursornya sendiri](#2026-12-23-beri-setiap-situasi-kursornya-sendiri)
+- [`bfa7fa4` (2026-12-23): Beri World Salary Map logo sendiri](#bfa7fa4-2026-12-23-beri-world-salary-map-logo-sendiri)
 - [`4197de8` (2026-12-23): Tanggapi klik lebih cepat dan unduh lebih sedikit data](#4197de8-2026-12-23-tanggapi-klik-lebih-cepat-dan-unduh-lebih-sedikit-data)
 - [`240f198` (2026-12-23): Kenalkan SaMi dan ganti ikon setiap tab](#240f198-2026-12-23-kenalkan-sami-dan-ganti-ikon-setiap-tab)
 - [`3e8d90c` (2026-12-23): Kecilkan dok dan tenangkan globe latar](#3e8d90c-2026-12-23-kecilkan-dok-dan-tenangkan-globe-latar)
@@ -47,7 +48,29 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-23: Beri World Salary Map logo sendiri
+## 2026-12-23: Beri setiap situasi kursornya sendiri
+
+Situs ini sebelumnya memakai kursor bawaan sistem di semua tempat. Sekarang ada 13 kursor dengan gaya logonya, dan masing-masing memberi tahu apa yang terjadi bila titik itu diklik atau digeser.
+
+### Ringkasan perubahan
+
+- **Kursor (`assets/css/style.css`):** panah untuk halaman, tangan untuk tombol dan tautan, panah dengan daun untuk tab dan sakelar, kaca pembesar untuk baris yang membuka rincian, bidikan untuk titik grafik, dua panah untuk pengurutan dan penggeser, batang miring untuk teks, tanda larangan untuk tombol nonaktif, dan panah dengan globe kecil saat halaman bekerja.
+- **Di atas globe (`assets/css/style.css`):** globe dengan empat panah menandakan bisa diputar, globe berpita muncul saat sedang diputar, dan pin peta muncul di atas negara yang bisa dipilih.
+- **Cadangan (`assets/css/style.css`):** setiap kursor menyebut kursor bawaan sebagai cadangan. Layar sentuh dan mode kontras tinggi tetap memakai kursor bawaan.
+- **Daftar pilihan (`assets/css/style.css`):** daftar yang terbuka sekarang digambar oleh halaman, bukan oleh sistem operasi, sehingga kursornya tidak lagi berubah kembali di atasnya. Daftarnya juga mengikuti tema terang dan gelap. Ini berjalan di peramban yang mendukung daftar pilihan yang bisa diatur; peramban lain dan layar sentuh tetap memakai daftar bawaan.
+- **Kursor yang sama di bagian lain (`assets/css/landing.css`, `assets/js/bot.js`):** halaman depan dan obrolan SaMi memakai set yang sama. Tidak ada berkas gambar baru; gambarnya menambah sekitar 1,6 KB pada lembar gaya terkompresi.
+
+### Berkas berubah (5)
+
+- `M` `assets/css/landing.css` — memakai kursor baru
+- `M` `assets/css/style.css` — 13 kursor, tempat pemakaiannya, dan daftar pilihan
+- `M` `assets/js/bot.js` — memakai kursor baru di obrolan
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit entri sebelumnya
+
+---
+
+## `bfa7fa4` (2026-12-23): Beri World Salary Map logo sendiri
 
 Tab peramban menampilkan SaMi, sang asisten, sedangkan kepala halaman masih memakai globe garis yang polos. Situs ini sekarang punya satu logo sendiri yang dipakai di keduanya.
 

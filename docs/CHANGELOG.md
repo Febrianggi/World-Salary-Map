@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-23: Give World Salary Map its own logo](#2026-12-23-give-world-salary-map-its-own-logo)
+- [2026-12-23: Give every situation its own cursor](#2026-12-23-give-every-situation-its-own-cursor)
+- [`bfa7fa4` (2026-12-23): Give World Salary Map its own logo](#bfa7fa4-2026-12-23-give-world-salary-map-its-own-logo)
 - [`4197de8` (2026-12-23): Respond faster to clicks and download less data](#4197de8-2026-12-23-respond-faster-to-clicks-and-download-less-data)
 - [`240f198` (2026-12-23): Meet SaMi and give every tab a designed icon](#240f198-2026-12-23-meet-sami-and-give-every-tab-a-designed-icon)
 - [`3e8d90c` (2026-12-23): Make the dock smaller and calm the background globe](#3e8d90c-2026-12-23-make-the-dock-smaller-and-calm-the-background-globe)
@@ -47,7 +48,29 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-23: Give World Salary Map its own logo
+## 2026-12-23: Give every situation its own cursor
+
+The website used the plain system cursor everywhere. It now has 13 cursors in the style of the logo, and each one tells what a click or a drag will do at that spot.
+
+### What changed
+
+- **Cursors (`assets/css/style.css`):** an arrow for the page, a hand for buttons and links, an arrow with a leaf for tabs and switches, a magnifier for rows that open details, a target for chart points, two arrows for sorting and for sliders, a slanted bar for text, a stop sign for disabled buttons, and an arrow with a small globe while the page works.
+- **On the globe (`assets/css/style.css`):** a globe with four arrows shows that it can be turned, a globe with a ribbon appears while turning, and a map pin appears over a country that can be picked.
+- **Fallback (`assets/css/style.css`):** every cursor names the system cursor as a backup. Touch screens and high contrast mode keep the system cursors.
+- **Dropdown lists (`assets/css/style.css`):** an open list is now drawn by the page instead of the operating system, so the cursor no longer changes back over it. It also follows the light and dark theme. This works in browsers that support customizable selects; other browsers and touch screens keep the system list.
+- **Same cursors elsewhere (`assets/css/landing.css`, `assets/js/bot.js`):** the home page and the SaMi chat use the same set. No image files were added; the drawings add about 1.6 KB to the compressed style sheet.
+
+### Changed files (5)
+
+- `M` `assets/css/landing.css` — use the new cursors
+- `M` `assets/css/style.css` — 13 cursors, where each one applies, and the dropdown lists
+- `M` `assets/js/bot.js` — use the new cursors in the chat
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the commit hash of the previous one
+
+---
+
+## `bfa7fa4` (2026-12-23): Give World Salary Map its own logo
 
 The browser tab showed SaMi, the assistant, and the page header still used a plain wireframe globe. The site now has one logo of its own, used in both places.
 
