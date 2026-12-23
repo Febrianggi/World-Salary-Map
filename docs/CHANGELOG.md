@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-23: Make the dock smaller and calm the background globe](#2026-12-23-make-the-dock-smaller-and-calm-the-background-globe)
+- [2026-12-23: Meet SaMi and give every tab a designed icon](#2026-12-23-meet-sami-and-give-every-tab-a-designed-icon)
+- [`3e8d90c` (2026-12-23): Make the dock smaller and calm the background globe](#3e8d90c-2026-12-23-make-the-dock-smaller-and-calm-the-background-globe)
 - [`f3eac1e` (2026-12-23): Show a blurred globe behind the dashboard](#f3eac1e-2026-12-23-show-a-blurred-globe-behind-the-dashboard)
 - [`a418576` (2026-12-23): Move quick search into the floating navigation](#a418576-2026-12-23-move-quick-search-into-the-floating-navigation)
 - [`777818b` (2026-12-23): Remove the box around the top navigation](#777818b-2026-12-23-remove-the-box-around-the-top-navigation)
@@ -44,7 +45,43 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-23: Make the dock smaller and calm the background globe
+## 2026-12-23: Meet SaMi and give every tab a designed icon
+
+The assistant had a plain robot icon and a different name in each language. It is now SaMi (Salary Map Intelligence), a small smiling world with a coin on its head. The tab icons now come from a professional icon set with the same dark outline and flat colors, so the dock looks like one family.
+
+### What changed
+
+- **SaMi (`assets/js/bot.js`, `assets/img/sami-160.webp`):** the mascot appears in the dock, on the home page button, in the greeting and at the top of the chat. The button, title, reply label and greeting use the same name in Indonesian and English.
+- **Tab icons (`dashboard/index.html`, `assets/css/style.css`):** eight icons from Streamline Ultimate Color (CC BY 4.0), each matched to its tab: a flask for Method and a home pin for Your Country, for example. In the dark theme they get a thin light edge. The license note is in `assets/vendor/LICENSE-streamline.txt`.
+- **Favicon (`index.html`, `dashboard/index.html`, `assets/img/`):** the browser tab and the phone home screen now show SaMi.
+- **AI service (`worker/worker.js`):** the instructions now call the assistant SaMi. This takes effect only after the Worker is deployed again.
+- **Single-file version (`scripts/make_standalone.py`):** the mascot is embedded, so the icon also shows without the image folder.
+- **READMEs:** a short "Meet SaMi" section explains what it answers, where questions go and what happens without the AI service.
+
+<details><summary>Changed files (16)</summary>
+
+- `M` `README.md` — introduce SaMi
+- `M` `assets/css/style.css` — icon sizes and the light edge in the dark theme
+- `A` `assets/img/apple-touch-icon.png` — phone home screen icon
+- `A` `assets/img/favicon.png` — browser tab icon, 64 pixels
+- `A` `assets/img/sami-160.webp` — the SaMi mascot, 160 pixels, 9 KB
+- `M` `assets/js/bot.js` — name, mascot and greetings in both languages
+- `A` `assets/vendor/LICENSE-streamline.txt` — source and license of the tab icons
+- `M` `dashboard/index.html` — eight new tab icons and the favicon
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the commit hash of the previous one
+- `M` `docs/README.id.md` — the same change in Indonesian
+- `M` `docs/screenshot-en.png` — new dashboard screenshot
+- `M` `docs/screenshot.png` — new dashboard screenshot in Indonesian
+- `M` `index.html` — new favicon
+- `M` `scripts/make_standalone.py` — embed the mascot and favicon in the single-file version
+- `M` `worker/worker.js` — use the name SaMi in the instructions
+
+</details>
+
+---
+
+## `3e8d90c` (2026-12-23): Make the dock smaller and calm the background globe
 
 After using the new navigation, four details needed work. The dock was too tall, the open tab changed color without any link to the previous one, the background globe turned on every letter typed, and the AI 2029 section menu floated on top of the text.
 

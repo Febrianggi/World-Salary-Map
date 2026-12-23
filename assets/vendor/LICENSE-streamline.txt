@@ -1,0 +1,7 @@
+Tab icons in dashboard/index.html
+
+Set: Ultimate color icons, free set, by Streamline (https://streamlinehq.com)
+Source: https://github.com/webalys-hq/streamline-vectors, taken from the npm package @iconify-json/streamline-ultimate-color 1.2.2
+License: Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/)
+Icons used: analytics-pie-2, building-2, cash-briefcase, compass-directions, computer-chip-core, flag, lab-flask-experiment, style-three-pin-home
+Changes: none to the drawings. In the dark theme the page adds a thin light edge with CSS.

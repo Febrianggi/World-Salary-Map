@@ -52,6 +52,16 @@ On the home page, change the job and country in **As a**. The globe shows estima
 
 Dotted bars mark estimates. P25–P75 describes the middle half of pay, often inferred from US and UK ratios. A separate historical error range describes uncertainty in group growth. Time zone detection is local. Location is optional.
 
+### Meet SaMi, the data assistant
+
+<img src="assets/img/sami-160.webp" alt="SaMi mascot: a smiling cyan globe that is also a coin bank, looking up at the gold coin on its head" width="80" align="left">
+
+**SaMi** (**Sa**lary **M**ap **I**ntelligence) answers questions about the numbers on this website. The mascot is a small world with a coin on its head, because every figure here is about pay around the world. Open it with the **SaMi** button in the dashboard dock or the mascot at the bottom of the home page, then type a question or pick a suggestion.
+
+Questions go to an AI service (Gemini or Groq) together with the matching figures from this project, and the model is told to use only those figures. If the service cannot be reached, SaMi answers from the data in your browser and says that no AI was involved. Do not enter personal data.
+
+<br clear="left">
+
 ### Are "AI-proof" sectors really AI-proof?
 
 Each sector is scored on three separate signals from the median of its occupations: generative AI exposure, automation probability and labour demand to 2035. A claim is **supported** when at least two signals are good and none is bad, and **not supported** when at least two are bad. The table lists the sectors that Indonesian media headlines call safe from AI.
