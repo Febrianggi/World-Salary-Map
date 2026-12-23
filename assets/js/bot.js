@@ -99,7 +99,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
   const css = `
 .wsm-bot-launch {
   position: fixed; z-index: 45; inset: auto 0 14px; margin: 0 auto; width: 56px; height: 56px; padding: 4px;
-  border: 0; background: none; cursor: pointer; touch-action: manipulation;
+  border: 0; background: none; cursor: var(--cur-hand, pointer); touch-action: manipulation;
 }
 .wsm-bot-launch img { width: 48px; height: 48px; filter: drop-shadow(0 6px 10px rgba(11, 16, 38, 0.34)); transition: transform 200ms ease; }
 .wsm-bot-launch:hover img { transform: translateY(-3px); }
@@ -124,11 +124,11 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 .wsm-nudge[hidden] { display: none !important; }
 .wsm-nudge-open {
   flex: 1 1 auto; min-width: 0; border: 0; padding: 0; background: transparent; color: inherit;
-  font: inherit; text-align: left; cursor: pointer; display: flex; align-items: flex-start; gap: 10px;
+  font: inherit; text-align: left; cursor: var(--cur-hand, pointer); display: flex; align-items: flex-start; gap: 10px;
 }
 .wsm-nudge-open .wsm-sami { width: 40px; height: 40px; flex: 0 0 auto; }
 .wsm-nudge-x {
-  flex: 0 0 auto; min-width: 32px; min-height: 32px; --h: 32px; color: inherit; opacity: 0.72; font: 700 18px/1 system-ui, sans-serif; cursor: pointer;
+  flex: 0 0 auto; min-width: 32px; min-height: 32px; --h: 32px; color: inherit; opacity: 0.72; font: 700 18px/1 system-ui, sans-serif; cursor: var(--cur-hand, pointer);
 }
 .wsm-nudge-x:hover { opacity: 1; --bg: rgba(14, 116, 144, 0.12); }
 .wsm-panel {
@@ -147,7 +147,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 .wsm-head-left .wsm-sami { width: 34px; height: 34px; flex: 0 0 auto; }
 .wsm-head h2 { margin: 0; font: 600 15px/1.2 "Space Grotesk", system-ui, sans-serif; color: var(--ink); }
 .wsm-close {
-  min-width: 34px; min-height: 34px; --bd: var(--hair-strong); --h: 34px; color: var(--ink); font: 600 18px/1 system-ui, sans-serif; cursor: pointer;
+  min-width: 34px; min-height: 34px; --bd: var(--hair-strong); --h: 34px; color: var(--ink); font: 600 18px/1 system-ui, sans-serif; cursor: var(--cur-hand, pointer);
 }
 .wsm-close:hover { --bg: var(--inset-2); }
 .wsm-log {
@@ -161,7 +161,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 .wsm-msg-who { display: block; font-size: 11px; font-weight: 700; opacity: 0.72; margin-bottom: 3px; }
 .wsm-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 4px; border-top: 1px solid var(--hair); }
 .wsm-chip {
-  padding: 5px 12px; --bd: var(--hair-strong); --bg: var(--data-soft); --h: 27px; color: inherit; font: 500 12px/1.25 "Open Sans", system-ui, sans-serif; cursor: pointer;
+  padding: 5px 12px; --bd: var(--hair-strong); --bg: var(--data-soft); --h: 27px; color: inherit; font: 500 12px/1.25 "Open Sans", system-ui, sans-serif; cursor: var(--cur-hand, pointer);
 }
 .wsm-chip:hover { --bd: var(--data); }
 .wsm-form { display: flex; gap: 6px; padding: 10px 0; border-top: 1px solid var(--hair); }
@@ -172,10 +172,10 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
 .wsm-form .slot { flex: 1 1 auto; }
 .wsm-send {
   min-height: 40px; padding: 0 16px; --bg: #0E7490; color: #FFFFFF;
-  font: 600 13.5px/1 "Space Grotesk", system-ui, sans-serif; cursor: pointer;
+  font: 600 13.5px/1 "Space Grotesk", system-ui, sans-serif; cursor: var(--cur-hand, pointer);
 }
 .wsm-send:hover { --bg: #155E75; }
-.wsm-send:disabled { opacity: 0.55; cursor: default; }
+.wsm-send:disabled { opacity: 0.55; cursor: var(--cur-stop, not-allowed); }
 .wsm-foot { padding: 6px 8px 8px; font-size: 11.5px; opacity: 0.78; border-top: 1px solid rgba(14, 116, 144, 0.14); }
 @media (max-width: 900px) {
   .wsm-nudge { ${DOCK ? "right: 12px; " : ""}bottom: 74px; }

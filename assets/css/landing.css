@@ -40,8 +40,8 @@
 .pick-v { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.14em; }
 .pick-caret { width: 0.5em; height: 0.5em; margin-left: 0.08em; vertical-align: 0.06em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .pick select {
-  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
-  font-size: 16px; -webkit-appearance: none; appearance: none; border: 0;
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: var(--cur-hand, pointer);
+  font-size: 16px; border: 0;
 }
 .pick:hover .pick-v { text-decoration-thickness: 0.11em; }
 .pick:focus-within { outline: 3px solid var(--focus); outline-offset: 4px; }
@@ -62,7 +62,7 @@
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
 .btn.big { min-height: 48px; padding: 0 var(--s5); font-size: var(--fs-16); --h: 48px; }
-.btn[aria-busy="true"] { cursor: progress; }
+.btn[aria-busy="true"] { cursor: var(--cur-busy, progress); }
 .detect-note { margin-top: var(--s3); font-size: var(--fs-14); color: var(--ink-2); min-height: 1.6em; max-width: 62ch; }
 
 /* ---------- temuan ---------- */
