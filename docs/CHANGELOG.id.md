@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-23: Beri setiap situasi kursornya sendiri](#2026-12-23-beri-setiap-situasi-kursornya-sendiri)
+- [2026-12-25: Tunjukkan apakah gaji mengejar kenaikan harga](#2026-12-25-tunjukkan-apakah-gaji-mengejar-kenaikan-harga)
+- [`49175b0` (2026-12-23): Beri setiap situasi kursornya sendiri](#49175b0-2026-12-23-beri-setiap-situasi-kursornya-sendiri)
 - [`bfa7fa4` (2026-12-23): Beri World Salary Map logo sendiri](#bfa7fa4-2026-12-23-beri-world-salary-map-logo-sendiri)
 - [`4197de8` (2026-12-23): Tanggapi klik lebih cepat dan unduh lebih sedikit data](#4197de8-2026-12-23-tanggapi-klik-lebih-cepat-dan-unduh-lebih-sedikit-data)
 - [`240f198` (2026-12-23): Kenalkan SaMi dan ganti ikon setiap tab](#240f198-2026-12-23-kenalkan-sami-dan-ganti-ikon-setiap-tab)
@@ -48,7 +49,42 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-23: Beri setiap situasi kursornya sendiri
+## 2026-12-25: Tunjukkan apakah gaji mengejar kenaikan harga
+
+Gaji yang naik belum tentu bisa membeli lebih banyak. Halaman negara sekarang membandingkan gaji rata-rata dengan harga konsumen dari tahun ke tahun untuk 61 negara.
+
+### Ringkasan perubahan
+
+- **Kartu baru (`assets/js/app.js`, `assets/css/style.css`):** "Apakah daya beli gajinya ikut naik?" ada di profil negara dan di Negara Anda. Satu kalimat memberi jawabannya, grafik menunjukkan gaji yang diterima dan gaji setara harga tahun terakhir, dan tabel memuat angkanya. Di Indonesia gaji rata-rata naik 17,6% dari 2017 sampai 2024 sedangkan harga naik 21,5%, jadi daya belinya turun 3,2%.
+- **Data (`scripts/build_data.py`):** angkanya berasal dari panel gaji ILOSTAT dan indeks harga Bank Dunia yang sudah ada di repositori. Tiap negara memakai satu survei dengan sedikitnya lima tahun data dan jeda paling lama dua tahun.
+- **Perubahan cara survei (`scripts/build_data.py`):** deret diputus bila daya beli melompat lebih dari 25% dalam setahun tanpa inflasi tinggi. Gaji Jerman, misalnya, tampak naik 47% pada 2020 karena surveinya berubah. Tahun sesudahnya tidak dipakai, dan kartunya menyebutkan hal itu.
+- **Negara tanpa grafik (`assets/js/app.js`):** kartunya menjelaskan alasannya. Hungaria, Polandia, Swedia, dan beberapa negara lain melaporkan gaji dalam euro, bukan mata uangnya sendiri, dan sebagian negara datanya terlalu sedikit.
+- **SaMi (`assets/js/bot.js`):** asisten menerima tiga angka yang sama untuk sebuah negara.
+- **Pemeriksaan dan dokumen (`scripts/check_data.py`, `README.md`, `docs/README.id.md`):** pemeriksaan data mencakup deret baru, `pay_history.csv` bisa diunduh, dan metode, glosarium, serta kedua README menjelaskan cara hitungnya.
+
+<details><summary>Berkas berubah (15)</summary>
+
+- `M` `README.md` — kartu baru dan cara hitungnya
+- `M` `assets/css/style.css` — garis dan keterangan grafik
+- `M` `assets/js/app.js` — kartu, teks metode, dan unduhan
+- `M` `assets/js/bot.js` — angka untuk SaMi
+- `M` `assets/js/model.js` — perubahan gaji, harga, dan daya beli
+- `M` `data/data.js` — hasil build, hanya tanggalnya yang berubah
+- `M` `data/detail.js` — hasil build, dengan deret baru
+- `M` `data/export/dataset.json` — hasil build, dengan deret baru
+- `A` `data/export/pay_history.csv` — hasil build, gaji per tahun untuk 61 negara
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit entri sebelumnya
+- `M` `docs/README.id.md` — kartu baru dan cara hitungnya
+- `M` `scripts/build_data.py` — menyusun deretnya
+- `M` `scripts/check_data.py` — memeriksa deretnya
+- `M` `scripts/method_content.py` — entri glosarium
+
+</details>
+
+---
+
+## `49175b0` (2026-12-23): Beri setiap situasi kursornya sendiri
 
 Situs ini sebelumnya memakai kursor bawaan sistem di semua tempat. Sekarang ada 13 kursor dengan gaya logonya, dan masing-masing memberi tahu apa yang terjadi bila titik itu diklik atau digeser.
 

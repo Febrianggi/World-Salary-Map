@@ -797,6 +797,14 @@ table.data tr.grp-row td { background: var(--inset-2); font-weight: 600; color: 
 .hist-fig figcaption { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); font-size: var(--fs-14); font-weight: 600; color: var(--ink-2); }
 .hist path { fill: none; }
 .hist .obs { stroke: var(--data); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.hist, .legend .ln { --paid: color-mix(in srgb, var(--ink-3) 65%, var(--page-a)); }
+.hist .paid { stroke: var(--paid); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.hist .dot.n { fill: var(--page-a); stroke: var(--paid); }
+.legend .ln { width: 24px; border-top: 3px solid var(--data); }
+.legend .ln.paid { border-top: 2px solid var(--paid); }
+.split > div > .legend { margin: 0 0 var(--s2); }
+.finding { max-width: 60ch; margin: 0 0 var(--s3); text-wrap: pretty; }
+.finding strong { color: var(--ink); }
 .hist .proj { stroke: var(--lime); stroke-width: 2.5; stroke-dasharray: 5 5; }
 .hist .err { stroke: var(--lime); stroke-width: 2; }
 .hist .dot { fill: var(--data); stroke: var(--page-a); stroke-width: 2; }

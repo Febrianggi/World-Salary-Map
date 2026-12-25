@@ -119,6 +119,8 @@ GLOSSARY = [
      "The legal wage floor; in Indonesia it is set per province (UMP)."),
     ("Kesenjangan gaji gender", "Gender pay gap", "Selisih rata-rata gaji pria dan wanita dibagi rata-rata pria, belum disesuaikan dengan jabatan atau jam kerja.",
      "The difference between men's and women's average pay divided by men's average, not adjusted for job or hours."),
+    ("Daya beli gaji (gaji riil)", "Purchasing power of pay (real pay)", "Gaji setelah kenaikan harga diperhitungkan. Bila gaji naik 10% dan harga naik 20%, daya belinya turun.",
+     "Pay after price rises are taken into account. If pay rises 10% and prices rise 20%, purchasing power falls."),
     ("Estimasi model", "Model estimate", "Angka yang dihitung dari data resmi kelompok jabatan, bukan hasil survei langsung untuk pekerjaan itu. Ditampilkan dengan dotted fill.",
      "A figure computed from official occupation-group data rather than surveyed for that job directly. Shown with a dotted fill."),
     ("Faktor relatif", "Relative factor", "Perbandingan gaji suatu pekerjaan dengan rata-rata kelompok ISCO-nya di AS dan Inggris.",

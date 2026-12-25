@@ -50,7 +50,7 @@ import method_content  # noqa: E402
 import careers  # noqa: E402
 import forecast_model  # noqa: E402
 
-BUILD_DATE = "2026-12-22"
+BUILD_DATE = "2026-12-25"
 
 # --------------------------------------------------------------------------------------
 # Label & klasifikasi
@@ -213,7 +213,8 @@ occ_med = {r["iso3"]: r for r in read_csv("ilo_occ_median.csv")}
 totals = {r["iso3"]: r for r in read_csv("ilo_total.csv")}
 sectors_raw = {r["iso3"]: r for r in read_csv("ilo_sector.csv")}
 minwage = {r["iso3"]: r for r in read_csv("ilo_minwage.csv")}
-gdp = {(r["iso3"], r["year"]): num(r["gdp_ppp_constant_per_capita"]) for r in read_csv("macro.csv")}
+macro = read_csv("macro.csv")
+gdp = {(r["iso3"], r["year"]): num(r["gdp_ppp_constant_per_capita"]) for r in macro}
 
 # Gaji resmi untuk negara yang tidak ada di ekstrak upah ILOSTAT utama (lihat catatan di berkasnya)
 pay_panel = {(r["iso3"], r["year"]): r for r in read_csv("monthly_pay_panel.csv")}
@@ -732,6 +733,51 @@ for s_ in SOURCES:
 # 6) Tulis keluaran
 # --------------------------------------------------------------------------------------
 clist = sorted(countries.values(), key=lambda c: c["name"])
+
+# --------------------------------------------------------------------------------------
+# Daya beli: gaji rata-rata dari tahun ke tahun, dibandingkan dengan harga konsumen
+# --------------------------------------------------------------------------------------
+PAY_YEARS = 5           # pengamatan paling sedikit
+PAY_GAP = 2             # jarak terjauh (tahun) antara dua pengamatan yang boleh disambung
+PAY_JUMP = 1.25         # perubahan daya beli per tahun yang dianggap ganti cara survei, bukan perubahan gaji ...
+CALM_PRICES = 1.20      # ... kecuali harga naik lebih cepat dari ini, karena saat itu daya beli memang bisa anjlok
+cpi, pay_series = defaultdict(dict), defaultdict(lambda: defaultdict(list))
+for r in macro:
+    if num(r["cpi_2010"]):
+        cpi["KOS" if r["iso3"] == "XKX" else r["iso3"]][int(r["year"])] = num(r["cpi_2010"])
+for r in read_csv("monthly_pay_panel.csv"):
+    pay_series[r["iso3"]][r["source"]].append((int(r["year"]), num(r["TOTAL"])))
+
+
+def pay_history(c):
+    """Deret terbaru dari satu survei: tahun, gaji (mata uang lokal), dan tingkat harga (tahun terakhir = 1)."""
+    if c["curNote"] and c["iso3"] != "DNK":
+        return None     # gaji dilaporkan dalam EUR, jadi harga setempat bukan pembaginya; krone Denmark dipatok ke EUR
+    price, runs = cpi[c["iso3"]], []
+    for source, obs in pay_series[c["iso3"]].items():
+        run = []
+        for y, v in sorted(o for o in obs if o[0] in price):
+            if run:
+                n = y - run[-1][0]
+                inflation = (price[y] / price[run[-1][0]]) ** (1 / n)
+                real = (v / run[-1][1]) ** (1 / n) / inflation
+                if n > PAY_GAP or (inflation < CALM_PRICES and not 1 / PAY_JUMP <= real <= PAY_JUMP):
+                    runs.append((run[-1][0], len(run), source, run, True))
+                    run = []
+            run.append((y, v))
+        if run:
+            runs.append((run[-1][0], len(run), source, run, False))
+    runs = [r for r in runs if r[1] >= PAY_YEARS and r[0] >= 2018]
+    if not runs:
+        return None
+    last, _, source, run, cut = max(runs)
+    return {"source": source, "cut": cut, "y": [y for y, _ in run], "n": [float("%.6g" % v) for _, v in run],
+            "p": [round(price[y] / price[last], 5) for y, _ in run]}
+
+
+for c in clist:
+    if c.get("g") and (h := pay_history(c)):
+        c["payHist"] = h
 for c in clist:
     c['mwCur'] = country_base(c['iso3'])['cur']
     c['groupImputed'] = list(range(1,10)) if c['method']=='estimated' else [
@@ -864,6 +910,9 @@ write_csv("country_exposure.csv",
           "iso3 country employment_year isco_digits genai_0_100 covered_employment_pct".split(),
           [[c["iso3"],c["nameEn"],c["emp"]["y"],c["emp"]["lvl"],
             round(c["emp"]["p"]*100,2) if c["emp"]["p"] is not None else "",c["emp"]["cov"]] for c in clist if c.get("emp")])
+write_csv("pay_history.csv", "iso3 country source year currency mean_monthly price_level mean_monthly_at_last_year_prices later_years_not_joined".split(),
+          [[c["iso3"], c["nameEn"], c["payHist"]["source"], y, c["cur"], v, p, float("%.6g" % (v / p)), c["payHist"]["cut"]]
+           for c in clist if c.get("payHist") for y, v, p in zip(*(c["payHist"][k] for k in "ynp"))])
 write_csv("data_quality.csv",
           "iso3 country pay_year base_year sector_year minimum_year minimum_currency minimum_lcu minimum_ppp classification status imputed_groups flags source pay_basis population pay_gap outlook_basis missing".split(),
           [[c["iso3"],c["nameEn"],c.get("year"),c.get("baseYear"),c.get("secYear"),c.get("mwYear"),c["mwCur"],
@@ -875,7 +924,7 @@ write_csv("data_quality.csv",
 DETAIL = {
     "top": ("sources", "references", "glossary", "limitations", "majors", "payCheck", "isco2"),
     "occupations": ("soc", "desc", "descEn", "us", "uk", "ep", "skills", "wef", "ai", "foSoc", "foTitle", "ri", "aiEvUp", "aiEvDown", "usChange", "usShareDown"),
-    "countries": ("emp", "sec", "gMed", "ses", "realPay"),
+    "countries": ("emp", "sec", "gMed", "ses", "realPay", "payHist"),
 }
 OUTLOOKS = ("employment", "regional")
 core = {k: v for k, v in data.items() if k not in DETAIL["top"]}

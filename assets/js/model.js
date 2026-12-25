@@ -94,6 +94,14 @@
     return v == null ? null : v * (annual ? 12 : 1);
   }
 
+  /** Perubahan gaji rata-rata, harga, dan daya beli dari awal sampai akhir deret, dalam persen. */
+  function payPower(c) {
+    var s = c && c.payHist;
+    if (!s) return null;
+    var pay = s.n[s.n.length - 1] / s.n[0], price = 1 / s.p[0];
+    return { from: s.y[0], to: s.y[s.y.length - 1], pay: (pay - 1) * 100, price: (price - 1) * 100, real: (pay / price - 1) * 100 };
+  }
+
   /** Alasan sebuah negara tidak punya angka gaji. */
   function payGapText(c, lang) {
     var t = {
@@ -314,5 +322,5 @@
     }, function (err) { cb(null, err && err.code === 1 ? 'denied' : 'error'); }, { timeout: 12000, maximumAge: 600000 });
   }
 
-  window.WSM = { h: h, measure: measure, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, bindTheme: bindTheme, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, weights: weights, whereToWork: whereToWork, samePower: samePower, detectIso: detectIso, locateIso: locateIso };
+  window.WSM = { h: h, measure: measure, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, bindTheme: bindTheme, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, payPower: payPower, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, weights: weights, whereToWork: whereToWork, samePower: samePower, detectIso: detectIso, locateIso: locateIso };
 })();
