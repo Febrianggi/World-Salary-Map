@@ -8,11 +8,12 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-25: Put two countries or two jobs side by side](#2026-12-25-put-two-countries-or-two-jobs-side-by-side)
-- [2026-12-25: Suggest where to move from your current job](#2026-12-25-suggest-where-to-move-from-your-current-job)
-- [2026-12-25: Share a result as an image](#2026-12-25-share-a-result-as-an-image)
-- [2026-12-25: Show where your own pay stands](#2026-12-25-show-where-your-own-pay-stands)
-- [2026-12-25: Show whether pay kept up with prices](#2026-12-25-show-whether-pay-kept-up-with-prices)
+- [2026-12-25: Make the Indonesian text read naturally](#2026-12-25-make-the-indonesian-text-read-naturally)
+- [`d112067` (2026-12-25): Put two countries or two jobs side by side](#d112067-2026-12-25-put-two-countries-or-two-jobs-side-by-side)
+- [`aab1cc6` (2026-12-25): Suggest where to move from your current job](#aab1cc6-2026-12-25-suggest-where-to-move-from-your-current-job)
+- [`86989d4` (2026-12-25): Share a result as an image](#86989d4-2026-12-25-share-a-result-as-an-image)
+- [`94c5521` (2026-12-25): Show where your own pay stands](#94c5521-2026-12-25-show-where-your-own-pay-stands)
+- [`7eebdbe` (2026-12-25): Show whether pay kept up with prices](#7eebdbe-2026-12-25-show-whether-pay-kept-up-with-prices)
 - [`49175b0` (2026-12-23): Give every situation its own cursor](#49175b0-2026-12-23-give-every-situation-its-own-cursor)
 - [`bfa7fa4` (2026-12-23): Give World Salary Map its own logo](#bfa7fa4-2026-12-23-give-world-salary-map-its-own-logo)
 - [`4197de8` (2026-12-23): Respond faster to clicks and download less data](#4197de8-2026-12-23-respond-faster-to-clicks-and-download-less-data)
@@ -53,7 +54,37 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-25: Put two countries or two jobs side by side
+## 2026-12-25: Make the Indonesian text read naturally
+
+Some Indonesian sentences read like word-for-word translations. They are rewritten so that they sound like Indonesian. In English only the note about the coloured bar changes.
+
+### What changed
+
+- **Comparisons (`assets/js/app.js`):** comparing two countries or jobs now uses "Bandingkan" and "Terhadap" instead of words taken from contests. The line about the coloured bar is clearer in both languages.
+- **Labels and sentences (`assets/js/app.js`, `assets/js/landing.js`):** stiff, shortened or half-English labels are written out, such as "Atur ulang" for "Reset" and "Rincian" for "Detail".
+- **One form of address (`assets/js/app.js`, `assets/js/bot.js`):** sentences use "kamu" throughout. The tab keeps its name, Negara Anda.
+- **Technical terms:** established English terms such as probability of computerisation and AI-resilient stay as they are, and the glossary explains them.
+- **Data text and docs (`scripts/method_content.py`, `scripts/build_data.py`, `docs/README.id.md`):** two method sentences, one source description and the Indonesian README follow the same wording. No figures changed.
+
+<details><summary>Changed files (11)</summary>
+
+- `M` `assets/js/app.js` — Indonesian text of the dashboard
+- `M` `assets/js/bot.js` — form of address and one term in SaMi
+- `M` `assets/js/landing.js` — three sentences on the home page
+- `M` `data/detail.js` — generated, text only
+- `M` `data/export/dataset.json` — generated, text only
+- `M` `data/export/sources.json` — generated, text only
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the commit hash of the previous one
+- `M` `docs/README.id.md` — follows the new wording
+- `M` `scripts/build_data.py` — one source description
+- `M` `scripts/method_content.py` — two method sentences
+
+</details>
+
+---
+
+## `d112067` (2026-12-25): Put two countries or two jobs side by side
 
 Comparing two places meant opening two pages and remembering the numbers. Both sides now face each other in one table.
 
@@ -75,7 +106,7 @@ Comparing two places meant opening two pages and remembering the numbers. Both s
 
 ---
 
-## 2026-12-25: Suggest where to move from your current job
+## `aab1cc6` (2026-12-25): Suggest where to move from your current job
 
 Find a Career started from interests or a major. People who already work can now start from their current job.
 
@@ -101,7 +132,7 @@ Find a Career started from interests or a major. People who already work can now
 
 ---
 
-## 2026-12-25: Share a result as an image
+## `86989d4` (2026-12-25): Share a result as an image
 
 Until now a result could only be shared as a link. A button now turns it into a 1200 x 630 picture that fits X, LinkedIn and link previews.
 
@@ -124,7 +155,7 @@ Until now a result could only be shared as a link. A button now turns it into a 
 
 ---
 
-## 2026-12-25: Show where your own pay stands
+## `94c5521` (2026-12-25): Show where your own pay stands
 
 The website showed what a job pays, but not what that means for one person. In Your Country you can now enter your job and your pay and see where it stands.
 
@@ -146,7 +177,7 @@ The website showed what a job pays, but not what that means for one person. In Y
 
 ---
 
-## 2026-12-25: Show whether pay kept up with prices
+## `7eebdbe` (2026-12-25): Show whether pay kept up with prices
 
 A higher wage does not always buy more. Country pages now compare average pay with consumer prices, year by year, for 61 countries.
 

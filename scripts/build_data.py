@@ -609,7 +609,7 @@ SOURCES = [
      "use": "Gaji rata-rata, median, persentil & jumlah pekerja per pekerjaan di AS; dasar faktor relatif"},
     {"id": "bls-ep", "name": "BLS Employment Projections 2025–35, Table 1.2 (rilis 27 Agu 2026)",
      "org": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm",
-     "license": "Domain publik", "use": "Proyeksi pertumbuhan, lowongan per tahun, pendidikan & pelatihan tipikal (AS)"},
+     "license": "Domain publik", "use": "Proyeksi pertumbuhan, lowongan per tahun, pendidikan & pelatihan yang umum (AS)"},
     {"id": "bls-ai", "name": "BLS: AI ('SI') exposure categories, suplemen proyeksi 2025–35",
      "org": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/emp/publications/ai-exposure-categories.htm",
      "license": "Domain publik", "use": "Kategori paparan relatif terhadap AI (Rendah–Sangat tinggi)"},

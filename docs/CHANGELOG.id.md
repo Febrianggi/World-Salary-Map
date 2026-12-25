@@ -8,11 +8,12 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-25: Adu dua negara atau dua pekerjaan](#2026-12-25-adu-dua-negara-atau-dua-pekerjaan)
-- [2026-12-25: Sarankan tujuan pindah dari pekerjaanmu sekarang](#2026-12-25-sarankan-tujuan-pindah-dari-pekerjaanmu-sekarang)
-- [2026-12-25: Bagikan hasil sebagai gambar](#2026-12-25-bagikan-hasil-sebagai-gambar)
-- [2026-12-25: Tunjukkan posisi gajimu sendiri](#2026-12-25-tunjukkan-posisi-gajimu-sendiri)
-- [2026-12-25: Tunjukkan apakah gaji mengejar kenaikan harga](#2026-12-25-tunjukkan-apakah-gaji-mengejar-kenaikan-harga)
+- [2026-12-25: Perbaiki bahasa Indonesia agar lebih wajar](#2026-12-25-perbaiki-bahasa-indonesia-agar-lebih-wajar)
+- [`d112067` (2026-12-25): Bandingkan dua negara atau dua pekerjaan](#d112067-2026-12-25-bandingkan-dua-negara-atau-dua-pekerjaan)
+- [`aab1cc6` (2026-12-25): Sarankan tujuan pindah dari pekerjaanmu sekarang](#aab1cc6-2026-12-25-sarankan-tujuan-pindah-dari-pekerjaanmu-sekarang)
+- [`86989d4` (2026-12-25): Bagikan hasil sebagai gambar](#86989d4-2026-12-25-bagikan-hasil-sebagai-gambar)
+- [`94c5521` (2026-12-25): Tunjukkan posisi gajimu sendiri](#94c5521-2026-12-25-tunjukkan-posisi-gajimu-sendiri)
+- [`7eebdbe` (2026-12-25): Tunjukkan apakah gaji mengejar kenaikan harga](#7eebdbe-2026-12-25-tunjukkan-apakah-gaji-mengejar-kenaikan-harga)
 - [`49175b0` (2026-12-23): Beri setiap situasi kursornya sendiri](#49175b0-2026-12-23-beri-setiap-situasi-kursornya-sendiri)
 - [`bfa7fa4` (2026-12-23): Beri World Salary Map logo sendiri](#bfa7fa4-2026-12-23-beri-world-salary-map-logo-sendiri)
 - [`4197de8` (2026-12-23): Tanggapi klik lebih cepat dan unduh lebih sedikit data](#4197de8-2026-12-23-tanggapi-klik-lebih-cepat-dan-unduh-lebih-sedikit-data)
@@ -53,16 +54,46 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-25: Adu dua negara atau dua pekerjaan
+## 2026-12-25: Perbaiki bahasa Indonesia agar lebih wajar
+
+Sebagian kalimat bahasa Indonesia terbaca seperti terjemahan kata per kata. Kalimat itu ditulis ulang agar terdengar wajar. Dalam bahasa Inggris hanya keterangan batang berwarna yang berubah.
+
+### Ringkasan perubahan
+
+- **Perbandingan (`assets/js/app.js`):** perbandingan dua negara atau dua pekerjaan sekarang memakai "Bandingkan" dan "Terhadap", bukan kata dari dunia pertandingan. Penjelasan batang berwarna juga lebih jelas dalam kedua bahasa.
+- **Label dan kalimat (`assets/js/app.js`, `assets/js/landing.js`):** label yang kaku, terpotong, atau setengah Inggris ditulis lengkap, misalnya "Atur ulang" untuk "Reset" dan "Rincian" untuk "Detail".
+- **Satu sapaan (`assets/js/app.js`, `assets/js/bot.js`):** semua kalimat memakai "kamu". Nama tab Negara Anda tetap.
+- **Istilah teknis:** istilah Inggris yang sudah mapan seperti probability of computerisation dan AI-resilient dipertahankan, dan artinya ada di glosarium.
+- **Teks data dan dokumen (`scripts/method_content.py`, `scripts/build_data.py`, `docs/README.id.md`):** dua kalimat metode, satu keterangan sumber, dan README bahasa Indonesia mengikuti pilihan kata yang sama. Tidak ada angka yang berubah.
+
+<details><summary>Berkas berubah (11)</summary>
+
+- `M` `assets/js/app.js` — teks Indonesia di dashboard
+- `M` `assets/js/bot.js` — sapaan dan satu istilah di SaMi
+- `M` `assets/js/landing.js` — tiga kalimat di halaman depan
+- `M` `data/detail.js` — hasil build, hanya teks
+- `M` `data/export/dataset.json` — hasil build, hanya teks
+- `M` `data/export/sources.json` — hasil build, hanya teks
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit entri sebelumnya
+- `M` `docs/README.id.md` — mengikuti pilihan kata baru
+- `M` `scripts/build_data.py` — satu keterangan sumber
+- `M` `scripts/method_content.py` — dua kalimat metode
+
+</details>
+
+---
+
+## `d112067` (2026-12-25): Bandingkan dua negara atau dua pekerjaan
 
 Untuk membandingkan dua tempat, orang harus membuka dua halaman dan mengingat angkanya. Sekarang keduanya berhadapan dalam satu tabel.
 
 ### Ringkasan perubahan
 
-- **Dua negara (`assets/js/app.js`):** "Adu dengan negara lain" di profil negara menunjukkan gaji rata-rata, gaji satu pekerjaan, upah minimum, selisih gaji pria dan wanita, paparan AI, dan prospek 2029. Gajinya sudah disesuaikan dengan harga setempat.
-- **Dua pekerjaan (`assets/js/app.js`):** "Adu dengan pekerjaan lain" di profil pekerjaan menunjukkan gaji, paparan AI, prospek 2029, dan pendidikan yang umum untuk negara atau wilayah yang dipilih.
-- **Cara membacanya (`assets/css/style.css`):** batang tumbuh dari tengah ke kedua sisi. Batang berwarna menandai sisi yang lebih unggul, dan halamannya menjelaskan artinya. Angka yang tidak ada dibiarkan kosong, dan upah minimum Indonesia tidak diadu karena ditetapkan per provinsi.
-- **Tautan (`assets/js/app.js`):** kedua pilihan ikut dalam tautan yang dibagikan, dan Negara Anda punya tombol menuju adu negara.
+- **Dua negara (`assets/js/app.js`):** "Bandingkan dengan negara lain" di profil negara menunjukkan gaji rata-rata, gaji satu pekerjaan, upah minimum, selisih gaji pria dan wanita, paparan AI, dan prospek 2029. Gajinya sudah disesuaikan dengan harga setempat.
+- **Dua pekerjaan (`assets/js/app.js`):** "Bandingkan dengan pekerjaan lain" di profil pekerjaan menunjukkan gaji, paparan AI, prospek 2029, dan pendidikan yang umum untuk negara atau wilayah yang dipilih.
+- **Cara membacanya (`assets/css/style.css`):** batang tumbuh dari tengah ke kedua sisi. Batang berwarna menandai nilai yang lebih baik, dan halamannya menjelaskan artinya. Angka yang tidak ada dibiarkan kosong, dan upah minimum Indonesia tidak dibandingkan karena ditetapkan per provinsi.
+- **Tautan (`assets/js/app.js`):** kedua pilihan ikut dalam tautan yang dibagikan, dan Negara Anda punya tombol menuju perbandingan negara.
 
 ### Berkas berubah (6)
 
@@ -75,7 +106,7 @@ Untuk membandingkan dua tempat, orang harus membuka dua halaman dan mengingat an
 
 ---
 
-## 2026-12-25: Sarankan tujuan pindah dari pekerjaanmu sekarang
+## `aab1cc6` (2026-12-25): Sarankan tujuan pindah dari pekerjaanmu sekarang
 
 Cari Karier selama ini berangkat dari minat atau jurusan. Orang yang sudah bekerja sekarang bisa berangkat dari pekerjaannya.
 
@@ -101,7 +132,7 @@ Cari Karier selama ini berangkat dari minat atau jurusan. Orang yang sudah beker
 
 ---
 
-## 2026-12-25: Bagikan hasil sebagai gambar
+## `86989d4` (2026-12-25): Bagikan hasil sebagai gambar
 
 Selama ini hasil hanya bisa dibagikan sebagai tautan. Sekarang ada tombol yang mengubahnya menjadi gambar 1200 x 630 yang pas untuk X, LinkedIn, dan pratinjau tautan.
 
@@ -124,13 +155,13 @@ Selama ini hasil hanya bisa dibagikan sebagai tautan. Sekarang ada tombol yang m
 
 ---
 
-## 2026-12-25: Tunjukkan posisi gajimu sendiri
+## `94c5521` (2026-12-25): Tunjukkan posisi gajimu sendiri
 
 Situs ini menunjukkan bayaran sebuah pekerjaan, tetapi belum menunjukkan artinya bagi satu orang. Di Negara Anda sekarang kamu bisa mengisi pekerjaan dan gajimu, lalu melihat posisinya.
 
 ### Ringkasan perubahan
 
-- **Kartu baru (`assets/js/app.js`, `assets/css/style.css`):** "Gajimu ada di posisi mana?" memberi tahu apakah gajimu di bawah, di dalam, atau di atas separuh pekerja di tengah untuk pekerjaan dan negara itu. Gajimu juga dibandingkan dengan rata-rata pekerjaan itu, rata-rata semua karyawan, dan upah minimum.
+- **Kartu baru (`assets/js/app.js`, `assets/css/style.css`):** "Di mana posisi gajimu?" memberi tahu apakah gajimu di bawah, di dalam, atau di atas separuh pekerja di tengah untuk pekerjaan dan negara itu. Gajimu juga dibandingkan dengan rata-rata pekerjaan itu, rata-rata semua karyawan, dan upah minimum.
 - **Privasi (`assets/js/app.js`):** angkanya tetap di browser. Angka itu tidak dikirim, tidak disimpan, dan tidak ikut dalam tautan yang dibagikan.
 - **Rentang yang jujur (`assets/js/app.js`):** pita bertitik menandai rentang perkiraan dan pita penuh menandai data resmi Amerika Serikat atau Inggris. Kartunya menyebut tahun data dan mengingatkan bila angkanya tampak belum lengkap.
 - **Satu isian untuk dua tempat (`assets/js/app.js`):** gaji yang kamu ketik di sini juga terisi di "Di negara mana?" pada Cari Karier, dan daftar pekerjaan sekarang memakai satu fungsi bersama.
@@ -146,13 +177,13 @@ Situs ini menunjukkan bayaran sebuah pekerjaan, tetapi belum menunjukkan artinya
 
 ---
 
-## 2026-12-25: Tunjukkan apakah gaji mengejar kenaikan harga
+## `7eebdbe` (2026-12-25): Tunjukkan apakah gaji mengejar kenaikan harga
 
 Gaji yang naik belum tentu bisa membeli lebih banyak. Halaman negara sekarang membandingkan gaji rata-rata dengan harga konsumen dari tahun ke tahun untuk 61 negara.
 
 ### Ringkasan perubahan
 
-- **Kartu baru (`assets/js/app.js`, `assets/css/style.css`):** "Apakah daya beli gajinya ikut naik?" ada di profil negara dan di Negara Anda. Satu kalimat memberi jawabannya, grafik menunjukkan gaji yang diterima dan gaji setara harga tahun terakhir, dan tabel memuat angkanya. Di Indonesia gaji rata-rata naik 17,6% dari 2017 sampai 2024 sedangkan harga naik 21,5%, jadi daya belinya turun 3,2%.
+- **Kartu baru (`assets/js/app.js`, `assets/css/style.css`):** "Apakah kenaikan gaji mengimbangi kenaikan harga?" ada di profil negara dan di Negara Anda. Satu kalimat memberi jawabannya, grafik menunjukkan gaji yang diterima dan gaji setara harga tahun terakhir, dan tabel memuat angkanya. Di Indonesia gaji rata-rata naik 17,6% dari 2017 sampai 2024 sedangkan harga naik 21,5%, jadi daya belinya turun 3,2%.
 - **Data (`scripts/build_data.py`):** angkanya berasal dari panel gaji ILOSTAT dan indeks harga Bank Dunia yang sudah ada di repositori. Tiap negara memakai satu survei dengan sedikitnya lima tahun data dan jeda paling lama dua tahun.
 - **Perubahan cara survei (`scripts/build_data.py`):** deret diputus bila daya beli melompat lebih dari 25% dalam setahun tanpa inflasi tinggi. Gaji Jerman, misalnya, tampak naik 47% pada 2020 karena surveinya berubah. Tahun sesudahnya tidak dipakai, dan kartunya menyebutkan hal itu.
 - **Negara tanpa grafik (`assets/js/app.js`):** kartunya menjelaskan alasannya. Hungaria, Polandia, Swedia, dan beberapa negara lain melaporkan gaji dalam euro, bukan mata uangnya sendiri, dan sebagian negara datanya terlalu sedikit.
