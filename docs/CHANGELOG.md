@@ -8,6 +8,7 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
+- [2026-12-25: Share a result as an image](#2026-12-25-share-a-result-as-an-image)
 - [2026-12-25: Show where your own pay stands](#2026-12-25-show-where-your-own-pay-stands)
 - [2026-12-25: Show whether pay kept up with prices](#2026-12-25-show-whether-pay-kept-up-with-prices)
 - [`49175b0` (2026-12-23): Give every situation its own cursor](#49175b0-2026-12-23-give-every-situation-its-own-cursor)
@@ -47,6 +48,29 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-25: Share a result as an image
+
+Until now a result could only be shared as a link. A button now turns it into a 1200 x 630 picture that fits X, LinkedIn and link previews.
+
+### What changed
+
+- **Card (`assets/js/model.js`):** the browser draws the picture itself, with the logo, the main number, the range, the source, the year and the address of the website. It follows the light or dark theme that is in use, and nothing is uploaded.
+- **Three places (`index.html`, `assets/js/landing.js`, `assets/js/app.js`):** the answer on the home page, the profile of a job in one country, and the purchasing power card of a country.
+- **Phones (`assets/js/model.js`):** where the browser allows it, the button opens the share menu of the phone. Everywhere else the picture is saved as a PNG file.
+
+### Changed files (8)
+
+- `M` `README.md` — the new button
+- `M` `assets/js/app.js` — button in the job profile and the purchasing power card
+- `M` `assets/js/landing.js` — button on the home page
+- `M` `assets/js/model.js` — draws and shares the card
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
+- `M` `docs/README.id.md` — the new button
+- `M` `index.html` — button on the home page
 
 ---
 
