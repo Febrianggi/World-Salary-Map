@@ -29,7 +29,7 @@
   var PATHS = {
     chev: 'M6 9l6 6 6-6', check: 'M5 12l5 5L20 7', cross: 'M6 6l12 12M18 6L6 18', half: 'M5 12h14', clock: 'M12 7v5l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z',
     up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M5 12l7 7 7-7', close: 'M6 6l12 12M18 6L6 18', reset: 'M4 5v5h5M4.6 14.5A8 8 0 1 0 6 7.2L4 10', download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
-    table: 'M4 5h16v14H4zM4 10h16M10 5v14', arrow: 'M5 12h14M13 6l6 6-6 6', pin: 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'
+    table: 'M4 5h16v14H4zM4 10h16M10 5v14', arrow: 'M5 12h14M13 6l6 6-6 6', image: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.01', pin: 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'
   };
   function icon(name) {
     var sv = s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', width: 14, height: 14, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
@@ -179,6 +179,9 @@
       h('p', { class: 'note', text: L('Garis penuh adalah hasil survei. Garis putus-putus menuju satu ramalan untuk 2029; tahun di antaranya tidak diramalkan. Garis tegak menunjukkan rentang galat 90%.', 'The solid line is survey data. The dashed line leads to a single outlook for 2029; the years between are not forecast. The upright bar is the 90% error range.') }));
   }
 
+  function shareBtn(make) {
+    return WSM.shareButton(h('button', { type: 'button', class: 'btn ghost', title: L('Bagikan sebagai gambar', 'Share as an image') }, icon('image'), h('span', { text: L('Bagikan', 'Share') })), L, make, function (t) { if (t) toast(t); });
+  }
   /** Gaji rata-rata yang diterima dan nilainya setelah disamakan ke harga tahun terakhir. */
   function payPowerCard(c) {
     var title = L('Apakah daya beli gajinya ikut naik?', 'Did pay keep up with prices?'), P = WSM.payPower(c);
@@ -214,7 +217,11 @@
         h('div', null, h('p', { class: 'finding' }, h('strong', { text: found }), rest),
           h('p', { class: 'finding small muted' }, L('Rata-rata seluruh karyawan dari satu survei yang sama (ILOSTAT), dibagi indeks harga konsumen Bank Dunia. ', 'Average of all employees from one and the same survey (ILOSTAT), divided by the World Bank consumer price index. '),
             S.cut ? L('Data sesudah ' + z.y + ' tidak disambung karena ada jeda panjang atau lompatan yang menandakan cara surveinya berubah.', 'Data after ' + z.y + ' is not joined, because of a long gap or a jump that points to a change in the survey.') : L('Susunan pekerjanya juga bisa berubah, misalnya saat pekerja bergaji rendah kehilangan pekerjaan.', 'The mix of workers can change too, for example when low-paid workers lose their jobs.'))),
-        h('div', null, h('div', { class: 'legend' }, h('span', null, h('i', { class: 'ln', 'aria-hidden': 'true' }), nameR), h('span', null, h('i', { class: 'ln paid', 'aria-hidden': 'true' }), nameN)), wt.body)), wt.tool);
+        h('div', null, h('div', { class: 'legend' }, h('span', null, h('i', { class: 'ln', 'aria-hidden': 'true' }), nameR), h('span', null, h('i', { class: 'ln paid', 'aria-hidden': 'true' }), nameN)), wt.body)),
+      [shareBtn(function () {
+        return { title: [L('Daya beli gaji', 'Purchasing power of pay'), L('di ', 'in ') + cName(c)], value: Math.abs(P.real) < 1 ? L('hampir sama', 'almost flat') : move(P.real), note: L('dari ', 'from ') + P.from + L(' sampai ', ' to ') + P.to,
+          bars: [[L('Gaji', 'Pay'), P.pay, signed(P.pay)], [L('Harga', 'Prices'), P.price, signed(P.price)]], source: L('ILOSTAT dan Bank Dunia', 'ILOSTAT and World Bank'), name: 'daya-beli-' + c.iso3.toLowerCase() };
+      }), wt.tool]);
   }
 
   function groupOutlook(c, o) {
@@ -2202,7 +2209,7 @@
     var v = jobValues().get(o.id);
     var closeBtn = h('button', { class: 'btn ghost icon-only', type: 'button', 'aria-label': L('Tutup detail', 'Close details') }, icon('close'));
     closeBtn.addEventListener('click', closeDrawer);
-    dbody.appendChild(h('div', { class: 'd-head' }, h('div', null, h('h2', { id: 'drawer-title', text: jobName(o) }), h('div', { class: 'd-en', text: jobAlt(o) })), closeBtn));
+    dbody.appendChild(h('div', { class: 'd-head' }, h('div', null, h('h2', { id: 'drawer-title', text: jobName(o) }), h('div', { class: 'd-en', text: jobAlt(o) })), h('div', { class: 'card-tools' }, v && state.iso ? shareBtn(function () { return WSM.jobCard(D, LANG, byIso.get(state.iso), o); }) : null, closeBtn)));
     dbody.appendChild(h('div', { class: 'd-meta' }, h('span', { class: 'chip', text: secName(o.sector) }), h('span', { class: 'chip', text: 'ISCO-08 ' + o.isco + ' · ' + grp(o.g) }), h('span', { class: 'chip', text: L('Tingkat keterampilan ILO ', 'ILO skill level ') + D.skillLevel[o.g] }), h('span', { class: 'chip', text: 'SOC ' + o.soc + (o.uk ? ' · SOC2020 ' + o.uk.soc : '') })));
     dbody.appendChild(h('p', { class: 'd-desc', text: jobDesc(o) }));
 

@@ -37,7 +37,7 @@ Setiap negara punya prospek 2029 dari salah satu dari dua sumber. **Riwayat nega
 
 ## Cara memakai website
 
-Di halaman depan, ganti profesi dan negara pada kalimat **Sebagai**. Globe menunjukkan perkiraan gaji profesi itu di tiap negara, dan mengklik negara akan memilihnya. Garis menuju lima negara dengan daya beli tertinggi untuk profesi itu. **Profil pekerjaan ini** membuka bukti untuk pilihan itu. Filter atas mengatur periode dan mata uang. Pilih negara untuk melihat proyeksi lokal.
+Di halaman depan, ganti profesi dan negara pada kalimat **Sebagai**. Globe menunjukkan perkiraan gaji profesi itu di tiap negara, dan mengklik negara akan memilihnya. **Bagikan sebagai gambar** menyimpan jawabannya sebagai gambar untuk media sosial. Garis menuju lima negara dengan daya beli tertinggi untuk profesi itu. **Profil pekerjaan ini** membuka bukti untuk pilihan itu. Filter atas mengatur periode dan mata uang. Pilih negara untuk melihat proyeksi lokal.
 
 | Tab (label di dok) | Isi | Cara memakai |
 |---|---|---|

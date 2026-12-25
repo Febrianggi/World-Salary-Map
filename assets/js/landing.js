@@ -94,6 +94,7 @@
       $('#pay-v').textContent = L('Belum ada', 'Not yet');
       $('#pay-s').textContent = W.payGapText(c, LANG);
     }
+    $('#btn-image').hidden = !est;
 
     var R = ranked(c);
     var group = W.outlook(c,o);
@@ -265,6 +266,7 @@
     $('.l-top .brand').setAttribute('aria-label', T.brand);
     if (themeLabel) themeLabel();
     $('#lbl-locate').textContent = L('Pakai lokasi saya', 'Use my location');
+    $('#lbl-image').textContent = L('Bagikan sebagai gambar', 'Share as an image');
     $('#foot-sources').textContent = L('Sumber: ILO–NASK 2025, ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 dan 2025, Proyeksi 2025-35; ONS ASHE 2026; Frey & Osborne (2017); Eloundou dkk. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Estimasi gaji dan ramalan 2029 adalah hasil model.',
       'Sources: ILO–NASK 2025, ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 and 2025, Projections 2025-35; ONS ASHE 2026; Frey & Osborne (2017); Eloundou et al. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Pay estimates and the 2029 forecast are model results.');
     $('#foot-repo').textContent = L('Kode dan data di GitHub', 'Code and data on GitHub');
@@ -296,6 +298,7 @@
     b.addEventListener('click', function () { LANG = b.dataset.v; store('pgd-lang', LANG); renderAll(); });
   });
   themeLabel = W.bindTheme($('#l-theme'), L, drawMap);
+  W.shareButton($('#btn-image'), L, function () { return W.jobCard(D, LANG, byIso.get(state.iso), byId.get(state.job)); }, function (t) { $('#detect-note').textContent = t; });
   $('#btn-locate').addEventListener('click', function () {
     var btn = this, lbl = $('#lbl-locate');
     btn.disabled = true; btn.setAttribute('aria-busy', 'true');

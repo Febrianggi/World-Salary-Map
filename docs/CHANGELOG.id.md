@@ -8,6 +8,7 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
+- [2026-12-25: Bagikan hasil sebagai gambar](#2026-12-25-bagikan-hasil-sebagai-gambar)
 - [2026-12-25: Tunjukkan posisi gajimu sendiri](#2026-12-25-tunjukkan-posisi-gajimu-sendiri)
 - [2026-12-25: Tunjukkan apakah gaji mengejar kenaikan harga](#2026-12-25-tunjukkan-apakah-gaji-mengejar-kenaikan-harga)
 - [`49175b0` (2026-12-23): Beri setiap situasi kursornya sendiri](#49175b0-2026-12-23-beri-setiap-situasi-kursornya-sendiri)
@@ -47,6 +48,29 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
 - [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
 - [`84c0832` (2026-12-15): Unggahan awal World-Salary-Map](#84c0832-2026-12-15-unggahan-awal-world-salary-map)
+
+---
+
+## 2026-12-25: Bagikan hasil sebagai gambar
+
+Selama ini hasil hanya bisa dibagikan sebagai tautan. Sekarang ada tombol yang mengubahnya menjadi gambar 1200 x 630 yang pas untuk X, LinkedIn, dan pratinjau tautan.
+
+### Ringkasan perubahan
+
+- **Kartu (`assets/js/model.js`):** browser menggambar kartunya sendiri, lengkap dengan logo, angka utama, rentang, sumber, tahun, dan alamat situs. Warnanya mengikuti tema terang atau gelap yang sedang dipakai, dan tidak ada yang diunggah.
+- **Tiga tempat (`index.html`, `assets/js/landing.js`, `assets/js/app.js`):** jawaban di halaman depan, profil pekerjaan di satu negara, dan kartu daya beli sebuah negara.
+- **Ponsel (`assets/js/model.js`):** bila browser mengizinkan, tombolnya membuka menu berbagi ponsel. Di perangkat lain gambarnya disimpan sebagai berkas PNG.
+
+### Berkas berubah (8)
+
+- `M` `README.md` — tombol baru
+- `M` `assets/js/app.js` — tombol di profil pekerjaan dan kartu daya beli
+- `M` `assets/js/landing.js` — tombol di halaman depan
+- `M` `assets/js/model.js` — menggambar dan membagikan kartu
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
+- `M` `docs/README.id.md` — tombol baru
+- `M` `index.html` — tombol di halaman depan
 
 ---
 

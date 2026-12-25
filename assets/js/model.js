@@ -322,5 +322,84 @@
     }, function (err) { cb(null, err && err.code === 1 ? 'denied' : 'error'); }, { timeout: 12000, maximumAge: 600000 });
   }
 
-  window.WSM = { h: h, measure: measure, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, bindTheme: bindTheme, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, payPower: payPower, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, weights: weights, whereToWork: whereToWork, samePower: samePower, detectIso: detectIso, locateIso: locateIso };
+  /** Isi kartu untuk satu pekerjaan di satu negara, selalu per bulan dalam mata uang setempat. */
+  function jobCard(D, lang, c, o) {
+    var L = function (id, en) { return lang === 'en' ? en : id; }, e = estUSD(D, c, o), foreign = c.fx && c.cur && c.cur !== 'USD', num = function (v, opt) { return new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'id-ID', opt).format(v); };
+    var usd = function (v) { return 'US$ ' + num(v, { maximumFractionDigits: 0 }); };
+    var pay = function (v) { return foreign ? num(v * c.fx, { style: 'currency', currency: c.cur, notation: v * c.fx >= 1e5 ? 'compact' : 'standard', maximumFractionDigits: v * c.fx >= 1e5 ? 1 : 0 }) : usd(v); };
+    var official = { bls: 'BLS', ons: 'ONS' }[e.kind];
+    return {
+      title: [NAMES.job(D, lang, o), L('di ', 'in ') + NAMES.country(D, lang, c)], value: pay(e.v),
+      note: L('rata-rata per bulan', 'average per month') + (foreign ? L(', setara ', ', about ') + usd(e.v) : ''),
+      range: { lo: e.lo, avg: e.v, hi: e.hi, loText: pay(e.lo), hiText: pay(e.hi), label: L('Separuh pekerja di tengah', 'Middle half of workers') },
+      source: (official ? L('Data resmi ', 'Official data from the ') + official : L('Perkiraan dari data ILO', 'Estimate from ILO data')) + ', ' + e.year,
+      name: o.id + '-' + c.iso3.toLowerCase()
+    };
+  }
+  /**
+   * Gambar 1200 x 630 untuk dibagikan, dengan warna tema yang sedang dipakai. x: { title, value, note, range atau bars: [[label, persen, teks]], source, name }.
+   * Ponsel membuka menu berbagi, perangkat lain mengunduh PNG. Hasil: 'saved', 'shared', 'closed' (dibatalkan), atau 'failed'.
+   */
+  function shareCard(x) {
+    var cv = document.createElement('canvas'), g = cv.getContext('2d'), css = getComputedStyle(document.documentElement), logo = new Image();
+    var col = function (n) { return css.getPropertyValue(n).trim(); }, HEAD = '"Space Grotesk", sans-serif', BODY = '"Open Sans", sans-serif';
+    cv.width = 1200; cv.height = 630;
+    function text(t, left, y, size, weight, font, color, max) {   // mengecil sampai muat
+      for (g.font = weight + ' ' + size + 'px ' + font; max && size > 18 && g.measureText(t).width > max; size -= 2) g.font = weight + ' ' + (size - 2) + 'px ' + font;
+      g.fillStyle = col(color); g.fillText(t, left, y);
+    }
+    function bar(left, right, y, color) { g.lineCap = 'round'; g.lineWidth = 18; g.strokeStyle = col(color); g.beginPath(); g.moveTo(left, y); g.lineTo(right, y); g.stroke(); }
+    function draw() {
+      var bg = g.createLinearGradient(0, 0, 1200, 630); bg.addColorStop(0, col('--page-a')); bg.addColorStop(1, col('--page-b'));
+      g.fillStyle = bg; g.fillRect(0, 0, 1200, 630);
+      // panel miring bersudut bulat, bentuk yang sama dengan kotak di situs
+      g.beginPath(); g.moveTo(84, 54); g.lineTo(1146, 54); g.lineTo(1116, 576); g.lineTo(54, 576); g.closePath();
+      g.lineJoin = 'round'; g.lineWidth = 42; g.strokeStyle = col('--hair-strong'); g.stroke();
+      g.lineWidth = 38; g.fillStyle = g.strokeStyle = col('--sheet-a'); g.stroke(); g.fill();
+      g.drawImage(logo, 866, 78, 230, 230);
+      text('World Salary Map', 96, 108, 28, 600, HEAD, '--ink-2');
+      g.font = '600 36px ' + HEAD;
+      if (g.measureText(x.title.join(' ')).width <= 740) text(x.title.join(' '), 96, 188, 46, 600, HEAD, '--ink', 740);
+      else x.title.forEach(function (t, i) { text(t, 96, 160 + i * 42, 34, 600, HEAD, '--ink', 740); });
+      text(x.value, 92, 312, 118, 700, HEAD, '--data', 740);
+      text(x.note, 96, 366, 30, 400, BODY, '--ink-2', 980);
+      if (x.range) {
+        var r = x.range, end = r.hi * 1.25, at = function (v) { return 106 + 970 * v / end; };
+        bar(106, 1076, 442, '--inset-2'); bar(at(r.lo), at(r.hi), 442, '--data');
+        g.beginPath(); g.arc(at(r.avg), 442, 13, 0, 7); g.fillStyle = col('--sheet-a'); g.fill(); g.lineWidth = 5; g.strokeStyle = col('--ink'); g.stroke();
+        text(r.label + ': ' + r.loText + ' – ' + r.hiText, 96, 498, 28, 600, BODY, '--ink', 980);
+      } else {
+        var top = Math.max.apply(null, x.bars.map(function (b) { return Math.abs(b[1]); })) || 1;
+        x.bars.forEach(function (b, i) { var y = 428 + i * 50; text(b[0], 96, y + 10, 28, 400, BODY, '--ink-2'); bar(236, 236 + 620 * Math.abs(b[1]) / top, y, i ? '--ink-3' : '--data'); text(b[2], 276 + 620 * Math.abs(b[1]) / top, y + 10, 28, 600, BODY, '--ink'); });
+      }
+      text(x.source, 96, 562, 24, 400, BODY, '--ink-2', 480);
+      g.textAlign = 'right'; text('gregopradana-ship-it.github.io/World-Salary-Map', 1100, 562, 24, 400, BODY, '--ink-2');
+      return new Promise(function (ok, no) { cv.toBlob(function (b) { return b ? ok(b) : no(); }, 'image/png'); });
+    }
+    var svg = document.querySelector('.brand-mark').cloneNode(true);
+    svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); svg.setAttribute('width', 460); svg.setAttribute('height', 460);
+    logo.src = 'data:image/svg+xml,' + encodeURIComponent(svg.outerHTML);
+    return Promise.all([logo.decode(), document.fonts.load('700 118px "Space Grotesk"'), document.fonts.load('600 28px "Open Sans"')]).then(draw).then(function (blob) {
+      var file = new File([blob], 'world-salary-map-' + x.name + '.png', { type: 'image/png' });
+      if (window.matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+        return navigator.share({ files: [file], title: x.title.join(' ') }).then(function () { return 'shared'; }, function (e) { if (e.name === 'AbortError') return 'closed'; throw e; });
+      }
+      var a = h('a', { href: URL.createObjectURL(blob), download: file.name }); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+      return 'saved';
+    }).catch(function () { return 'failed'; });
+  }
+  /** Tombol yang membuat kartu dari isi terbaru. say menerima kalimat hasilnya. */
+  function shareButton(btn, L, make, say) {
+    btn.addEventListener('click', function () {
+      btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+      shareCard(make()).then(function (r) {
+        btn.disabled = false; btn.removeAttribute('aria-busy'); btn.focus();
+        say({ saved: L('Gambar tersimpan di folder unduhan.', 'The image is in your downloads folder.'), shared: L('Gambar dibagikan.', 'The image was shared.'), closed: '', failed: L('Gambar gagal dibuat. Coba lagi, atau ambil tangkapan layar.', 'The image could not be made. Try again, or take a screenshot.') }[r]);
+      });
+    });
+    return btn;
+  }
+
+  window.WSM = { h: h, measure: measure, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, bindTheme: bindTheme, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, payPower: payPower, jobCard: jobCard, shareButton: shareButton, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, weights: weights, whereToWork: whereToWork, samePower: samePower, detectIso: detectIso, locateIso: locateIso };
 })();
