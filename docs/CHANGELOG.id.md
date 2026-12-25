@@ -8,6 +8,7 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
+- [2026-12-25: Adu dua negara atau dua pekerjaan](#2026-12-25-adu-dua-negara-atau-dua-pekerjaan)
 - [2026-12-25: Sarankan tujuan pindah dari pekerjaanmu sekarang](#2026-12-25-sarankan-tujuan-pindah-dari-pekerjaanmu-sekarang)
 - [2026-12-25: Bagikan hasil sebagai gambar](#2026-12-25-bagikan-hasil-sebagai-gambar)
 - [2026-12-25: Tunjukkan posisi gajimu sendiri](#2026-12-25-tunjukkan-posisi-gajimu-sendiri)
@@ -49,6 +50,28 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
 - [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
 - [`84c0832` (2026-12-15): Unggahan awal World-Salary-Map](#84c0832-2026-12-15-unggahan-awal-world-salary-map)
+
+---
+
+## 2026-12-25: Adu dua negara atau dua pekerjaan
+
+Untuk membandingkan dua tempat, orang harus membuka dua halaman dan mengingat angkanya. Sekarang keduanya berhadapan dalam satu tabel.
+
+### Ringkasan perubahan
+
+- **Dua negara (`assets/js/app.js`):** "Adu dengan negara lain" di profil negara menunjukkan gaji rata-rata, gaji satu pekerjaan, upah minimum, selisih gaji pria dan wanita, paparan AI, dan prospek 2029. Gajinya sudah disesuaikan dengan harga setempat.
+- **Dua pekerjaan (`assets/js/app.js`):** "Adu dengan pekerjaan lain" di profil pekerjaan menunjukkan gaji, paparan AI, prospek 2029, dan pendidikan yang umum untuk negara atau wilayah yang dipilih.
+- **Cara membacanya (`assets/css/style.css`):** batang tumbuh dari tengah ke kedua sisi. Batang berwarna menandai sisi yang lebih unggul, dan halamannya menjelaskan artinya. Angka yang tidak ada dibiarkan kosong, dan upah minimum Indonesia tidak diadu karena ditetapkan per provinsi.
+- **Tautan (`assets/js/app.js`):** kedua pilihan ikut dalam tautan yang dibagikan, dan Negara Anda punya tombol menuju adu negara.
+
+### Berkas berubah (6)
+
+- `M` `README.md` — dua perbandingan itu
+- `M` `assets/css/style.css` — tabel dan batangnya
+- `M` `assets/js/app.js` — kedua perbandingan
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
+- `M` `docs/README.id.md` — dua perbandingan itu
 
 ---
 

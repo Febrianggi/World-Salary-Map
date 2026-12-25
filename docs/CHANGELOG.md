@@ -8,6 +8,7 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
+- [2026-12-25: Put two countries or two jobs side by side](#2026-12-25-put-two-countries-or-two-jobs-side-by-side)
 - [2026-12-25: Suggest where to move from your current job](#2026-12-25-suggest-where-to-move-from-your-current-job)
 - [2026-12-25: Share a result as an image](#2026-12-25-share-a-result-as-an-image)
 - [2026-12-25: Show where your own pay stands](#2026-12-25-show-where-your-own-pay-stands)
@@ -49,6 +50,28 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-25: Put two countries or two jobs side by side
+
+Comparing two places meant opening two pages and remembering the numbers. Both sides now face each other in one table.
+
+### What changed
+
+- **Two countries (`assets/js/app.js`):** "Compare with another country" in a country profile shows average pay, pay for one job, the minimum wage, the gender pay gap, AI exposure and the 2029 outlook. Pay is adjusted for local prices.
+- **Two jobs (`assets/js/app.js`):** "Compare with another job" in a job profile shows pay, AI exposure, the 2029 outlook and typical education for the selected country or area.
+- **Reading it (`assets/css/style.css`):** bars grow from the middle to both sides. The coloured bar marks the stronger side, and the page says what that means. Missing numbers stay empty, and Indonesia's minimum wage is left out because it is set by province.
+- **Links (`assets/js/app.js`):** both choices are part of the link you share, and Your Country has a button to the country comparison.
+
+### Changed files (6)
+
+- `M` `README.md` — the two comparisons
+- `M` `assets/css/style.css` — the table and its bars
+- `M` `assets/js/app.js` — both comparisons
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
+- `M` `docs/README.id.md` — the two comparisons
 
 ---
 
