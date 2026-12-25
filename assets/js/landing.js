@@ -88,7 +88,7 @@
     if (est) {
       var hasLocal = c.fx && c.cur && c.cur !== 'USD';
       $('#pay-v').textContent = hasLocal ? local(est.v * c.fx, c.cur) : usd(est.v);
-      var basis = est.kind === 'bls' ? L('data resmi BLS', 'official BLS data') : est.kind === 'ons' ? L('data resmi ONS', 'official ONS data') : est.kind === 'ons_imputed' ? L('imputasi ONS','imputed ONS mean') : est.kind === 'imputed_group' ? L('kelompok diimputasi','imputed group') : L('estimasi model','model estimate');
+      var basis = est.kind === 'bls' ? L('data resmi BLS', 'official BLS data') : est.kind === 'ons' ? L('data resmi ONS', 'official ONS data') : est.kind === 'ons_imputed' ? L('imputasi ONS','imputed ONS mean') : est.kind === 'imputed_group' ? L('kelompok hasil imputasi','imputed group') : L('estimasi model','model estimate');
       $('#pay-s').textContent = L('per bulan', 'per month') + (hasLocal ? ', ' + L('setara ', 'about ') + usd(est.v) : '') + '; ' + basis + (est.year ? ' (' + est.year + ')' : '');
     } else {
       $('#pay-v').textContent = L('Belum ada', 'Not yet');
@@ -101,7 +101,7 @@
     var score = Math.round(o.genAI.score*100);
     $('#p29-k').textContent = L('Paparan tugas terhadap GenAI','GenAI task exposure');
     $('#p29-v').textContent = score + '/100';
-    $('#p29-s').textContent = L('Skor ILO–NASK untuk ' + o.genAI.n + ' tugas. Peluang PHK pribadi belum diketahui.',
+    $('#p29-s').textContent = L('Skor ILO–NASK untuk ' + o.genAI.n + ' tugas. Peluang seseorang terkena PHK belum diketahui.',
       'Mean across ' + o.genAI.n + ' tasks in ILO–NASK. This score does not measure layoff probability.');
     var fill = $('#meter-fill');
     fill.style.width = score + '%';
@@ -217,7 +217,7 @@
     $('#f2-sub').textContent = joint.length ?
       L(joint.length + ' profesi mendapat skor GenAI minimal 50 dan peluang jumlah pekerja kelompoknya turun minimal 50%. Batang menunjukkan skor tugas.',
         joint.length + (joint.length === 1 ? ' occupation scores' : ' occupations score') + ' at least 50 for GenAI with at least a 50% chance of a group employment decline. Bars show task scores.') :
-      L('Skor global ILO–NASK per 100. Belum ada dua sinyal bersamaan yang dapat ditampilkan di sini.', 'Global ILO–NASK scores out of 100. No overlapping signals are available here.');
+      L('Skor global ILO–NASK per 100. Belum ada profesi dengan dua sinyal sekaligus untuk ditampilkan di sini.', 'Global ILO–NASK scores out of 100. No overlapping signals are available here.');
     var ol = $('#f2-list'); ol.textContent = '';
     R.slice(0, 10).forEach(function (x) {
       ol.appendChild(el('li', null, [el('a', { href: 'dashboard/#t=ai&n=' + c.iso3 + '&kerja=' + encodeURIComponent(x.o.id) }, [

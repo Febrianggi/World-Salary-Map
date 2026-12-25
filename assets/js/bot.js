@@ -31,10 +31,10 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
       nudge: "Halo, aku SaMi, asisten data World Salary Map. Tanya aku soal gaji profesi di suatu negara, paparan GenAI, UMP Indonesia, atau proyeksi 2029.",
       nudgeClose: "Tutup notifikasi",
       intro: `Halo, aku SaMi! Tanyakan gaji ${D.meta.nOccupations} profesi di ${D.meta.nCountries} negara, paparan tugas GenAI, perbandingan negara, UMP 2027 Indonesia, atau proyeksi tenaga kerja 2029.`,
-      label: "Pertanyaan Anda",
+      label: "Pertanyaanmu",
       placeholder: "Contoh: Gaji kasir di Indonesia? atau pekerjaan paling terpapar AI",
       send: "Kirim",
-      you: "Anda",
+      you: "Kamu",
       bot: "SaMi",
       thinking: "Menyusun jawaban...",
       suggestions: [
@@ -386,7 +386,7 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
       const gen = Math.round(o.genAI.score * 100);
       const us = o.direct && o.direct.USA, usMo = us ? us.v : null;
       return lang === "id"
-        ? `${jName(o, lang)} (ISCO ${o.isco}): skor paparan tugas GenAI ${gen}/100${o.fo != null ? `, probabilitas komputerisasi Frey & Osborne ${Math.round(o.fo * 100)}%` : ""}${usMo != null ? `, rata-rata AS ${fmtUSD(usMo, lang)}/bulan` : ""}. Sebutkan negara untuk melihat estimasi gajinya di negara tersebut.`
+        ? `${jName(o, lang)} (ISCO ${o.isco}): skor paparan tugas GenAI ${gen}/100${o.fo != null ? `, probability of computerisation (Frey & Osborne) ${Math.round(o.fo * 100)}%` : ""}${usMo != null ? `, rata-rata AS ${fmtUSD(usMo, lang)}/bulan` : ""}. Sebutkan negara untuk melihat estimasi gajinya di negara tersebut.`
         : `${jName(o, lang)} (ISCO ${o.isco}): GenAI task exposure ${gen}/100${o.fo != null ? `, Frey & Osborne computerisation probability ${Math.round(o.fo * 100)}%` : ""}${usMo != null ? `, US mean ${fmtUSD(usMo, lang)}/month` : ""}. Add a country name to see its local pay estimate.`;
     }
 
