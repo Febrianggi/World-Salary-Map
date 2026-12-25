@@ -240,6 +240,22 @@
   }
 
   /**
+   * Pekerjaan yang dekat dengan `from`: berbagi minimal satu keterampilan utama dan profil minatnya mirip (korelasi 0,8 ke atas).
+   * goal: 'pay' = gaji minimal 10% lebih tinggi, 'ai' = paparan GenAI minimal 5 poin lebih rendah, 'both' = keduanya.
+   * Yang paling dekat di atas. up: umumnya menuntut pendidikan lebih tinggi (tanpa ijazah dan SMA dianggap setara).
+   */
+  function careerMoves(D, c, from, goal) {
+    var now = estUSD(D, c, from), edu = function (o) { return o.ep ? Math.max(1, EDU_RANK[o.ep.edu]) : 9; };
+    return D.occupations.map(function (o) {
+      var e = estUSD(D, c, o);
+      return { o: o, shared: o.skills.filter(function (k) { return from.skills.indexOf(k) >= 0; }), learn: o.skills.filter(function (k) { return from.skills.indexOf(k) < 0; }),
+        fit: corr(from.ri, o.ri), usd: e && e.v, pay: e && now ? e.v / now.v - 1 : null, ai: Math.round(o.genAI.score * 100) - Math.round(from.genAI.score * 100), up: edu(o) > edu(from) };
+    }).filter(function (m) {
+      return m.o !== from && m.shared.length && m.fit >= 0.8 && (goal === 'ai' || m.pay >= 0.1) && (goal === 'pay' || m.ai <= -5);
+    }).sort(function (a, b) { return b.shared.length - a.shared.length || b.fit - a.fit; });
+  }
+
+  /**
    * Tombol tema. Mengikuti perangkat sampai pengunjung memilih sendiri, dan ikut berubah bila tema diganti di tab lain.
    * onChange dipanggil sesudahnya untuk bagian yang warnanya digambar lewat skrip (globe). Hasil: fungsi untuk memperbarui label.
    */
@@ -401,5 +417,5 @@
     return btn;
   }
 
-  window.WSM = { h: h, measure: measure, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, bindTheme: bindTheme, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, payPower: payPower, jobCard: jobCard, shareButton: shareButton, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, weights: weights, whereToWork: whereToWork, samePower: samePower, detectIso: detectIso, locateIso: locateIso };
+  window.WSM = { h: h, measure: measure, clamp: clamp, median: median, norm: norm, store: store, savedLang: savedLang, NAMES: NAMES, ramp: ramp, bindTheme: bindTheme, CONT_ORDER: CONT_ORDER, AGG_MIN_YEAR: AGG_MIN_YEAR, sectorAdj: sectorAdj, estUSD: estUSD, payGapText: payGapText, payPower: payPower, jobCard: jobCard, shareButton: shareButton, outlook: outlook, pressure: pressure, minimum: minimum, recommend: recommend, PRIORITY: PRIORITY, weights: weights, whereToWork: whereToWork, careerMoves: careerMoves, samePower: samePower, detectIso: detectIso, locateIso: locateIso };
 })();

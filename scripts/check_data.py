@@ -147,6 +147,12 @@ def check():
         if(need!=null && Math.abs(x.usd*x.c.fx/need/x.times-1)>1e-9) throw Error('matching pay '+home.iso3+x.c.iso3);
       }
     }
+    // Career moves: always similar, always better on the chosen point, closest first.
+    for(const iso of ['IDN','USA','SOM']) for(const from of D.occupations) for(const goal of ['pay','ai','both']){
+      const c=D.countries.find(x=>x.iso3===iso), m=W.careerMoves(D,c,from,goal);
+      if(m.some((x,i)=>x.o===from || !x.shared.length || x.fit<.8 || goal!=='ai' && !(x.pay>=.1) || goal!=='pay' && !(x.ai<=-5) || i && x.shared.length>m[i-1].shared.length)) throw Error('career moves '+iso+' '+from.id);
+      if(iso==='SOM' && goal!=='ai' && m.length) throw Error('career moves without pay data');
+    }
     process.stdout.write(JSON.stringify(rows));
     """
     browser=json.loads(subprocess.check_output(['node','-e',code],cwd=ROOT))

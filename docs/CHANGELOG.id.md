@@ -8,6 +8,7 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
+- [2026-12-25: Sarankan tujuan pindah dari pekerjaanmu sekarang](#2026-12-25-sarankan-tujuan-pindah-dari-pekerjaanmu-sekarang)
 - [2026-12-25: Bagikan hasil sebagai gambar](#2026-12-25-bagikan-hasil-sebagai-gambar)
 - [2026-12-25: Tunjukkan posisi gajimu sendiri](#2026-12-25-tunjukkan-posisi-gajimu-sendiri)
 - [2026-12-25: Tunjukkan apakah gaji mengejar kenaikan harga](#2026-12-25-tunjukkan-apakah-gaji-mengejar-kenaikan-harga)
@@ -48,6 +49,32 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
 - [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
 - [`84c0832` (2026-12-15): Unggahan awal World-Salary-Map](#84c0832-2026-12-15-unggahan-awal-world-salary-map)
+
+---
+
+## 2026-12-25: Sarankan tujuan pindah dari pekerjaanmu sekarang
+
+Cari Karier selama ini berangkat dari minat atau jurusan. Orang yang sudah bekerja sekarang bisa berangkat dari pekerjaannya.
+
+### Ringkasan perubahan
+
+- **Tampilan baru (`assets/js/app.js`, `assets/css/style.css`):** "Pindah ke mana?" di Cari Karier mendaftar pekerjaan yang dekat dengan pekerjaanmu dan bergaji minimal 10% lebih tinggi, paparan AI-nya minimal 5 poin lebih rendah, atau keduanya. Masing-masing menunjukkan keterampilan yang sudah kamu pakai dan yang perlu ditambah.
+- **Cara menilai kemiripan (`assets/js/model.js`):** pekerjaan dianggap mirip bila berbagi minimal satu keterampilan utama dan profil minat O*NET-nya berkorelasi 0,8 ke atas. Yang paling mirip ada di atas. Batas ini pilihan redaksi dan dijelaskan di Metode.
+- **Pendidikan (`assets/js/app.js`):** pekerjaan yang umumnya butuh pendidikan lebih tinggi disembunyikan dulu. Halamannya menyebut jumlahnya, dan satu pilihan menampilkannya.
+- **Dari profil pekerjaan (`assets/js/app.js`):** tautan di bawah Keterampilan membuka tampilan ini untuk pekerjaan itu. Pilihannya ikut dalam tautan yang dibagikan.
+- **Daftar pilihan (`assets/css/style.css`):** pilihan yang panjang seperti "North & Central America" sekarang berhenti sebelum tanda panah, tidak lagi menabraknya.
+- **Pemeriksaan (`scripts/check_data.py`):** pemeriksaan data menjalankan fungsinya untuk 322 pekerjaan di tiga negara.
+
+### Berkas berubah (8)
+
+- `M` `README.md` — tampilan baru
+- `M` `assets/css/style.css` — tiga angka per pekerjaan dalam satu baris
+- `M` `assets/js/app.js` — tampilan, tautan, dan teks metode
+- `M` `assets/js/model.js` — mencari pekerjaan yang mirip
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
+- `M` `docs/README.id.md` — tampilan baru
+- `M` `scripts/check_data.py` — memeriksa fungsinya
 
 ---
 

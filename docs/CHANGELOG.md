@@ -8,6 +8,7 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
+- [2026-12-25: Suggest where to move from your current job](#2026-12-25-suggest-where-to-move-from-your-current-job)
 - [2026-12-25: Share a result as an image](#2026-12-25-share-a-result-as-an-image)
 - [2026-12-25: Show where your own pay stands](#2026-12-25-show-where-your-own-pay-stands)
 - [2026-12-25: Show whether pay kept up with prices](#2026-12-25-show-whether-pay-kept-up-with-prices)
@@ -48,6 +49,32 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-25: Suggest where to move from your current job
+
+Find a Career started from interests or a major. People who already work can now start from their current job.
+
+### What changed
+
+- **New view (`assets/js/app.js`, `assets/css/style.css`):** "Where to next?" in Careers lists jobs that are close to yours and pay at least 10% more, have AI exposure at least 5 points lower, or both. Each one shows the skills you already use and the ones to add.
+- **How closeness works (`assets/js/model.js`):** a job counts as similar when it shares at least one main skill and its O*NET interest profile correlates at 0.8 or more. The closest jobs come first. These cutoffs are an editorial choice, explained under Method.
+- **Education (`assets/js/app.js`):** jobs that usually ask for more education are hidden at first. The page says how many there are, and one choice shows them.
+- **From a job profile (`assets/js/app.js`):** a link under Skills opens the view for that job. The choices are part of the link you share.
+- **Dropdowns (`assets/css/style.css`):** a long choice such as "North & Central America" now stops before the arrow instead of running under it.
+- **Check (`scripts/check_data.py`):** the data check runs the function for all 322 jobs in three countries.
+
+### Changed files (8)
+
+- `M` `README.md` — the new view
+- `M` `assets/css/style.css` — three figures per job in one row
+- `M` `assets/js/app.js` — the view, the link and the method text
+- `M` `assets/js/model.js` — finds similar jobs
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
+- `M` `docs/README.id.md` — the new view
+- `M` `scripts/check_data.py` — checks the function
 
 ---
 
