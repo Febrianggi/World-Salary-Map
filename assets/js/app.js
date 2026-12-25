@@ -972,14 +972,8 @@
     });
     var tools = [seg];
     if (state.metric === 'job') {
-      var sel = h('select', { 'aria-label': L('Pekerjaan untuk peta', 'Occupation for the map') });
-      sectors.forEach(function (sx) {
-        var og = h('optgroup', { label: secName(sx.key) });
-        occ.filter(function (o) { return o.sector === sx.key; }).forEach(function (o) { og.appendChild(h('option', { value: o.id, text: jobName(o) })); });
-        sel.appendChild(og);
-      });
-      sel.value = state.mapJob;
-      sel.addEventListener('change', function () { state.mapJob = sel.value; render(); });
+      var sel = jobSelect();
+      sel.setAttribute('aria-label', L('Pekerjaan untuk peta', 'Occupation for the map'));
       tools.push(slot(sel));
     }
     var mapHost = h('div', { class: 'map-wrap' });
@@ -1628,6 +1622,35 @@
     var det = !state.iso && WSM.detectIso(D);
     if (det && byIso.get(det) && byIso.get(det).g) { autoPicked = true; state.iso = det; state.cont = byIso.get(det).cont; syncFilters(); }
   }
+  /** Posisi gaji yang diketik pengunjung terhadap rentang gaji pekerjaannya. Dihitung di browser; tidak masuk tautan. */
+  function payStandCard(c) {
+    var o = byId.get(state.mapJob), e = estUSD(c, o), k = (c.fx || 1) * (state.per === 'y' ? 12 : 1), code = c.fx ? c.cur || 'USD' : 'USD';
+    var m = function (v) { return money(v, { code: code, compact: true }); };
+    var lo = e.lo * k, hi = e.hi * k, avg = e.v * k, out = h('div'), said = h('p', { class: 'finding', role: 'status' });
+    var official = e.bounds === 'bls' || e.bounds === 'ons';
+    function fill() {
+      var me = ownPay && ownPay.v, end = clamp((me || 0) * 1.08, hi * 1.3, hi * 1.9), at = function (v) { return Math.min(100, v / end * 100).toFixed(1) + '%'; };
+      said.textContent = ''; out.textContent = '';
+      said.appendChild(h('strong', { text: !me ? L('Isi gajimu untuk melihat posisinya. ', 'Enter your pay to see where it stands. ') : me < lo ? L('Gajimu di bawah rentang tengah. ', 'Your pay is below the middle range. ') : me > hi ? L('Gajimu di atas rentang tengah. ', 'Your pay is above the middle range. ') : L('Gajimu berada di rentang tengah. ', 'Your pay is within the middle range. ') }));
+      said.appendChild(document.createTextNode(L('Untuk ' + jobName(o) + ' di ' + cName(c) + ', separuh pekerja di tengah ' + (official ? 'menerima ' : 'diperkirakan menerima ') + m(lo) + ' sampai ' + m(hi) + ' ' + perLabel() + '.', 'For ' + jobName(o) + ' in ' + cName(c) + ', the middle half of workers ' + (official ? 'earn ' : 'are estimated to earn ') + m(lo) + ' to ' + m(hi) + ' ' + perLabel() + '.')));
+      out.appendChild(h('div', { class: 'stand', 'aria-hidden': 'true' },
+        h('i', { class: official ? null : 'dither', style: { left: at(lo), right: 100 - parseFloat(at(hi)) + '%' } }), me ? h('b', { style: { left: at(me) } }) : null,
+        h('span', { style: { right: 'min(100% - ' + at(lo) + ', 100% - 5.5em)' }, text: m(lo) }), h('span', { style: { left: 'min(' + at(hi) + ', 100% - 5.5em)' }, text: m(hi) }),
+        me ? h('em', { style: { left: 'clamp(2.3em, ' + at(me) + ', 100% - 2.3em)' }, text: L('Gajimu', 'Your pay') }) : null));
+      var low = c.mwCur === c.cur && c.mwLcu ? minimum(c, 'LCU') : null;
+      if (me) out.appendChild(h('dl', { class: 'kv' }, [[L('Dibanding rata-rata pekerjaan ini', 'Against the average for this job'), avg], [L('Dibanding rata-rata semua karyawan', 'Against the average of all employees'), c.avg * k],
+        [L('Dibanding upah minimum ', 'Against the minimum wage ') + (c.mwNote ? 'DKI Jakarta ' : '') + (c.mwYear || ''), low]].map(function (x) {
+        return x[1] ? h('div', null, h('dt', { text: x[0] }), h('dd', null, signed((me / x[1] - 1) * 100), h('div', { class: 'job-en', text: m(x[1]) }))) : null;
+      })));
+      if (me && (me < avg / 20 || me > avg * 20)) out.appendChild(h('p', { class: 'note', text: L('Angkanya jauh dari biasanya. Pastikan sudah lengkap, dalam ' + code + ' ' + perLabel() + '.', 'That is far from the usual amount. Check that it is complete, in ' + code + ' ' + perLabel() + '.') }));
+    }
+    var form = payField(c, avg, fill);
+    fill();
+    return card(L('Gajimu ada di posisi mana?', 'Where does your pay stand?'), null, h('div', { class: 'split' },
+      h('div', null, h('div', { class: 'own' }, h('label', { for: 'own-job' }, L('Pekerjaanmu', 'Your job')), slot(jobSelect('own-job'))), form,
+        h('p', { class: 'finding small muted', text: L('Angka yang kamu ketik tidak dikirim dan tidak disimpan. Pembandingnya data ' + e.year + ', sedangkan gaji biasanya naik tiap tahun. ', 'What you type is not sent or stored. The comparison uses ' + e.year + ' data, and pay usually rises every year. ') + (official ? '' : L('Rentangnya perkiraan, memakai pola gaji di Amerika Serikat dan Inggris.', 'The range is an estimate based on pay patterns in the United States and the United Kingdom.')) })),
+      h('div', null, said, out)));
+  }
   function viewNegaraku() {
     guessCountry();
     var root = h('div', { class: 'stack' });
@@ -1656,7 +1679,7 @@
     kp.appendChild(tile(L('Tahun data', 'Data year'), String(c.year || c.mwYear || '–'), c.method === 'estimated' ? L('struktur jabatan diestimasi', 'occupation structure estimated') : c.g ? 'ILOSTAT' : c.mw ? L('hanya upah minimum', 'minimum wage only') : L('tanpa data gaji', 'no pay data')));
     root.appendChild(kp);
     root.appendChild(evidenceNote(c));
-    if (c.g) root.appendChild(payPowerCard(c));
+    if (c.g) { root.appendChild(payStandCard(c)); root.appendChild(payPowerCard(c)); }
 
     // 2029
     var P = occ.map(function (o) { return { o: o, p: pc(o, c) }; }).filter(function (x) { return x.p != null; }).sort(function (a, b) { return b.p - a.p; });
@@ -1758,6 +1781,21 @@
     return h('button', { type: 'button', class: 'linkish cmp', 'aria-label': L('Bandingkan negara untuk ', 'Compare countries for ') + jobName(o), text: L('Bandingkan negara', 'Compare countries'), onclick: function () { closeDrawer(); go('karier', { cari: 'mana', mapJob: o.id }); } });
   }
 
+  function jobSelect(id) {
+    var se = h('select', { id: id || null, onchange: function () { state.mapJob = se.value; render(); } }, sectors.map(function (sx) {
+      return h('optgroup', { label: secName(sx.key) }, occ.filter(function (x) { return x.sector === sx.key; }).map(function (x) { return h('option', { value: x.id, text: jobName(x) }); }));
+    }));
+    se.value = state.mapJob;
+    return se;
+  }
+  /** Isian gaji pengunjung. Mata uang dan periodenya mengikuti negara dan filter; isian lama yang tidak cocok lagi dibuang. */
+  function payField(c, usual, changed) {
+    if (ownPay && (ownPay.iso !== state.iso || ownPay.per !== state.per)) ownPay = null;
+    var inp = h('input', { type: 'number', inputmode: 'decimal', min: '0', step: 'any', id: 'own-pay', autocomplete: 'off', placeholder: NF0.format(usual), oninput: function () { var v = parseFloat(inp.value); ownPay = v > 0 ? { v: v, iso: state.iso, per: state.per } : null; changed(); } });
+    if (ownPay) inp.value = ownPay.v;
+    return h('div', { class: 'own' }, h('label', { for: 'own-pay' }, L('Gajimu sekarang, ', 'Your current pay, ') + (c.cur || 'USD') + ' ' + perLabel()), slot(inp));
+  }
+
   // ---- "Di negara mana?": satu pekerjaan, banyak negara, diurutkan menurut daya beli
   var ownPay = null;   // gaji yang diketik pengunjung; tidak masuk tautan dan tidak disimpan
   function onWorkMap() { return state.tab === 'karier' && state.cari === 'mana'; }
@@ -1797,10 +1835,6 @@
     var field = function (label, el) { return h('label', { class: 'field' }, h('span', { text: label }), slot(el)); };
     var byName = countries.slice().sort(function (a, b) { return cName(a).localeCompare(cName(b), LANG); });
 
-    var job = h('select', { onchange: function () { state.mapJob = job.value; render(); } }, sectors.map(function (sx) {
-      return h('optgroup', { label: secName(sx.key) }, occ.filter(function (x) { return x.sector === sx.key; }).map(function (x) { return opt(x.id, jobName(x)); }));
-    }));
-    job.value = o.id;
     var from = h('select', { onchange: function () { autoPicked = false; selectCountry(from.value); } }, opt('', L('Pilih negara…', 'Pick a country…')), byName.map(function (x) { return opt(x.iso3, cName(x)); }));
     from.value = state.iso;
     var area = h('select', { onchange: function () { state.area = area.value; render(); } }, opt('', L('Seluruh dunia', 'The whole world')), CONT_ORDER.map(function (k) { return opt(k, contName(k)); }));
@@ -1808,7 +1842,7 @@
     var add = h('select', { onchange: function () { togglePick(add.value); } }, opt('', picks().length ? L('Tambah lagi…', 'Add another…') : L('Pilih sampai 4…', 'Pick up to 4…')),
       byName.filter(function (x) { return x.g && x.ppp && x.iso3 !== state.iso && picks().indexOf(x.iso3) < 0; }).map(function (x) { return opt(x.iso3, cName(x)); }));
     root.appendChild(card(L('Cari karier', 'Find a career'), L('Bandingkan satu pekerjaan di banyak negara setelah disesuaikan dengan harga setempat.', 'Compare one job across countries after adjusting for local prices.'),
-      h('div', { class: 'toolbar career-form' }, field(L('Pekerjaan', 'Occupation'), job), field(L('Dari negara', 'Starting from'), from), field(L('Cari di', 'Look in'), area), field(L('Negara yang kamu incar', 'Countries you have in mind'), add)),
+      h('div', { class: 'toolbar career-form' }, field(L('Pekerjaan', 'Occupation'), jobSelect()), field(L('Dari negara', 'Starting from'), from), field(L('Cari di', 'Look in'), area), field(L('Negara yang kamu incar', 'Countries you have in mind'), add)),
       [h('button', { type: 'button', class: 'btn ghost', title: L('Kosongkan semua pilihan di halaman ini', 'Clear every choice on this page'), onclick: resetMana }, icon('reset'), h('span', { text: L('Atur ulang', 'Reset') })), careerSwitch()]));
     if (!c) { root.appendChild(h('p', { class: 'empty', text: L('Pilih negara asalmu untuk melihat perbandingan.', 'Pick your starting country to see the comparison.') })); return root; }
 
@@ -1841,7 +1875,6 @@
 
     // ---- meja banding: gaji yang setara dan kondisi tiap negara
     var tb = h('tbody'), body = h('div', { class: 'stack-s' }), canType = R.home && c.fx;
-    if (ownPay && (ownPay.iso !== state.iso || ownPay.per !== state.per)) ownPay = null;   // mata uang atau periodenya sudah lain
     var base = function () { return ownPay ? ownPay.v : R.home ? R.home.usd * c.fx * per : null; };
     function fill() {
       tb.textContent = '';
@@ -1858,10 +1891,9 @@
       });
     }
     if (canType) {
-      var inp = h('input', { type: 'number', inputmode: 'decimal', min: '0', step: 'any', id: 'own-pay', placeholder: NF0.format(R.home.usd * c.fx * per), oninput: function () { var v = parseFloat(inp.value); ownPay = v > 0 ? { v: v, iso: state.iso, per: state.per } : null; fill(); } });
-      if (ownPay) inp.value = ownPay.v;
-      body.appendChild(h('div', { class: 'own' }, h('label', { for: 'own-pay' }, L('Gajimu sekarang, ', 'Your current pay, ') + (c.cur || '') + ' ' + perLabel()), slot(inp),
-        h('p', { class: 'small muted', text: L('Boleh dikosongkan: kami pakai perkiraan rata-rata pekerjaan ini di ', 'You can leave it empty: we then use the estimated average for this job in ') + cName(c) + L('. Angka yang kamu ketik tidak dikirim dan tidak disimpan.', '. What you type is not sent or stored.') })));
+      var own = payField(c, R.home.usd * c.fx * per, fill);
+      body.appendChild(own);
+      own.appendChild(h('p', { class: 'small muted', text: L('Boleh dikosongkan: kami pakai perkiraan rata-rata pekerjaan ini di ', 'You can leave it empty: we then use the estimated average for this job in ') + cName(c) + L('. Angka yang kamu ketik tidak dikirim dan tidak disimpan.', '. What you type is not sent or stored.') }));
     }
     fill();
     var th = function (t, num, title) { return h('th', { class: num ? 'num' : null, scope: 'col', title: title || null, text: t }); };

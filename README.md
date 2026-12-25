@@ -47,7 +47,7 @@ On the home page, change the job and country in **As a**. The globe shows estima
 | **AI & the Future 2029** | Exposure, headcount and share | Compare **Both signals**, **Top 20** and **Table**. Expand the cutoff sensitivity check. |
 | **Countries** | Pay years, minimum wages, gender gaps and purchasing power over time | Sort columns or select a country. **Did pay keep up with prices?** compares average pay with consumer prices in 61 countries. Minimum-to-mean ratios require matching years and exclude the Jakarta proxy. |
 | **Sectors** | Pay by sector | Select a sector to compare jobs. |
-| **Your Country** | Local indicators, purchasing power over time and estimated exposure | Inspect coverage, sources and the Indonesian provincial wage panel. |
+| **Your Country** | Your own pay against your job, purchasing power over time and estimated exposure | Type your pay under **Where does your pay stand?**; the number stays in your browser. Inspect coverage, sources and the Indonesian provincial wage panel. |
 | **Method & Sources** | Model tests, glossary and files | Expand **Forecast model performance** or **Downloads & licence**. |
 
 Dotted bars mark estimates. P25–P75 describes the middle half of pay, often inferred from US and UK ratios. A separate historical error range describes uncertainty in group growth. Time zone detection is local. Location is optional.

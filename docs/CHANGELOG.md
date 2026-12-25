@@ -8,6 +8,7 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
+- [2026-12-25: Show where your own pay stands](#2026-12-25-show-where-your-own-pay-stands)
 - [2026-12-25: Show whether pay kept up with prices](#2026-12-25-show-whether-pay-kept-up-with-prices)
 - [`49175b0` (2026-12-23): Give every situation its own cursor](#49175b0-2026-12-23-give-every-situation-its-own-cursor)
 - [`bfa7fa4` (2026-12-23): Give World Salary Map its own logo](#bfa7fa4-2026-12-23-give-world-salary-map-its-own-logo)
@@ -46,6 +47,28 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`ae4f844` (2026-12-15): Add bilingual UI, AI risk, and rewrite READMEs](#ae4f844-2026-12-15-add-bilingual-ui-ai-risk-and-rewrite-readmes)
 - [`93e4e50` (2026-12-15): Update LICENSE](#93e4e50-2026-12-15-update-license)
 - [`84c0832` (2026-12-15): Initial commit: upload World-Salary-Map](#84c0832-2026-12-15-initial-commit-upload-world-salary-map)
+
+---
+
+## 2026-12-25: Show where your own pay stands
+
+The website showed what a job pays, but not what that means for one person. In Your Country you can now enter your job and your pay and see where it stands.
+
+### What changed
+
+- **New card (`assets/js/app.js`, `assets/css/style.css`):** "Where does your pay stand?" tells whether your pay is below, within or above the middle half of workers in that job and country. It also compares it with the average for the job, the average of all employees and the minimum wage.
+- **Privacy (`assets/js/app.js`):** the number stays in the browser. It is not sent, not stored and not part of the link you share.
+- **Honest range (`assets/js/app.js`):** a dotted band marks an estimated range and a solid band official data from the United States or the United Kingdom. The card names the year of the data and warns when an amount looks incomplete.
+- **One form for both places (`assets/js/app.js`):** the pay you type here is also filled in under "Which country?" in Careers, and the job list now has one shared function.
+
+### Changed files (6)
+
+- `M` `README.md` — the new card
+- `M` `assets/css/style.css` — the band and the marker
+- `M` `assets/js/app.js` — the card and the shared form
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian
+- `M` `docs/CHANGELOG.md` — this entry
+- `M` `docs/README.id.md` — the new card
 
 ---
 

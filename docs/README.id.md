@@ -47,7 +47,7 @@ Di halaman depan, ganti profesi dan negara pada kalimat **Sebagai**. Globe menun
 | **AI & Masa Depan 2029** | Paparan, jumlah, dan pangsa | Bandingkan **Dua sinyal**, **20 teratas**, dan **Tabel**. Buka uji kepekaan ambang. |
 | **Negara** | Tahun gaji, upah minimum, selisih gender, dan daya beli dari tahun ke tahun | Urutkan kolom atau pilih negara. **Apakah daya beli gajinya ikut naik?** membandingkan gaji rata-rata dengan harga konsumen di 61 negara. Rasio upah minimum memakai tahun yang sama dan mengecualikan acuan DKI. |
 | **Sektor** | Gaji menurut sektor | Pilih sektor untuk membandingkan profesi. |
-| **Negara Anda** | Indikator lokal, daya beli dari tahun ke tahun, dan estimasi paparan | Periksa cakupan, sumber, serta panel upah provinsi Indonesia. |
+| **Negara Anda** | Gajimu dibanding pekerjaanmu, daya beli dari tahun ke tahun, dan estimasi paparan | Ketik gajimu di **Gajimu ada di posisi mana?**; angkanya tetap di browsermu. Periksa cakupan, sumber, serta panel upah provinsi Indonesia. |
 | **Metodologi & Sumber** | Uji model, glosarium, dan berkas | Buka **Kinerja model ramalan** atau **Unduh data & lisensi**. |
 
 Batang bertitik menandai estimasi. P25–P75 menggambarkan separuh tengah distribusi upah, sering kali memakai rasio AS dan Inggris. Rentang galat historis terpisah menunjukkan ketidakpastian pertumbuhan kelompok. Deteksi zona waktu berlangsung lokal. Penggunaan lokasi opsional.
