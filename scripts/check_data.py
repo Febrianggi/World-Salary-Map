@@ -47,6 +47,16 @@ def check():
     # Every country has exactly one kind of outlook: its own history or the regional reference.
     assert all(bool(c.get('employment')) == (i in local) and bool(c.get('regional')) != (i in local) for i,c in countries.items())
     assert sum(bool(c.get('realPay')) for c in countries.values()) == 67
+    # Purchasing power over time: one survey, no long gaps, the raw figures, and prices relative to the last year.
+    pay = {(r['iso3'],r['source'],r['year']): float(r['TOTAL']) for r in read('monthly_pay_panel.csv',RAW)}
+    power = {i:c['payHist'] for i,c in countries.items() if c.get('payHist')}
+    assert len(power) == 61
+    for i,x in power.items():
+        assert len(x['y'])==len(x['n'])==len(x['p'])>=5 and x['y'][-1]>=2018 and x['p'][-1]==1, i
+        assert all(0<b-a<=2 for a,b in zip(x['y'],x['y'][1:])), i
+        assert all(abs(v/pay[i,x['source'],str(y)]-1)<1e-5 for y,v in zip(x['y'],x['n'])), i
+    assert not {'HUN','POL','SWE'} & set(power)     # reported in EUR, so local prices are not the right deflator
+    assert power['DEU']['y'][-1]==2019 and power['DEU']['cut']     # the 2020 survey change is not joined
     assert sum(o['genAI']['score'] >= .5 for o in jobs.values()) == 50
     for r in scores:
         assert int(r['base_year']) in (2024,2025)

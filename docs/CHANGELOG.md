@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-23: Give every situation its own cursor](#2026-12-23-give-every-situation-its-own-cursor)
+- [2026-12-25: Show whether pay kept up with prices](#2026-12-25-show-whether-pay-kept-up-with-prices)
+- [`49175b0` (2026-12-23): Give every situation its own cursor](#49175b0-2026-12-23-give-every-situation-its-own-cursor)
 - [`bfa7fa4` (2026-12-23): Give World Salary Map its own logo](#bfa7fa4-2026-12-23-give-world-salary-map-its-own-logo)
 - [`4197de8` (2026-12-23): Respond faster to clicks and download less data](#4197de8-2026-12-23-respond-faster-to-clicks-and-download-less-data)
 - [`240f198` (2026-12-23): Meet SaMi and give every tab a designed icon](#240f198-2026-12-23-meet-sami-and-give-every-tab-a-designed-icon)
@@ -48,7 +49,42 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-23: Give every situation its own cursor
+## 2026-12-25: Show whether pay kept up with prices
+
+A higher wage does not always buy more. Country pages now compare average pay with consumer prices, year by year, for 61 countries.
+
+### What changed
+
+- **New card (`assets/js/app.js`, `assets/css/style.css`):** "Did pay keep up with prices?" sits in the country profile and in Your Country. One sentence gives the answer, a chart shows pay as received and pay at the prices of the last year, and a table holds the numbers. In Indonesia average pay rose 17.6% from 2017 to 2024 while prices rose 21.5%, so purchasing power fell 3.2%.
+- **Data (`scripts/build_data.py`):** the figures come from the ILOSTAT pay panel and the World Bank price index that were already in the repository. Each country uses one survey with at least five years of data and gaps of two years at most.
+- **Breaks in a survey (`scripts/build_data.py`):** a series is split where purchasing power jumps by more than 25% in a year without high inflation. German pay, for example, appears to rise 47% in 2020 because the survey changed. Later years are then left out, and the card says so.
+- **Countries without a chart (`assets/js/app.js`):** the card explains why. Hungary, Poland, Sweden and others report pay in euros instead of their own currency, and some countries have too few years.
+- **SaMi (`assets/js/bot.js`):** the assistant receives the same three figures for a country.
+- **Checks and docs (`scripts/check_data.py`, `README.md`, `docs/README.id.md`):** the data check covers the new series, `pay_history.csv` can be downloaded, and the method, glossary and both READMEs explain the calculation.
+
+<details><summary>Changed files (15)</summary>
+
+- `M` `README.md` — the new card and its method
+- `M` `assets/css/style.css` — lines and legend of the chart
+- `M` `assets/js/app.js` — the card, the method text and the download
+- `M` `assets/js/bot.js` — the figures for SaMi
+- `M` `assets/js/model.js` — change in pay, prices and purchasing power
+- `M` `data/data.js` — generated, only the build date changed
+- `M` `data/detail.js` — generated, with the new series
+- `M` `data/export/dataset.json` — generated, with the new series
+- `A` `data/export/pay_history.csv` — generated, pay by year for 61 countries
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the commit hash of the previous one
+- `M` `docs/README.id.md` — the new card and its method
+- `M` `scripts/build_data.py` — builds the series
+- `M` `scripts/check_data.py` — checks the series
+- `M` `scripts/method_content.py` — glossary entry
+
+</details>
+
+---
+
+## `49175b0` (2026-12-23): Give every situation its own cursor
 
 The website used the plain system cursor everywhere. It now has 13 cursors in the style of the logo, and each one tells what a click or a drag will do at that spot.
 

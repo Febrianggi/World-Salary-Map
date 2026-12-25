@@ -25,7 +25,7 @@ Setiap negara punya prospek 2029 dari salah satu dari dua sumber. **Riwayat nega
 - Median per benua berkisar dari **US$ 206 di Afrika** sampai **US$ 2.624 di Eropa**, hampir 13 kali lipat. Amerika Utara dan Tengah US$ 896, Oseania US$ 731, Amerika Selatan US$ 563, dan Asia US$ 534.
 - Dokter spesialis berada di puncak median estimasi antarnegara: dokter spesialis jantung (US$ 3.302 per bulan), radiologi (US$ 3.024), dan bedah (US$ 2.993). Tukang roti (US$ 339), petugas laundry (US$ 340), dan petugas housekeeping (US$ 354) berada di urutan terbawah.
 - Median **kesenjangan gaji gender yang belum disesuaikan** antarnegara adalah **16,8%**.
-- **Indonesia:** rata-rata gaji karyawan Rp 2,86 juta per bulan pada 2024 (ILO, dari Sakernas); pria Rp 3,09 juta, wanita Rp 2,42 juta, selisih 21,7%. BPS mencatat Rp 3,42 juta untuk Agustus 2026. **UMP 2027** berkisar dari Rp 2.602.441 (Nusa Tenggara Timur) sampai Rp 6.136.941 (DKI Jakarta), dan di 26 dari 38 provinsi UMP 2027 lebih tinggi dari rata-rata upah buruh nasional Agustus 2026.
+- **Indonesia:** rata-rata gaji karyawan Rp 2,86 juta per bulan pada 2024 (ILO, dari Sakernas); pria Rp 3,09 juta, wanita Rp 2,42 juta, selisih 21,7%. Setelah kenaikan harga diperhitungkan, daya beli rata-rata itu 3,2% lebih rendah daripada tahun 2017. BPS mencatat Rp 3,42 juta untuk Agustus 2026. **UMP 2027** berkisar dari Rp 2.602.441 (Nusa Tenggara Timur) sampai Rp 6.136.941 (DKI Jakarta), dan di 26 dari 38 provinsi UMP 2027 lebih tinggi dari rata-rata upah buruh nasional Agustus 2026.
 
 ### Risiko teknis otomatisasi
 
@@ -45,9 +45,9 @@ Di halaman depan, ganti profesi dan negara pada kalimat **Sebagai**. Globe menun
 | **Pekerjaan** | Gaji, P25–P75, proyeksi AS, dan skor GenAI | Buka baris lalu **Tugas mana yang bisa diambil alih AI?** atau **Cara angka ini dihitung**. Bila negara dipilih, grafik menampilkan jumlah pekerja kelompok profesi itu menurut survei dan rentang 2029-nya. |
 | **Cari Karier** | Pekerjaan yang cocok dengan minat, jurusan, dan negara | Pilih sampai tiga minat, satu jurusan, atau keduanya. Pilih titik awal di **Yang paling penting**, lalu geser empat penggeser untuk menentukan bobotmu sendiri. Buka pekerjaan untuk profil lengkapnya. **Di negara mana?** mengurutkan negara untuk satu pekerjaan menurut daya beli, menggambarnya di globe, dan menghitung gaji yang setara dengan gajimu di sana. **Atur ulang** mengembalikannya ke awal. |
 | **AI & Masa Depan 2029** | Paparan, jumlah, dan pangsa | Bandingkan **Dua sinyal**, **20 teratas**, dan **Tabel**. Buka uji kepekaan ambang. |
-| **Negara** | Tahun gaji, upah minimum, dan selisih gender | Urutkan kolom atau pilih negara. Rasio upah minimum memakai tahun yang sama dan mengecualikan acuan DKI. |
+| **Negara** | Tahun gaji, upah minimum, selisih gender, dan daya beli dari tahun ke tahun | Urutkan kolom atau pilih negara. **Apakah daya beli gajinya ikut naik?** membandingkan gaji rata-rata dengan harga konsumen di 61 negara. Rasio upah minimum memakai tahun yang sama dan mengecualikan acuan DKI. |
 | **Sektor** | Gaji menurut sektor | Pilih sektor untuk membandingkan profesi. |
-| **Negara Anda** | Indikator lokal dan estimasi paparan | Periksa cakupan, sumber, serta panel upah provinsi Indonesia. |
+| **Negara Anda** | Indikator lokal, daya beli dari tahun ke tahun, dan estimasi paparan | Periksa cakupan, sumber, serta panel upah provinsi Indonesia. |
 | **Metodologi & Sumber** | Uji model, glosarium, dan berkas | Buka **Kinerja model ramalan** atau **Unduh data & lisensi**. |
 
 Batang bertitik menandai estimasi. P25–P75 menggambarkan separuh tengah distribusi upah, sering kali memakai rasio AS dan Inggris. Rentang galat historis terpisah menunjukkan ketidakpastian pertumbuhan kelompok. Deteksi zona waktu berlangsung lokal. Penggunaan lokasi opsional.
@@ -125,6 +125,8 @@ Penyesuaian tahun gaji kelompok dibatasi pada pertumbuhan nasional −20% sampai
 Posisi sebuah profesi di dalam kelompoknya diuji dengan menebak gaji Inggris dari faktor AS dan sebaliknya, untuk 277 profesi yang ada di keduanya. Median galatnya 12,9% dari AS ke Inggris dan 12,4% untuk arah sebaliknya, dibandingkan 16,0% tanpa faktor profesi; persentil ke-90 adalah 39,3% dan 31,2%. Galat di negara lain belum bisa diukur dan mungkin lebih besar.
 
 Gaji setahun harus berada di antara 0,1 dan 10 kali PDB per kapita (PPP). Dua catatan ILOSTAT gagal dan tidak dipakai: Madagaskar 0,1 dolar per bulan dan Liberia 23 kali PDB per kapita. Seri ILOSTAT untuk Palestina, Sierra Leone, Zimbabwe, dan Uni Emirat Arab, serta statistik nasional untuk Taiwan dan Belarus, mengisi kekosongan ekstrak utama ([`pay_additions.csv`](../data/raw/pay_additions.csv)).
+
+Daya beli dari tahun ke tahun dihitung dengan membagi gaji rata-rata dengan indeks harga konsumen, lalu dinyatakan dalam harga tahun terakhir. Tiap negara memakai satu survei dengan sedikitnya lima tahun data, jeda paling lama dua tahun, dan tahun terakhir 2018 atau sesudahnya: 61 negara memenuhi syarat. Deret diputus bila daya beli berubah lebih dari 25% dalam setahun saat inflasi di bawah 20%, karena lompatan seperti itu biasanya berasal dari perubahan survei (misalnya Jerman pada 2020). Batas ini pilihan redaksi. Negara yang surveinya melaporkan gaji dalam euro, bukan mata uangnya sendiri, tidak dihitung, kecuali Denmark yang mata uangnya dipatok ke euro ([`pay_history.csv`](../data/export/pay_history.csv)).
 
 Skor global memakai rata-rata resmi tiap kode ISCO empat digit dikalikan 100. Rata-rata negara menggunakan bobot tenaga kerja ILO dan proporsi katalog AS di dalam kelompok. Rata-rata disembunyikan jika cakupan di bawah 50%. Paparan AI tidak digunakan sebagai prediktor historis tenaga kerja.
 

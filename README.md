@@ -25,7 +25,7 @@ Every country has a 2029 outlook, from one of two sources. **This country's hist
 - Continental medians run from **US$ 206 in Africa** to **US$ 2,624 in Europe**, almost 13 times apart. North and Central America sit at US$ 896, Oceania at US$ 731, South America at US$ 563 and Asia at US$ 534.
 - Medical specialists top the cross-country median estimates: cardiologists (US$ 3,302 a month), radiologists (US$ 3,024) and surgeons (US$ 2,993). Bakers (US$ 339), laundry workers (US$ 340) and housekeeping cleaners (US$ 354) are at the bottom.
 - The median **unadjusted gender pay gap** across countries is **16.8%**.
-- **Indonesia:** employees earned Rp 2.86 million a month on average in 2024 (ILO, from the national labour force survey); men Rp 3.09 million, women Rp 2.42 million, a 21.7% gap. Statistics Indonesia (BPS) reports Rp 3.42 million for August 2026. The **2027 provincial minimum wages** range from Rp 2,602,441 (Nusa Tenggara Timur) to Rp 6,136,941 (DKI Jakarta), and in 26 of the 38 provinces the 2027 minimum is higher than the August 2026 national average wage.
+- **Indonesia:** employees earned Rp 2.86 million a month on average in 2024 (ILO, from the national labour force survey); men Rp 3.09 million, women Rp 2.42 million, a 21.7% gap. After price rises, that average buys 3.2% less than it did in 2017. Statistics Indonesia (BPS) reports Rp 3.42 million for August 2026. The **2027 provincial minimum wages** range from Rp 2,602,441 (Nusa Tenggara Timur) to Rp 6,136,941 (DKI Jakarta), and in 26 of the 38 provinces the 2027 minimum is higher than the August 2026 national average wage.
 
 ### Technical risk of automation
 
@@ -45,9 +45,9 @@ On the home page, change the job and country in **As a**. The globe shows estima
 | **Occupations** | Pay, P25–P75, US growth and GenAI score | Open a row, then **Which tasks could AI take over?** or **How this number is computed**. With a country selected, a chart shows survey headcounts for the job's group and its 2029 range. |
 | **Careers** | Jobs that fit your interests, major and country | Pick up to three interests, a major or both. Pick a starting point under **What matters most**, then drag the four sliders to set your own weights. Open a job for its full profile. **Which country?** ranks countries for one job by purchasing power, draws them on the globe and works out what would match your current pay there. **Reset** starts it over. |
 | **AI & the Future 2029** | Exposure, headcount and share | Compare **Both signals**, **Top 20** and **Table**. Expand the cutoff sensitivity check. |
-| **Countries** | Pay years, minimum wages and gender gaps | Sort columns or select a country. Minimum-to-mean ratios require matching years and exclude the Jakarta proxy. |
+| **Countries** | Pay years, minimum wages, gender gaps and purchasing power over time | Sort columns or select a country. **Did pay keep up with prices?** compares average pay with consumer prices in 61 countries. Minimum-to-mean ratios require matching years and exclude the Jakarta proxy. |
 | **Sectors** | Pay by sector | Select a sector to compare jobs. |
-| **Your Country** | Local indicators and estimated exposure | Inspect coverage, sources and the Indonesian provincial wage panel. |
+| **Your Country** | Local indicators, purchasing power over time and estimated exposure | Inspect coverage, sources and the Indonesian provincial wage panel. |
 | **Method & Sources** | Model tests, glossary and files | Expand **Forecast model performance** or **Downloads & licence**. |
 
 Dotted bars mark estimates. P25–P75 describes the middle half of pay, often inferred from US and UK ratios. A separate historical error range describes uncertainty in group growth. Time zone detection is local. Location is optional.
@@ -125,6 +125,8 @@ Group pay is scaled only for national growth between −20% and +30% per year. A
 A job's position within its group is tested by predicting UK pay from the US factor and the reverse, for the 277 occupations found in both. The median error is 12.9% from the US to the UK and 12.4% the other way, against 16.0% without the job factor; the 90th percentiles are 39.3% and 31.2%. Errors in other countries cannot be measured and may be larger.
 
 Annual pay must fall between 0.1 and 10 times GDP per capita (PPP). Two ILOSTAT records fail this check and are left out: Madagascar at 0.1 dollars a month and Liberia at 23 times GDP per capita. ILOSTAT series for Palestine, Sierra Leone, Zimbabwe and the United Arab Emirates, and national statistics for Taiwan and Belarus, fill gaps in the main extract ([`pay_additions.csv`](data/raw/pay_additions.csv)).
+
+Purchasing power over time divides average pay by the consumer price index and states it in the prices of the last year. Each country uses one survey with at least five years of data, gaps of two years at most, and a last year of 2018 or later: 61 countries qualify. A series is split where purchasing power moves by more than 25% in a year while inflation is below 20%, because such a jump usually comes from a change in the survey (Germany in 2020, for example). These cutoffs are an editorial choice. Countries whose survey reports pay in euros instead of their own currency are left out, except Denmark, whose krone is pegged to the euro ([`pay_history.csv`](data/export/pay_history.csv)).
 
 Global exposure uses the published mean for each four-digit ISCO code times 100. Country averages weight covered groups by ILO employment and use US catalogue weights within groups. Below 50% coverage the average is withheld. AI exposure never enters the historical employment model.
 

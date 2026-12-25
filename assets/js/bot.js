@@ -289,9 +289,13 @@ const WORKER_URL = "https://world-salary-bot.febrianggicaesarimmanuel.workers.de
       "Matched/Selected Countries:"
     ];
 
+    const power = (c) => {
+      const p = W.payPower(c);
+      return p ? `, ${p.from}-${p.to}: pay ${p.pay.toFixed(1)}%, prices ${p.price.toFixed(1)}%, purchasing_power ${p.real.toFixed(1)}%` : "";
+    };
     for (const c of cs.slice(0, 4)) {
       if (!c) continue;
-      lines.push(`- ${c.nameEn || c.name} (${c.iso3}): avg_monthly_usd=${c.avg ?? "N/A"}, gap_pct=${c.gap ?? "N/A"}, min_wage_usd=${c.mw ?? "N/A"}, cur=${c.cur || "USD"}, year=${c.year || "N/A"}`);
+      lines.push(`- ${c.nameEn || c.name} (${c.iso3}): avg_monthly_usd=${c.avg ?? "N/A"}, gap_pct=${c.gap ?? "N/A"}, min_wage_usd=${c.mw ?? "N/A"}${power(c)}, cur=${c.cur || "USD"}, year=${c.year || "N/A"}`);
     }
 
     if (js.length) {
