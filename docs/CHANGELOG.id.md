@@ -8,6 +8,7 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
+- [2026-12-25: Tunjukkan posisi gajimu sendiri](#2026-12-25-tunjukkan-posisi-gajimu-sendiri)
 - [2026-12-25: Tunjukkan apakah gaji mengejar kenaikan harga](#2026-12-25-tunjukkan-apakah-gaji-mengejar-kenaikan-harga)
 - [`49175b0` (2026-12-23): Beri setiap situasi kursornya sendiri](#49175b0-2026-12-23-beri-setiap-situasi-kursornya-sendiri)
 - [`bfa7fa4` (2026-12-23): Beri World Salary Map logo sendiri](#bfa7fa4-2026-12-23-beri-world-salary-map-logo-sendiri)
@@ -46,6 +47,28 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`ae4f844` (2026-12-15): Menambah UI dua bahasa, risiko AI, dan menulis ulang README](#ae4f844-2026-12-15-menambah-ui-dua-bahasa-risiko-ai-dan-menulis-ulang-readme)
 - [`93e4e50` (2026-12-15): Memperbarui LICENSE](#93e4e50-2026-12-15-memperbarui-license)
 - [`84c0832` (2026-12-15): Unggahan awal World-Salary-Map](#84c0832-2026-12-15-unggahan-awal-world-salary-map)
+
+---
+
+## 2026-12-25: Tunjukkan posisi gajimu sendiri
+
+Situs ini menunjukkan bayaran sebuah pekerjaan, tetapi belum menunjukkan artinya bagi satu orang. Di Negara Anda sekarang kamu bisa mengisi pekerjaan dan gajimu, lalu melihat posisinya.
+
+### Ringkasan perubahan
+
+- **Kartu baru (`assets/js/app.js`, `assets/css/style.css`):** "Gajimu ada di posisi mana?" memberi tahu apakah gajimu di bawah, di dalam, atau di atas separuh pekerja di tengah untuk pekerjaan dan negara itu. Gajimu juga dibandingkan dengan rata-rata pekerjaan itu, rata-rata semua karyawan, dan upah minimum.
+- **Privasi (`assets/js/app.js`):** angkanya tetap di browser. Angka itu tidak dikirim, tidak disimpan, dan tidak ikut dalam tautan yang dibagikan.
+- **Rentang yang jujur (`assets/js/app.js`):** pita bertitik menandai rentang perkiraan dan pita penuh menandai data resmi Amerika Serikat atau Inggris. Kartunya menyebut tahun data dan mengingatkan bila angkanya tampak belum lengkap.
+- **Satu isian untuk dua tempat (`assets/js/app.js`):** gaji yang kamu ketik di sini juga terisi di "Di negara mana?" pada Cari Karier, dan daftar pekerjaan sekarang memakai satu fungsi bersama.
+
+### Berkas berubah (6)
+
+- `M` `README.md` — kartu baru
+- `M` `assets/css/style.css` — pita dan penandanya
+- `M` `assets/js/app.js` — kartu dan isian bersama
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia
+- `M` `docs/CHANGELOG.md` — entri ini
+- `M` `docs/README.id.md` — kartu baru
 
 ---
 
