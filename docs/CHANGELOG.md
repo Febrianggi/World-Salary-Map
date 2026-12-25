@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-25: Make the Indonesian text read naturally](#2026-12-25-make-the-indonesian-text-read-naturally)
+- [2026-12-25: Open the home page with its own globe](#2026-12-25-open-the-home-page-with-its-own-globe)
+- [`982e91b` (2026-12-25): Make the Indonesian text read naturally](#982e91b-2026-12-25-make-the-indonesian-text-read-naturally)
 - [`d112067` (2026-12-25): Put two countries or two jobs side by side](#d112067-2026-12-25-put-two-countries-or-two-jobs-side-by-side)
 - [`aab1cc6` (2026-12-25): Suggest where to move from your current job](#aab1cc6-2026-12-25-suggest-where-to-move-from-your-current-job)
 - [`86989d4` (2026-12-25): Share a result as an image](#86989d4-2026-12-25-share-a-result-as-an-image)
@@ -54,7 +55,31 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-25: Make the Indonesian text read naturally
+## 2026-12-25: Open the home page with its own globe
+
+The first visit in a browser session starts with an empty page. The globe appears, turns in the middle of the screen and moves to its place, and only then the text comes in. It is the page's own 3D globe, so there is no video and no extra download.
+
+### What changed
+
+- **Opening (`index.html`, `assets/js/landing.js`, `assets/css/landing.css`):** the countries start flat and rise once the globe is in place. **Skip**, scrolling, touching to scroll or any key ends it early. A failed or slow globe never holds the page for more than 1.8 seconds.
+- **When it stays away:** on later page views in the same session, on links to a section, when reduced motion or data saving is on, and in browsers without WebGL2.
+- **Turning at a set pace (`assets/js/globe.js`):** `enter()` turns the globe and slows down at the chosen country.
+- **Fix for browsers without WebGL2 (`assets/js/globe.js`):** the flat fallback map stopped with an error since `4197de8`, because it called a D3 helper that is no longer bundled. It now uses the bundled one.
+
+### Changed files (8)
+
+- `M` `README.md` — one sentence about the opening
+- `M` `assets/css/landing.css` — start, landing and Skip styles
+- `M` `assets/js/globe.js` — `enter()` and the fallback map fix
+- `M` `assets/js/landing.js` — runs the opening
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the commit hash of the previous one
+- `M` `docs/README.id.md` — the same in Indonesian
+- `M` `index.html` — start check and the Skip button
+
+---
+
+## `982e91b` (2026-12-25): Make the Indonesian text read naturally
 
 Some Indonesian sentences read like word-for-word translations. They are rewritten so that they sound like Indonesian. In English only the note about the coloured bar changes.
 

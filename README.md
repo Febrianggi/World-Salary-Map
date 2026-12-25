@@ -37,7 +37,7 @@ Every country has a 2029 outlook, from one of two sources. **This country's hist
 
 ## How to use the website
 
-On the home page, change the job and country in **As a**. The globe shows estimated pay for that job in each country, and clicking a country selects it. **Share as an image** saves the answer as a picture for social media. Lines lead to the five countries where that pay buys the most. **This job's profile** opens the evidence for the selection. Use the top filters to change the period and currency. Choose a country for local projections.
+The home page opens with its own globe turning once per browser session; **Skip**, scrolling or any key ends it early. On the home page, change the job and country in **As a**. The globe shows estimated pay for that job in each country, and clicking a country selects it. **Share as an image** saves the answer as a picture for social media. Lines lead to the five countries where that pay buys the most. **This job's profile** opens the evidence for the selection. Use the top filters to change the period and currency. Choose a country for local projections.
 
 | Tab (dock label) | What it shows | How to use it |
 |---|---|---|

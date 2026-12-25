@@ -239,7 +239,7 @@
         svg.attr('viewBox', '0 0 ' + v.w + ' ' + v.h);
         proj.translate([v.w / 2, v.h / 2]).scale(v.radius).rotate([-v.lon, -v.lat]);
         sea.attr('d', path({ type: 'Sphere' })).attr('fill', theme.css.ocean).attr('stroke', theme.css.rim);
-        grat.attr('d', path(d3.geoGraticule10())).attr('stroke', theme.css.grat);
+        grat.attr('d', path(d3.geoGraticule()())).attr('stroke', theme.css.grat);
         shapes.attr('d', function (d) { return path(d.feature || dot.center(d.lonlat)()); })
           .attr('stroke', function (d, i) { return i === v.mark ? theme.css.ink : theme.css.stroke; }).attr('stroke-width', function (d, i) { return i === v.mark ? 2 : 0.6; });
         arcs.selectAll('path').attr('d', function (l) { return path({ type: 'LineString', coordinates: [l.from, l.to] }); }).attr('stroke', theme.css.ink);
@@ -307,7 +307,7 @@
         if (f >= 1) fly = null; else busy = true;
       }
       if (turn) {
-        var u = Math.min(1, (t - turn.t0) / TURN), e = d3.easeCubicInOut(u);
+        var u = Math.min(1, (t - turn.t0) / (turn.ms || TURN)), e = (turn.ease || d3.easeCubicInOut)(u);
         lon = turn.a[0] + turn.d[0] * e; lat = turn.a[1] + turn.d[1] * e; zoom = turn.a[2] + turn.d[2] * e;
         if (u >= 1) turn = null; else busy = true;
       } else if (spin) {
@@ -415,6 +415,12 @@
       if (instant || reduce()) { lon += d[0]; lat += d[1]; zoom += d[2]; turn = null; } else turn = { a: a, d: d, t0: performance.now() };
       queue();
     }
+    /** Pembuka halaman: berputar dengan kecepatan tetap, lalu melambat dan berhenti tepat di [lon, lat]. */
+    function enter(c, z, ms) {
+      lon = c[0] + 480; lat = 18; zoom = z;
+      turn = { a: [lon, lat, zoom], d: [-480, c[1] - lat, 0], t0: performance.now(), ms: ms, ease: function (u) { return u < 0.4 ? u / 0.6 : 1 - Math.pow(1 - (u - 0.4) / 0.6, 3) / 3; } };
+      queue();
+    }
     /** Satu negara yang naik sendirian diberi tinggi minimal, supaya negara bernilai kecil tetap terlihat menonjol. */
     function rise(key, v) {
       if (flat) return 0;
@@ -467,7 +473,7 @@
     if (!flat) canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
     if (!flat) canvas.addEventListener('webglcontextrestored', function () { draw = glRenderer(canvas, meshFor(items), n); update(update.last); });
 
-    return { el: el, flat: flat, update: update, focus: focus, controls: controls,
+    return { el: el, flat: flat, update: update, focus: focus, enter: enter, controls: controls,
       forget: function () { asked = ''; } };   // supaya negara terpilih naik lagi walau tombol 3D sempat ditekan
   }
 

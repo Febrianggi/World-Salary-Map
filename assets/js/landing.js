@@ -144,10 +144,11 @@
   }
 
   // ------------------------------------------------------------------ globe
-  var globe = null;
+  var globe = null, root = document.documentElement, OPEN_MS = 3000;
   function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
   /** Tinggi dan warna tiap negara = perkiraan gaji pekerjaan yang sedang dipilih. */
-  function drawMap() {
+  function drawMap(stay) {
+    var opening = root.classList.contains('opening');   // saat pembuka, globe masih rata dan tanpa label
     var host = $('#hero-map');
     if (!window.d3 || !window.topojson || !window.WORLD_110M || !window.WSMGlobe || !host) return;
     var c0 = byIso.get(state.iso), o = byId.get(state.job);
@@ -168,13 +169,14 @@
       label: L('Globe perkiraan gaji ', 'Globe of estimated pay for ') + jobName(o) + L(' per negara. Tombol panah memutar, tambah dan kurang memperbesar, Enter memilih negara di tengah.', ' by country. Arrow keys rotate, plus and minus zoom, Enter picks the country in the centre.'),
       paint: function (it) {
         var v = pay.get(it.key), c = byIso.get(it.key);
-        return { color: v ? color(v) : none, height: v ? v / top : 0, text: c ? cName(c) + ', ' + (v ? usd(v) : L('tanpa data gaji', 'no pay data')) : it.name };
+        return { color: v ? color(v) : none, height: v && !opening ? v / top : 0, text: c ? cName(c) + ', ' + (v ? usd(v) : L('tanpa data gaji', 'no pay data')) : it.name };
       },
-      tags: [{ key: state.iso, text: cName(c0) + (pay.get(state.iso) ? ' · ' + usd(pay.get(state.iso)) : '') }].concat(goals.map(function (r) { return { key: r.c.iso3, text: cName(r.c) + ' · ' + usd(pay.get(r.c.iso3)) }; })),
+      tags: opening ? [] : [{ key: state.iso, text: cName(c0) + (pay.get(state.iso) ? ' · ' + usd(pay.get(state.iso)) : '') }].concat(goals.map(function (r) { return { key: r.c.iso3, text: cName(r.c) + ' · ' + usd(pay.get(r.c.iso3)) }; })),
       only: state.how === 'user' || state.how === 'gps' ? [state.iso] : null,
-      links: { from: state.iso, to: goals.map(function (r) { return r.c.iso3; }) }
+      links: opening ? null : { from: state.iso, to: goals.map(function (r) { return r.c.iso3; }) }
     });
-    if (c0.pt) globe.focus(WSMGlobe.frameFor(c0.pt, goals.map(function (r) { return r.c.pt; }), 42), 0.95);
+    var aim = c0.pt ? WSMGlobe.frameFor(c0.pt, goals.map(function (r) { return r.c.pt; }), 42) : null;
+    if (opening) globe.enter(aim || [40, 8], 0.95, OPEN_MS); else if (aim && stay !== true) globe.focus(aim, 0.95);
     $('#map-cap').textContent = L('Warna menunjukkan perkiraan gaji ', 'Colour shows estimated pay for ') + jobName(o) + L(' di tiap negara. ', ' in each country. ') + (globe.flat ? '' : L('Klik negara untuk menaikkan negara itu saja, atau tekan 3D untuk semuanya. ', 'Click a country to raise it alone, or press 3D for all of them. ')) + L('Garis menuju lima negara dengan daya beli tertinggi untuk pekerjaan ini. ', 'The lines lead to the five countries where pay for this job buys the most. ');
     $('#map-cap').appendChild(el('a', { href: 'dashboard/#t=karier&cr=mana&n=' + state.iso + '&pj=' + encodeURIComponent(o.id), text: L('Bandingkan negara', 'Compare countries') }));
   }
@@ -266,6 +268,7 @@
     $('.l-top .brand').setAttribute('aria-label', T.brand);
     if (themeLabel) themeLabel();
     $('#lbl-locate').textContent = L('Pakai lokasi saya', 'Use my location');
+    $('#open-skip').textContent = L('Lewati', 'Skip');
     $('#lbl-image').textContent = L('Bagikan sebagai gambar', 'Share as an image');
     $('#foot-sources').textContent = L('Sumber: ILO–NASK 2025, ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 dan 2025, Proyeksi 2025-35; ONS ASHE 2026; Frey & Osborne (2017); Eloundou dkk. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Estimasi gaji dan ramalan 2029 adalah hasil model.',
       'Sources: ILO–NASK 2025, ILOSTAT (ILO, CC BY 4.0); U.S. BLS OEWS 2021 and 2025, Projections 2025-35; ONS ASHE 2026; Frey & Osborne (2017); Eloundou et al. (2024); WEF Future of Jobs 2025; Pew Research Center 2025; Ipsos AI Monitor 2026; BPS. Pay estimates and the 2029 forecast are model results.');
@@ -317,6 +320,23 @@
   });
 
   renderAll();
-  document.addEventListener('DOMContentLoaded', drawMap);   // berkas globe dimuat setelah skrip ini
+  // ------------------------------------------------------------------ pembuka
+  /** Globe halaman ini muncul sendirian di layar kosong, pindah ke tempatnya, lalu teks menyusul. */
+  function open() {
+    if (!globe || globe.flat) { root.classList.remove('opening'); drawMap(); return; }
+    var box = globe.el.getBoundingClientRect(), w = root.clientWidth, hh = window.innerHeight, skips = ['wheel', 'touchmove', 'keydown'];
+    $('#hero-map').style.setProperty('--fly', 'translate(' + (w / 2 - box.left - box.width / 2) + 'px,' + (hh / 2 - box.top - box.height / 2) + 'px) scale(' + Math.min(w * 0.94, hh * 0.9) / box.width + ')');
+    var timer = setTimeout(function () { root.classList.add('settle'); timer = setTimeout(function () { show(true); }, box.top > hh / 2 ? 450 : 1000); }, OPEN_MS * 0.5);   // di HP tempatnya di bawah layar: teks tidak menunggu
+    function show(stay) {
+      clearTimeout(timer); skips.forEach(function (e) { window.removeEventListener(e, show); });
+      try { sessionStorage.setItem('wsm-open', '1'); } catch (e) { /* penyimpanan diblokir */ }
+      root.classList.remove('opening', 'lit', 'settle'); root.classList.add('opened');
+      drawMap(stay === true);
+    }
+    skips.forEach(function (e) { window.addEventListener(e, show, { passive: true }); });
+    $('#open-skip').addEventListener('click', show);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('lit'); }); });
+  }
+  document.addEventListener('DOMContentLoaded', function () { drawMap(); if (root.classList.contains('opening')) open(); });   // berkas globe dimuat setelah skrip ini
   document.body.classList.add('ready');
 })();

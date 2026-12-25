@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-25: Perbaiki bahasa Indonesia agar lebih wajar](#2026-12-25-perbaiki-bahasa-indonesia-agar-lebih-wajar)
+- [2026-12-25: Buka halaman depan dengan globe-nya sendiri](#2026-12-25-buka-halaman-depan-dengan-globe-nya-sendiri)
+- [`982e91b` (2026-12-25): Perbaiki bahasa Indonesia agar lebih wajar](#982e91b-2026-12-25-perbaiki-bahasa-indonesia-agar-lebih-wajar)
 - [`d112067` (2026-12-25): Bandingkan dua negara atau dua pekerjaan](#d112067-2026-12-25-bandingkan-dua-negara-atau-dua-pekerjaan)
 - [`aab1cc6` (2026-12-25): Sarankan tujuan pindah dari pekerjaanmu sekarang](#aab1cc6-2026-12-25-sarankan-tujuan-pindah-dari-pekerjaanmu-sekarang)
 - [`86989d4` (2026-12-25): Bagikan hasil sebagai gambar](#86989d4-2026-12-25-bagikan-hasil-sebagai-gambar)
@@ -54,7 +55,31 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-25: Perbaiki bahasa Indonesia agar lebih wajar
+## 2026-12-25: Buka halaman depan dengan globe-nya sendiri
+
+Kunjungan pertama dalam satu sesi browser dimulai dari halaman kosong. Globe muncul, berputar di tengah layar, lalu pindah ke tempatnya, dan baru sesudah itu teks muncul. Yang dipakai adalah globe 3D halaman itu sendiri, jadi tidak ada video dan tidak ada unduhan tambahan.
+
+### Ringkasan perubahan
+
+- **Pembuka (`index.html`, `assets/js/landing.js`, `assets/css/landing.css`):** negara mulai rata, lalu naik setelah globe terpasang. **Lewati**, menggulir, menggeser layar, atau tombol apa pun mengakhirinya lebih awal. Globe yang gagal atau lambat dimuat tidak menahan halaman lebih dari 1,8 detik.
+- **Kapan tidak muncul:** pada kunjungan berikutnya dalam sesi yang sama, pada tautan ke bagian tertentu, saat gerakan dikurangi atau hemat data aktif, dan di browser tanpa WebGL2.
+- **Berputar dengan kecepatan tetap (`assets/js/globe.js`):** `enter()` memutar globe lalu melambat di negara yang dipilih.
+- **Perbaikan untuk browser tanpa WebGL2 (`assets/js/globe.js`):** peta datar cadangan berhenti karena kesalahan sejak `4197de8`, sebab memanggil fungsi D3 yang tidak lagi disertakan. Sekarang memakai fungsi yang ada.
+
+### Berkas berubah (8)
+
+- `M` `README.md` — satu kalimat tentang pembuka
+- `M` `assets/css/landing.css` — gaya awal, pendaratan, dan tombol Lewati
+- `M` `assets/js/globe.js` — `enter()` dan perbaikan peta cadangan
+- `M` `assets/js/landing.js` — menjalankan pembuka
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit entri sebelumnya
+- `M` `docs/README.id.md` — hal yang sama dalam bahasa Indonesia
+- `M` `index.html` — pemeriksaan awal dan tombol Lewati
+
+---
+
+## `982e91b` (2026-12-25): Perbaiki bahasa Indonesia agar lebih wajar
 
 Sebagian kalimat bahasa Indonesia terbaca seperti terjemahan kata per kata. Kalimat itu ditulis ulang agar terdengar wajar. Dalam bahasa Inggris hanya keterangan batang berwarna yang berubah.
 

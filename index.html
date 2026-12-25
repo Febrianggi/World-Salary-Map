@@ -31,11 +31,21 @@
       document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#070B12' : '#EEF2FF';
     })();
   </script>
+  <script>
+    /* Pembuka: sekali per sesi, tidak bila pengunjung mengurangi gerakan atau menghemat data. Isi halaman menunggu globe paling lama 1,8 detik. */
+    (function (d) {
+      try { if (location.hash || sessionStorage.getItem('wsm-open') || matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection || {}).saveData) return; } catch (e) { return; }
+      d.classList.add('opening');
+      setTimeout(function () { if (!d.classList.contains('lit')) d.classList.remove('opening'); }, 1800);
+    })(document.documentElement);
+  </script>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/landing.css">
 </head>
 <body class="landing">
   <a class="skip" href="#hero" data-i="skip">Lewati ke konten</a>
+
+  <button class="btn open-skip" id="open-skip" type="button">Lewati</button>
 
   <header class="l-top">
     <a class="brand" href="./" aria-label="World Salary Map">
