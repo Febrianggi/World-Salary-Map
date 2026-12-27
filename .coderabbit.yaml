@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# AI review on every pull request. It waits for the GitHub checks and uses their results.
+language: en-US
+reviews:
+  profile: chill
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!assets/vendor/**"
+    # Generated files. CI rebuilds them and compares.
+    - "!data/*.js"
+    - "!data/export/**"
+  path_instructions:
+    - path: "**"
+      instructions: |
+        Follow docs/CONTRIBUTING.md. Put real bugs, wrong figures and security problems first, and suggest a concrete fix for each.
+        Skip matters of taste. The site has no build step or framework; do not suggest adding one.
+    - path: "data/raw/**"
+      instructions: |
+        Every new figure needs an official source or a peer-reviewed study, its licence and the download date.
+        Reject job advertisements and self-reported salary sites. Ask for the source link when it is missing.
+    - path: "scripts/**"
+      instructions: |
+        Check units, currency conversion, survey years and missing-data fallbacks. A result must not claim more than the source supports.
+    - path: "{index.html,dashboard/**,assets/js/**,assets/css/**}"
+      instructions: |
+        New or changed text needs an Indonesian and an English version that say the same thing.
+        Check light and dark themes, phone width, keyboard use and labels for screen readers.
+        Visitor input, such as a typed salary, must stay in the browser and must not be inserted as HTML.
+    - path: "worker/**"
+      instructions: |
+        No API key in the code or in wrangler.toml. Keep the origin check, and never return provider errors or secrets to the visitor.
+    - path: ".github/**"
+      instructions: |
+        Pull requests from forks are untrusted. Reject pull_request_target with checked-out PR code, write permissions without need, and PR text placed directly in a shell script.
+  tools:
+    github-checks:
+      enabled: true

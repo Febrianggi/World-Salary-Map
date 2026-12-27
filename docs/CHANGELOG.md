@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-25: Open the home page with its own globe](#2026-12-25-open-the-home-page-with-its-own-globe)
+- [2026-12-27: Check every pull request before a maintainer reviews it](#2026-12-27-check-every-pull-request-before-a-maintainer-reviews-it)
+- [`18bc376` (2026-12-25): Open the home page with its own globe](#18bc376-2026-12-25-open-the-home-page-with-its-own-globe)
 - [`982e91b` (2026-12-25): Make the Indonesian text read naturally](#982e91b-2026-12-25-make-the-indonesian-text-read-naturally)
 - [`d112067` (2026-12-25): Put two countries or two jobs side by side](#d112067-2026-12-25-put-two-countries-or-two-jobs-side-by-side)
 - [`aab1cc6` (2026-12-25): Suggest where to move from your current job](#aab1cc6-2026-12-25-suggest-where-to-move-from-your-current-job)
@@ -55,7 +56,34 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-25: Open the home page with its own globe
+## 2026-12-27: Check every pull request before a maintainer reviews it
+
+A pull request now goes through CI first, then an AI review, then a maintainer. Until now CI only checked the data, so a page that failed to open could still be merged.
+
+### What changed
+
+- **CI (`.github/workflows/ci.yml`):** replaces `check-data.yml` and keeps all of its checks. A second job opens the pages. **CI required** is green only when both jobs pass, so one check is enough for a merge rule. A new push cancels the older run, and the actions are pinned to a commit.
+- **Page check (`scripts/check_pages.py`):** opens the home page and the eight dashboard tabs in Chrome, in both languages, at desktop and phone width. It stops on script errors, missing files, the wrong language, empty pages and sideways scrolling.
+- **Title check (`.github/workflows/pr-title.yml`):** the title follows `type(scope): message`, because it becomes the commit message.
+- **AI review (`.coderabbit.yaml`):** settings for CodeRabbit, with the rules of this project for data, scripts, pages, the Worker and workflows. It takes effect after the repository owner installs the CodeRabbit app.
+
+<details><summary>Changed files (9)</summary>
+
+- `A` `.coderabbit.yaml` — review rules per folder; generated and vendor files are skipped
+- `D` `.github/workflows/check-data.yml` — moved into `ci.yml`
+- `A` `.github/workflows/ci.yml` — replaces `check-data.yml`: data job, page job and one combined result
+- `A` `.github/workflows/pr-title.yml` — checks the title
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the commit hash of the previous one
+- `M` `docs/CONTRIBUTING.id.md` — the same in Indonesian
+- `M` `docs/CONTRIBUTING.md` — the steps a pull request goes through
+- `A` `scripts/check_pages.py` — opens the pages in Chrome
+
+</details>
+
+---
+
+## `18bc376` (2026-12-25): Open the home page with its own globe
 
 The first visit in a browser session starts with an empty page. The globe appears, turns in the middle of the screen and moves to its place, and only then the text comes in. It is the page's own 3D globe, so there is no video and no extra download.
 
