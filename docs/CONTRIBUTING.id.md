@@ -11,6 +11,7 @@ Kontribusi untuk World Salary Map selalu terbuka, baik itu mengoreksi satu angka
 - [Bekerja dengan data](#bekerja-dengan-data)
 - [Mengubah tampilan](#mengubah-tampilan)
 - [Mengirim pull request](#mengirim-pull-request)
+- [Alur pull request](#alur-pull-request)
 - [Daftar periksa kesiapan penulis](#daftar-periksa-kesiapan-penulis)
 - [Lisensi](#lisensi)
 
@@ -44,7 +45,7 @@ python scripts/verify_checksums.py   # baris terakhir harus berbunyi: SEMUA COCO
 python scripts/check_data.py
 ```
 
-- GitHub menjalankan pemeriksaan yang sama di setiap pull request (`.github/workflows/check-data.yml`). Tanda merah berarti ada berkas data yang tidak lagi cocok dengan berkas mentah atau ada pemeriksaan yang gagal.
+- GitHub menjalankan pemeriksaan yang sama di setiap pull request. Lihat [Alur pull request](#alur-pull-request).
 - Laporkan hasil uji menurut target dan tingkat ISCO. Pisahkan paparan dari tren tenaga kerja dan cek perilaku saat data kosong.
 
 ## Mengubah tampilan
@@ -62,6 +63,20 @@ python scripts/check_data.py
 4. Kalau perubahan Anda memengaruhi apa yang dilihat pembaca atau cara menjalankan proyek, perbarui juga `README.md` dan `README.id.md`.
 
 Pull request yang kecil dan fokus pada satu hal lebih cepat ditinjau. Kalau ada langkah yang membingungkan, jangan ragu bertanya di issue atau pull request.
+
+## Alur pull request
+
+1. **Judul.** Tulis dengan bentuk `type(scope): message`, misalnya `fix(globe): keep the chosen country in view`. Scope boleh dikosongkan. Pilihan type: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, dan `revert`. Judul ini menjadi pesan commit setelah digabung.
+2. **CI** (`.github/workflows/ci.yml`). GitHub membangun ulang data dan mencocokkannya dengan berkas yang disimpan, lalu membuka halaman depan dan semua tab dashboard dalam dua bahasa, di lebar desktop dan ponsel. Untuk kontribusi pertama, pengelola perlu menyetujui dulu agar CI berjalan.
+3. **Tinjauan AI.** Setelah CodeRabbit dipasang di repositori, CodeRabbit menunggu CI selesai lalu memberi komentar dan saran perbaikan di baris yang berubah (`.coderabbit.yaml`). Perbaiki setiap temuan, atau balas dengan alasan kalau Anda tidak setuju. Tinjauan AI bisa keliru.
+4. **Tinjauan pengelola.** Pengelola melihat pull request setelah CI hijau dan semua komentar terjawab, lalu memutuskan apakah akan digabung.
+
+Untuk menjalankan pemeriksaan halaman sendiri, dengan Google Chrome terpasang:
+
+```bash
+python -m pip install playwright
+python scripts/check_pages.py   # baris terakhir harus diawali: OK
+```
 
 ## Daftar periksa kesiapan penulis
 

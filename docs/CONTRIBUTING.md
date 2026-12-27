@@ -11,6 +11,7 @@ Contributions to World Salary Map are welcome, from correcting a single figure t
 - [Working with data](#working-with-data)
 - [Changing the interface](#changing-the-interface)
 - [Submitting a pull request](#submitting-a-pull-request)
+- [What happens to a pull request](#what-happens-to-a-pull-request)
 - [Author readiness checklist](#author-readiness-checklist)
 - [License](#license)
 
@@ -44,7 +45,7 @@ python scripts/verify_checksums.py   # the last line should read: SEMUA COCOK
 python scripts/check_data.py
 ```
 
-- GitHub runs the same checks on every pull request (`.github/workflows/check-data.yml`). A red mark means a committed data file no longer matches the raw files or a check failed.
+- GitHub runs the same checks on every pull request. See [What happens to a pull request](#what-happens-to-a-pull-request).
 - Report rolling test metrics by target and ISCO level. Separate exposure from employment and check missing-data fallbacks.
 
 ## Changing the interface
@@ -62,6 +63,20 @@ python scripts/check_data.py
 4. If the change alters what readers see or how the project is run, update `README.md` and `README.id.md`.
 
 Small, focused pull requests are easier to review. If you are unsure about any step, ask in the issue or the pull request.
+
+## What happens to a pull request
+
+1. **Title.** Write it as `type(scope): message`, for example `fix(globe): keep the chosen country in view`. The scope is optional. The types are `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` and `revert`. The title becomes the commit message after the merge.
+2. **CI** (`.github/workflows/ci.yml`). GitHub rebuilds the data and compares it with the committed files, then opens the home page and every dashboard tab in both languages, at desktop and phone width. On a first contribution, a maintainer has to approve the run.
+3. **AI review.** Once the repository has CodeRabbit installed, it waits for CI and then comments on the changed lines with suggested fixes (`.coderabbit.yaml`). Fix each comment, or reply with the reason you disagree. It can be wrong.
+4. **Maintainer review.** A maintainer looks at the pull request once CI is green and the comments are answered, and decides on the merge.
+
+To run the page check yourself, with Google Chrome installed:
+
+```bash
+python -m pip install playwright
+python scripts/check_pages.py   # the last line should start with: OK
+```
 
 ## Author readiness checklist
 

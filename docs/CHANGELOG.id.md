@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-25: Buka halaman depan dengan globe-nya sendiri](#2026-12-25-buka-halaman-depan-dengan-globe-nya-sendiri)
+- [2026-12-27: Periksa setiap pull request sebelum ditinjau pengelola](#2026-12-27-periksa-setiap-pull-request-sebelum-ditinjau-pengelola)
+- [`18bc376` (2026-12-25): Buka halaman depan dengan globe-nya sendiri](#18bc376-2026-12-25-buka-halaman-depan-dengan-globe-nya-sendiri)
 - [`982e91b` (2026-12-25): Perbaiki bahasa Indonesia agar lebih wajar](#982e91b-2026-12-25-perbaiki-bahasa-indonesia-agar-lebih-wajar)
 - [`d112067` (2026-12-25): Bandingkan dua negara atau dua pekerjaan](#d112067-2026-12-25-bandingkan-dua-negara-atau-dua-pekerjaan)
 - [`aab1cc6` (2026-12-25): Sarankan tujuan pindah dari pekerjaanmu sekarang](#aab1cc6-2026-12-25-sarankan-tujuan-pindah-dari-pekerjaanmu-sekarang)
@@ -55,7 +56,34 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-25: Buka halaman depan dengan globe-nya sendiri
+## 2026-12-27: Periksa setiap pull request sebelum ditinjau pengelola
+
+Pull request sekarang melewati CI dulu, lalu tinjauan AI, baru pengelola. Sebelumnya CI hanya memeriksa data, jadi halaman yang gagal terbuka masih bisa ikut digabung.
+
+### Ringkasan perubahan
+
+- **CI (`.github/workflows/ci.yml`):** menggantikan `check-data.yml` dengan semua pemeriksaannya tetap ada. Job kedua membuka halaman. **CI required** hanya hijau kalau kedua job lolos, jadi aturan merge cukup memakai satu pemeriksaan ini. Push baru membatalkan proses yang lama, dan setiap action dikunci ke satu commit.
+- **Pemeriksaan halaman (`scripts/check_pages.py`):** membuka halaman depan dan delapan tab dashboard di Chrome, dalam dua bahasa, di lebar desktop dan ponsel. Pemeriksaan gagal kalau ada error skrip, berkas hilang, bahasa yang salah, halaman kosong, atau halaman yang bergeser ke samping.
+- **Pemeriksaan judul (`.github/workflows/pr-title.yml`):** judul mengikuti bentuk `type(scope): message`, karena judul ini menjadi pesan commit.
+- **Tinjauan AI (`.coderabbit.yaml`):** pengaturan CodeRabbit berisi aturan proyek ini untuk data, skrip, halaman, Worker, dan workflow. Pengaturan ini berlaku setelah pemilik repositori memasang aplikasi CodeRabbit.
+
+<details><summary>Berkas berubah (9)</summary>
+
+- `A` `.coderabbit.yaml` — aturan tinjauan per folder; berkas hasil build dan vendor dilewati
+- `D` `.github/workflows/check-data.yml` — isinya pindah ke `ci.yml`
+- `A` `.github/workflows/ci.yml` — menggantikan `check-data.yml`: job data, job halaman, dan satu hasil gabungan
+- `A` `.github/workflows/pr-title.yml` — memeriksa judul
+- `M` `docs/CHANGELOG.id.md` — catatan ini, dan hash commit sebelumnya
+- `M` `docs/CHANGELOG.md` — catatan ini dalam bahasa Inggris, dan hash yang sama
+- `M` `docs/CONTRIBUTING.id.md` — langkah yang dilalui sebuah pull request
+- `M` `docs/CONTRIBUTING.md` — hal yang sama dalam bahasa Inggris
+- `A` `scripts/check_pages.py` — membuka halaman di Chrome
+
+</details>
+
+---
+
+## `18bc376` (2026-12-25): Buka halaman depan dengan globe-nya sendiri
 
 Kunjungan pertama dalam satu sesi browser dimulai dari halaman kosong. Globe muncul, berputar di tengah layar, lalu pindah ke tempatnya, dan baru sesudah itu teks muncul. Yang dipakai adalah globe 3D halaman itu sendiri, jadi tidak ada video dan tidak ada unduhan tambahan.
 
