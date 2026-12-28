@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-27: Check every pull request before a maintainer reviews it](#2026-12-27-check-every-pull-request-before-a-maintainer-reviews-it)
+- [2026-12-28: Add a pull request template](#2026-12-28-add-a-pull-request-template)
+- [`f1726c5` (2026-12-27): Check every pull request before a maintainer reviews it](#f1726c5-2026-12-27-check-every-pull-request-before-a-maintainer-reviews-it)
 - [`18bc376` (2026-12-25): Open the home page with its own globe](#18bc376-2026-12-25-open-the-home-page-with-its-own-globe)
 - [`982e91b` (2026-12-25): Make the Indonesian text read naturally](#982e91b-2026-12-25-make-the-indonesian-text-read-naturally)
 - [`d112067` (2026-12-25): Put two countries or two jobs side by side](#d112067-2026-12-25-put-two-countries-or-two-jobs-side-by-side)
@@ -56,7 +57,21 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-27: Check every pull request before a maintainer reviews it
+## 2026-12-28: Add a pull request template
+
+A new pull request now opens with a short form instead of an empty box. It asks for what the reviewers need: what changed and why, the source of any new figure, and how the change was checked.
+
+### Changed files (5)
+
+- `A` `.github/pull_request_template.md` — the form, with a link to the author readiness checklist in both languages
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the same hash
+- `M` `docs/CHANGELOG.md` — this entry, and the commit hash of the previous one
+- `M` `docs/CONTRIBUTING.id.md` — the same in Indonesian
+- `M` `docs/CONTRIBUTING.md` — the first step of a pull request mentions the template
+
+---
+
+## `f1726c5` (2026-12-27): Check every pull request before a maintainer reviews it
 
 A pull request now goes through CI first, then an AI review, then a maintainer. Until now CI only checked the data, so a page that failed to open could still be merged.
 

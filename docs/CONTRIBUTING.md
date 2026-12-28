@@ -57,7 +57,7 @@ python scripts/check_data.py
 
 ## Submitting a pull request
 
-1. Describe what the change does and why it is needed, and link the related issue if there is one.
+1. Fill in the template that GitHub shows when you open the pull request: what the change does and why it is needed, the source of any new figure, and how you checked it. Link the related issue if there is one.
 2. If the change affects data or the model, run the commands in [Working with data](#working-with-data).
 3. Open the home page and the dashboard to confirm that nothing is broken.
 4. If the change alters what readers see or how the project is run, update `README.md` and `README.id.md`.

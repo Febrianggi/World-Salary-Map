@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-27: Periksa setiap pull request sebelum ditinjau pengelola](#2026-12-27-periksa-setiap-pull-request-sebelum-ditinjau-pengelola)
+- [2026-12-28: Tambah template pull request](#2026-12-28-tambah-template-pull-request)
+- [`f1726c5` (2026-12-27): Periksa setiap pull request sebelum ditinjau pengelola](#f1726c5-2026-12-27-periksa-setiap-pull-request-sebelum-ditinjau-pengelola)
 - [`18bc376` (2026-12-25): Buka halaman depan dengan globe-nya sendiri](#18bc376-2026-12-25-buka-halaman-depan-dengan-globe-nya-sendiri)
 - [`982e91b` (2026-12-25): Perbaiki bahasa Indonesia agar lebih wajar](#982e91b-2026-12-25-perbaiki-bahasa-indonesia-agar-lebih-wajar)
 - [`d112067` (2026-12-25): Bandingkan dua negara atau dua pekerjaan](#d112067-2026-12-25-bandingkan-dua-negara-atau-dua-pekerjaan)
@@ -56,7 +57,21 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-27: Periksa setiap pull request sebelum ditinjau pengelola
+## 2026-12-28: Tambah template pull request
+
+Pull request baru sekarang dibuka dengan formulir singkat, bukan kotak kosong. Isinya hal yang dibutuhkan peninjau: apa yang berubah dan alasannya, sumber setiap angka baru, dan cara perubahan itu diperiksa.
+
+### Berkas berubah (5)
+
+- `A` `.github/pull_request_template.md` — formulirnya, dengan tautan ke daftar periksa kesiapan penulis dalam dua bahasa
+- `M` `docs/CHANGELOG.id.md` — entri ini dalam bahasa Indonesia, dan hash yang sama
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash commit entri sebelumnya
+- `M` `docs/CONTRIBUTING.id.md` — hal yang sama dalam bahasa Indonesia
+- `M` `docs/CONTRIBUTING.md` — langkah pertama pull request menyebut template ini
+
+---
+
+## `f1726c5` (2026-12-27): Periksa setiap pull request sebelum ditinjau pengelola
 
 Pull request sekarang melewati CI dulu, lalu tinjauan AI, baru pengelola. Sebelumnya CI hanya memeriksa data, jadi halaman yang gagal terbuka masih bisa ikut digabung.
 

@@ -57,7 +57,7 @@ python scripts/check_data.py
 
 ## Mengirim pull request
 
-1. Jelaskan apa yang diubah dan alasannya, lalu tautkan issue terkait kalau ada.
+1. Isi template yang muncul di GitHub saat Anda membuka pull request: apa yang diubah dan alasannya, sumber setiap angka baru, dan cara Anda memeriksanya. Tautkan issue terkait kalau ada.
 2. Kalau Anda mengubah data atau model, jalankan perintah di bagian [Bekerja dengan data](#bekerja-dengan-data).
 3. Buka halaman depan dan dashboard untuk memastikan semuanya masih berjalan normal.
 4. Kalau perubahan Anda memengaruhi apa yang dilihat pembaca atau cara menjalankan proyek, perbarui juga `README.md` dan `README.id.md`.
