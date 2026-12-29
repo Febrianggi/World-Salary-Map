@@ -617,12 +617,8 @@
       var lbl = h('div', { class: 'ref-label' + (opts.ref.cls ? ' ' + opts.ref.cls : ''), style: { left: (refFrac * 100).toFixed(2) + '%', top: '0px' }, text: opts.ref.label });
       wrap.appendChild(lbl);
       requestAnimationFrame(function () {
-        var gr = wrap.getBoundingClientRect(), lw = lbl.getBoundingClientRect().width;
-        if (lw > 0 && gr.width > 0) {
-          var x = gr.width * refFrac;
-          var minX = lw / 2 + 4, maxX = gr.width - lw / 2 - 4;
-          if (maxX > minX) lbl.style.left = clamp(x, minX, maxX) + 'px';
-        }
+        var edge = lbl.getBoundingClientRect().width / 2 + 4;   // tetap dalam persen, jadi ikut saat lebar layar berubah
+        if (edge > 4) lbl.style.left = 'clamp(' + edge + 'px, ' + (refFrac * 100).toFixed(2) + '%, calc(100% - ' + edge + 'px))';
       });
     }
     return wrap;

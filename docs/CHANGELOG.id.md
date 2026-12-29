@@ -65,10 +65,11 @@ Mengubah ukuran jendela membangun ulang seluruh tab AI, sehingga tabel yang terb
 ### Ringkasan perubahan
 
 - **Perubahan ukuran (`assets/js/app.js`):** diagram pencar memantau lebarnya sendiri dan hanya menggambar ulang dirinya. Tabel, saringan, fokus, dan posisi gulir tidak berubah.
+- **Label acuan (`assets/js/app.js`):** label di atas grafik batang, misalnya "50", tetap berada di atas garisnya saat lebar layar berubah, di semua tab.
 
 ### Berkas berubah (3)
 
-- `M` `assets/js/app.js` — menggambar ulang diagram pencar saat lebarnya berubah
+- `M` `assets/js/app.js` — menggambar ulang diagram pencar saat lebarnya berubah, dan menjaga posisi label acuan
 - `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
 - `M` `docs/CHANGELOG.md` — entri ini dalam bahasa Inggris, dan hash entri sebelumnya
 

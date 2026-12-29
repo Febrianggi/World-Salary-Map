@@ -65,10 +65,11 @@ Changing the window size rebuilt the whole AI tab, which reset opened tables and
 ### What changed
 
 - **Resizing (`assets/js/app.js`):** the scatter plot watches its own width and redraws only itself. Tables, filters, focus and scroll position stay as they are.
+- **Reference labels (`assets/js/app.js`):** the label above a bar chart, such as "50", keeps its place above its line when the width changes, in every tab.
 
 ### Changed files (3)
 
-- `M` `assets/js/app.js` — redraw the scatter plot when its width changes
+- `M` `assets/js/app.js` — redraw the scatter plot when its width changes, keep reference labels in place
 - `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the hash of the previous one
 - `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
 
